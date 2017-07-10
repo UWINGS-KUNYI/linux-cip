@@ -1,0 +1,27 @@
+From 2d7e9bdac2df4f0e09339dc935f9ca04b68f47e4 Mon Sep 17 00:00:00 2001
+From: Mike Galbraith <umgwanakikbuti@gmail.com>
+Date: Sat, 23 Jan 2016 08:11:53 +0100
+Subject: [PATCH 280/376] sched: fix ->nr_cpus_allowed = 1 transcription error
+ during migrate_disable() cleanup
+
+Setting p->nr_cpus_allowed accidentally wandered into migrate_disable()
+during the cleanup - kill it.
+
+Signed-off-by: Mike Galbraith <umgwanakikbuti@gmail.com>
+Signed-off-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
+---
+ kernel/sched/core.c | 1 -
+ 1 file changed, 1 deletion(-)
+
+Index: linux-cip-rt/kernel/sched/core.c
+===================================================================
+--- linux-cip-rt.orig/kernel/sched/core.c
++++ linux-cip-rt/kernel/sched/core.c
+@@ -3206,7 +3206,6 @@ void migrate_disable(void)
+ 	preempt_lazy_disable();
+ 	pin_current_cpu();
+ 	p->migrate_disable = 1;
+-	p->nr_cpus_allowed = 1;
+ 	preempt_enable();
+ }
+ EXPORT_SYMBOL(migrate_disable);

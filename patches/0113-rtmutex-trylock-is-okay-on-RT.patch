@@ -1,0 +1,30 @@
+From 0debaf4c736a5b86afd986b529d285a15c0adfa3 Mon Sep 17 00:00:00 2001
+From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
+Date: Wed, 2 Dec 2015 11:34:07 +0100
+Subject: [PATCH 113/376] rtmutex: trylock is okay on -RT
+
+non-RT kernel could deadlock on rt_mutex_trylock() in softirq context. On
+-RT we don't run softirqs in IRQ context but in thread context so it is
+not a issue here.
+
+Signed-off-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
+---
+ kernel/locking/rtmutex.c | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+Index: linux-cip-rt/kernel/locking/rtmutex.c
+===================================================================
+--- linux-cip-rt.orig/kernel/locking/rtmutex.c
++++ linux-cip-rt/kernel/locking/rtmutex.c
+@@ -1533,7 +1533,11 @@ EXPORT_SYMBOL_GPL(rt_mutex_timed_lock);
+  */
+ int __sched rt_mutex_trylock(struct rt_mutex *lock)
+ {
++#ifdef CONFIG_PREEMPT_RT_FULL
++	if (WARN_ON(in_irq() || in_nmi()))
++#else
+ 	if (WARN_ON(in_irq() || in_nmi() || in_serving_softirq()))
++#endif
+ 		return 0;
+ 
+ 	return rt_mutex_fasttrylock(lock, rt_mutex_slowtrylock);

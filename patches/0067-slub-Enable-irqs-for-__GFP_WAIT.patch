@@ -1,0 +1,50 @@
+From 15e2b4bad3e73cd2094672759e21a107c35ec87b Mon Sep 17 00:00:00 2001
+From: Thomas Gleixner <tglx@linutronix.de>
+Date: Wed, 9 Jan 2013 12:08:15 +0100
+Subject: [PATCH 067/376] slub: Enable irqs for __GFP_WAIT
+
+SYSTEM_RUNNING might be too late for enabling interrupts. Allocations
+with GFP_WAIT can happen before that. So use this as an indicator.
+
+Signed-off-by: Thomas Gleixner <tglx@linutronix.de>
+---
+ mm/slub.c | 13 ++++++-------
+ 1 file changed, 6 insertions(+), 7 deletions(-)
+
+Index: linux-cip-rt/mm/slub.c
+===================================================================
+--- linux-cip-rt.orig/mm/slub.c
++++ linux-cip-rt/mm/slub.c
+@@ -1405,14 +1405,17 @@ static struct page *allocate_slab(struct
+ 	gfp_t alloc_gfp;
+ 	void *start, *p;
+ 	int idx, order;
++	bool enableirqs = false;
+ 
+ 	flags &= gfp_allowed_mask;
+ 
++	if (gfpflags_allow_blocking(flags))
++		enableirqs = true;
+ #ifdef CONFIG_PREEMPT_RT_FULL
+ 	if (system_state == SYSTEM_RUNNING)
+-#else
+-	if (gfpflags_allow_blocking(flags))
++		enableirqs = true;
+ #endif
++	if (enableirqs)
+ 		local_irq_enable();
+ 
+ 	flags |= s->allocflags;
+@@ -1483,11 +1486,7 @@ static struct page *allocate_slab(struct
+ 	page->frozen = 1;
+ 
+ out:
+-#ifdef CONFIG_PREEMPT_RT_FULL
+-	if (system_state == SYSTEM_RUNNING)
+-#else
+-	if (gfpflags_allow_blocking(flags))
+-#endif
++	if (enableirqs)
+ 		local_irq_disable();
+ 	if (!page)
+ 		return NULL;

@@ -1,0 +1,23 @@
+From 5961a5d380b95800772c576e9dc259059456d778 Mon Sep 17 00:00:00 2001
+From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
+Date: Tue, 8 Mar 2016 12:57:28 +0100
+Subject: [PATCH 307/376] trace: hist: make it compile again
+
+Fixes: a16cff01f63e ("trace: Use rcuidle version for preemptoff_hist trace point")
+Signed-off-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
+---
+ include/trace/events/hist.h | 1 +
+ 1 file changed, 1 insertion(+)
+
+Index: linux-cip-rt/include/trace/events/hist.h
+===================================================================
+--- linux-cip-rt.orig/include/trace/events/hist.h
++++ linux-cip-rt/include/trace/events/hist.h
+@@ -9,6 +9,7 @@
+ 
+ #if !defined(CONFIG_PREEMPT_OFF_HIST) && !defined(CONFIG_INTERRUPT_OFF_HIST)
+ #define trace_preemptirqsoff_hist(a, b)
++#define trace_preemptirqsoff_hist_rcuidle(a, b)
+ #else
+ TRACE_EVENT(preemptirqsoff_hist,
+ 

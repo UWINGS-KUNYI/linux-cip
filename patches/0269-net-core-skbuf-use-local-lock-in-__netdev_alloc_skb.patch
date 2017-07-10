@@ -1,0 +1,34 @@
+From 03fd419ce99ec6dad49cec295d14b94ee6264c36 Mon Sep 17 00:00:00 2001
+From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
+Date: Fri, 15 Jan 2016 14:51:34 +0100
+Subject: [PATCH 269/376] net/core: skbuf use local lock in
+ __netdev_alloc_skb()
+
+local_irq_save() was introduced in v4.2-rc1 via 9451980a6646
+("net: Use cached copy of pfmemalloc to avoid accessing page").
+
+Signed-off-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
+---
+ net/core/skbuff.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+Index: linux-cip-rt/net/core/skbuff.c
+===================================================================
+--- linux-cip-rt.orig/net/core/skbuff.c
++++ linux-cip-rt/net/core/skbuff.c
+@@ -436,13 +436,13 @@ struct sk_buff *__netdev_alloc_skb(struc
+ 	if (sk_memalloc_socks())
+ 		gfp_mask |= __GFP_MEMALLOC;
+ 
+-	local_irq_save(flags);
++	local_lock_irqsave(netdev_alloc_lock, flags);
+ 
+ 	nc = this_cpu_ptr(&netdev_alloc_cache);
+ 	data = __alloc_page_frag(nc, len, gfp_mask);
+ 	pfmemalloc = nc->pfmemalloc;
+ 
+-	local_irq_restore(flags);
++	local_unlock_irqrestore(netdev_alloc_lock, flags);
+ 
+ 	if (unlikely(!data))
+ 		return NULL;

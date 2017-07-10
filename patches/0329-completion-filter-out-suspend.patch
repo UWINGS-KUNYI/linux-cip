@@ -1,0 +1,117 @@
+From c6fcacd76460584e1578c86b81df0aa1847bec22 Mon Sep 17 00:00:00 2001
+From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
+Date: Fri, 1 Apr 2016 11:47:54 +0200
+Subject: [PATCH 329/376] completion: filter out suspend
+
+Clark Williams that he saw a few backtraces while comming out of
+suspend. So for now we filter suspends out.
+
+Signed-off-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
+---
+ include/linux/suspend.h  | 6 ++++++
+ kernel/power/hibernate.c | 7 +++++++
+ kernel/power/suspend.c   | 5 +++++
+ kernel/sched/swait.c     | 5 ++++-
+ 4 files changed, 22 insertions(+), 1 deletion(-)
+
+Index: linux-cip-rt/include/linux/suspend.h
+===================================================================
+--- linux-cip-rt.orig/include/linux/suspend.h
++++ linux-cip-rt/include/linux/suspend.h
+@@ -194,6 +194,12 @@ struct platform_freeze_ops {
+ 	void (*end)(void);
+ };
+ 
++#if defined(CONFIG_SUSPEND) || defined(CONFIG_HIBERNATION)
++extern bool pm_in_action;
++#else
++# define pm_in_action false
++#endif
++
+ #ifdef CONFIG_SUSPEND
+ /**
+  * suspend_set_ops - set platform dependent suspend operations
+Index: linux-cip-rt/kernel/power/hibernate.c
+===================================================================
+--- linux-cip-rt.orig/kernel/power/hibernate.c
++++ linux-cip-rt/kernel/power/hibernate.c
+@@ -649,6 +649,10 @@ static void power_down(void)
+ 		cpu_relax();
+ }
+ 
++#ifndef CONFIG_SUSPEND
++bool pm_in_action;
++#endif
++
+ /**
+  * hibernate - Carry out system hibernation, including saving the image.
+  */
+@@ -661,6 +665,8 @@ int hibernate(void)
+ 		return -EPERM;
+ 	}
+ 
++	pm_in_action = true;
++
+ 	lock_system_sleep();
+ 	/* The snapshot device should not be opened while we're running */
+ 	if (!atomic_add_unless(&snapshot_device_available, -1, 0)) {
+@@ -726,6 +732,7 @@ int hibernate(void)
+ 	atomic_inc(&snapshot_device_available);
+  Unlock:
+ 	unlock_system_sleep();
++	pm_in_action = false;
+ 	return error;
+ }
+ 
+Index: linux-cip-rt/kernel/power/suspend.c
+===================================================================
+--- linux-cip-rt.orig/kernel/power/suspend.c
++++ linux-cip-rt/kernel/power/suspend.c
+@@ -522,6 +522,8 @@ static int enter_state(suspend_state_t s
+ 	return error;
+ }
+ 
++bool pm_in_action;
++
+ /**
+  * pm_suspend - Externally visible function for suspending the system.
+  * @state: System sleep state to enter.
+@@ -536,6 +538,8 @@ int pm_suspend(suspend_state_t state)
+ 	if (state <= PM_SUSPEND_ON || state >= PM_SUSPEND_MAX)
+ 		return -EINVAL;
+ 
++	pm_in_action = true;
++
+ 	error = enter_state(state);
+ 	if (error) {
+ 		suspend_stats.fail++;
+@@ -543,6 +547,7 @@ int pm_suspend(suspend_state_t state)
+ 	} else {
+ 		suspend_stats.success++;
+ 	}
++	pm_in_action = false;
+ 	return error;
+ }
+ EXPORT_SYMBOL(pm_suspend);
+Index: linux-cip-rt/kernel/sched/swait.c
+===================================================================
+--- linux-cip-rt.orig/kernel/sched/swait.c
++++ linux-cip-rt/kernel/sched/swait.c
+@@ -1,5 +1,6 @@
+ #include <linux/sched.h>
+ #include <linux/swait.h>
++#include <linux/suspend.h>
+ 
+ void __init_swait_queue_head(struct swait_queue_head *q, const char *name,
+ 			     struct lock_class_key *key)
+@@ -42,7 +43,9 @@ void swake_up_all_locked(struct swait_qu
+ 		list_del_init(&curr->task_list);
+ 		wakes++;
+ 	}
+-	WARN_ON(wakes > 2);
++	if (pm_in_action)
++		return;
++	WARN(wakes > 2, "complate_all() with %d waiters\n", wakes);
+ }
+ EXPORT_SYMBOL(swake_up_all_locked);
+ 
