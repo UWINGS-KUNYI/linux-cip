@@ -1,7 +1,7 @@
 From fe453ebc38686b1ea49e0118da188bdb6a5af001 Mon Sep 17 00:00:00 2001
 From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 Date: Wed, 18 Feb 2015 18:37:26 +0100
-Subject: [PATCH 166/376] block/mq: drop per ctx cpu_lock
+Subject: [PATCH 166/377] block/mq: drop per ctx cpu_lock
 
 While converting the get_cpu() to get_cpu_light() I added a cpu lock to
 ensure the same code is not invoked twice on the same CPU. And now I run

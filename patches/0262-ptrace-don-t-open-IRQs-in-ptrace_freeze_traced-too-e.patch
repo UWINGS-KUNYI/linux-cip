@@ -1,7 +1,7 @@
 From 2ad9cfb577ee9de5bb0de5d84f315ca69ba5ad6a Mon Sep 17 00:00:00 2001
 From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 Date: Wed, 13 Jan 2016 14:09:05 +0100
-Subject: [PATCH 262/376] ptrace: don't open IRQs in ptrace_freeze_traced() too
+Subject: [PATCH 262/377] ptrace: don't open IRQs in ptrace_freeze_traced() too
  early
 
 In the non-RT case the spin_lock_irq() here disables interrupts as well

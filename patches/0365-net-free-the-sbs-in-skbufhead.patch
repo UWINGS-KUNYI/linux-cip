@@ -1,7 +1,7 @@
 From 00191a4e77444aebf9be77fb523e0a4d3d53a837 Mon Sep 17 00:00:00 2001
 From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 Date: Mon, 5 Dec 2016 18:09:34 +0100
-Subject: [PATCH 365/376] net: free the sbs in skbufhead
+Subject: [PATCH 365/377] net: free the sbs in skbufhead
 
 In "skbufhead-raw-lock.patch" we moved the memory to a list and the hunk that
 cleared the list got misplaced.

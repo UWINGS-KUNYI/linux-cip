@@ -1,7 +1,7 @@
 From 06b06e90063f8abff8300262b89fbb4b9d373285 Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Wed, 31 Jul 2013 19:00:35 +0200
-Subject: [PATCH 142/376] rcu: use simple waitqueues
+Subject: [PATCH 142/377] rcu: use simple waitqueues
 
 Convert RCU's wait-queues into simple waitqueues.
 

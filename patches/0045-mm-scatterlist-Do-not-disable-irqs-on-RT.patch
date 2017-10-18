@@ -1,7 +1,7 @@
 From b520709b1c64d8dc5d5163a9f4d248a945b9d0e1 Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Fri, 3 Jul 2009 08:44:34 -0500
-Subject: [PATCH 045/376] mm/scatterlist: Do not disable irqs on RT
+Subject: [PATCH 045/377] mm/scatterlist: Do not disable irqs on RT
 
 The local_irq_save() is not only used to get things done "fast" but
 also to ensure that in case of SG_MITER_ATOMIC we are in "atomic"

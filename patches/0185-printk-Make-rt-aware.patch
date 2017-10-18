@@ -1,7 +1,7 @@
 From 941cf8ea75e7cb81dec17ff5573646afa308d973 Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Wed, 19 Sep 2012 14:50:37 +0200
-Subject: [PATCH 185/376] printk: Make rt aware
+Subject: [PATCH 185/377] printk: Make rt aware
 
 Drop the lock before calling the console driver and do not disable
 interrupts while printing to a serial console.

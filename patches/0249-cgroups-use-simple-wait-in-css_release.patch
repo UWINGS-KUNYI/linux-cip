@@ -1,7 +1,7 @@
 From 8b21ca16a8a749e5800d5d6f905b865d67adabfe Mon Sep 17 00:00:00 2001
 From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 Date: Fri, 13 Feb 2015 15:52:24 +0100
-Subject: [PATCH 249/376] cgroups: use simple wait in css_release()
+Subject: [PATCH 249/377] cgroups: use simple wait in css_release()
 
 To avoid:
 |BUG: sleeping function called from invalid context at kernel/locking/rtmutex.c:914

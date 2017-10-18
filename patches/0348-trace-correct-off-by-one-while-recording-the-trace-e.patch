@@ -1,7 +1,7 @@
 From b4ec30dbd55ff0fe89da9f09663c6dca79d714d8 Mon Sep 17 00:00:00 2001
 From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 Date: Wed, 25 May 2016 14:03:50 +0200
-Subject: [PATCH 348/376] trace: correct off by one while recording the
+Subject: [PATCH 348/377] trace: correct off by one while recording the
  trace-event
 
 Trace events like raw_syscalls show always a preempt code of one. The

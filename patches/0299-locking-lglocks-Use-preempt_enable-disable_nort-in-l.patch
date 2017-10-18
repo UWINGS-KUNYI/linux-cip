@@ -1,7 +1,7 @@
 From 596e3c9586191a2df8a3a394f8553383904c4d65 Mon Sep 17 00:00:00 2001
 From: Mike Galbraith <umgwanakikbuti@gmail.com>
 Date: Sat, 27 Feb 2016 08:34:43 +0100
-Subject: [PATCH 299/376] locking/lglocks: Use preempt_enable/disable_nort() in
+Subject: [PATCH 299/377] locking/lglocks: Use preempt_enable/disable_nort() in
  lg_double_[un]lock
 
 Let's not do that when snagging an rtmutex.

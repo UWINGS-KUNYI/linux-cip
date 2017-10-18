@@ -1,7 +1,7 @@
 From 1057f5b3720c3c40824cc3ba5434f2c7ff891193 Mon Sep 17 00:00:00 2001
 From: Mike Galbraith <bitbucket@online.de>
 Date: Fri, 30 Aug 2013 07:57:25 +0200
-Subject: [PATCH 028/376] hwlat-detector: Don't ignore threshold module
+Subject: [PATCH 028/377] hwlat-detector: Don't ignore threshold module
  parameter
 
 If the user specified a threshold at module load time, use it.

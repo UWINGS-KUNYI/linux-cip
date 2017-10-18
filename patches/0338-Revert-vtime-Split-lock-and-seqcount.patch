@@ -1,7 +1,7 @@
 From cbab920fee9f9547fc7a544004e57976ddcedba7 Mon Sep 17 00:00:00 2001
 From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 Date: Thu, 14 Apr 2016 14:42:55 +0200
-Subject: [PATCH 338/376] Revert "vtime: Split lock and seqcount"
+Subject: [PATCH 338/377] Revert "vtime: Split lock and seqcount"
 
 This reverts commit f9b9ebddb16501de52ac6384b012148996fde77f.
 Signed-off-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>

@@ -1,7 +1,7 @@
 From c786a19e507f7cbe0010ec678b90f5ccb0fd72cd Mon Sep 17 00:00:00 2001
 From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 Date: Fri, 21 Feb 2014 17:24:04 +0100
-Subject: [PATCH 212/376] crypto: Reduce preempt disabled regions, more algos
+Subject: [PATCH 212/377] crypto: Reduce preempt disabled regions, more algos
 
 Don Estabrook reported
 | kernel: WARNING: CPU: 2 PID: 858 at kernel/sched/core.c:2428 migrate_disable+0xed/0x100()

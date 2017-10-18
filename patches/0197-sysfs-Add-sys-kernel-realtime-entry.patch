@@ -1,7 +1,7 @@
 From 6aa09af215ee68656982678e0047964e91015698 Mon Sep 17 00:00:00 2001
 From: Clark Williams <williams@redhat.com>
 Date: Sat, 30 Jul 2011 21:55:53 -0500
-Subject: [PATCH 197/376] sysfs: Add /sys/kernel/realtime entry
+Subject: [PATCH 197/377] sysfs: Add /sys/kernel/realtime entry
 
 Add a /sys/kernel entry to indicate that the kernel is a
 realtime kernel.

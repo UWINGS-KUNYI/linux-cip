@@ -1,7 +1,7 @@
 From 7cbc64ead5b87a720e24ff35a426fc23471ca69e Mon Sep 17 00:00:00 2001
 From: Frederic Weisbecker <fweisbec@gmail.com>
 Date: Thu, 19 Nov 2015 16:47:34 +0100
-Subject: [PATCH 340/376] sched/cputime: Convert vtime_seqlock to seqcount
+Subject: [PATCH 340/377] sched/cputime: Convert vtime_seqlock to seqcount
 
 The cputime can only be updated by the current task itself, even in
 vtime case. So we can safely use seqcount instead of seqlock as there

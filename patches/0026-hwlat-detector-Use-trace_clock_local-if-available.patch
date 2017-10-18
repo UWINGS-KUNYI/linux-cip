@@ -1,7 +1,7 @@
 From 5aa1920d3de69b322ec1f60ac4931dc4bad5e415 Mon Sep 17 00:00:00 2001
 From: Steven Rostedt <rostedt@goodmis.org>
 Date: Mon, 19 Aug 2013 17:33:26 -0400
-Subject: [PATCH 026/376] hwlat-detector: Use trace_clock_local if available
+Subject: [PATCH 026/377] hwlat-detector: Use trace_clock_local if available
 
 As ktime_get() calls into the timing code which does a read_seq(), it
 may be affected by other CPUS that touch that lock. To remove this

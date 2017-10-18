@@ -1,7 +1,7 @@
 From c7903cdbc0901c6542ba60bb7905c9a06306f5f9 Mon Sep 17 00:00:00 2001
 From: Ingo Molnar <mingo@elte.hu>
 Date: Fri, 3 Jul 2009 08:30:16 -0500
-Subject: [PATCH 042/376] input: gameport: Do not disable interrupts on
+Subject: [PATCH 042/377] input: gameport: Do not disable interrupts on
  PREEMPT_RT
 
 Use the _nort() primitives.

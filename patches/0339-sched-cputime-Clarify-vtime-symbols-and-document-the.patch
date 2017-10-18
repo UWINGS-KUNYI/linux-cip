@@ -1,7 +1,7 @@
 From 98f294ab9c825222f258e4b1826963228fdf6a04 Mon Sep 17 00:00:00 2001
 From: Frederic Weisbecker <fweisbec@gmail.com>
 Date: Thu, 19 Nov 2015 16:47:30 +0100
-Subject: [PATCH 339/376] sched/cputime: Clarify vtime symbols and document
+Subject: [PATCH 339/377] sched/cputime: Clarify vtime symbols and document
  them
 
 VTIME_SLEEPING state happens either when:

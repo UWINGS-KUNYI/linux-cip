@@ -1,7 +1,7 @@
 From d5ffd15db87f84104dc3522e802ae0b8c4a50b43 Mon Sep 17 00:00:00 2001
 From: Alexandre Belloni <alexandre.belloni@free-electrons.com>
 Date: Wed, 30 Sep 2015 12:57:10 +0200
-Subject: [PATCH 317/376] usb: gadget: atmel: access the PMC using regmap
+Subject: [PATCH 317/377] usb: gadget: atmel: access the PMC using regmap
 
 Use regmap to access the PMC to avoid using at91_pmc_read and
 at91_pmc_write.

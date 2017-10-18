@@ -1,7 +1,7 @@
 From 243de45cbee761cef6a88713b98b2cc89ef1cdde Mon Sep 17 00:00:00 2001
 From: Peter Zijlstra <peterz@infradead.org>
 Date: Mon, 16 May 2016 15:01:11 +0200
-Subject: [PATCH 342/376] sched,preempt: Fix preempt_count manipulations
+Subject: [PATCH 342/377] sched,preempt: Fix preempt_count manipulations
 
 Vikram reported that his ARM64 compiler managed to 'optimize' away the
 preempt_count manipulations in code like:

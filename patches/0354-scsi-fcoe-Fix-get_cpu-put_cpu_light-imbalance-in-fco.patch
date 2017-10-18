@@ -1,7 +1,7 @@
 From 5de7fbf7422bec2a3c081d731056a897fc7ac3e9 Mon Sep 17 00:00:00 2001
 From: Mike Galbraith <umgwanakikbuti@gmail.com>
 Date: Thu, 28 Jul 2016 06:04:49 +0200
-Subject: [PATCH 354/376] scsi/fcoe: Fix get_cpu()/put_cpu_light() imbalance in
+Subject: [PATCH 354/377] scsi/fcoe: Fix get_cpu()/put_cpu_light() imbalance in
  fcoe_recv_frame()
 
 During master->rt merge, I stumbled across the buglet below.

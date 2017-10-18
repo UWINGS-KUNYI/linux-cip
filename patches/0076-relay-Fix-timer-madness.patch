@@ -1,7 +1,7 @@
 From 42491ac619f66307f203ef5e23cb5946b3bbd560 Mon Sep 17 00:00:00 2001
 From: Ingo Molnar <mingo@elte.hu>
 Date: Fri, 3 Jul 2009 08:44:07 -0500
-Subject: [PATCH 076/376] relay: Fix timer madness
+Subject: [PATCH 076/377] relay: Fix timer madness
 
 remove timer calls (!!!) from deep within the tracing infrastructure.
 This was totally bogus code that can cause lockups and worse.  Poll

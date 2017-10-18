@@ -1,7 +1,7 @@
 From d33e48ba80bb6b2862b020b2debf78a871716d80 Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Sun, 17 Jul 2011 18:51:23 +0200
-Subject: [PATCH 106/376] lockdep: Make it RT aware
+Subject: [PATCH 106/377] lockdep: Make it RT aware
 
 teach lockdep that we don't really do softirqs on -RT.
 

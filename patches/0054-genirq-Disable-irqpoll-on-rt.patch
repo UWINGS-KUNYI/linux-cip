@@ -1,7 +1,7 @@
 From 3f570bad47bfdc360475f6ba51f6ae0e2e93f864 Mon Sep 17 00:00:00 2001
 From: Ingo Molnar <mingo@elte.hu>
 Date: Fri, 3 Jul 2009 08:29:57 -0500
-Subject: [PATCH 054/376] genirq: Disable irqpoll on -rt
+Subject: [PATCH 054/377] genirq: Disable irqpoll on -rt
 
 Creates long latencies for no value
 

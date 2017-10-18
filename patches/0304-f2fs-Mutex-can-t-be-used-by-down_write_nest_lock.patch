@@ -1,7 +1,7 @@
 From 9b7bcfeb0ad30d918de13a36b9591089da0cd1b4 Mon Sep 17 00:00:00 2001
 From: Yang Shi <yang.shi@linaro.org>
 Date: Fri, 26 Feb 2016 16:25:25 -0800
-Subject: [PATCH 304/376] f2fs: Mutex can't be used by down_write_nest_lock()
+Subject: [PATCH 304/377] f2fs: Mutex can't be used by down_write_nest_lock()
 
 fsf2_lock_all() calls down_write_nest_lock() to acquire a rw_sem and check
 a mutex, but down_write_nest_lock() is designed for two rw_sem accoring to the

@@ -1,7 +1,7 @@
 From af1a41f850e5f1fa6f2169b1a875c1bdd3ea1099 Mon Sep 17 00:00:00 2001
 From: Mike Galbraith <umgwanakikbuti@gmail.com>
 Date: Sun, 21 Feb 2016 16:11:30 +0100
-Subject: [PATCH 298/376] sched,rt: __always_inline preemptible_lazy()
+Subject: [PATCH 298/377] sched,rt: __always_inline preemptible_lazy()
 
 homer: # nm kernel/sched/core.o|grep preemptible_lazy
 00000000000000b5 t preemptible_lazy

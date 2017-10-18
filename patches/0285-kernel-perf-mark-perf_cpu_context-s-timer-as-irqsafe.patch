@@ -1,7 +1,7 @@
 From b287f223bb795e1d85e77fcde3d223e56379c204 Mon Sep 17 00:00:00 2001
 From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 Date: Thu, 4 Feb 2016 16:38:10 +0100
-Subject: [PATCH 285/376] kernel/perf: mark perf_cpu_context's timer as irqsafe
+Subject: [PATCH 285/377] kernel/perf: mark perf_cpu_context's timer as irqsafe
 
 Otherwise we get a WARN_ON() backtrace and some events are reported as
 "not counted".

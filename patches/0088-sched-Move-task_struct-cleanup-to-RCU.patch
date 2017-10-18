@@ -1,7 +1,7 @@
 From eeb365597b3990d566cfe4d643a3d2030290aad5 Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Tue, 31 May 2011 16:59:16 +0200
-Subject: [PATCH 088/376] sched: Move task_struct cleanup to RCU
+Subject: [PATCH 088/377] sched: Move task_struct cleanup to RCU
 
 __put_task_struct() does quite some expensive work. We don't want to
 burden random tasks with that.

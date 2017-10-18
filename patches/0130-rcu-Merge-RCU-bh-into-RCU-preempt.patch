@@ -1,7 +1,7 @@
 From b8926958ff6163b7681b2d38c3ee299973d20167 Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Wed, 5 Oct 2011 11:59:38 -0700
-Subject: [PATCH 130/376] rcu: Merge RCU-bh into RCU-preempt
+Subject: [PATCH 130/377] rcu: Merge RCU-bh into RCU-preempt
 
 The Linux kernel has long RCU-bh read-side critical sections that
 intolerably increase scheduling latency under mainline's RCU-bh rules,

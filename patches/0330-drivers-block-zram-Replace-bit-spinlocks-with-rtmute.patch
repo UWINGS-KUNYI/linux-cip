@@ -1,7 +1,7 @@
 From 5135c2a6a58fa9797842dca836cb2b3d2a3b9fec Mon Sep 17 00:00:00 2001
 From: Mike Galbraith <umgwanakikbuti@gmail.com>
 Date: Thu, 31 Mar 2016 04:08:28 +0200
-Subject: [PATCH 330/376] drivers/block/zram: Replace bit spinlocks with
+Subject: [PATCH 330/377] drivers/block/zram: Replace bit spinlocks with
  rtmutex for -rt
 
 They're nondeterministic, and lead to ___might_sleep() splats in -rt.

@@ -1,7 +1,7 @@
 From 012907e9027f3427524c8621c1f596629251c95b Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Tue, 31 Jan 2012 13:01:27 +0100
-Subject: [PATCH 112/376] genirq: Allow disabling of softirq processing in irq
+Subject: [PATCH 112/377] genirq: Allow disabling of softirq processing in irq
  thread context
 
 The processing of softirqs in irq thread context is a performance gain

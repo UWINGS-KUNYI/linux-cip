@@ -1,7 +1,7 @@
 From 941fa2a7731cc1757b60d444cd8509f0c6d75de4 Mon Sep 17 00:00:00 2001
 From: Alexandre Belloni <alexandre.belloni@free-electrons.com>
 Date: Wed, 30 Sep 2015 01:31:34 +0200
-Subject: [PATCH 314/376] ARM: at91: pm: find and remap the pmc
+Subject: [PATCH 314/377] ARM: at91: pm: find and remap the pmc
 
 To avoid relying on at91_pmc_read(), find the pmc node and remap it
 locally.

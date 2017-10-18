@@ -1,7 +1,7 @@
 From a6d58945f180d96722608ebcc1e4d73833fcc72b Mon Sep 17 00:00:00 2001
 From: Mike Galbraith <umgwanakikbuti@gmail.com>
 Date: Sun, 16 Oct 2016 05:08:30 +0200
-Subject: [PATCH 361/376] ftrace: Fix trace header alignment
+Subject: [PATCH 361/377] ftrace: Fix trace header alignment
 
 Line up helper arrows to the right column.
 

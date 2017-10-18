@@ -1,7 +1,7 @@
 From 0da3d4bc9ffdd30f36d22b04c0af976c88035867 Mon Sep 17 00:00:00 2001
 From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 Date: Sun, 19 Feb 2017 16:24:04 +0100
-Subject: [PATCH 374/376] rt: Drop the removal of _GPL from
+Subject: [PATCH 374/377] rt: Drop the removal of _GPL from
  rt_mutex_destroy()'s EXPORT_SYMBOL
 
 What we have now should be enough, the EXPORT_SYMBOL statement for

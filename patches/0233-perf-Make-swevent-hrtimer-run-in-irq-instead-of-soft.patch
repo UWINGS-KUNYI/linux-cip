@@ -1,7 +1,7 @@
 From 42a76687f9731afadbb26903508b8c5e7b466cc5 Mon Sep 17 00:00:00 2001
 From: Yong Zhang <yong.zhang@windriver.com>
 Date: Wed, 11 Jul 2012 22:05:21 +0000
-Subject: [PATCH 233/376] perf: Make swevent hrtimer run in irq instead of
+Subject: [PATCH 233/377] perf: Make swevent hrtimer run in irq instead of
  softirq
 
 Otherwise we get a deadlock like below:

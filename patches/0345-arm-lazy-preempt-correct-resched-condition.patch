@@ -1,7 +1,7 @@
 From 30a4008ca0369f408ae988de8a1f5dcde0311c9f Mon Sep 17 00:00:00 2001
 From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 Date: Tue, 24 May 2016 12:56:38 +0200
-Subject: [PATCH 345/376] arm: lazy preempt: correct resched condition
+Subject: [PATCH 345/377] arm: lazy preempt: correct resched condition
 
 If we get out of preempt_schedule_irq() then we check for NEED_RESCHED
 and call the former function again if set because the preemption counter

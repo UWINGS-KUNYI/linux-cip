@@ -1,7 +1,7 @@
 From d494abf25ce76a23f5bb0438267d99658927feaa Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Wed, 7 Mar 2012 21:10:04 +0100
-Subject: [PATCH 169/376] net: Use cpu_chill() instead of cpu_relax()
+Subject: [PATCH 169/377] net: Use cpu_chill() instead of cpu_relax()
 
 Retry loops on RT might loop forever when the modifying side was
 preempted. Use cpu_chill() instead of cpu_relax() to let the system

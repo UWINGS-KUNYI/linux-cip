@@ -1,7 +1,7 @@
 From 31315425ec71d4f0dd98de8e9cbb8553aba6b7be Mon Sep 17 00:00:00 2001
 From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 Date: Tue, 14 Jul 2015 14:26:34 +0200
-Subject: [PATCH 159/376] block/mq: do not invoke preempt_disable()
+Subject: [PATCH 159/377] block/mq: do not invoke preempt_disable()
 
 preempt_disable() and get_cpu() don't play well together with the sleeping
 locks it tries to allocate later.

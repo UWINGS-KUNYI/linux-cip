@@ -1,7 +1,7 @@
 From ef3e99c6f7e4eeceb008fa4cfbac61dbb2a4ba00 Mon Sep 17 00:00:00 2001
 From: John Kacur <jkacur@redhat.com>
 Date: Mon, 19 Sep 2011 11:09:27 +0200
-Subject: [PATCH 128/376] rwlocks: Fix section mismatch
+Subject: [PATCH 128/377] rwlocks: Fix section mismatch
 
 This fixes the following build error for the preempt-rt kernel.
 

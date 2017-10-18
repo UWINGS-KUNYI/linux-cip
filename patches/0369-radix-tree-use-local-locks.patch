@@ -1,7 +1,7 @@
 From a93fc47579a58e5c6eef6a1f5ba5d88c3a5c8c93 Mon Sep 17 00:00:00 2001
 From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 Date: Wed, 25 Jan 2017 16:34:27 +0100
-Subject: [PATCH 369/376] radix-tree: use local locks
+Subject: [PATCH 369/377] radix-tree: use local locks
 
 The preload functionality uses per-CPU variables and preempt-disable to
 ensure that it does not switch CPUs during its usage. This patch adds

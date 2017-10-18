@@ -1,7 +1,7 @@
 From f57a2d1774a42427ad2a84e26839e7ecd5cb4871 Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Mon, 18 Jul 2011 13:59:17 +0200
-Subject: [PATCH 110/376] softirq: Disable softirq stacks for RT
+Subject: [PATCH 110/377] softirq: Disable softirq stacks for RT
 
 Disable extra stacks for softirqs. We want to preempt softirqs and
 having them on special IRQ-stack does not make this easier.

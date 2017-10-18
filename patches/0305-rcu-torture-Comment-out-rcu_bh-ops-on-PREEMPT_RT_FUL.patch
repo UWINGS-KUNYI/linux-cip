@@ -1,7 +1,7 @@
 From 4388370c03e1c541e34acde669d8f276fa35cd7b Mon Sep 17 00:00:00 2001
 From: Clark Williams <williams@redhat.com>
 Date: Fri, 26 Feb 2016 13:19:20 -0600
-Subject: [PATCH 305/376] rcu/torture: Comment out rcu_bh ops on
+Subject: [PATCH 305/377] rcu/torture: Comment out rcu_bh ops on
  PREEMPT_RT_FULL
 
 RT has dropped support of rcu_bh, comment out in rcutorture.

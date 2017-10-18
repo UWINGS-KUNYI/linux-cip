@@ -1,7 +1,7 @@
 From 07231195ce952a31ef39a81b508d08a32fcfb339 Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Sun, 28 Oct 2012 11:18:08 +0100
-Subject: [PATCH 228/376] net: netfilter: Serialize xt_write_recseq sections on
+Subject: [PATCH 228/377] net: netfilter: Serialize xt_write_recseq sections on
  RT
 
 The netfilter code relies only on the implicit semantics of

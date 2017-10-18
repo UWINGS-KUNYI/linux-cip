@@ -1,7 +1,7 @@
 From bec2feae87deda630f74a296be5aab3333bfe2c2 Mon Sep 17 00:00:00 2001
 From: Juerg Haefliger <juerg.haefliger@hpe.com>
 Date: Thu, 1 Sep 2016 10:57:14 +0200
-Subject: [PATCH 350/376] hyperv: Fix compilation issue with 4.4.19-rt27
+Subject: [PATCH 350/377] hyperv: Fix compilation issue with 4.4.19-rt27
 
 Fix a compilation issue introduced by upstream commit
 4b44f2d18a330565227a7348844493c59366171e

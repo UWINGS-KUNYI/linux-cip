@@ -1,7 +1,7 @@
 From e7c28cd0fc8e51e4028c5e0d0fac995c1c38f000 Mon Sep 17 00:00:00 2001
 From: Steven Rostedt <rostedt@goodmis.org>
 Date: Thu, 29 Sep 2011 12:24:30 -0500
-Subject: [PATCH 009/376] tracing: Account for preempt off in
+Subject: [PATCH 009/377] tracing: Account for preempt off in
  preempt_schedule()
 
 The preempt_schedule() uses the preempt_disable_notrace() version

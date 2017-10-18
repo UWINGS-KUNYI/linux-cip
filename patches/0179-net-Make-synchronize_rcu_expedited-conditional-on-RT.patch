@@ -1,7 +1,7 @@
 From 8e85cd6ab681c4043875bf08537999ae655282a8 Mon Sep 17 00:00:00 2001
 From: Josh Cartwright <joshc@ni.com>
 Date: Tue, 27 Oct 2015 07:31:53 -0500
-Subject: [PATCH 179/376] net: Make synchronize_rcu_expedited() conditional on
+Subject: [PATCH 179/377] net: Make synchronize_rcu_expedited() conditional on
  !RT_FULL
 
 While the use of synchronize_rcu_expedited() might make

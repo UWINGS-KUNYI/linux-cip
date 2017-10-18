@@ -1,7 +1,7 @@
 From 29b485f0aa7457953343d7c12893914e9389d501 Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Tue, 12 Jul 2011 15:38:34 +0200
-Subject: [PATCH 180/376] net: Use skbufhead with raw lock
+Subject: [PATCH 180/377] net: Use skbufhead with raw lock
 
 Use the rps lock as rawlock so we can keep irq-off regions. It looks low
 latency. However we can't kfree() from this context therefore we defer this

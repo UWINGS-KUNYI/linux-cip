@@ -1,7 +1,7 @@
 From 6104c9d61b1574602838bf71264a763dc13ba1d7 Mon Sep 17 00:00:00 2001
 From: Yang Shi <yang.shi@linaro.org>
 Date: Thu, 3 Mar 2016 01:08:57 -0800
-Subject: [PATCH 325/376] tracing, writeback: Replace cgroup path to cgroup ino
+Subject: [PATCH 325/377] tracing, writeback: Replace cgroup path to cgroup ino
 
 commit 5634cc2aa9aebc77bc862992e7805469dcf83dac ("writeback: update writeback
 tracepoints to report cgroup") made writeback tracepoints print out cgroup

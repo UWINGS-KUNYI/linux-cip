@@ -1,7 +1,7 @@
 From 4c8ffed6b8148c14001d1cc72cb9dde266398820 Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Fri, 3 Jul 2009 08:44:31 -0500
-Subject: [PATCH 083/376] hrtimer: Fixup hrtimer callback changes for
+Subject: [PATCH 083/377] hrtimer: Fixup hrtimer callback changes for
  preempt-rt
 
 In preempt-rt we can not call the callbacks which take sleeping locks

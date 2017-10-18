@@ -1,7 +1,7 @@
 From 28f31880f2d85723c156b08949c76ca024ae464f Mon Sep 17 00:00:00 2001
 From: Paul Gortmaker <paul.gortmaker@windriver.com>
 Date: Sun, 31 May 2015 14:44:42 -0400
-Subject: [PATCH 189/376] powerpc: ps3/device-init.c - adapt to completions
+Subject: [PATCH 189/377] powerpc: ps3/device-init.c - adapt to completions
  using swait vs wait
 
 To fix:

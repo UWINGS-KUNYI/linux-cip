@@ -1,7 +1,7 @@
 From ffe1b10f59d32dd6d95bc5474a7d4f5579bb0fcb Mon Sep 17 00:00:00 2001
 From: Steven Rostedt <rostedt@goodmis.org>
 Date: Mon, 19 Aug 2013 17:33:25 -0400
-Subject: [PATCH 025/376] hwlat-detector: Update hwlat_detector to add outer
+Subject: [PATCH 025/377] hwlat-detector: Update hwlat_detector to add outer
  loop detection
 
 The hwlat_detector reads two timestamps in a row, then reports any

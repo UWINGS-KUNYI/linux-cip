@@ -1,7 +1,7 @@
 From 6a109733970b6f87ddeeee3876d6230f041ef0d7 Mon Sep 17 00:00:00 2001
 From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 Date: Wed, 13 Jan 2016 17:42:54 +0100
-Subject: [PATCH 256/376] kernel/time/timer: SMP=n fix
+Subject: [PATCH 256/377] kernel/time/timer: SMP=n fix
 
 Reported-by: Grygorii Strashko <grygorii.strashko@ti.com>
 Signed-off-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>

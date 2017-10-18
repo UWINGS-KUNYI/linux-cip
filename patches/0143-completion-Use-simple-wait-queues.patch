@@ -1,7 +1,7 @@
 From 382c3caa069751fa375e0b2110be19f3d1dc7249 Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Fri, 11 Jan 2013 11:23:51 +0100
-Subject: [PATCH 143/376] completion: Use simple wait queues
+Subject: [PATCH 143/377] completion: Use simple wait queues
 
 Completions have no long lasting callbacks and therefor do not need
 the complex waitqueue variant. Use simple waitqueues which reduces the

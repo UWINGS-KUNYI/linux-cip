@@ -1,7 +1,7 @@
 From 46d8024c74d6ec1ea5f33041fde845765698f5ba Mon Sep 17 00:00:00 2001
 From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 Date: Thu, 19 May 2016 17:12:34 +0200
-Subject: [PATCH 343/376] kernel/rtmutex: only warn once on a try lock from bad
+Subject: [PATCH 343/377] kernel/rtmutex: only warn once on a try lock from bad
  context
 
 One warning should be enough to get one motivated to fix this. It is

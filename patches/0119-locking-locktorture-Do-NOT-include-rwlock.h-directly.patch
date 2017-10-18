@@ -1,7 +1,7 @@
 From aaa4d50ad4aee131129a9162ff1f1ae0068dcbb3 Mon Sep 17 00:00:00 2001
 From: "Wolfgang M. Reimer" <linuxball@gmail.com>
 Date: Tue, 21 Jul 2015 16:20:07 +0200
-Subject: [PATCH 119/376] locking: locktorture: Do NOT include rwlock.h
+Subject: [PATCH 119/377] locking: locktorture: Do NOT include rwlock.h
  directly
 
 Including rwlock.h directly will cause kernel builds to fail

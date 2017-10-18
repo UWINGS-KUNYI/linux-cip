@@ -1,7 +1,7 @@
 From 2409ea7f0d5d357fef2ba0e7e5c2392a78ea64b8 Mon Sep 17 00:00:00 2001
 From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 Date: Fri, 22 Jan 2016 21:33:39 +0100
-Subject: [PATCH 278/376] arm+arm64: lazy-preempt: add TIF_NEED_RESCHED_LAZY to
+Subject: [PATCH 278/377] arm+arm64: lazy-preempt: add TIF_NEED_RESCHED_LAZY to
  _TIF_WORK_MASK
 
 _TIF_WORK_MASK is used to check for TIF_NEED_RESCHED so we need to check

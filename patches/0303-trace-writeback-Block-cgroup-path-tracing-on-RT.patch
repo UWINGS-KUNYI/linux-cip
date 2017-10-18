@@ -1,7 +1,7 @@
 From 639506163ee03b43eaddd99b724083b66e1003fd Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Sun, 28 Feb 2016 15:14:43 +0100
-Subject: [PATCH 303/376] trace/writeback: Block cgroup path tracing on RT
+Subject: [PATCH 303/377] trace/writeback: Block cgroup path tracing on RT
 
 Yang reported that with CGROUP_WRITEBACK enabled the tracer triggers the
 following backtrace:

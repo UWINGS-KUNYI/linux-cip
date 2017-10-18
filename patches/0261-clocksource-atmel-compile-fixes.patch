@@ -1,7 +1,7 @@
 From 3dc8b4f78cdbfad02c3d3e4fd79bb166d2514703 Mon Sep 17 00:00:00 2001
 From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 Date: Wed, 13 Jan 2016 17:54:36 +0100
-Subject: [PATCH 261/376] clocksource: atmel: compile fixes
+Subject: [PATCH 261/377] clocksource: atmel: compile fixes
 
 Reported-by: kernel test robot <ying.huang@linux.intel.com>
 Signed-off-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>

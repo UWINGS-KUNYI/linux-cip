@@ -1,7 +1,7 @@
 From 19152ebe1be5daa2be85534df2e3d3e822fbc388 Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Fri, 17 Feb 2017 19:44:39 +0100
-Subject: [PATCH 373/376] lockdep: Handle statically initialized PER_CPU locks
+Subject: [PATCH 373/377] lockdep: Handle statically initialized PER_CPU locks
  proper
 
 If a PER_CPU struct which contains a spin_lock is statically initialized

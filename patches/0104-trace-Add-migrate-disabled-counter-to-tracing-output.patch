@@ -1,7 +1,7 @@
 From 9364e71023401e00731748b337a246c7fac28f11 Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Sun, 17 Jul 2011 21:56:42 +0200
-Subject: [PATCH 104/376] trace: Add migrate-disabled counter to tracing output
+Subject: [PATCH 104/377] trace: Add migrate-disabled counter to tracing output
 
 Signed-off-by: Thomas Gleixner <tglx@linutronix.de>
 ---

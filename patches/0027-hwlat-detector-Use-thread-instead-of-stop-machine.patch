@@ -1,7 +1,7 @@
 From e5ba85b89e2c2a5633e13d3dae32d5f8ee116410 Mon Sep 17 00:00:00 2001
 From: Steven Rostedt <rostedt@goodmis.org>
 Date: Mon, 19 Aug 2013 17:33:27 -0400
-Subject: [PATCH 027/376] hwlat-detector: Use thread instead of stop machine
+Subject: [PATCH 027/377] hwlat-detector: Use thread instead of stop machine
 
 There's no reason to use stop machine to search for hardware latency.
 Simply disabling interrupts while running the loop will do enough to

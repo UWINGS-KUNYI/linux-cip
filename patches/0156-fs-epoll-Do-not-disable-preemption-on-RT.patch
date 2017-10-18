@@ -1,7 +1,7 @@
 From 8858582c4ff6e0ce63e19b74254bec02c687aef8 Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Fri, 8 Jul 2011 16:35:35 +0200
-Subject: [PATCH 156/376] fs/epoll: Do not disable preemption on RT
+Subject: [PATCH 156/377] fs/epoll: Do not disable preemption on RT
 
 ep_call_nested() takes a sleeping lock so we can't disable preemption.
 The light version is enough since ep_call_nested() doesn't mind beeing

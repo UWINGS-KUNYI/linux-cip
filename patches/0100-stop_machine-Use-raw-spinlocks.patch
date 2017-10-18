@@ -1,7 +1,7 @@
 From 3a106381fb366050a1d0a2a9227d97e7c110432e Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Wed, 29 Jun 2011 11:01:51 +0200
-Subject: [PATCH 100/376] stop_machine: Use raw spinlocks
+Subject: [PATCH 100/377] stop_machine: Use raw spinlocks
 
 Use raw-locks in stomp_machine() to allow locking in irq-off regions.
 

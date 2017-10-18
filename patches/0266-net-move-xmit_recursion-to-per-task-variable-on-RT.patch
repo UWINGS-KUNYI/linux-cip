@@ -1,7 +1,7 @@
 From cb3949837685bb9f0bbc5edc032f7ebe20b1580b Mon Sep 17 00:00:00 2001
 From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 Date: Wed, 13 Jan 2016 15:55:02 +0100
-Subject: [PATCH 266/376] net: move xmit_recursion to per-task variable on -RT
+Subject: [PATCH 266/377] net: move xmit_recursion to per-task variable on -RT
 
 A softirq on -RT can be preempted. That means one task is in
 __dev_queue_xmit(), gets preempted and another task may enter

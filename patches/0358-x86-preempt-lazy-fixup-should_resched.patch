@@ -1,7 +1,7 @@
 From 1664c0476fd5aad4340c158c1a1ac5d3693156d9 Mon Sep 17 00:00:00 2001
 From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 Date: Wed, 14 Sep 2016 19:18:47 +0200
-Subject: [PATCH 358/376] x86/preempt-lazy: fixup should_resched()
+Subject: [PATCH 358/377] x86/preempt-lazy: fixup should_resched()
 
 should_resched() returns true if NEED_RESCHED is set and the
 preempt_count is 0 _or_ if NEED_RESCHED_LAZY is set ignoring the preempt

@@ -1,7 +1,7 @@
 From 3f161905d271b51b4a88dcb1fe8ddaab7215bf19 Mon Sep 17 00:00:00 2001
 From: Daniel Wagner <daniel.wagner@siemens.com>
 Date: Tue, 17 Oct 2017 14:14:45 +0200
-Subject: [PATCH 376/376] localversion: Add -rt postfix to version
+Subject: [PATCH 376/377] localversion: Add -rt postfix to version
 
 Signed-off-by: Daniel Wagner <daniel.wagner@siemens.com>
 ---

@@ -1,7 +1,7 @@
 From e381f04ff2814bbf810c35ecc257686c76ef3e16 Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Tue, 14 Jul 2015 14:26:34 +0200
-Subject: [PATCH 174/376] idr: Use local lock instead of preempt enable/disable
+Subject: [PATCH 174/377] idr: Use local lock instead of preempt enable/disable
 
 We need to protect the per cpu variable and prevent migration.
 

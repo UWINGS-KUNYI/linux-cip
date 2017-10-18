@@ -1,7 +1,7 @@
 From 0543d84be6362f8f8cf787b1a9dcc7b310a91194 Mon Sep 17 00:00:00 2001
 From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 Date: Thu, 4 Feb 2016 18:56:10 +0100
-Subject: [PATCH 281/376] printk: fix a build on powerpc
+Subject: [PATCH 281/377] printk: fix a build on powerpc
 
 As pwe kbuild test robot:
 arch/powerpc/kernel/built-in.o: In function `register_early_udbg_console':

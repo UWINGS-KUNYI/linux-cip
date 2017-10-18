@@ -1,7 +1,7 @@
 From 518b42d44e8f7613f89b47e278625cae19fdd58f Mon Sep 17 00:00:00 2001
 From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 Date: Tue, 29 Mar 2016 16:28:15 +0200
-Subject: [PATCH 324/376] Revert "trace/writeback: Block cgroup path tracing on
+Subject: [PATCH 324/377] Revert "trace/writeback: Block cgroup path tracing on
  RT"
 
 This reverts commit da53a0a5f0489708585493256ba1cd002292108d because we

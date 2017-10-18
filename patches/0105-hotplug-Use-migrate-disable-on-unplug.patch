@@ -1,7 +1,7 @@
 From 5e882d085edf2fc817db7075cb8f0b5596de694a Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Sun, 17 Jul 2011 19:35:29 +0200
-Subject: [PATCH 105/376] hotplug: Use migrate disable on unplug
+Subject: [PATCH 105/377] hotplug: Use migrate disable on unplug
 
 Migration needs to be disabled accross the unplug handling to make
 sure that the unplug thread is off the unplugged cpu.

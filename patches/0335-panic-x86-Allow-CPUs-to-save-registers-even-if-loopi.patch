@@ -1,7 +1,7 @@
 From 4b39ca3dba1d81e6585250a51c40127c2117714c Mon Sep 17 00:00:00 2001
 From: Hidehiro Kawai <hidehiro.kawai.ez@hitachi.com>
 Date: Mon, 14 Dec 2015 11:19:10 +0100
-Subject: [PATCH 335/376] panic, x86: Allow CPUs to save registers even if
+Subject: [PATCH 335/377] panic, x86: Allow CPUs to save registers even if
  looping in NMI context
 
 Currently, kdump_nmi_shootdown_cpus(), a subroutine of crash_kexec(),

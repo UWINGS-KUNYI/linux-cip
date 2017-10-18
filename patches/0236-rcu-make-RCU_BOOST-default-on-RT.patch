@@ -1,7 +1,7 @@
 From 26c458f309e753439f9d3c969f99550339ffec53 Mon Sep 17 00:00:00 2001
 From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 Date: Fri, 21 Mar 2014 20:19:05 +0100
-Subject: [PATCH 236/376] rcu: make RCU_BOOST default on RT
+Subject: [PATCH 236/377] rcu: make RCU_BOOST default on RT
 
 Since it is no longer invoked from the softirq people run into OOM more
 often if the priority of the RCU thread is too low. Making boosting

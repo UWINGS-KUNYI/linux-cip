@@ -1,7 +1,7 @@
 From 094e266e87ab62b05458f423570d49cb852d4cf2 Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Tue, 23 Jul 2013 15:45:51 +0200
-Subject: [PATCH 008/376] vtime: Split lock and seqcount
+Subject: [PATCH 008/377] vtime: Split lock and seqcount
 
 Replace vtime_seqlock seqlock with a simple seqcounter and a rawlock
 so it can taken in atomic context on RT.

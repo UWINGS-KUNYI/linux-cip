@@ -1,7 +1,7 @@
 From 321ee0532f7a9ab8697ca6ee70c8c74eb697afc8 Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Wed, 13 Jan 2016 11:25:38 +0100
-Subject: [PATCH 286/376] rtmutex: Make wait_lock irq safe
+Subject: [PATCH 286/377] rtmutex: Make wait_lock irq safe
 
 Sasha reported a lockdep splat about a potential deadlock between RCU boosting
 rtmutex and the posix timer it_lock.

@@ -1,7 +1,7 @@
 From 6eae6f2eaad0a7cdf39aaccc21c0f334fbd15161 Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Wed, 9 Jan 2013 10:33:09 +0100
-Subject: [PATCH 064/376] mm: bounce: Use local_irq_save_nort
+Subject: [PATCH 064/377] mm: bounce: Use local_irq_save_nort
 
 kmap_atomic() is preemptible on RT.
 

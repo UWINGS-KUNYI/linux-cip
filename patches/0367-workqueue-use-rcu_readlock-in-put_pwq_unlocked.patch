@@ -1,7 +1,7 @@
 From 027faf348e5c75e771c8a4418a7d98cd1434634c Mon Sep 17 00:00:00 2001
 From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 Date: Mon, 12 Dec 2016 16:14:18 +0100
-Subject: [PATCH 367/376] workqueue: use rcu_readlock() in put_pwq_unlocked()
+Subject: [PATCH 367/377] workqueue: use rcu_readlock() in put_pwq_unlocked()
 
 The RCU sched protection was changed to RCU only and so all IRQ-off and
 preempt-off disabled region were changed to the relevant rcu-read-lock

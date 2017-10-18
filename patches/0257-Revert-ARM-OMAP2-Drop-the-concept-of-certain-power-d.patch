@@ -1,7 +1,7 @@
 From c788f761b3dfbee7aea9bdc521cf61fde7357773 Mon Sep 17 00:00:00 2001
 From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 Date: Wed, 13 Jan 2016 17:43:57 +0100
-Subject: [PATCH 257/376] Revert "ARM: OMAP2: Drop the concept of certain power
+Subject: [PATCH 257/377] Revert "ARM: OMAP2: Drop the concept of certain power
  domains not being able to lose context."
 
 Requested by Grygorii Strashko <grygorii.strashko@ti.com>, not required

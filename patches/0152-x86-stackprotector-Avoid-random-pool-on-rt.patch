@@ -1,7 +1,7 @@
 From ecb703516fffd71136ce0a5dfa57418e42fd6dea Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Thu, 16 Dec 2010 14:25:18 +0100
-Subject: [PATCH 152/376] x86: stackprotector: Avoid random pool on rt
+Subject: [PATCH 152/377] x86: stackprotector: Avoid random pool on rt
 
 CPU bringup calls into the random pool to initialize the stack
 canary. During boot that works nicely even on RT as the might sleep

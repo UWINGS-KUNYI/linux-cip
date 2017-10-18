@@ -1,7 +1,7 @@
 From 55fec1049399d46f9911d841f4a7ebc430ce7022 Mon Sep 17 00:00:00 2001
 From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 Date: Wed, 9 Mar 2016 11:39:19 +0100
-Subject: [PATCH 322/376] arm: at91: do not disable/enable clocks in a row
+Subject: [PATCH 322/377] arm: at91: do not disable/enable clocks in a row
 
 Currently the driver will disable the clock and enable it one line later
 if it is switching from periodic mode into one shot.

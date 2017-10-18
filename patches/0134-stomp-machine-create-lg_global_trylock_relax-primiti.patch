@@ -1,7 +1,7 @@
 From 92c751aae68d05ca733903650a276545758108b3 Mon Sep 17 00:00:00 2001
 From: Mike Galbraith <umgwanakikbuti@gmail.com>
 Date: Fri, 2 May 2014 13:13:22 +0200
-Subject: [PATCH 134/376] stomp-machine: create lg_global_trylock_relax()
+Subject: [PATCH 134/377] stomp-machine: create lg_global_trylock_relax()
  primitive
 
 Create lg_global_trylock_relax() for use by stopper thread when it cannot

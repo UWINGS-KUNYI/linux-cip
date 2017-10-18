@@ -1,7 +1,7 @@
 From 9fedae2cc60863f8714d8ab91e85167b33d2a402 Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Mon, 14 Nov 2011 23:06:09 +0100
-Subject: [PATCH 213/376] dm: Make rt aware
+Subject: [PATCH 213/377] dm: Make rt aware
 
 Use the BUG_ON_NORT variant for the irq_disabled() checks. RT has
 interrupts legitimately enabled here as we cant deadlock against the

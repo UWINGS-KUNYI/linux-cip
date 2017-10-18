@@ -1,7 +1,7 @@
 From 27e5d848d46c12b324161683a573f5bc67dfa172 Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Mon, 12 Oct 2015 11:18:40 +0200
-Subject: [PATCH 193/376] arm64/xen: Make XEN depend on !RT
+Subject: [PATCH 193/377] arm64/xen: Make XEN depend on !RT
 
 It's not ready and probably never will be, unless xen folks have a
 look at it.

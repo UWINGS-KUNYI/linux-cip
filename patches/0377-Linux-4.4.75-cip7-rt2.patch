@@ -1,0 +1,19 @@
+From 2c721799c63b70f79370d3332d6d98d4c4937ada Mon Sep 17 00:00:00 2001
+From: Daniel Wagner <daniel.wagner@siemens.com>
+Date: Tue, 17 Oct 2017 16:48:33 +0200
+Subject: [PATCH 377/377] Linux 4.4.75-cip7-rt2
+
+---
+ localversion-cip-rt | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/localversion-cip-rt b/localversion-cip-rt
+index 6f206be67cd2..c3054d08a112 100644
+--- a/localversion-cip-rt
++++ b/localversion-cip-rt
+@@ -1 +1 @@
+--rt1
++-rt2
+-- 
+2.9.5
+

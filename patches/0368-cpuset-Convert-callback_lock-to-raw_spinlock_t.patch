@@ -1,7 +1,7 @@
 From 3c68d31f85ca16e66dfb566a316393a3e6c7db68 Mon Sep 17 00:00:00 2001
 From: Mike Galbraith <efault@gmx.de>
 Date: Sun, 8 Jan 2017 09:32:25 +0100
-Subject: [PATCH 368/376] cpuset: Convert callback_lock to raw_spinlock_t
+Subject: [PATCH 368/377] cpuset: Convert callback_lock to raw_spinlock_t
 
 The two commits below add up to a cpuset might_sleep() splat for RT:
 

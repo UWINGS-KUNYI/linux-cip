@@ -1,7 +1,7 @@
 From dc781889973d51346eed745ba6524dd1237eb847 Mon Sep 17 00:00:00 2001
 From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 Date: Wed, 10 Feb 2016 18:25:16 +0100
-Subject: [PATCH 292/376] kernel/stop_machine: partly revert "stop_machine: Use
+Subject: [PATCH 292/377] kernel/stop_machine: partly revert "stop_machine: Use
  raw spinlocks"
 
 With completion using swait and so rawlocks we don't need this anymore.

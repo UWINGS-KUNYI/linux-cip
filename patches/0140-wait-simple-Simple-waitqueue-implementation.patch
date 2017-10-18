@@ -1,7 +1,7 @@
 From b3249030017ef8f7566453a60d43030dda56527a Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Mon, 12 Dec 2011 12:29:04 +0100
-Subject: [PATCH 140/376] wait-simple: Simple waitqueue implementation
+Subject: [PATCH 140/377] wait-simple: Simple waitqueue implementation
 
 wait_queue is a swiss army knife and in most of the cases the
 complexity is not needed. For RT waitqueues are a constant source of

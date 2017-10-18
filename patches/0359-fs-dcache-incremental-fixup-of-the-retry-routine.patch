@@ -1,7 +1,7 @@
 From 1778d71218d99126247548c3c49fc7556eb20c05 Mon Sep 17 00:00:00 2001
 From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 Date: Thu, 15 Sep 2016 18:25:47 +0200
-Subject: [PATCH 359/376] fs/dcache: incremental fixup of the retry routine
+Subject: [PATCH 359/377] fs/dcache: incremental fixup of the retry routine
 
 It has been pointed out by tglx that on UP the non-RT task could spin
 its entire time slice because the lock owner is preempted. This won't

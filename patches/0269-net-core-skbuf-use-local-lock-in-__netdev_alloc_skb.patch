@@ -1,7 +1,7 @@
 From 1436a9372d309d4680838a4ad10046dba19d4e87 Mon Sep 17 00:00:00 2001
 From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 Date: Fri, 15 Jan 2016 14:51:34 +0100
-Subject: [PATCH 269/376] net/core: skbuf use local lock in
+Subject: [PATCH 269/377] net/core: skbuf use local lock in
  __netdev_alloc_skb()
 
 local_irq_save() was introduced in v4.2-rc1 via 9451980a6646

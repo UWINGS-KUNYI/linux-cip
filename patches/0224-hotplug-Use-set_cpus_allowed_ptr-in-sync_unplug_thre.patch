@@ -1,7 +1,7 @@
 From 574e78dc6de51b159c0f0469ea2911ae33dfcef2 Mon Sep 17 00:00:00 2001
 From: Mike Galbraith <umgwanakikbuti@gmail.com>
 Date: Tue, 24 Mar 2015 08:14:49 +0100
-Subject: [PATCH 224/376] hotplug: Use set_cpus_allowed_ptr() in
+Subject: [PATCH 224/377] hotplug: Use set_cpus_allowed_ptr() in
  sync_unplug_thread()
 
 do_set_cpus_allowed() is not safe vs ->sched_class change.

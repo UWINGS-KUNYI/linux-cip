@@ -1,7 +1,7 @@
 From 6d373780c085971666f7357e721c944dfdb2c4ee Mon Sep 17 00:00:00 2001
 From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 Date: Wed, 13 Jan 2016 17:44:47 +0100
-Subject: [PATCH 258/376] Revert "mm/rmap: retry lock check in anon_vma_free()"
+Subject: [PATCH 258/377] Revert "mm/rmap: retry lock check in anon_vma_free()"
 
 This is probably just a duct tape patch and root cause has been
 fixed in the meantime.

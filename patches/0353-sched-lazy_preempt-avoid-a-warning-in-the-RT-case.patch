@@ -1,7 +1,7 @@
 From 2fb712e1d14f8f53189c0274c521e15d6b475236 Mon Sep 17 00:00:00 2001
 From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 Date: Thu, 14 Jul 2016 14:57:07 +0200
-Subject: [PATCH 353/376] sched: lazy_preempt: avoid a warning in the !RT case
+Subject: [PATCH 353/377] sched: lazy_preempt: avoid a warning in the !RT case
 
 Signed-off-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 Signed-off-by: Steven Rostedt <rostedt@goodmis.org>

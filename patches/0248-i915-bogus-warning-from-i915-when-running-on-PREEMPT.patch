@@ -1,7 +1,7 @@
 From b49c377a5e95feb6d27829b241808131a48c3eb1 Mon Sep 17 00:00:00 2001
 From: Clark Williams <williams@redhat.com>
 Date: Tue, 26 May 2015 10:43:43 -0500
-Subject: [PATCH 248/376] i915: bogus warning from i915 when running on
+Subject: [PATCH 248/377] i915: bogus warning from i915 when running on
  PREEMPT_RT
 
 The i915 driver has a 'WARN_ON(!in_interrupt())' in the display

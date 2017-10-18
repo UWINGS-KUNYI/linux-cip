@@ -1,7 +1,7 @@
 From c79b56e286387a09302a9c3dbd49677972aa5e3a Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Wed, 29 Jun 2011 14:58:57 +0200
-Subject: [PATCH 033/376] kconfig: Add PREEMPT_RT_FULL
+Subject: [PATCH 033/377] kconfig: Add PREEMPT_RT_FULL
 
 Introduce the final symbol for PREEMPT_RT_FULL.
 

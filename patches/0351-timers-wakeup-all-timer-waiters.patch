@@ -1,7 +1,7 @@
 From f7c66f9cdde658a46fcb803cd70899a8c0599d67 Mon Sep 17 00:00:00 2001
 From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 Date: Wed, 13 Jul 2016 17:13:23 +0200
-Subject: [PATCH 351/376] timers: wakeup all timer waiters
+Subject: [PATCH 351/377] timers: wakeup all timer waiters
 
 The base lock is dropped during the invocation if the timer. That means
 it is possible that we have one waiter while timer1 is running and once

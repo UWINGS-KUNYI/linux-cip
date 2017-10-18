@@ -1,7 +1,7 @@
 From 87cc60caadecfa7acd093a5091a3cd3d169041ee Mon Sep 17 00:00:00 2001
 From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 Date: Sat, 3 May 2014 11:00:29 +0200
-Subject: [PATCH 164/376] blk-mq: revert raw locks, post pone notifier to
+Subject: [PATCH 164/377] blk-mq: revert raw locks, post pone notifier to
  POST_DEAD
 
 The blk_mq_cpu_notify_lock should be raw because some CPU down levels

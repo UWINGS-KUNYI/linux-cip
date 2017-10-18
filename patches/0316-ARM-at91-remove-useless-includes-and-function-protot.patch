@@ -1,7 +1,7 @@
 From 0dde8576f97b165bedbc6b4a1f6ce2d18ef16161 Mon Sep 17 00:00:00 2001
 From: Alexandre Belloni <alexandre.belloni@free-electrons.com>
 Date: Wed, 30 Sep 2015 02:01:20 +0200
-Subject: [PATCH 316/376] ARM: at91: remove useless includes and function
+Subject: [PATCH 316/377] ARM: at91: remove useless includes and function
  prototypes
 
 Remove leftover from the previous cleanup

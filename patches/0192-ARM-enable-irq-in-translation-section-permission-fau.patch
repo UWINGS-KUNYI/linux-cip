@@ -1,7 +1,7 @@
 From caf45f3e8f1323fb783377ab8c0e5c6458e10a62 Mon Sep 17 00:00:00 2001
 From: "Yadi.hu" <yadi.hu@windriver.com>
 Date: Wed, 10 Dec 2014 10:32:09 +0800
-Subject: [PATCH 192/376] ARM: enable irq in translation/section permission
+Subject: [PATCH 192/377] ARM: enable irq in translation/section permission
  fault handlers
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

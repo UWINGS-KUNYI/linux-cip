@@ -1,7 +1,7 @@
 From 2dd008bfb251b1ddc1260501d1665bf64c2f9d9d Mon Sep 17 00:00:00 2001
 From: Dan Murphy <dmurphy@ti.com>
 Date: Fri, 24 Feb 2017 08:41:49 -0600
-Subject: [PATCH 375/376] lockdep: Fix compilation error for !CONFIG_MODULES
+Subject: [PATCH 375/377] lockdep: Fix compilation error for !CONFIG_MODULES
  and !CONFIG_SMP
 
 When CONFIG_MODULES is not set then it fails to compile in lockdep:

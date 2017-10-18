@@ -1,7 +1,7 @@
 From 9ddea0a6c558eaab74929119500ace70ddbd5886 Mon Sep 17 00:00:00 2001
 From: Mike Galbraith <umgwanakikbuti@gmail.com>
 Date: Wed, 18 Feb 2015 15:09:23 +0100
-Subject: [PATCH 184/376] snd/pcm: fix snd_pcm_stream_lock*() irqs_disabled()
+Subject: [PATCH 184/377] snd/pcm: fix snd_pcm_stream_lock*() irqs_disabled()
  splats
 
 Locking functions previously using read_lock_irq()/read_lock_irqsave() were

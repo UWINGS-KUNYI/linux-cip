@@ -1,7 +1,7 @@
 From 9953edc4a67c349a9ae264871e290c0eae53d0ca Mon Sep 17 00:00:00 2001
 From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 Date: Fri, 8 Apr 2016 16:18:24 +0200
-Subject: [PATCH 333/376] drivers/block/zram: fixup compile for !RT
+Subject: [PATCH 333/377] drivers/block/zram: fixup compile for !RT
 
 Signed-off-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 ---

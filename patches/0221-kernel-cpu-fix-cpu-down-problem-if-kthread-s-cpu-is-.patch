@@ -1,7 +1,7 @@
 From 5df39beb9a972a9a3e854c452fe5bf3241381ac2 Mon Sep 17 00:00:00 2001
 From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 Date: Fri, 7 Jun 2013 22:37:06 +0200
-Subject: [PATCH 221/376] kernel/cpu: fix cpu down problem if kthread's cpu is
+Subject: [PATCH 221/377] kernel/cpu: fix cpu down problem if kthread's cpu is
  going down
 
 If kthread is pinned to CPUx and CPUx is going down then we get into

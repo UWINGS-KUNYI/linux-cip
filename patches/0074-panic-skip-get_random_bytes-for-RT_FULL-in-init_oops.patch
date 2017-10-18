@@ -1,7 +1,7 @@
 From 605d011abd995d4d44cf7b20bd040a21e81493db Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Tue, 14 Jul 2015 14:26:34 +0200
-Subject: [PATCH 074/376] panic: skip get_random_bytes for RT_FULL in
+Subject: [PATCH 074/377] panic: skip get_random_bytes for RT_FULL in
  init_oops_id
 
 Disable on -RT. If this is invoked from irq-context we will have problems

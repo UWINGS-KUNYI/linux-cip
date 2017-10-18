@@ -1,7 +1,7 @@
 From 7052df38c99baf82ee1883855abf4cbecfc76509 Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Tue, 8 Jan 2013 21:36:51 +0100
-Subject: [PATCH 137/376] tty/serial/pl011: Make the locking work on RT
+Subject: [PATCH 137/377] tty/serial/pl011: Make the locking work on RT
 
 The lock is a sleeping lock and local_irq_save() is not the optimsation
 we are looking for. Redo it to make it work on -RT and non-RT.

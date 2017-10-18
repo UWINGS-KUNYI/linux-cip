@@ -1,7 +1,7 @@
 From cd2999dd52f2f63dce2fb78b2712444bdb005b37 Mon Sep 17 00:00:00 2001
 From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 Date: Fri, 15 Jan 2016 18:02:39 +0100
-Subject: [PATCH 265/376] kernel/time: fix wrong next wakeup computation in
+Subject: [PATCH 265/377] kernel/time: fix wrong next wakeup computation in
  get_next_timer_interrupt()
 
 resululted in about 25% softirq load on CPUs during idle.

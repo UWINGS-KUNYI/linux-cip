@@ -1,7 +1,7 @@
 From 91646e1ede422d89958dc5dfd224c94a765d50ae Mon Sep 17 00:00:00 2001
 From: Hidehiro Kawai <hidehiro.kawai.ez@hitachi.com>
 Date: Mon, 14 Dec 2015 11:19:09 +0100
-Subject: [PATCH 334/376] panic, x86: Fix re-entrance problem due to panic on
+Subject: [PATCH 334/377] panic, x86: Fix re-entrance problem due to panic on
  NMI
 
 If panic on NMI happens just after panic() on the same CPU, panic() is

@@ -1,7 +1,7 @@
 From 88ab2431ceef515202c61a86bfe0c459470d15ed Mon Sep 17 00:00:00 2001
 From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 Date: Thu, 20 Oct 2016 12:49:10 +0200
-Subject: [PATCH 362/376] zsmalloc: turn that get_cpu_light() into a
+Subject: [PATCH 362/377] zsmalloc: turn that get_cpu_light() into a
  local_lock()
 
 We might get preempted, grab the same ressource again and then corrupt

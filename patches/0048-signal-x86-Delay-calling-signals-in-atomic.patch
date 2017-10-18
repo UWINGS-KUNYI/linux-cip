@@ -1,7 +1,7 @@
 From 6283e9bf64f53c8d095cf7ea138e569b4de3b903 Mon Sep 17 00:00:00 2001
 From: Oleg Nesterov <oleg@redhat.com>
 Date: Tue, 14 Jul 2015 14:26:34 +0200
-Subject: [PATCH 048/376] signal/x86: Delay calling signals in atomic
+Subject: [PATCH 048/377] signal/x86: Delay calling signals in atomic
 
 On x86_64 we must disable preemption before we enable interrupts
 for stack faults, int3 and debugging, because the current task is using

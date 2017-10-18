@@ -1,7 +1,7 @@
 From 42c0fae4f0996020e31adfde10c7034269f3218d Mon Sep 17 00:00:00 2001
 From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 Date: Wed, 20 Jan 2016 15:13:30 +0100
-Subject: [PATCH 275/376] preempt-lazy: Add the lazy-preemption check to
+Subject: [PATCH 275/377] preempt-lazy: Add the lazy-preemption check to
  preempt_schedule()
 
 Probably in the rebase onto v4.1 this check got moved into less commonly used

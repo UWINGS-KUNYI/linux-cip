@@ -1,7 +1,7 @@
 From ab7787a5f23208375a5f635d78016e16e3dff095 Mon Sep 17 00:00:00 2001
 From: Anders Roxell <anders.roxell@linaro.org>
 Date: Fri, 15 Jan 2016 20:21:12 +0100
-Subject: [PATCH 272/376] drivers/cpuidle: coupled: fix warning
+Subject: [PATCH 272/377] drivers/cpuidle: coupled: fix warning
  cpuidle_coupled_lock
 
 Used multi_v7_defconfig+PREEMPT_RT_FULL=y and this caused a compilation

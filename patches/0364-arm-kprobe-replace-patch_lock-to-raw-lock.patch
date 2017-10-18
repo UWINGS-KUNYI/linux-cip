@@ -1,7 +1,7 @@
 From def3f93a6783ac712c920cbfd0f4214ebdf7dbe0 Mon Sep 17 00:00:00 2001
 From: Yang Shi <yang.shi@linaro.org>
 Date: Thu, 10 Nov 2016 16:17:55 -0800
-Subject: [PATCH 364/376] arm: kprobe: replace patch_lock to raw lock
+Subject: [PATCH 364/377] arm: kprobe: replace patch_lock to raw lock
 
 When running kprobe on -rt kernel, the below bug is caught:
 

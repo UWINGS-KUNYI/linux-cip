@@ -1,7 +1,7 @@
 From 230f0dec5fc2fcf4ea06032fc5a9271d18adbf56 Mon Sep 17 00:00:00 2001
 From: Alexandre Belloni <alexandre.belloni@free-electrons.com>
 Date: Thu, 17 Mar 2016 21:09:43 +0100
-Subject: [PATCH 323/376] clockevents/drivers/timer-atmel-pit: fix double
+Subject: [PATCH 323/377] clockevents/drivers/timer-atmel-pit: fix double
  free_irq
 
 clockevents_exchange_device() changes the state from detached to shutdown

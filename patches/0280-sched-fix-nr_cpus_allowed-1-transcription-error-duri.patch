@@ -1,7 +1,7 @@
 From 2b2ad9f431d1c454fac94fb82fe759fa7c345fba Mon Sep 17 00:00:00 2001
 From: Mike Galbraith <umgwanakikbuti@gmail.com>
 Date: Sat, 23 Jan 2016 08:11:53 +0100
-Subject: [PATCH 280/376] sched: fix ->nr_cpus_allowed = 1 transcription error
+Subject: [PATCH 280/377] sched: fix ->nr_cpus_allowed = 1 transcription error
  during migrate_disable() cleanup
 
 Setting p->nr_cpus_allowed accidentally wandered into migrate_disable()

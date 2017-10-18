@@ -1,7 +1,7 @@
 From 5152820d51c7b155cd491df408ed8000d0db814d Mon Sep 17 00:00:00 2001
 From: Tiejun Chen <tiejun.chen@windriver.com>
 Date: Wed, 18 Dec 2013 17:51:49 +0800
-Subject: [PATCH 132/376] rcutree/rcu_bh_qs: Disable irq while calling
+Subject: [PATCH 132/377] rcutree/rcu_bh_qs: Disable irq while calling
  rcu_preempt_qs()
 
 Any callers to the function rcu_preempt_qs() must disable irqs in

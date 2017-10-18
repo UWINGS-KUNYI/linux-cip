@@ -1,7 +1,7 @@
 From f7f9e31daa1096b82b0f1a7a9e2b20fbb7431dc4 Mon Sep 17 00:00:00 2001
 From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 Date: Wed, 23 Dec 2015 20:57:41 +0100
-Subject: [PATCH 082/376] hrtimer: enfore 64byte alignment
+Subject: [PATCH 082/377] hrtimer: enfore 64byte alignment
 
 The patch "hrtimer: Fixup hrtimer callback changes for preempt-rt" adds
 a list_head expired to struct hrtimer_clock_base and with it we run into

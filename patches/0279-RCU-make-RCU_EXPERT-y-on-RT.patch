@@ -1,7 +1,7 @@
 From bb2df2e59d53afe0a8e91069827c2e2ebdfcec61 Mon Sep 17 00:00:00 2001
 From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 Date: Fri, 22 Jan 2016 21:42:32 +0100
-Subject: [PATCH 279/376] RCU: make RCU_EXPERT y on RT
+Subject: [PATCH 279/377] RCU: make RCU_EXPERT y on RT
 
 because we want RCU_BOOST y on RT
 

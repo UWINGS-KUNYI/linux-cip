@@ -1,7 +1,7 @@
 From 6bf39770aa672369e09fbda5ee72a9013492ca81 Mon Sep 17 00:00:00 2001
 From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 Date: Wed, 13 Jul 2016 17:13:23 +0200
-Subject: [PATCH 352/376] timers: wakeup all timer waiters without holding the
+Subject: [PATCH 352/377] timers: wakeup all timer waiters without holding the
  base lock
 
 There should be no need to hold the base lock during the wakeup. There

@@ -1,7 +1,7 @@
 From 6eaaa6f18ba3545238727dd03b2f8338525b419e Mon Sep 17 00:00:00 2001
 From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 Date: Tue, 14 Jul 2015 14:26:34 +0200
-Subject: [PATCH 246/376] gpu/i915: don't open code these things
+Subject: [PATCH 246/377] gpu/i915: don't open code these things
 
 The opencode part is gone in 1f83fee0 ("drm/i915: clear up wedged transitions")
 the owner check is still there.

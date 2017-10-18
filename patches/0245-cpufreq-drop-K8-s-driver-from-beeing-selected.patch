@@ -1,7 +1,7 @@
 From 691ff78ad34a1ceed038e4328a002979023bfad5 Mon Sep 17 00:00:00 2001
 From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 Date: Thu, 9 Apr 2015 15:23:01 +0200
-Subject: [PATCH 245/376] cpufreq: drop K8's driver from beeing selected
+Subject: [PATCH 245/377] cpufreq: drop K8's driver from beeing selected
 
 Ralf posted a picture of a backtrace from
 

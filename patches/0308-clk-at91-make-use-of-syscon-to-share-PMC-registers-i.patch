@@ -1,7 +1,7 @@
 From 00f9d8a5b8e7fbe67ff7a1e0d66493b97ee38fb2 Mon Sep 17 00:00:00 2001
 From: Boris Brezillon <boris.brezillon@free-electrons.com>
 Date: Fri, 5 Sep 2014 09:54:13 +0200
-Subject: [PATCH 308/376] clk: at91: make use of syscon to share PMC registers
+Subject: [PATCH 308/377] clk: at91: make use of syscon to share PMC registers
  in several drivers
 
 The PMC block is providing several functionnalities:

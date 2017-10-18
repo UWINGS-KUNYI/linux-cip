@@ -1,7 +1,7 @@
 From c2e086d9d8eda762abecfb432a4f2293a01bd458 Mon Sep 17 00:00:00 2001
 From: Steven Rostedt <rostedt@goodmis.org>
 Date: Tue, 6 Dec 2016 17:50:30 -0500
-Subject: [PATCH 366/376] net: Have __napi_schedule_irqoff() disable interrupts
+Subject: [PATCH 366/377] net: Have __napi_schedule_irqoff() disable interrupts
  on RT
 
 A customer hit a crash where the napi sd->poll_list became corrupted.

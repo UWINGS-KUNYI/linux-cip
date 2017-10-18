@@ -1,7 +1,7 @@
 From 2302b6e66ad8da276ef57653de4041898b961b6d Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Wed, 8 Jul 2015 17:14:48 +0200
-Subject: [PATCH 177/376] jump-label: disable if stop_machine() is used
+Subject: [PATCH 177/377] jump-label: disable if stop_machine() is used
 
 Some architectures are using stop_machine() while switching the opcode which
 leads to latency spikes.

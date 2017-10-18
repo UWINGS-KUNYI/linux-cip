@@ -1,7 +1,7 @@
 From e14e7aa12e4feb3b89878b08044c58d134d96448 Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Sun, 17 Jul 2011 21:42:26 +0200
-Subject: [PATCH 171/376] workqueue: Use local irq lock instead of irq disable
+Subject: [PATCH 171/377] workqueue: Use local irq lock instead of irq disable
  regions
 
 Use a local_irq_lock as a replacement for irq off regions. We keep the

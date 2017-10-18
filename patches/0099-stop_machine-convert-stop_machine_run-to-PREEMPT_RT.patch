@@ -1,7 +1,7 @@
 From 9c1f4773550e20eaa8ba9e038d4ef4509a2c2f2c Mon Sep 17 00:00:00 2001
 From: Ingo Molnar <mingo@elte.hu>
 Date: Fri, 3 Jul 2009 08:30:27 -0500
-Subject: [PATCH 099/376] stop_machine: convert stop_machine_run() to
+Subject: [PATCH 099/377] stop_machine: convert stop_machine_run() to
  PREEMPT_RT
 
 Instead of playing with non-preemption, introduce explicit

@@ -1,7 +1,7 @@
 From 400cd73e4fd5b2453295ae8ea49a6640cea48398 Mon Sep 17 00:00:00 2001
 From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 Date: Tue, 8 Mar 2016 12:57:28 +0100
-Subject: [PATCH 307/376] trace: hist: make it compile again
+Subject: [PATCH 307/377] trace: hist: make it compile again
 
 Fixes: a16cff01f63e ("trace: Use rcuidle version for preemptoff_hist trace point")
 Signed-off-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>

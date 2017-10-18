@@ -1,7 +1,7 @@
 From 814e57d95592704abee55fb5c8450b81b657f2f9 Mon Sep 17 00:00:00 2001
 From: John Stultz <johnstul@us.ibm.com>
 Date: Fri, 3 Jul 2009 08:29:58 -0500
-Subject: [PATCH 087/376] posix-timers: Thread posix-cpu-timers on -rt
+Subject: [PATCH 087/377] posix-timers: Thread posix-cpu-timers on -rt
 
 posix-cpu-timer code takes non -rt safe locks in hard irq
 context. Move it to a thread.

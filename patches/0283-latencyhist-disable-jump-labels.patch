@@ -1,7 +1,7 @@
 From 72027cd1477aada8fe0ca4c53e551398ebafa83d Mon Sep 17 00:00:00 2001
 From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 Date: Thu, 4 Feb 2016 14:08:06 +0100
-Subject: [PATCH 283/376] latencyhist: disable jump-labels
+Subject: [PATCH 283/377] latencyhist: disable jump-labels
 
 Atleast on X86 we die a recursive death
 

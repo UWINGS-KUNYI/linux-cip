@@ -1,7 +1,7 @@
 From feb2dca23ff97b34f35892db7c4ed5fd48606496 Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Sun, 3 Apr 2011 11:57:29 +0200
-Subject: [PATCH 055/376] genirq: Force interrupt thread on RT
+Subject: [PATCH 055/377] genirq: Force interrupt thread on RT
 
 Force threaded_irqs and optimize the code (force_irqthreads) in regard
 to this.

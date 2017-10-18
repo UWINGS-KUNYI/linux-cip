@@ -1,7 +1,7 @@
 From 9123aadfd92a8a524e7e68d6d9db14534cd61d7e Mon Sep 17 00:00:00 2001
 From: Daniel Wagner <daniel.wagner@bmw-carit.de>
 Date: Fri, 11 Jul 2014 15:26:11 +0200
-Subject: [PATCH 141/376] work-simple: Simple work queue implemenation
+Subject: [PATCH 141/377] work-simple: Simple work queue implemenation
 
 Provides a framework for enqueuing callbacks from irq context
 PREEMPT_RT_FULL safe. The callbacks are executed in kthread context.

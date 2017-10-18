@@ -1,7 +1,7 @@
 From 2ca86e10b2caeb6abd99a20fee88c5f5646a3be2 Mon Sep 17 00:00:00 2001
 From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 Date: Fri, 21 Oct 2016 10:29:11 +0200
-Subject: [PATCH 363/376] x86/apic: get rid of "warning: 'acpi_ioapic_lock'
+Subject: [PATCH 363/377] x86/apic: get rid of "warning: 'acpi_ioapic_lock'
  defined but not used"
 
 kbuild test robot reported this against the -RT tree:

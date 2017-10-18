@@ -1,7 +1,7 @@
 From 286668761aeed358fc0ad40f5af0ba69706a503a Mon Sep 17 00:00:00 2001
 From: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
 Date: Sun, 25 Oct 2015 18:06:05 -0400
-Subject: [PATCH 254/376] latency_hist: Update sched_wakeup probe
+Subject: [PATCH 254/377] latency_hist: Update sched_wakeup probe
 
 "sched: Introduce the 'trace_sched_waking' tracepoint" introduces a
 prototype change for the sched_wakeup probe: the "success" argument is

@@ -1,7 +1,7 @@
 From eb391de7f714f7626cc900b9bf5272c4a1d1167c Mon Sep 17 00:00:00 2001
 From: Juri Lelli <juri.lelli@gmail.com>
 Date: Tue, 13 May 2014 15:30:20 +0200
-Subject: [PATCH 084/376] sched/deadline: dl_task_timer has to be irqsafe
+Subject: [PATCH 084/377] sched/deadline: dl_task_timer has to be irqsafe
 
 As for rt_period_timer, dl_task_timer has to be irqsafe.
 

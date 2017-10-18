@@ -1,7 +1,7 @@
 From 4bd2c30108a8b4854d16ecb5c42dd1bbb32bde01 Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Sun, 17 Jul 2011 21:33:18 +0200
-Subject: [PATCH 073/376] radix-tree: Make RT aware
+Subject: [PATCH 073/377] radix-tree: Make RT aware
 
 Disable radix_tree_preload() on -RT. This functions returns with
 preemption disabled which may cause high latencies and breaks if the

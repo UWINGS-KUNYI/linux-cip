@@ -1,7 +1,7 @@
 From 0525d7553820cccdf7cec48d02091642bbc9b1fa Mon Sep 17 00:00:00 2001
 From: Mike Galbraith <umgwanakikbuti@gmail.com>
 Date: Sat, 21 Jun 2014 10:09:48 +0200
-Subject: [PATCH 250/376] memcontrol: Prevent scheduling while atomic in cgroup
+Subject: [PATCH 250/377] memcontrol: Prevent scheduling while atomic in cgroup
  code
 
 mm, memcg: make refill_stock() use get_cpu_light()

@@ -1,7 +1,7 @@
 From 580ce5b496bdb0ab9eb9a58f9471ee8532220a43 Mon Sep 17 00:00:00 2001
 From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 Date: Thu, 21 Jan 2016 15:58:56 +0100
-Subject: [PATCH 271/376] sched: fixup migrate disable (all tasks were bound to
+Subject: [PATCH 271/377] sched: fixup migrate disable (all tasks were bound to
  CPU0)
 
 Includes:

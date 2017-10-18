@@ -1,7 +1,7 @@
 From 9be7e6ee429e20f798aed194deed7399ee2ddbd8 Mon Sep 17 00:00:00 2001
 From: Alexandre Belloni <alexandre.belloni@free-electrons.com>
 Date: Wed, 30 Sep 2015 13:02:01 +0200
-Subject: [PATCH 318/376] clk: at91: pmc: drop at91_pmc_base
+Subject: [PATCH 318/377] clk: at91: pmc: drop at91_pmc_base
 
 at91_pmc_base is not used anymore, remove it along with at91_pmc_read and
 at91_pmc_write.

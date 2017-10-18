@@ -1,7 +1,7 @@
 From c0a29a158b7714d8b1ca1762d53f72b5242f4874 Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Sat, 20 Jun 2009 11:36:54 +0200
-Subject: [PATCH 057/376] drivers/net: fix livelock issues
+Subject: [PATCH 057/377] drivers/net: fix livelock issues
 
 Preempt-RT runs into a live lock issue with the NETDEV_TX_LOCKED micro
 optimization. The reason is that the softirq thread is rescheduling

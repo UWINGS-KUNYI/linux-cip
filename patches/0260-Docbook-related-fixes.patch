@@ -1,7 +1,7 @@
 From d5c3a2f2b87299b46366137d42b778305dfd4784 Mon Sep 17 00:00:00 2001
 From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 Date: Wed, 13 Jan 2016 17:49:11 +0100
-Subject: [PATCH 260/376] Docbook related fixes
+Subject: [PATCH 260/377] Docbook related fixes
 
 Reported-by: kernel test robot <ying.huang@linux.intel.com>
 Signed-off-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>

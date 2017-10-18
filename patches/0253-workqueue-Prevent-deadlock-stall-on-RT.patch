@@ -1,7 +1,7 @@
 From 2631c6444c3722bb9ef708a538a749bab56270d0 Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Fri, 27 Jun 2014 16:24:52 +0200
-Subject: [PATCH 253/376] workqueue: Prevent deadlock/stall on RT
+Subject: [PATCH 253/377] workqueue: Prevent deadlock/stall on RT
 
 Austin reported a XFS deadlock/stall on RT where scheduled work gets
 never exececuted and tasks are waiting for each other for ever.

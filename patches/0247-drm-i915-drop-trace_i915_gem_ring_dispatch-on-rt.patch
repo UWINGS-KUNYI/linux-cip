@@ -1,7 +1,7 @@
 From ec2a02f63dda9b728b2f7f63a326ba54afa79934 Mon Sep 17 00:00:00 2001
 From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 Date: Thu, 25 Apr 2013 18:12:52 +0200
-Subject: [PATCH 247/376] drm/i915: drop trace_i915_gem_ring_dispatch on rt
+Subject: [PATCH 247/377] drm/i915: drop trace_i915_gem_ring_dispatch on rt
 
 This tracepoint is responsible for:
 

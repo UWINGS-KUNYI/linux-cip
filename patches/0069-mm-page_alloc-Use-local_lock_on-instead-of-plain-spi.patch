@@ -1,7 +1,7 @@
 From af9256a5d7640576eecf7eff6ed7382cda880476 Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Thu, 27 Sep 2012 11:11:46 +0200
-Subject: [PATCH 069/376] mm: page_alloc: Use local_lock_on() instead of plain
+Subject: [PATCH 069/377] mm: page_alloc: Use local_lock_on() instead of plain
  spinlock
 
 The plain spinlock while sufficient does not update the local_lock

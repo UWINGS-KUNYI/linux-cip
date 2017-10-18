@@ -1,7 +1,7 @@
 From 7a5cb51ee8c1315b395007a2b4b58ad1cc9e6487 Mon Sep 17 00:00:00 2001
 From: Steven Rostedt <rostedt@goodmis.org>
 Date: Wed, 26 Jun 2013 15:28:11 -0400
-Subject: [PATCH 251/376] rt,ntp: Move call to schedule_delayed_work() to
+Subject: [PATCH 251/377] rt,ntp: Move call to schedule_delayed_work() to
  helper thread
 
 The ntp code for notify_cmos_timer() is called from a hard interrupt

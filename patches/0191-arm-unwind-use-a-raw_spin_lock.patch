@@ -1,7 +1,7 @@
 From 521e8f5f6203b463caaf9d58daffd3212d3340b7 Mon Sep 17 00:00:00 2001
 From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 Date: Fri, 20 Sep 2013 14:31:54 +0200
-Subject: [PATCH 191/376] arm/unwind: use a raw_spin_lock
+Subject: [PATCH 191/377] arm/unwind: use a raw_spin_lock
 
 Mostly unwind is done with irqs enabled however SLUB may call it with
 irqs disabled while creating a new SLUB cache.

@@ -1,7 +1,7 @@
 From b2975fb245d6b2ce3ab9a3a374a9f6f33d7c49ce Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Wed, 9 Jan 2013 12:11:12 +0100
-Subject: [PATCH 244/376] mmci: Remove bogus local_irq_save()
+Subject: [PATCH 244/377] mmci: Remove bogus local_irq_save()
 
 On !RT interrupt runs with interrupts disabled. On RT it's in a
 thread, so no need to disable interrupts at all.

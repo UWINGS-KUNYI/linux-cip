@@ -1,7 +1,7 @@
 From 6e0c0fa152683f7ada45fd58d71ef4b60c87071d Mon Sep 17 00:00:00 2001
 From: Steven Rostedt <srostedt@redhat.com>
 Date: Mon, 16 Jul 2012 08:07:43 +0000
-Subject: [PATCH 219/376] cpu/rt: Rework cpu down for PREEMPT_RT
+Subject: [PATCH 219/377] cpu/rt: Rework cpu down for PREEMPT_RT
 
 Bringing a CPU down is a pain with the PREEMPT_RT kernel because
 tasks can be preempted in many more places than in non-RT. In

@@ -1,7 +1,7 @@
 From f3807de5a0ad3f0d1aa7c5b57f3b20edb86b84f3 Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Sun, 26 Jul 2009 02:21:32 +0200
-Subject: [PATCH 153/376] x86: Use generic rwsem_spinlocks on -rt
+Subject: [PATCH 153/377] x86: Use generic rwsem_spinlocks on -rt
 
 Simplifies the separation of anon_rw_semaphores and rw_semaphores for
 -rt.

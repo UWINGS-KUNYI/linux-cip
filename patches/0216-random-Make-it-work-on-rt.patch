@@ -1,7 +1,7 @@
 From 59a5339e8ed7a2e5cc9c78217e712a59252e8722 Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Tue, 21 Aug 2012 20:38:50 +0200
-Subject: [PATCH 216/376] random: Make it work on rt
+Subject: [PATCH 216/377] random: Make it work on rt
 
 Delegate the random insertion to the forced threaded interrupt
 handler. Store the return IP of the hard interrupt handler in the irq

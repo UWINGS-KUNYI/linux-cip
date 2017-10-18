@@ -1,7 +1,7 @@
 From dcbea6a572565b5eeeda10aa604c745c02325224 Mon Sep 17 00:00:00 2001
 From: Grygorii Strashko <grygorii.strashko@ti.com>
 Date: Fri, 15 Jan 2016 16:20:47 +0200
-Subject: [PATCH 270/376] ARM: highmem: take into account FIX_KMAP_BEGIN in
+Subject: [PATCH 270/377] ARM: highmem: take into account FIX_KMAP_BEGIN in
  switch_kmaps()
 
 Now the random crashes are observed on ARM TI am437x-idk-evm used with

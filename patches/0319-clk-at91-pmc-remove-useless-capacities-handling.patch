@@ -1,7 +1,7 @@
 From f2ca0258db3604649a733d92a48755713bd49387 Mon Sep 17 00:00:00 2001
 From: Alexandre Belloni <alexandre.belloni@free-electrons.com>
 Date: Wed, 27 Jan 2016 15:05:55 +0100
-Subject: [PATCH 319/376] clk: at91: pmc: remove useless capacities handling
+Subject: [PATCH 319/377] clk: at91: pmc: remove useless capacities handling
 
 Capacities only handles interrupts and they are not use anymore. Remove the
 whole initialisation.

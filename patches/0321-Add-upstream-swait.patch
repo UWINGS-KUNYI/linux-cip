@@ -1,7 +1,7 @@
 From 9295a38a563cc625c2faabf069f21ddd31cbf980 Mon Sep 17 00:00:00 2001
 From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 Date: Wed, 9 Mar 2016 11:24:03 +0100
-Subject: [PATCH 321/376] Add upstream swait
+Subject: [PATCH 321/377] Add upstream swait
 
 This patch includes the chanages queued for upstream currently sitting in
 the TIP tree:

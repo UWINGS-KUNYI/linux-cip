@@ -1,7 +1,7 @@
 From f91633b27a8894293667c254f7066a1ceeb0bfeb Mon Sep 17 00:00:00 2001
 From: Mike Galbraith <umgwanakikbuti@gmail.com>
 Date: Fri, 2 May 2014 13:13:34 +0200
-Subject: [PATCH 135/376] stomp-machine: use lg_global_trylock_relax() to dead
+Subject: [PATCH 135/377] stomp-machine: use lg_global_trylock_relax() to dead
  with stop_cpus_lock lglock
 
 If the stop machinery is called from inactive CPU we cannot use
