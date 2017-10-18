@@ -1,4 +1,4 @@
-From 3ee32ff2c292587d4ddfffcd027ac4c8a71c5c50 Mon Sep 17 00:00:00 2001
+From 3dc8b4f78cdbfad02c3d3e4fd79bb166d2514703 Mon Sep 17 00:00:00 2001
 From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 Date: Wed, 13 Jan 2016 17:54:36 +0100
 Subject: [PATCH 261/376] clocksource: atmel: compile fixes
@@ -10,11 +10,11 @@ Signed-off-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
  drivers/clocksource/timer-atmel-st.c  | 6 +++---
  2 files changed, 5 insertions(+), 5 deletions(-)
 
-Index: linux-cip-rt/drivers/clocksource/timer-atmel-pit.c
-===================================================================
---- linux-cip-rt.orig/drivers/clocksource/timer-atmel-pit.c
-+++ linux-cip-rt/drivers/clocksource/timer-atmel-pit.c
-@@ -96,10 +96,11 @@ static int pit_clkevt_shutdown(struct cl
+diff --git a/drivers/clocksource/timer-atmel-pit.c b/drivers/clocksource/timer-atmel-pit.c
+index 80d74c4adcbe..a7abdb6638cd 100644
+--- a/drivers/clocksource/timer-atmel-pit.c
++++ b/drivers/clocksource/timer-atmel-pit.c
+@@ -96,10 +96,11 @@ static int pit_clkevt_shutdown(struct clock_event_device *dev)
  
  	/* disable irq, leaving the clocksource active */
  	pit_write(data->base, AT91_PIT_MR, (data->cycle - 1) | AT91_PIT_PITEN);
@@ -27,7 +27,7 @@ Index: linux-cip-rt/drivers/clocksource/timer-atmel-pit.c
  /*
   * Clockevent device:  interrupts every 1/HZ (== pit_cycles * MCK/16)
   */
-@@ -189,7 +190,6 @@ static void __init at91sam926x_pit_commo
+@@ -189,7 +190,6 @@ static void __init at91sam926x_pit_common_init(struct pit_data *data)
  {
  	unsigned long	pit_rate;
  	unsigned	bits;
@@ -35,11 +35,11 @@ Index: linux-cip-rt/drivers/clocksource/timer-atmel-pit.c
  
  	/*
  	 * Use our actual MCK to figure out how many MCK/16 ticks per
-Index: linux-cip-rt/drivers/clocksource/timer-atmel-st.c
-===================================================================
---- linux-cip-rt.orig/drivers/clocksource/timer-atmel-st.c
-+++ linux-cip-rt/drivers/clocksource/timer-atmel-st.c
-@@ -150,7 +150,7 @@ static int clkevt32k_set_oneshot(struct
+diff --git a/drivers/clocksource/timer-atmel-st.c b/drivers/clocksource/timer-atmel-st.c
+index ea37afc26e1b..103d0fd70cc4 100644
+--- a/drivers/clocksource/timer-atmel-st.c
++++ b/drivers/clocksource/timer-atmel-st.c
+@@ -150,7 +150,7 @@ static int clkevt32k_set_oneshot(struct clock_event_device *dev)
  
  static int clkevt32k_set_periodic(struct clock_event_device *dev)
  {
@@ -48,7 +48,7 @@ Index: linux-cip-rt/drivers/clocksource/timer-atmel-st.c
  
  	clkdev32k_disable_and_flush_irq();
  
-@@ -229,8 +229,8 @@ static void __init atmel_st_timer_init(s
+@@ -229,8 +229,8 @@ static void __init atmel_st_timer_init(struct device_node *node)
  	regmap_read(regmap_st, AT91_ST_SR, &val);
  
  	/* Get the interrupts property */
@@ -59,3 +59,6 @@ Index: linux-cip-rt/drivers/clocksource/timer-atmel-st.c
  		panic(pr_fmt("Unable to get IRQ from DT\n"));
  
  	sclk = of_clk_get(node, 0);
+-- 
+2.9.5
+

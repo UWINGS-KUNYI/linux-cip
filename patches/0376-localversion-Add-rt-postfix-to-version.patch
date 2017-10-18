@@ -1,0 +1,21 @@
+From 3f161905d271b51b4a88dcb1fe8ddaab7215bf19 Mon Sep 17 00:00:00 2001
+From: Daniel Wagner <daniel.wagner@siemens.com>
+Date: Tue, 17 Oct 2017 14:14:45 +0200
+Subject: [PATCH 376/376] localversion: Add -rt postfix to version
+
+Signed-off-by: Daniel Wagner <daniel.wagner@siemens.com>
+---
+ localversion-cip-rt | 1 +
+ 1 file changed, 1 insertion(+)
+ create mode 100644 localversion-cip-rt
+
+diff --git a/localversion-cip-rt b/localversion-cip-rt
+new file mode 100644
+index 000000000000..6f206be67cd2
+--- /dev/null
++++ b/localversion-cip-rt
+@@ -0,0 +1 @@
++-rt1
+-- 
+2.9.5
+

@@ -1,4 +1,4 @@
-From 789901404bf7565d0b26b7c1196baaedb4575537 Mon Sep 17 00:00:00 2001
+From 14a12eb06dbb628100262472a4f967af54443bbf Mon Sep 17 00:00:00 2001
 From: Mike Galbraith <umgwanakikbuti@gmail.com>
 Date: Sat, 27 Feb 2016 08:09:11 +0100
 Subject: [PATCH 300/376] drm,radeon,i915: Use preempt_disable/enable_rt()
@@ -15,11 +15,11 @@ Signed-off-by: Thomas Gleixner <tglx@linutronix.de>
  drivers/gpu/drm/radeon/radeon_display.c | 2 ++
  2 files changed, 4 insertions(+)
 
-Index: linux-cip-rt/drivers/gpu/drm/i915/i915_irq.c
-===================================================================
---- linux-cip-rt.orig/drivers/gpu/drm/i915/i915_irq.c
-+++ linux-cip-rt/drivers/gpu/drm/i915/i915_irq.c
-@@ -812,6 +812,7 @@ static int i915_get_crtc_scanoutpos(stru
+diff --git a/drivers/gpu/drm/i915/i915_irq.c b/drivers/gpu/drm/i915/i915_irq.c
+index b7b0a38acd67..148dcb1349d5 100644
+--- a/drivers/gpu/drm/i915/i915_irq.c
++++ b/drivers/gpu/drm/i915/i915_irq.c
+@@ -812,6 +812,7 @@ static int i915_get_crtc_scanoutpos(struct drm_device *dev, unsigned int pipe,
  	spin_lock_irqsave(&dev_priv->uncore.lock, irqflags);
  
  	/* preempt_disable_rt() should go right here in PREEMPT_RT patchset. */
@@ -27,7 +27,7 @@ Index: linux-cip-rt/drivers/gpu/drm/i915/i915_irq.c
  
  	/* Get optional system timestamp before query. */
  	if (stime)
-@@ -863,6 +864,7 @@ static int i915_get_crtc_scanoutpos(stru
+@@ -863,6 +864,7 @@ static int i915_get_crtc_scanoutpos(struct drm_device *dev, unsigned int pipe,
  		*etime = ktime_get();
  
  	/* preempt_enable_rt() should go right here in PREEMPT_RT patchset. */
@@ -35,11 +35,11 @@ Index: linux-cip-rt/drivers/gpu/drm/i915/i915_irq.c
  
  	spin_unlock_irqrestore(&dev_priv->uncore.lock, irqflags);
  
-Index: linux-cip-rt/drivers/gpu/drm/radeon/radeon_display.c
-===================================================================
---- linux-cip-rt.orig/drivers/gpu/drm/radeon/radeon_display.c
-+++ linux-cip-rt/drivers/gpu/drm/radeon/radeon_display.c
-@@ -1862,6 +1862,7 @@ int radeon_get_crtc_scanoutpos(struct dr
+diff --git a/drivers/gpu/drm/radeon/radeon_display.c b/drivers/gpu/drm/radeon/radeon_display.c
+index 3645b223aa37..642854b2ed2c 100644
+--- a/drivers/gpu/drm/radeon/radeon_display.c
++++ b/drivers/gpu/drm/radeon/radeon_display.c
+@@ -1862,6 +1862,7 @@ int radeon_get_crtc_scanoutpos(struct drm_device *dev, unsigned int pipe,
  	struct radeon_device *rdev = dev->dev_private;
  
  	/* preempt_disable_rt() should go right here in PREEMPT_RT patchset. */
@@ -47,7 +47,7 @@ Index: linux-cip-rt/drivers/gpu/drm/radeon/radeon_display.c
  
  	/* Get optional system timestamp before query. */
  	if (stime)
-@@ -1954,6 +1955,7 @@ int radeon_get_crtc_scanoutpos(struct dr
+@@ -1954,6 +1955,7 @@ int radeon_get_crtc_scanoutpos(struct drm_device *dev, unsigned int pipe,
  		*etime = ktime_get();
  
  	/* preempt_enable_rt() should go right here in PREEMPT_RT patchset. */
@@ -55,3 +55,6 @@ Index: linux-cip-rt/drivers/gpu/drm/radeon/radeon_display.c
  
  	/* Decode into vertical and horizontal scanout position. */
  	*vpos = position & 0x1fff;
+-- 
+2.9.5
+

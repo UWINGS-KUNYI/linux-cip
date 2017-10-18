@@ -1,4 +1,4 @@
-From ea5d17fb00fc6220a66adf26e20e5f69c029e8f9 Mon Sep 17 00:00:00 2001
+From caf1082ba0d528f96e11821004fbab6edc7d3294 Mon Sep 17 00:00:00 2001
 From: Mike Galbraith <umgwanakikbuti@gmail.com>
 Date: Sat, 27 Feb 2016 09:01:42 +0100
 Subject: [PATCH 301/376] drm,i915: Use local_lock/unlock_irq() in
@@ -60,10 +60,10 @@ Signed-off-by: Thomas Gleixner <tglx@linutronix.de>
  drivers/gpu/drm/i915/intel_sprite.c | 11 +++++++----
  1 file changed, 7 insertions(+), 4 deletions(-)
 
-Index: linux-cip-rt/drivers/gpu/drm/i915/intel_sprite.c
-===================================================================
---- linux-cip-rt.orig/drivers/gpu/drm/i915/intel_sprite.c
-+++ linux-cip-rt/drivers/gpu/drm/i915/intel_sprite.c
+diff --git a/drivers/gpu/drm/i915/intel_sprite.c b/drivers/gpu/drm/i915/intel_sprite.c
+index 2cc6aa072f4c..b79d33f14868 100644
+--- a/drivers/gpu/drm/i915/intel_sprite.c
++++ b/drivers/gpu/drm/i915/intel_sprite.c
 @@ -38,6 +38,7 @@
  #include "intel_drv.h"
  #include <drm/i915_drm.h>
@@ -72,7 +72,7 @@ Index: linux-cip-rt/drivers/gpu/drm/i915/intel_sprite.c
  
  static bool
  format_is_yuv(uint32_t format)
-@@ -64,6 +65,8 @@ static int usecs_to_scanlines(const stru
+@@ -64,6 +65,8 @@ static int usecs_to_scanlines(const struct drm_display_mode *adjusted_mode,
  			    1000 * adjusted_mode->crtc_htotal);
  }
  
@@ -81,7 +81,7 @@ Index: linux-cip-rt/drivers/gpu/drm/i915/intel_sprite.c
  /**
   * intel_pipe_update_start() - start update of a set of display registers
   * @crtc: the crtc of which the registers are going to be updated
-@@ -96,7 +99,7 @@ void intel_pipe_update_start(struct inte
+@@ -96,7 +99,7 @@ void intel_pipe_update_start(struct intel_crtc *crtc)
  	min = vblank_start - usecs_to_scanlines(adjusted_mode, 100);
  	max = vblank_start - 1;
  
@@ -90,7 +90,7 @@ Index: linux-cip-rt/drivers/gpu/drm/i915/intel_sprite.c
  
  	if (min <= 0 || max <= 0)
  		return;
-@@ -126,11 +129,11 @@ void intel_pipe_update_start(struct inte
+@@ -126,11 +129,11 @@ void intel_pipe_update_start(struct intel_crtc *crtc)
  			break;
  		}
  
@@ -104,7 +104,7 @@ Index: linux-cip-rt/drivers/gpu/drm/i915/intel_sprite.c
  	}
  
  	finish_wait(wq, &wait);
-@@ -164,7 +167,7 @@ void intel_pipe_update_end(struct intel_
+@@ -164,7 +167,7 @@ void intel_pipe_update_end(struct intel_crtc *crtc)
  
  	trace_i915_pipe_update_end(crtc, end_vbl_count, scanline_end);
  
@@ -113,3 +113,6 @@ Index: linux-cip-rt/drivers/gpu/drm/i915/intel_sprite.c
  
  	if (crtc->debug.start_vbl_count &&
  	    crtc->debug.start_vbl_count != end_vbl_count) {
+-- 
+2.9.5
+

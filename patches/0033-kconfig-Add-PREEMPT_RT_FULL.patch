@@ -1,4 +1,4 @@
-From 418ce360053eb9e27587c0d5e3fc1acba833725d Mon Sep 17 00:00:00 2001
+From c79b56e286387a09302a9c3dbd49677972aa5e3a Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Wed, 29 Jun 2011 14:58:57 +0200
 Subject: [PATCH 033/376] kconfig: Add PREEMPT_RT_FULL
@@ -12,20 +12,20 @@ Signed-off-by: Thomas Gleixner <tglx@linutronix.de>
  scripts/mkcompile_h    | 4 +++-
  3 files changed, 12 insertions(+), 2 deletions(-)
 
-Index: linux-cip-rt/init/Makefile
-===================================================================
---- linux-cip-rt.orig/init/Makefile
-+++ linux-cip-rt/init/Makefile
-@@ -33,4 +33,4 @@ silent_chk_compile.h = :
+diff --git a/init/Makefile b/init/Makefile
+index 7bc47ee31c36..88cf473554e0 100644
+--- a/init/Makefile
++++ b/init/Makefile
+@@ -33,4 +33,4 @@ $(obj)/version.o: include/generated/compile.h
  include/generated/compile.h: FORCE
  	@$($(quiet)chk_compile.h)
  	$(Q)$(CONFIG_SHELL) $(srctree)/scripts/mkcompile_h $@ \
 -	"$(UTS_MACHINE)" "$(CONFIG_SMP)" "$(CONFIG_PREEMPT)" "$(CC) $(KBUILD_CFLAGS)"
 +	"$(UTS_MACHINE)" "$(CONFIG_SMP)" "$(CONFIG_PREEMPT)" "$(CONFIG_PREEMPT_RT_FULL)" "$(CC) $(KBUILD_CFLAGS)"
-Index: linux-cip-rt/kernel/Kconfig.preempt
-===================================================================
---- linux-cip-rt.orig/kernel/Kconfig.preempt
-+++ linux-cip-rt/kernel/Kconfig.preempt
+diff --git a/kernel/Kconfig.preempt b/kernel/Kconfig.preempt
+index c669134982ec..f8a2982bdbde 100644
+--- a/kernel/Kconfig.preempt
++++ b/kernel/Kconfig.preempt
 @@ -67,6 +67,14 @@ config PREEMPT_RTB
  	  enables changes which are preliminary for the full preemptible
  	  RT kernel.
@@ -41,10 +41,10 @@ Index: linux-cip-rt/kernel/Kconfig.preempt
  endchoice
  
  config PREEMPT_COUNT
-Index: linux-cip-rt/scripts/mkcompile_h
-===================================================================
---- linux-cip-rt.orig/scripts/mkcompile_h
-+++ linux-cip-rt/scripts/mkcompile_h
+diff --git a/scripts/mkcompile_h b/scripts/mkcompile_h
+index 6fdc97ef6023..523e0420d7f0 100755
+--- a/scripts/mkcompile_h
++++ b/scripts/mkcompile_h
 @@ -4,7 +4,8 @@ TARGET=$1
  ARCH=$2
  SMP=$3
@@ -63,3 +63,6 @@ Index: linux-cip-rt/scripts/mkcompile_h
  UTS_VERSION="$UTS_VERSION $CONFIG_FLAGS $TIMESTAMP"
  
  # Truncate to maximum length
+-- 
+2.9.5
+

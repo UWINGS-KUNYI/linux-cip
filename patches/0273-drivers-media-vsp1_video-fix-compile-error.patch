@@ -1,4 +1,4 @@
-From 1d09d8c714de5497a9108540f7b4a54a4634a7bb Mon Sep 17 00:00:00 2001
+From cc8882e168ddeb5827ed7d8eaffa531c2f328c33 Mon Sep 17 00:00:00 2001
 From: Anders Roxell <anders.roxell@linaro.org>
 Date: Fri, 15 Jan 2016 01:09:43 +0100
 Subject: [PATCH 273/376] drivers/media: vsp1_video: fix compile error
@@ -20,11 +20,11 @@ Signed-off-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
  drivers/media/platform/vsp1/vsp1_video.c | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-Index: linux-cip-rt/drivers/media/platform/vsp1/vsp1_video.c
-===================================================================
---- linux-cip-rt.orig/drivers/media/platform/vsp1/vsp1_video.c
-+++ linux-cip-rt/drivers/media/platform/vsp1/vsp1_video.c
-@@ -520,7 +520,7 @@ static bool vsp1_pipeline_stopped(struct
+diff --git a/drivers/media/platform/vsp1/vsp1_video.c b/drivers/media/platform/vsp1/vsp1_video.c
+index 5ce88e1f5d71..b4f8cd74ecb8 100644
+--- a/drivers/media/platform/vsp1/vsp1_video.c
++++ b/drivers/media/platform/vsp1/vsp1_video.c
+@@ -520,7 +520,7 @@ static bool vsp1_pipeline_stopped(struct vsp1_pipeline *pipe)
  	bool stopped;
  
  	spin_lock_irqsave(&pipe->irqlock, flags);
@@ -33,3 +33,6 @@ Index: linux-cip-rt/drivers/media/platform/vsp1/vsp1_video.c
  	spin_unlock_irqrestore(&pipe->irqlock, flags);
  
  	return stopped;
+-- 
+2.9.5
+

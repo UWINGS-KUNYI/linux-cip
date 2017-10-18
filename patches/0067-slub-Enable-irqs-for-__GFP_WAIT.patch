@@ -1,4 +1,4 @@
-From 15e2b4bad3e73cd2094672759e21a107c35ec87b Mon Sep 17 00:00:00 2001
+From 107c2e93818f0c672304cde26f19b02d68ce4fef Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Wed, 9 Jan 2013 12:08:15 +0100
 Subject: [PATCH 067/376] slub: Enable irqs for __GFP_WAIT
@@ -11,11 +11,11 @@ Signed-off-by: Thomas Gleixner <tglx@linutronix.de>
  mm/slub.c | 13 ++++++-------
  1 file changed, 6 insertions(+), 7 deletions(-)
 
-Index: linux-cip-rt/mm/slub.c
-===================================================================
---- linux-cip-rt.orig/mm/slub.c
-+++ linux-cip-rt/mm/slub.c
-@@ -1405,14 +1405,17 @@ static struct page *allocate_slab(struct
+diff --git a/mm/slub.c b/mm/slub.c
+index bb984a88f032..b183c5271607 100644
+--- a/mm/slub.c
++++ b/mm/slub.c
+@@ -1405,14 +1405,17 @@ static struct page *allocate_slab(struct kmem_cache *s, gfp_t flags, int node)
  	gfp_t alloc_gfp;
  	void *start, *p;
  	int idx, order;
@@ -35,7 +35,7 @@ Index: linux-cip-rt/mm/slub.c
  		local_irq_enable();
  
  	flags |= s->allocflags;
-@@ -1483,11 +1486,7 @@ static struct page *allocate_slab(struct
+@@ -1483,11 +1486,7 @@ static struct page *allocate_slab(struct kmem_cache *s, gfp_t flags, int node)
  	page->frozen = 1;
  
  out:
@@ -48,3 +48,6 @@ Index: linux-cip-rt/mm/slub.c
  		local_irq_disable();
  	if (!page)
  		return NULL;
+-- 
+2.9.5
+

@@ -1,4 +1,4 @@
-From 40de768304876f5298d91fbdcd754427db6470a8 Mon Sep 17 00:00:00 2001
+From f5b43ad7396e6d9149d1e7ccd6f0536c4957fceb Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Wed, 15 Jun 2011 11:02:21 +0200
 Subject: [PATCH 133/376] lglocks: Provide a RT safe variant
@@ -16,10 +16,10 @@ Signed-off-by: Thomas Gleixner <tglx@linutronix.de>
  kernel/locking/lglock.c | 62 +++++++++++++++++++++++++++++++------------------
  2 files changed, 58 insertions(+), 22 deletions(-)
 
-Index: linux-cip-rt/include/linux/lglock.h
-===================================================================
---- linux-cip-rt.orig/include/linux/lglock.h
-+++ linux-cip-rt/include/linux/lglock.h
+diff --git a/include/linux/lglock.h b/include/linux/lglock.h
+index c92ebd100d9b..492005d40f7c 100644
+--- a/include/linux/lglock.h
++++ b/include/linux/lglock.h
 @@ -34,13 +34,30 @@
  #endif
  
@@ -59,10 +59,10 @@ Index: linux-cip-rt/include/linux/lglock.h
  
  void lg_lock_init(struct lglock *lg, char *name);
  
-Index: linux-cip-rt/kernel/locking/lglock.c
-===================================================================
---- linux-cip-rt.orig/kernel/locking/lglock.c
-+++ linux-cip-rt/kernel/locking/lglock.c
+diff --git a/kernel/locking/lglock.c b/kernel/locking/lglock.c
+index 951cfcd10b4a..390dfc188f28 100644
+--- a/kernel/locking/lglock.c
++++ b/kernel/locking/lglock.c
 @@ -4,6 +4,15 @@
  #include <linux/cpu.h>
  #include <linux/string.h>
@@ -152,7 +152,7 @@ Index: linux-cip-rt/kernel/locking/lglock.c
  }
  EXPORT_SYMBOL(lg_local_unlock_cpu);
  
-@@ -70,15 +88,15 @@ void lg_double_lock(struct lglock *lg, i
+@@ -70,15 +88,15 @@ void lg_double_lock(struct lglock *lg, int cpu1, int cpu2)
  
  	preempt_disable();
  	lock_acquire_shared(&lg->lock_dep_map, 0, 0, NULL, _RET_IP_);
@@ -202,3 +202,6 @@ Index: linux-cip-rt/kernel/locking/lglock.c
 +	preempt_enable_nort();
  }
  EXPORT_SYMBOL(lg_global_unlock);
+-- 
+2.9.5
+

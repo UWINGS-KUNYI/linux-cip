@@ -1,4 +1,4 @@
-From e7dcac717d9902fc707986356962386f1d9475cc Mon Sep 17 00:00:00 2001
+From 5d57865295de23828f17b3de2aa6d473c00bd023 Mon Sep 17 00:00:00 2001
 From: Josh Cartwright <joshc@ni.com>
 Date: Thu, 31 Mar 2016 00:04:25 -0500
 Subject: [PATCH 331/376] list_bl: fixup bogus lockdep warning
@@ -73,10 +73,10 @@ Signed-off-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
  include/linux/list_bl.h | 12 +++++++-----
  1 file changed, 7 insertions(+), 5 deletions(-)
 
-Index: linux-cip-rt/include/linux/list_bl.h
-===================================================================
---- linux-cip-rt.orig/include/linux/list_bl.h
-+++ linux-cip-rt/include/linux/list_bl.h
+diff --git a/include/linux/list_bl.h b/include/linux/list_bl.h
+index 44f0b5560473..89ffaa7bd342 100644
+--- a/include/linux/list_bl.h
++++ b/include/linux/list_bl.h
 @@ -42,13 +42,15 @@ struct hlist_bl_node {
  	struct hlist_bl_node *next, **pprev;
  };
@@ -98,3 +98,6 @@ Index: linux-cip-rt/include/linux/list_bl.h
  
  static inline void INIT_HLIST_BL_NODE(struct hlist_bl_node *h)
  {
+-- 
+2.9.5
+

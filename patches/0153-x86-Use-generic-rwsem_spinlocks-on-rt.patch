@@ -1,4 +1,4 @@
-From 467e9883548a89b3af25af2395b8501540fc5c5e Mon Sep 17 00:00:00 2001
+From f3807de5a0ad3f0d1aa7c5b57f3b20edb86b84f3 Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Sun, 26 Jul 2009 02:21:32 +0200
 Subject: [PATCH 153/376] x86: Use generic rwsem_spinlocks on -rt
@@ -11,10 +11,10 @@ Signed-off-by: Thomas Gleixner <tglx@linutronix.de>
  arch/x86/Kconfig | 5 ++++-
  1 file changed, 4 insertions(+), 1 deletion(-)
 
-Index: linux-cip-rt/arch/x86/Kconfig
-===================================================================
---- linux-cip-rt.orig/arch/x86/Kconfig
-+++ linux-cip-rt/arch/x86/Kconfig
+diff --git a/arch/x86/Kconfig b/arch/x86/Kconfig
+index 93f3e924f848..5f3f35decb5e 100644
+--- a/arch/x86/Kconfig
++++ b/arch/x86/Kconfig
 @@ -229,8 +229,11 @@ config ARCH_MAY_HAVE_PC_FDC
  	def_bool y
  	depends on ISA_DMA_API
@@ -28,3 +28,6 @@ Index: linux-cip-rt/arch/x86/Kconfig
  
  config GENERIC_CALIBRATE_DELAY
  	def_bool y
+-- 
+2.9.5
+

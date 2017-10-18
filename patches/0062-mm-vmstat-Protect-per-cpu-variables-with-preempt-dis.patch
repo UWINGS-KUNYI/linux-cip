@@ -1,4 +1,4 @@
-From 7c88a6d5cb6d37f048349b403229cc37e4b9b4f0 Mon Sep 17 00:00:00 2001
+From 2f4a3ffcd1c0c258a01e805e3d3e784ccf1cf53b Mon Sep 17 00:00:00 2001
 From: Ingo Molnar <mingo@elte.hu>
 Date: Fri, 3 Jul 2009 08:30:13 -0500
 Subject: [PATCH 062/376] mm/vmstat: Protect per cpu variables with preempt
@@ -15,11 +15,11 @@ Signed-off-by: Thomas Gleixner <tglx@linutronix.de>
  mm/vmstat.c            | 6 ++++++
  2 files changed, 10 insertions(+)
 
-Index: linux-cip-rt/include/linux/vmstat.h
-===================================================================
---- linux-cip-rt.orig/include/linux/vmstat.h
-+++ linux-cip-rt/include/linux/vmstat.h
-@@ -33,7 +33,9 @@ DECLARE_PER_CPU(struct vm_event_state, v
+diff --git a/include/linux/vmstat.h b/include/linux/vmstat.h
+index 3e5d9075960f..7eaa847cd5a5 100644
+--- a/include/linux/vmstat.h
++++ b/include/linux/vmstat.h
+@@ -33,7 +33,9 @@ DECLARE_PER_CPU(struct vm_event_state, vm_event_states);
   */
  static inline void __count_vm_event(enum vm_event_item item)
  {
@@ -29,7 +29,7 @@ Index: linux-cip-rt/include/linux/vmstat.h
  }
  
  static inline void count_vm_event(enum vm_event_item item)
-@@ -43,7 +45,9 @@ static inline void count_vm_event(enum v
+@@ -43,7 +45,9 @@ static inline void count_vm_event(enum vm_event_item item)
  
  static inline void __count_vm_events(enum vm_event_item item, long delta)
  {
@@ -39,11 +39,11 @@ Index: linux-cip-rt/include/linux/vmstat.h
  }
  
  static inline void count_vm_events(enum vm_event_item item, long delta)
-Index: linux-cip-rt/mm/vmstat.c
-===================================================================
---- linux-cip-rt.orig/mm/vmstat.c
-+++ linux-cip-rt/mm/vmstat.c
-@@ -226,6 +226,7 @@ void __mod_zone_page_state(struct zone *
+diff --git a/mm/vmstat.c b/mm/vmstat.c
+index c54fd2924f25..64416fd7c209 100644
+--- a/mm/vmstat.c
++++ b/mm/vmstat.c
+@@ -226,6 +226,7 @@ void __mod_zone_page_state(struct zone *zone, enum zone_stat_item item,
  	long x;
  	long t;
  
@@ -51,7 +51,7 @@ Index: linux-cip-rt/mm/vmstat.c
  	x = delta + __this_cpu_read(*p);
  
  	t = __this_cpu_read(pcp->stat_threshold);
-@@ -235,6 +236,7 @@ void __mod_zone_page_state(struct zone *
+@@ -235,6 +236,7 @@ void __mod_zone_page_state(struct zone *zone, enum zone_stat_item item,
  		x = 0;
  	}
  	__this_cpu_write(*p, x);
@@ -59,7 +59,7 @@ Index: linux-cip-rt/mm/vmstat.c
  }
  EXPORT_SYMBOL(__mod_zone_page_state);
  
-@@ -267,6 +269,7 @@ void __inc_zone_state(struct zone *zone,
+@@ -267,6 +269,7 @@ void __inc_zone_state(struct zone *zone, enum zone_stat_item item)
  	s8 __percpu *p = pcp->vm_stat_diff + item;
  	s8 v, t;
  
@@ -67,7 +67,7 @@ Index: linux-cip-rt/mm/vmstat.c
  	v = __this_cpu_inc_return(*p);
  	t = __this_cpu_read(pcp->stat_threshold);
  	if (unlikely(v > t)) {
-@@ -275,6 +278,7 @@ void __inc_zone_state(struct zone *zone,
+@@ -275,6 +278,7 @@ void __inc_zone_state(struct zone *zone, enum zone_stat_item item)
  		zone_page_state_add(v + overstep, zone, item);
  		__this_cpu_write(*p, -overstep);
  	}
@@ -75,7 +75,7 @@ Index: linux-cip-rt/mm/vmstat.c
  }
  
  void __inc_zone_page_state(struct page *page, enum zone_stat_item item)
-@@ -289,6 +293,7 @@ void __dec_zone_state(struct zone *zone,
+@@ -289,6 +293,7 @@ void __dec_zone_state(struct zone *zone, enum zone_stat_item item)
  	s8 __percpu *p = pcp->vm_stat_diff + item;
  	s8 v, t;
  
@@ -83,7 +83,7 @@ Index: linux-cip-rt/mm/vmstat.c
  	v = __this_cpu_dec_return(*p);
  	t = __this_cpu_read(pcp->stat_threshold);
  	if (unlikely(v < - t)) {
-@@ -297,6 +302,7 @@ void __dec_zone_state(struct zone *zone,
+@@ -297,6 +302,7 @@ void __dec_zone_state(struct zone *zone, enum zone_stat_item item)
  		zone_page_state_add(v - overstep, zone, item);
  		__this_cpu_write(*p, overstep);
  	}
@@ -91,3 +91,6 @@ Index: linux-cip-rt/mm/vmstat.c
  }
  
  void __dec_zone_page_state(struct page *page, enum zone_stat_item item)
+-- 
+2.9.5
+

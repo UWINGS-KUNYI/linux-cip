@@ -1,4 +1,4 @@
-From 469bcf55a45006a50b78ac0b58686c2eb1ee637d Mon Sep 17 00:00:00 2001
+From d70ce1948f6d70d1e5fae6e000cee454c042f651 Mon Sep 17 00:00:00 2001
 From: Yong Zhang <yong.zhang@windriver.com>
 Date: Mon, 16 Apr 2012 15:01:56 +0800
 Subject: [PATCH 231/376] lockdep: selftest: Only do hardirq context test for
@@ -15,10 +15,10 @@ Signed-off-by: Thomas Gleixner <tglx@linutronix.de>
  lib/locking-selftest.c | 23 +++++++++++++++++++++++
  1 file changed, 23 insertions(+)
 
-Index: linux-cip-rt/lib/locking-selftest.c
-===================================================================
---- linux-cip-rt.orig/lib/locking-selftest.c
-+++ linux-cip-rt/lib/locking-selftest.c
+diff --git a/lib/locking-selftest.c b/lib/locking-selftest.c
+index 872a15a2a637..19ae2366a7a9 100644
+--- a/lib/locking-selftest.c
++++ b/lib/locking-selftest.c
 @@ -1858,6 +1858,7 @@ void locking_selftest(void)
  
  	printk("  --------------------------------------------------------------------------\n");
@@ -56,3 +56,6 @@ Index: linux-cip-rt/lib/locking-selftest.c
  
  	ww_tests();
  
+-- 
+2.9.5
+

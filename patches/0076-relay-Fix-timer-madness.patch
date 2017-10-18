@@ -1,4 +1,4 @@
-From 37875e3c47e9143e3ce54a341c6f0fe36a6c1b79 Mon Sep 17 00:00:00 2001
+From 42491ac619f66307f203ef5e23cb5946b3bbd560 Mon Sep 17 00:00:00 2001
 From: Ingo Molnar <mingo@elte.hu>
 Date: Fri, 3 Jul 2009 08:44:07 -0500
 Subject: [PATCH 076/376] relay: Fix timer madness
@@ -13,11 +13,11 @@ Signed-off-by: Thomas Gleixner <tglx@linutronix.de>
  kernel/relay.c | 14 +++++---------
  1 file changed, 5 insertions(+), 9 deletions(-)
 
-Index: linux-cip-rt/kernel/relay.c
-===================================================================
---- linux-cip-rt.orig/kernel/relay.c
-+++ linux-cip-rt/kernel/relay.c
-@@ -336,6 +336,10 @@ static void wakeup_readers(unsigned long
+diff --git a/kernel/relay.c b/kernel/relay.c
+index 0b4570cfacae..60684be39f22 100644
+--- a/kernel/relay.c
++++ b/kernel/relay.c
+@@ -336,6 +336,10 @@ static void wakeup_readers(unsigned long data)
  {
  	struct rchan_buf *buf = (struct rchan_buf *)data;
  	wake_up_interruptible(&buf->read_wait);
@@ -28,7 +28,7 @@ Index: linux-cip-rt/kernel/relay.c
  }
  
  /**
-@@ -353,6 +357,7 @@ static void __relay_reset(struct rchan_b
+@@ -353,6 +357,7 @@ static void __relay_reset(struct rchan_buf *buf, unsigned int init)
  		init_waitqueue_head(&buf->read_wait);
  		kref_init(&buf->kref);
  		setup_timer(&buf->timer, wakeup_readers, (unsigned long)buf);
@@ -36,7 +36,7 @@ Index: linux-cip-rt/kernel/relay.c
  	} else
  		del_timer_sync(&buf->timer);
  
-@@ -736,15 +741,6 @@ size_t relay_switch_subbuf(struct rchan_
+@@ -736,15 +741,6 @@ size_t relay_switch_subbuf(struct rchan_buf *buf, size_t length)
  		else
  			buf->early_bytes += buf->chan->subbuf_size -
  					    buf->padding[old_subbuf];
@@ -52,3 +52,6 @@ Index: linux-cip-rt/kernel/relay.c
  	}
  
  	old = buf->data;
+-- 
+2.9.5
+

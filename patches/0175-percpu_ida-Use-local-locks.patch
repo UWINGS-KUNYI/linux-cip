@@ -1,4 +1,4 @@
-From 238cab55229e5f7c1eb86c729db07c38ed6216f7 Mon Sep 17 00:00:00 2001
+From c940b0cfb0850353ecd5878d99ed091d11713e64 Mon Sep 17 00:00:00 2001
 From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 Date: Wed, 9 Apr 2014 11:58:17 +0200
 Subject: [PATCH 175/376] percpu_ida: Use local locks
@@ -10,10 +10,10 @@ Signed-off-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
  lib/percpu_ida.c | 20 ++++++++++++--------
  1 file changed, 12 insertions(+), 8 deletions(-)
 
-Index: linux-cip-rt/lib/percpu_ida.c
-===================================================================
---- linux-cip-rt.orig/lib/percpu_ida.c
-+++ linux-cip-rt/lib/percpu_ida.c
+diff --git a/lib/percpu_ida.c b/lib/percpu_ida.c
+index 6d40944960de..822a2c027e72 100644
+--- a/lib/percpu_ida.c
++++ b/lib/percpu_ida.c
 @@ -26,6 +26,9 @@
  #include <linux/string.h>
  #include <linux/spinlock.h>
@@ -24,7 +24,7 @@ Index: linux-cip-rt/lib/percpu_ida.c
  
  struct percpu_ida_cpu {
  	/*
-@@ -148,13 +151,13 @@ int percpu_ida_alloc(struct percpu_ida *
+@@ -148,13 +151,13 @@ int percpu_ida_alloc(struct percpu_ida *pool, int state)
  	unsigned long flags;
  	int tag;
  
@@ -40,7 +40,7 @@ Index: linux-cip-rt/lib/percpu_ida.c
  		return tag;
  	}
  
-@@ -173,6 +176,7 @@ int percpu_ida_alloc(struct percpu_ida *
+@@ -173,6 +176,7 @@ int percpu_ida_alloc(struct percpu_ida *pool, int state)
  
  		if (!tags->nr_free)
  			alloc_global_tags(pool, tags);
@@ -48,7 +48,7 @@ Index: linux-cip-rt/lib/percpu_ida.c
  		if (!tags->nr_free)
  			steal_tags(pool, tags);
  
-@@ -184,7 +188,7 @@ int percpu_ida_alloc(struct percpu_ida *
+@@ -184,7 +188,7 @@ int percpu_ida_alloc(struct percpu_ida *pool, int state)
  		}
  
  		spin_unlock(&pool->lock);
@@ -57,7 +57,7 @@ Index: linux-cip-rt/lib/percpu_ida.c
  
  		if (tag >= 0 || state == TASK_RUNNING)
  			break;
-@@ -196,7 +200,7 @@ int percpu_ida_alloc(struct percpu_ida *
+@@ -196,7 +200,7 @@ int percpu_ida_alloc(struct percpu_ida *pool, int state)
  
  		schedule();
  
@@ -66,7 +66,7 @@ Index: linux-cip-rt/lib/percpu_ida.c
  		tags = this_cpu_ptr(pool->tag_cpu);
  	}
  	if (state != TASK_RUNNING)
-@@ -221,7 +225,7 @@ void percpu_ida_free(struct percpu_ida *
+@@ -221,7 +225,7 @@ void percpu_ida_free(struct percpu_ida *pool, unsigned tag)
  
  	BUG_ON(tag >= pool->nr_tags);
  
@@ -75,7 +75,7 @@ Index: linux-cip-rt/lib/percpu_ida.c
  	tags = this_cpu_ptr(pool->tag_cpu);
  
  	spin_lock(&tags->lock);
-@@ -253,7 +257,7 @@ void percpu_ida_free(struct percpu_ida *
+@@ -253,7 +257,7 @@ void percpu_ida_free(struct percpu_ida *pool, unsigned tag)
  		spin_unlock(&pool->lock);
  	}
  
@@ -84,7 +84,7 @@ Index: linux-cip-rt/lib/percpu_ida.c
  }
  EXPORT_SYMBOL_GPL(percpu_ida_free);
  
-@@ -345,7 +349,7 @@ int percpu_ida_for_each_free(struct perc
+@@ -345,7 +349,7 @@ int percpu_ida_for_each_free(struct percpu_ida *pool, percpu_ida_cb fn,
  	struct percpu_ida_cpu *remote;
  	unsigned cpu, i, err = 0;
  
@@ -93,7 +93,7 @@ Index: linux-cip-rt/lib/percpu_ida.c
  	for_each_possible_cpu(cpu) {
  		remote = per_cpu_ptr(pool->tag_cpu, cpu);
  		spin_lock(&remote->lock);
-@@ -367,7 +371,7 @@ int percpu_ida_for_each_free(struct perc
+@@ -367,7 +371,7 @@ int percpu_ida_for_each_free(struct percpu_ida *pool, percpu_ida_cb fn,
  	}
  	spin_unlock(&pool->lock);
  out:
@@ -102,3 +102,6 @@ Index: linux-cip-rt/lib/percpu_ida.c
  	return err;
  }
  EXPORT_SYMBOL_GPL(percpu_ida_for_each_free);
+-- 
+2.9.5
+

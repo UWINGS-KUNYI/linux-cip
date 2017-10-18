@@ -1,4 +1,4 @@
-From 46f917b49a8182ad146b74bc9ae39675338dcd97 Mon Sep 17 00:00:00 2001
+From fc3edbea2c8d3792fdc820827ae783b42742d45d Mon Sep 17 00:00:00 2001
 From: Ingo Molnar <mingo@elte.hu>
 Date: Fri, 3 Jul 2009 08:29:51 -0500
 Subject: [PATCH 061/376] mm/swap: Convert to percpu locked
@@ -12,10 +12,10 @@ Signed-off-by: Thomas Gleixner <tglx@linutronix.de>
  mm/swap.c | 34 ++++++++++++++++++++--------------
  1 file changed, 20 insertions(+), 14 deletions(-)
 
-Index: linux-cip-rt/mm/swap.c
-===================================================================
---- linux-cip-rt.orig/mm/swap.c
-+++ linux-cip-rt/mm/swap.c
+diff --git a/mm/swap.c b/mm/swap.c
+index 39395fb549c0..93657a697ad7 100644
+--- a/mm/swap.c
++++ b/mm/swap.c
 @@ -31,6 +31,7 @@
  #include <linux/memcontrol.h>
  #include <linux/gfp.h>
@@ -24,7 +24,7 @@ Index: linux-cip-rt/mm/swap.c
  #include <linux/hugetlb.h>
  #include <linux/page_idle.h>
  
-@@ -46,6 +47,9 @@ static DEFINE_PER_CPU(struct pagevec, lr
+@@ -46,6 +47,9 @@ static DEFINE_PER_CPU(struct pagevec, lru_add_pvec);
  static DEFINE_PER_CPU(struct pagevec, lru_rotate_pvecs);
  static DEFINE_PER_CPU(struct pagevec, lru_deactivate_file_pvecs);
  
@@ -34,7 +34,7 @@ Index: linux-cip-rt/mm/swap.c
  /*
   * This path almost never happens for VM activity - pages are normally
   * freed via pagevecs.  But it gets used by networking.
-@@ -481,11 +485,11 @@ void rotate_reclaimable_page(struct page
+@@ -481,11 +485,11 @@ void rotate_reclaimable_page(struct page *page)
  		unsigned long flags;
  
  		page_cache_get(page);
@@ -48,7 +48,7 @@ Index: linux-cip-rt/mm/swap.c
  	}
  }
  
-@@ -536,12 +540,13 @@ static bool need_activate_page_drain(int
+@@ -536,12 +540,13 @@ static bool need_activate_page_drain(int cpu)
  void activate_page(struct page *page)
  {
  	if (PageLRU(page) && !PageActive(page) && !PageUnevictable(page)) {
@@ -73,7 +73,7 @@ Index: linux-cip-rt/mm/swap.c
  	int i;
  
  	/*
-@@ -589,7 +594,7 @@ static void __lru_cache_activate_page(st
+@@ -589,7 +594,7 @@ static void __lru_cache_activate_page(struct page *page)
  		}
  	}
  
@@ -110,7 +110,7 @@ Index: linux-cip-rt/mm/swap.c
  	}
  
  	pvec = &per_cpu(lru_deactivate_file_pvecs, cpu);
-@@ -846,18 +851,19 @@ void deactivate_file_page(struct page *p
+@@ -846,18 +851,19 @@ void deactivate_file_page(struct page *page)
  		return;
  
  	if (likely(get_page_unless_zero(page))) {
@@ -134,3 +134,6 @@ Index: linux-cip-rt/mm/swap.c
  }
  
  static void lru_add_drain_per_cpu(struct work_struct *dummy)
+-- 
+2.9.5
+

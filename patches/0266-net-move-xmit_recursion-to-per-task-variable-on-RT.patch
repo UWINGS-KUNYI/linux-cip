@@ -1,4 +1,4 @@
-From cef1e4a65190f4c402131839c05384d5cec89339 Mon Sep 17 00:00:00 2001
+From cb3949837685bb9f0bbc5edc032f7ebe20b1580b Mon Sep 17 00:00:00 2001
 From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 Date: Wed, 13 Jan 2016 15:55:02 +0100
 Subject: [PATCH 266/376] net: move xmit_recursion to per-task variable on -RT
@@ -21,11 +21,11 @@ Signed-off-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
  net/core/dev.c            | 41 ++++++++++++++++++++++++++++++++++++++---
  3 files changed, 50 insertions(+), 3 deletions(-)
 
-Index: linux-cip-rt/include/linux/netdevice.h
-===================================================================
---- linux-cip-rt.orig/include/linux/netdevice.h
-+++ linux-cip-rt/include/linux/netdevice.h
-@@ -2288,11 +2288,20 @@ void netdev_freemem(struct net_device *d
+diff --git a/include/linux/netdevice.h b/include/linux/netdevice.h
+index 9fb9f532de5c..cac6fb03971e 100644
+--- a/include/linux/netdevice.h
++++ b/include/linux/netdevice.h
+@@ -2288,11 +2288,20 @@ void netdev_freemem(struct net_device *dev);
  void synchronize_net(void);
  int init_dummy_netdev(struct net_device *dev);
  
@@ -46,10 +46,10 @@ Index: linux-cip-rt/include/linux/netdevice.h
  
  struct net_device *dev_get_by_index(struct net *net, int ifindex);
  struct net_device *__dev_get_by_index(struct net *net, int ifindex);
-Index: linux-cip-rt/include/linux/sched.h
-===================================================================
---- linux-cip-rt.orig/include/linux/sched.h
-+++ linux-cip-rt/include/linux/sched.h
+diff --git a/include/linux/sched.h b/include/linux/sched.h
+index f76b976853bf..c1b0eb7a3338 100644
+--- a/include/linux/sched.h
++++ b/include/linux/sched.h
 @@ -1868,6 +1868,9 @@ struct task_struct {
  #ifdef CONFIG_DEBUG_ATOMIC_SLEEP
  	unsigned long	task_state_change;
@@ -60,11 +60,11 @@ Index: linux-cip-rt/include/linux/sched.h
  	int pagefault_disabled;
  /* CPU-specific state of this task */
  	struct thread_struct thread;
-Index: linux-cip-rt/net/core/dev.c
-===================================================================
---- linux-cip-rt.orig/net/core/dev.c
-+++ linux-cip-rt/net/core/dev.c
-@@ -2974,9 +2974,44 @@ static void skb_update_prio(struct sk_bu
+diff --git a/net/core/dev.c b/net/core/dev.c
+index 8371360e45e7..a7159f2e750f 100644
+--- a/net/core/dev.c
++++ b/net/core/dev.c
+@@ -2974,9 +2974,44 @@ static void skb_update_prio(struct sk_buff *skb)
  #define skb_update_prio(skb)
  #endif
  
@@ -109,7 +109,7 @@ Index: linux-cip-rt/net/core/dev.c
  #define RECURSION_LIMIT 10
  
  /**
-@@ -3171,7 +3206,7 @@ static int __dev_queue_xmit(struct sk_bu
+@@ -3171,7 +3206,7 @@ static int __dev_queue_xmit(struct sk_buff *skb, void *accel_priv)
  
  		if (txq->xmit_lock_owner != cpu) {
  
@@ -118,7 +118,7 @@ Index: linux-cip-rt/net/core/dev.c
  				goto recursion_alert;
  
  			skb = validate_xmit_skb(skb, dev);
-@@ -3181,9 +3216,9 @@ static int __dev_queue_xmit(struct sk_bu
+@@ -3181,9 +3216,9 @@ static int __dev_queue_xmit(struct sk_buff *skb, void *accel_priv)
  			HARD_TX_LOCK(dev, txq, cpu);
  
  			if (!netif_xmit_stopped(txq)) {
@@ -130,3 +130,6 @@ Index: linux-cip-rt/net/core/dev.c
  				if (dev_xmit_complete(rc)) {
  					HARD_TX_UNLOCK(dev, txq);
  					goto out;
+-- 
+2.9.5
+

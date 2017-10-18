@@ -1,4 +1,4 @@
-From ce565b47124b8427270dfa09119b0de3be14d6ce Mon Sep 17 00:00:00 2001
+From 42c0fae4f0996020e31adfde10c7034269f3218d Mon Sep 17 00:00:00 2001
 From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 Date: Wed, 20 Jan 2016 15:13:30 +0100
 Subject: [PATCH 275/376] preempt-lazy: Add the lazy-preemption check to
@@ -13,11 +13,11 @@ Signed-off-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
  kernel/sched/core.c | 36 ++++++++++++++++++++++++++++--------
  1 file changed, 28 insertions(+), 8 deletions(-)
 
-Index: linux-cip-rt/kernel/sched/core.c
-===================================================================
---- linux-cip-rt.orig/kernel/sched/core.c
-+++ linux-cip-rt/kernel/sched/core.c
-@@ -3490,6 +3490,30 @@ static void __sched notrace preempt_sche
+diff --git a/kernel/sched/core.c b/kernel/sched/core.c
+index dbc0192a3137..bdf5dbff8070 100644
+--- a/kernel/sched/core.c
++++ b/kernel/sched/core.c
+@@ -3490,6 +3490,30 @@ static void __sched notrace preempt_schedule_common(void)
  	} while (need_resched());
  }
  
@@ -48,7 +48,7 @@ Index: linux-cip-rt/kernel/sched/core.c
  #ifdef CONFIG_PREEMPT
  /*
   * this is the entry point to schedule() from in-kernel preemption
-@@ -3504,6 +3528,8 @@ asmlinkage __visible void __sched notrac
+@@ -3504,6 +3528,8 @@ asmlinkage __visible void __sched notrace preempt_schedule(void)
  	 */
  	if (likely(!preemptible()))
  		return;
@@ -57,7 +57,7 @@ Index: linux-cip-rt/kernel/sched/core.c
  
  	preempt_schedule_common();
  }
-@@ -3530,15 +3556,9 @@ asmlinkage __visible void __sched notrac
+@@ -3530,15 +3556,9 @@ asmlinkage __visible void __sched notrace preempt_schedule_notrace(void)
  
  	if (likely(!preemptible()))
  		return;
@@ -75,3 +75,6 @@ Index: linux-cip-rt/kernel/sched/core.c
  	do {
  		preempt_disable_notrace();
  		/*
+-- 
+2.9.5
+

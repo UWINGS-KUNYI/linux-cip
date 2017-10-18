@@ -1,4 +1,4 @@
-From 1ea65c62c09f8e257ef359a017160c294dea88aa Mon Sep 17 00:00:00 2001
+From 27ee6a09908b0f0d021fcaee718bd9ecd69c3aac Mon Sep 17 00:00:00 2001
 From: Peter Zijlstra <a.p.zijlstra@chello.nl>
 Date: Sat, 13 Aug 2011 00:23:17 +0200
 Subject: [PATCH 129/376] rcu: Frob softirq test
@@ -154,11 +154,11 @@ Signed-off-by: Peter Zijlstra <a.p.zijlstra@chello.nl>
  kernel/rcu/tree_plugin.h | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-Index: linux-cip-rt/kernel/rcu/tree_plugin.h
-===================================================================
---- linux-cip-rt.orig/kernel/rcu/tree_plugin.h
-+++ linux-cip-rt/kernel/rcu/tree_plugin.h
-@@ -432,7 +432,7 @@ void rcu_read_unlock_special(struct task
+diff --git a/kernel/rcu/tree_plugin.h b/kernel/rcu/tree_plugin.h
+index 32cbe72bf545..9b47b6c0ff52 100644
+--- a/kernel/rcu/tree_plugin.h
++++ b/kernel/rcu/tree_plugin.h
+@@ -432,7 +432,7 @@ void rcu_read_unlock_special(struct task_struct *t)
  	}
  
  	/* Hardware IRQ handlers cannot block, complain if they get here. */
@@ -167,3 +167,6 @@ Index: linux-cip-rt/kernel/rcu/tree_plugin.h
  		lockdep_rcu_suspicious(__FILE__, __LINE__,
  				       "rcu_read_unlock() from irq or softirq with blocking in critical section!!!\n");
  		pr_alert("->rcu_read_unlock_special: %#x (b: %d, enq: %d nq: %d)\n",
+-- 
+2.9.5
+

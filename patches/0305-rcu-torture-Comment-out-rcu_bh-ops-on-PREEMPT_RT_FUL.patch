@@ -1,4 +1,4 @@
-From 50be4468ca9d5923d7c80993d4b1ef411844191f Mon Sep 17 00:00:00 2001
+From 4388370c03e1c541e34acde669d8f276fa35cd7b Mon Sep 17 00:00:00 2001
 From: Clark Williams <williams@redhat.com>
 Date: Fri, 26 Feb 2016 13:19:20 -0600
 Subject: [PATCH 305/376] rcu/torture: Comment out rcu_bh ops on
@@ -13,11 +13,11 @@ Signed-off-by: Thomas Gleixner <tglx@linutronix.de>
  kernel/rcu/rcutorture.c | 7 +++++++
  1 file changed, 7 insertions(+)
 
-Index: linux-cip-rt/kernel/rcu/rcutorture.c
-===================================================================
---- linux-cip-rt.orig/kernel/rcu/rcutorture.c
-+++ linux-cip-rt/kernel/rcu/rcutorture.c
-@@ -390,6 +390,7 @@ static struct rcu_torture_ops rcu_ops =
+diff --git a/kernel/rcu/rcutorture.c b/kernel/rcu/rcutorture.c
+index d89328e260df..5bb3364a6284 100644
+--- a/kernel/rcu/rcutorture.c
++++ b/kernel/rcu/rcutorture.c
+@@ -390,6 +390,7 @@ static struct rcu_torture_ops rcu_ops = {
  	.name		= "rcu"
  };
  
@@ -25,7 +25,7 @@ Index: linux-cip-rt/kernel/rcu/rcutorture.c
  /*
   * Definitions for rcu_bh torture testing.
   */
-@@ -429,6 +430,12 @@ static struct rcu_torture_ops rcu_bh_ops
+@@ -429,6 +430,12 @@ static struct rcu_torture_ops rcu_bh_ops = {
  	.name		= "rcu_bh"
  };
  
@@ -38,3 +38,6 @@ Index: linux-cip-rt/kernel/rcu/rcutorture.c
  /*
   * Don't even think about trying any of these in real life!!!
   * The names includes "busted", and they really means it!
+-- 
+2.9.5
+

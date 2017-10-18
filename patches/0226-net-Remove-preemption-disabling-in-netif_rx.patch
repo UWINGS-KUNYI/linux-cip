@@ -1,4 +1,4 @@
-From fa086fb1407c7767137c033cb66b8b9bb0dc6f05 Mon Sep 17 00:00:00 2001
+From a6c7aa846e52721f8f94895d842ad5d6034f0af6 Mon Sep 17 00:00:00 2001
 From: Priyanka Jain <Priyanka.Jain@freescale.com>
 Date: Thu, 17 May 2012 09:35:11 +0530
 Subject: [PATCH 226/376] net: Remove preemption disabling in netif_rx()
@@ -34,11 +34,11 @@ Signed-off-by: Thomas Gleixner <tglx@linutronix.de>
  net/core/dev.c | 8 ++++----
  1 file changed, 4 insertions(+), 4 deletions(-)
 
-Index: linux-cip-rt/net/core/dev.c
-===================================================================
---- linux-cip-rt.orig/net/core/dev.c
-+++ linux-cip-rt/net/core/dev.c
-@@ -3570,7 +3570,7 @@ static int netif_rx_internal(struct sk_b
+diff --git a/net/core/dev.c b/net/core/dev.c
+index 21eea95e8c15..f7f3d9f31b17 100644
+--- a/net/core/dev.c
++++ b/net/core/dev.c
+@@ -3570,7 +3570,7 @@ static int netif_rx_internal(struct sk_buff *skb)
  		struct rps_dev_flow voidflow, *rflow = &voidflow;
  		int cpu;
  
@@ -47,7 +47,7 @@ Index: linux-cip-rt/net/core/dev.c
  		rcu_read_lock();
  
  		cpu = get_rps_cpu(skb->dev, skb, &rflow);
-@@ -3580,13 +3580,13 @@ static int netif_rx_internal(struct sk_b
+@@ -3580,13 +3580,13 @@ static int netif_rx_internal(struct sk_buff *skb)
  		ret = enqueue_to_backlog(skb, cpu, &rflow->last_qtail);
  
  		rcu_read_unlock();
@@ -64,3 +64,6 @@ Index: linux-cip-rt/net/core/dev.c
  	}
  	return ret;
  }
+-- 
+2.9.5
+

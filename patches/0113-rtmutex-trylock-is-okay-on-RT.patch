@@ -1,4 +1,4 @@
-From 0debaf4c736a5b86afd986b529d285a15c0adfa3 Mon Sep 17 00:00:00 2001
+From 7a920903b76cc491688327a0a3741f27c7380171 Mon Sep 17 00:00:00 2001
 From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 Date: Wed, 2 Dec 2015 11:34:07 +0100
 Subject: [PATCH 113/376] rtmutex: trylock is okay on -RT
@@ -12,10 +12,10 @@ Signed-off-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
  kernel/locking/rtmutex.c | 4 ++++
  1 file changed, 4 insertions(+)
 
-Index: linux-cip-rt/kernel/locking/rtmutex.c
-===================================================================
---- linux-cip-rt.orig/kernel/locking/rtmutex.c
-+++ linux-cip-rt/kernel/locking/rtmutex.c
+diff --git a/kernel/locking/rtmutex.c b/kernel/locking/rtmutex.c
+index e10cd0ec66fe..a0709fa1b1f6 100644
+--- a/kernel/locking/rtmutex.c
++++ b/kernel/locking/rtmutex.c
 @@ -1533,7 +1533,11 @@ EXPORT_SYMBOL_GPL(rt_mutex_timed_lock);
   */
  int __sched rt_mutex_trylock(struct rt_mutex *lock)
@@ -28,3 +28,6 @@ Index: linux-cip-rt/kernel/locking/rtmutex.c
  		return 0;
  
  	return rt_mutex_fasttrylock(lock, rt_mutex_slowtrylock);
+-- 
+2.9.5
+

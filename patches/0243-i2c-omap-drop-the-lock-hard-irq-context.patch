@@ -1,4 +1,4 @@
-From 80b9d05aa68951483d8ccac9c2d7838f21edffda Mon Sep 17 00:00:00 2001
+From 5fad75a79bf313ab934a8b86157aeeadc068516d Mon Sep 17 00:00:00 2001
 From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 Date: Thu, 21 Mar 2013 11:35:49 +0100
 Subject: [PATCH 243/376] i2c/omap: drop the lock hard irq context
@@ -13,10 +13,10 @@ Signed-off-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
  drivers/i2c/busses/i2c-omap.c | 5 +----
  1 file changed, 1 insertion(+), 4 deletions(-)
 
-Index: linux-cip-rt/drivers/i2c/busses/i2c-omap.c
-===================================================================
---- linux-cip-rt.orig/drivers/i2c/busses/i2c-omap.c
-+++ linux-cip-rt/drivers/i2c/busses/i2c-omap.c
+diff --git a/drivers/i2c/busses/i2c-omap.c b/drivers/i2c/busses/i2c-omap.c
+index 08d26ba61ed3..46b89dd42b10 100644
+--- a/drivers/i2c/busses/i2c-omap.c
++++ b/drivers/i2c/busses/i2c-omap.c
 @@ -995,15 +995,12 @@ omap_i2c_isr(int irq, void *dev_id)
  	u16 mask;
  	u16 stat;
@@ -34,3 +34,6 @@ Index: linux-cip-rt/drivers/i2c/busses/i2c-omap.c
  	return ret;
  }
  
+-- 
+2.9.5
+

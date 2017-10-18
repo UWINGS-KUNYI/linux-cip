@@ -1,4 +1,4 @@
-From 0f71287508d3da4638b8dfbc50e7b44f24170aeb Mon Sep 17 00:00:00 2001
+From 71e9518742510f7e19494f7d684e39f6f3fb0e4f Mon Sep 17 00:00:00 2001
 From: Carsten Emde <C.Emde@osadl.org>
 Date: Tue, 19 Jul 2011 14:03:41 +0100
 Subject: [PATCH 023/376] tracing: Add latency histograms
@@ -29,10 +29,11 @@ Signed-off-by: Thomas Gleixner <tglx@linutronix.de>
  create mode 100644 include/trace/events/latency_hist.h
  create mode 100644 kernel/trace/latency_hist.c
 
-Index: linux-cip-rt/Documentation/trace/histograms.txt
-===================================================================
+diff --git a/Documentation/trace/histograms.txt b/Documentation/trace/histograms.txt
+new file mode 100644
+index 000000000000..6f2aeabf7faa
 --- /dev/null
-+++ linux-cip-rt/Documentation/trace/histograms.txt
++++ b/Documentation/trace/histograms.txt
 @@ -0,0 +1,186 @@
 +		Using the Linux Kernel Latency Histograms
 +
@@ -220,10 +221,10 @@ Index: linux-cip-rt/Documentation/trace/histograms.txt
 +is provided.
 +
 +These data are also reset when the wakeup histogram is reset.
-Index: linux-cip-rt/include/linux/hrtimer.h
-===================================================================
---- linux-cip-rt.orig/include/linux/hrtimer.h
-+++ linux-cip-rt/include/linux/hrtimer.h
+diff --git a/include/linux/hrtimer.h b/include/linux/hrtimer.h
+index 2ead22dd74a0..4a2e499a8b9b 100644
+--- a/include/linux/hrtimer.h
++++ b/include/linux/hrtimer.h
 @@ -103,6 +103,9 @@ struct hrtimer {
  	enum hrtimer_restart		(*function)(struct hrtimer *);
  	struct hrtimer_clock_base	*base;
@@ -234,10 +235,10 @@ Index: linux-cip-rt/include/linux/hrtimer.h
  	u8				is_rel;
  #ifdef CONFIG_TIMER_STATS
  	int				start_pid;
-Index: linux-cip-rt/include/linux/sched.h
-===================================================================
---- linux-cip-rt.orig/include/linux/sched.h
-+++ linux-cip-rt/include/linux/sched.h
+diff --git a/include/linux/sched.h b/include/linux/sched.h
+index 5c9a2116e23a..429917bba476 100644
+--- a/include/linux/sched.h
++++ b/include/linux/sched.h
 @@ -1805,6 +1805,12 @@ struct task_struct {
  	unsigned long trace;
  	/* bitmask and counter of trace recursion */
@@ -251,10 +252,11 @@ Index: linux-cip-rt/include/linux/sched.h
  #endif /* CONFIG_TRACING */
  #ifdef CONFIG_MEMCG
  	struct mem_cgroup *memcg_in_oom;
-Index: linux-cip-rt/include/trace/events/hist.h
-===================================================================
+diff --git a/include/trace/events/hist.h b/include/trace/events/hist.h
+new file mode 100644
+index 000000000000..6122e4286177
 --- /dev/null
-+++ linux-cip-rt/include/trace/events/hist.h
++++ b/include/trace/events/hist.h
 @@ -0,0 +1,72 @@
 +#undef TRACE_SYSTEM
 +#define TRACE_SYSTEM hist
@@ -328,10 +330,11 @@ Index: linux-cip-rt/include/trace/events/hist.h
 +
 +/* This part must be outside protection */
 +#include <trace/define_trace.h>
-Index: linux-cip-rt/include/trace/events/latency_hist.h
-===================================================================
+diff --git a/include/trace/events/latency_hist.h b/include/trace/events/latency_hist.h
+new file mode 100644
+index 000000000000..d3f2fbd560b1
 --- /dev/null
-+++ linux-cip-rt/include/trace/events/latency_hist.h
++++ b/include/trace/events/latency_hist.h
 @@ -0,0 +1,29 @@
 +#ifndef _LATENCY_HIST_H
 +#define _LATENCY_HIST_H
@@ -362,10 +365,10 @@ Index: linux-cip-rt/include/trace/events/latency_hist.h
 +}
 +
 +#endif /* _LATENCY_HIST_H */
-Index: linux-cip-rt/kernel/time/hrtimer.c
-===================================================================
---- linux-cip-rt.orig/kernel/time/hrtimer.c
-+++ linux-cip-rt/kernel/time/hrtimer.c
+diff --git a/kernel/time/hrtimer.c b/kernel/time/hrtimer.c
+index 1dc94768b5a3..38a56d55ba38 100644
+--- a/kernel/time/hrtimer.c
++++ b/kernel/time/hrtimer.c
 @@ -53,6 +53,7 @@
  #include <asm/uaccess.h>
  
@@ -374,7 +377,7 @@ Index: linux-cip-rt/kernel/time/hrtimer.c
  
  #include "tick-internal.h"
  
-@@ -1006,7 +1007,16 @@ void hrtimer_start_range_ns(struct hrtim
+@@ -1006,7 +1007,16 @@ void hrtimer_start_range_ns(struct hrtimer *timer, ktime_t tim,
  	new_base = switch_hrtimer_base(timer, base, mode & HRTIMER_MODE_PINNED);
  
  	timer_stats_hrtimer_set_start_info(timer);
@@ -391,7 +394,7 @@ Index: linux-cip-rt/kernel/time/hrtimer.c
  	leftmost = enqueue_hrtimer(timer, new_base);
  	if (!leftmost)
  		goto unlock;
-@@ -1299,6 +1309,15 @@ static void __hrtimer_run_queues(struct
+@@ -1299,6 +1309,15 @@ static void __hrtimer_run_queues(struct hrtimer_cpu_base *cpu_base, ktime_t now)
  
  			timer = container_of(node, struct hrtimer, node);
  
@@ -407,7 +410,7 @@ Index: linux-cip-rt/kernel/time/hrtimer.c
  			/*
  			 * The immediate goal for using the softexpires is
  			 * minimizing wakeups, not running timers at the
-@@ -1321,6 +1340,8 @@ static void __hrtimer_run_queues(struct
+@@ -1321,6 +1340,8 @@ static void __hrtimer_run_queues(struct hrtimer_cpu_base *cpu_base, ktime_t now)
  
  #ifdef CONFIG_HIGH_RES_TIMERS
  
@@ -416,10 +419,10 @@ Index: linux-cip-rt/kernel/time/hrtimer.c
  /*
   * High resolution timer interrupt
   * Called with interrupts disabled
-Index: linux-cip-rt/kernel/trace/Kconfig
-===================================================================
---- linux-cip-rt.orig/kernel/trace/Kconfig
-+++ linux-cip-rt/kernel/trace/Kconfig
+diff --git a/kernel/trace/Kconfig b/kernel/trace/Kconfig
+index e45db6b0d878..364ccd0eb57b 100644
+--- a/kernel/trace/Kconfig
++++ b/kernel/trace/Kconfig
 @@ -187,6 +187,24 @@ config IRQSOFF_TRACER
  	  enabled. This option and the preempt-off timing option can be
  	  used together or separately.)
@@ -545,11 +548,11 @@ Index: linux-cip-rt/kernel/trace/Kconfig
  config ENABLE_DEFAULT_TRACERS
  	bool "Trace process context switches and events"
  	depends on !GENERIC_TRACER
-Index: linux-cip-rt/kernel/trace/Makefile
-===================================================================
---- linux-cip-rt.orig/kernel/trace/Makefile
-+++ linux-cip-rt/kernel/trace/Makefile
-@@ -40,6 +40,10 @@ obj-$(CONFIG_FUNCTION_TRACER) += trace_f
+diff --git a/kernel/trace/Makefile b/kernel/trace/Makefile
+index 05ea5167e6bb..bc08c67301ae 100644
+--- a/kernel/trace/Makefile
++++ b/kernel/trace/Makefile
+@@ -40,6 +40,10 @@ obj-$(CONFIG_FUNCTION_TRACER) += trace_functions.o
  obj-$(CONFIG_IRQSOFF_TRACER) += trace_irqsoff.o
  obj-$(CONFIG_PREEMPT_TRACER) += trace_irqsoff.o
  obj-$(CONFIG_SCHED_TRACER) += trace_sched_wakeup.o
@@ -560,10 +563,11 @@ Index: linux-cip-rt/kernel/trace/Makefile
  obj-$(CONFIG_NOP_TRACER) += trace_nop.o
  obj-$(CONFIG_STACK_TRACER) += trace_stack.o
  obj-$(CONFIG_MMIOTRACE) += trace_mmiotrace.o
-Index: linux-cip-rt/kernel/trace/latency_hist.c
-===================================================================
+diff --git a/kernel/trace/latency_hist.c b/kernel/trace/latency_hist.c
+new file mode 100644
+index 000000000000..66a69eb5329c
 --- /dev/null
-+++ linux-cip-rt/kernel/trace/latency_hist.c
++++ b/kernel/trace/latency_hist.c
 @@ -0,0 +1,1178 @@
 +/*
 + * kernel/trace/latency_hist.c
@@ -1743,10 +1747,10 @@ Index: linux-cip-rt/kernel/trace/latency_hist.c
 +}
 +
 +device_initcall(latency_hist_init);
-Index: linux-cip-rt/kernel/trace/trace_irqsoff.c
-===================================================================
---- linux-cip-rt.orig/kernel/trace/trace_irqsoff.c
-+++ linux-cip-rt/kernel/trace/trace_irqsoff.c
+diff --git a/kernel/trace/trace_irqsoff.c b/kernel/trace/trace_irqsoff.c
+index be3222b7d72e..5c3fcb7cf9ae 100644
+--- a/kernel/trace/trace_irqsoff.c
++++ b/kernel/trace/trace_irqsoff.c
 @@ -13,6 +13,7 @@
  #include <linux/uaccess.h>
  #include <linux/module.h>
@@ -1769,7 +1773,7 @@ Index: linux-cip-rt/kernel/trace/trace_irqsoff.c
  	if (preempt_trace() || irq_trace())
  		stop_critical_timing(CALLER_ADDR0, CALLER_ADDR1);
  }
-@@ -438,6 +441,7 @@ EXPORT_SYMBOL_GPL(stop_critical_timings)
+@@ -438,6 +441,7 @@ EXPORT_SYMBOL_GPL(stop_critical_timings);
  #ifdef CONFIG_PROVE_LOCKING
  void time_hardirqs_on(unsigned long a0, unsigned long a1)
  {
@@ -1777,7 +1781,7 @@ Index: linux-cip-rt/kernel/trace/trace_irqsoff.c
  	if (!preempt_trace() && irq_trace())
  		stop_critical_timing(a0, a1);
  }
-@@ -446,6 +450,7 @@ void time_hardirqs_off(unsigned long a0,
+@@ -446,6 +450,7 @@ void time_hardirqs_off(unsigned long a0, unsigned long a1)
  {
  	if (!preempt_trace() && irq_trace())
  		start_critical_timing(a0, a1);
@@ -1785,7 +1789,7 @@ Index: linux-cip-rt/kernel/trace/trace_irqsoff.c
  }
  
  #else /* !CONFIG_PROVE_LOCKING */
-@@ -471,6 +476,7 @@ inline void print_irqtrace_events(struct
+@@ -471,6 +476,7 @@ inline void print_irqtrace_events(struct task_struct *curr)
   */
  void trace_hardirqs_on(void)
  {
@@ -1807,7 +1811,7 @@ Index: linux-cip-rt/kernel/trace/trace_irqsoff.c
  	if (!preempt_trace() && irq_trace())
  		stop_critical_timing(CALLER_ADDR0, caller_addr);
  }
-@@ -494,6 +502,7 @@ __visible void trace_hardirqs_off_caller
+@@ -494,6 +502,7 @@ __visible void trace_hardirqs_off_caller(unsigned long caller_addr)
  {
  	if (!preempt_trace() && irq_trace())
  		start_critical_timing(CALLER_ADDR0, caller_addr);
@@ -1815,7 +1819,7 @@ Index: linux-cip-rt/kernel/trace/trace_irqsoff.c
  }
  EXPORT_SYMBOL(trace_hardirqs_off_caller);
  
-@@ -503,12 +512,14 @@ EXPORT_SYMBOL(trace_hardirqs_off_caller)
+@@ -503,12 +512,14 @@ EXPORT_SYMBOL(trace_hardirqs_off_caller);
  #ifdef CONFIG_PREEMPT_TRACER
  void trace_preempt_on(unsigned long a0, unsigned long a1)
  {
@@ -1830,3 +1834,6 @@ Index: linux-cip-rt/kernel/trace/trace_irqsoff.c
  	if (preempt_trace() && !irq_trace())
  		start_critical_timing(a0, a1);
  }
+-- 
+2.9.5
+

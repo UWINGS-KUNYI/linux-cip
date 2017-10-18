@@ -1,4 +1,4 @@
-From e2e3f25c730f13caa7ca6f0481e9f897580f1b95 Mon Sep 17 00:00:00 2001
+From 0543d84be6362f8f8cf787b1a9dcc7b310a91194 Mon Sep 17 00:00:00 2001
 From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 Date: Thu, 4 Feb 2016 18:56:10 +0100
 Subject: [PATCH 281/376] printk: fix a build on powerpc
@@ -17,10 +17,10 @@ Signed-off-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
  kernel/printk/printk.c | 115 +++++++++++++++++++++++++------------------------
  1 file changed, 59 insertions(+), 56 deletions(-)
 
-Index: linux-cip-rt/kernel/printk/printk.c
-===================================================================
---- linux-cip-rt.orig/kernel/printk/printk.c
-+++ linux-cip-rt/kernel/printk/printk.c
+diff --git a/kernel/printk/printk.c b/kernel/printk/printk.c
+index 07c0b000c8ed..01e6db7a3532 100644
+--- a/kernel/printk/printk.c
++++ b/kernel/printk/printk.c
 @@ -241,6 +241,65 @@ struct printk_log {
   */
  static DEFINE_RAW_SPINLOCK(logbuf_lock);
@@ -87,7 +87,7 @@ Index: linux-cip-rt/kernel/printk/printk.c
  #ifdef CONFIG_PRINTK
  DECLARE_WAIT_QUEUE_HEAD(log_wait);
  /* the next printk record to read by syslog(READ) or /proc/kmsg */
-@@ -1692,62 +1751,6 @@ static size_t cont_print_text(char *text
+@@ -1692,62 +1751,6 @@ static size_t cont_print_text(char *text, size_t size)
  	return textlen;
  }
  
@@ -150,3 +150,6 @@ Index: linux-cip-rt/kernel/printk/printk.c
  asmlinkage int vprintk_emit(int facility, int level,
  			    const char *dict, size_t dictlen,
  			    const char *fmt, va_list args)
+-- 
+2.9.5
+

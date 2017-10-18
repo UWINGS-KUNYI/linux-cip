@@ -1,4 +1,4 @@
-From 42853c5e52bafeaad79ba20b4bcb9df81dfabeac Mon Sep 17 00:00:00 2001
+From 06462dde3c707886abb0b3f1f725dd89f6da4c8d Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Fri, 17 Jun 2011 15:42:38 +0200
 Subject: [PATCH 037/376] Intrduce migrate_disable() + cpu_light()
@@ -40,11 +40,11 @@ Signed-off-by: Thomas Gleixner <tglx@linutronix.de>
  lib/smp_processor_id.c  |   5 +-
  7 files changed, 182 insertions(+), 6 deletions(-)
 
-Index: linux-cip-rt/include/linux/cpu.h
-===================================================================
---- linux-cip-rt.orig/include/linux/cpu.h
-+++ linux-cip-rt/include/linux/cpu.h
-@@ -215,6 +215,9 @@ static inline void smpboot_thread_init(v
+diff --git a/include/linux/cpu.h b/include/linux/cpu.h
+index 3ea9aae2387d..455187c31ba4 100644
+--- a/include/linux/cpu.h
++++ b/include/linux/cpu.h
+@@ -215,6 +215,9 @@ static inline void smpboot_thread_init(void)
  #endif /* CONFIG_SMP */
  extern struct bus_type cpu_subsys;
  
@@ -54,10 +54,10 @@ Index: linux-cip-rt/include/linux/cpu.h
  #ifdef CONFIG_HOTPLUG_CPU
  /* Stop CPUs going up and down. */
  
-Index: linux-cip-rt/include/linux/preempt.h
-===================================================================
---- linux-cip-rt.orig/include/linux/preempt.h
-+++ linux-cip-rt/include/linux/preempt.h
+diff --git a/include/linux/preempt.h b/include/linux/preempt.h
+index a15f948667e9..57c7731bfe04 100644
+--- a/include/linux/preempt.h
++++ b/include/linux/preempt.h
 @@ -257,11 +257,20 @@ do { \
  # define preempt_enable_rt()		preempt_enable()
  # define preempt_disable_nort()		barrier()
@@ -79,10 +79,10 @@ Index: linux-cip-rt/include/linux/preempt.h
  #endif
  
  #ifdef CONFIG_PREEMPT_NOTIFIERS
-Index: linux-cip-rt/include/linux/sched.h
-===================================================================
---- linux-cip-rt.orig/include/linux/sched.h
-+++ linux-cip-rt/include/linux/sched.h
+diff --git a/include/linux/sched.h b/include/linux/sched.h
+index 429917bba476..baf8538138c4 100644
+--- a/include/linux/sched.h
++++ b/include/linux/sched.h
 @@ -1415,6 +1415,12 @@ struct task_struct {
  #endif
  
@@ -96,7 +96,7 @@ Index: linux-cip-rt/include/linux/sched.h
  	int nr_cpus_allowed;
  	cpumask_t cpus_allowed;
  
-@@ -1847,9 +1853,6 @@ extern int arch_task_struct_size __read_
+@@ -1847,9 +1853,6 @@ extern int arch_task_struct_size __read_mostly;
  # define arch_task_struct_size (sizeof(struct task_struct))
  #endif
  
@@ -106,7 +106,7 @@ Index: linux-cip-rt/include/linux/sched.h
  #define TNF_MIGRATED	0x01
  #define TNF_NO_GROUP	0x02
  #define TNF_SHARED	0x04
-@@ -3126,6 +3129,26 @@ static inline void set_task_cpu(struct t
+@@ -3126,6 +3129,26 @@ static inline void set_task_cpu(struct task_struct *p, unsigned int cpu)
  
  #endif /* CONFIG_SMP */
  
@@ -133,10 +133,10 @@ Index: linux-cip-rt/include/linux/sched.h
  extern long sched_setaffinity(pid_t pid, const struct cpumask *new_mask);
  extern long sched_getaffinity(pid_t pid, struct cpumask *mask);
  
-Index: linux-cip-rt/include/linux/smp.h
-===================================================================
---- linux-cip-rt.orig/include/linux/smp.h
-+++ linux-cip-rt/include/linux/smp.h
+diff --git a/include/linux/smp.h b/include/linux/smp.h
+index c4414074bd88..e6ab36aeaaab 100644
+--- a/include/linux/smp.h
++++ b/include/linux/smp.h
 @@ -185,6 +185,9 @@ static inline void smp_init(void) { }
  #define get_cpu()		({ preempt_disable(); smp_processor_id(); })
  #define put_cpu()		preempt_enable()
@@ -147,11 +147,11 @@ Index: linux-cip-rt/include/linux/smp.h
  /*
   * Callback to arch code if there's nosmp or maxcpus=0 on the
   * boot command line:
-Index: linux-cip-rt/kernel/sched/core.c
-===================================================================
---- linux-cip-rt.orig/kernel/sched/core.c
-+++ linux-cip-rt/kernel/sched/core.c
-@@ -1167,6 +1167,15 @@ void set_cpus_allowed_common(struct task
+diff --git a/kernel/sched/core.c b/kernel/sched/core.c
+index ec70b4414899..6efab5c1814b 100644
+--- a/kernel/sched/core.c
++++ b/kernel/sched/core.c
+@@ -1167,6 +1167,15 @@ void set_cpus_allowed_common(struct task_struct *p, const struct cpumask *new_ma
  	p->nr_cpus_allowed = cpumask_weight(new_mask);
  }
  
@@ -167,7 +167,7 @@ Index: linux-cip-rt/kernel/sched/core.c
  void do_set_cpus_allowed(struct task_struct *p, const struct cpumask *new_mask)
  {
  	struct rq *rq = task_rq(p);
-@@ -1174,6 +1183,11 @@ void do_set_cpus_allowed(struct task_str
+@@ -1174,6 +1183,11 @@ void do_set_cpus_allowed(struct task_struct *p, const struct cpumask *new_mask)
  
  	lockdep_assert_held(&p->pi_lock);
  
@@ -179,7 +179,7 @@ Index: linux-cip-rt/kernel/sched/core.c
  	queued = task_on_rq_queued(p);
  	running = task_current(rq, p);
  
-@@ -1235,7 +1249,7 @@ static int __set_cpus_allowed_ptr(struct
+@@ -1235,7 +1249,7 @@ static int __set_cpus_allowed_ptr(struct task_struct *p,
  	do_set_cpus_allowed(p, new_mask);
  
  	/* Can the task run on the task's current CPU? If so, we're done */
@@ -188,7 +188,7 @@ Index: linux-cip-rt/kernel/sched/core.c
  		goto out;
  
  	dest_cpu = cpumask_any_and(cpu_active_mask, new_mask);
-@@ -3048,6 +3062,120 @@ static inline void schedule_debug(struct
+@@ -3048,6 +3062,120 @@ static inline void schedule_debug(struct task_struct *prev)
  	schedstat_inc(this_rq(), sched_count);
  }
  
@@ -309,7 +309,7 @@ Index: linux-cip-rt/kernel/sched/core.c
  /*
   * Pick up the highest-prio task:
   */
-@@ -3163,6 +3291,8 @@ static void __sched notrace __schedule(b
+@@ -3163,6 +3291,8 @@ static void __sched notrace __schedule(bool preempt)
  	raw_spin_lock_irq(&rq->lock);
  	lockdep_pin_lock(&rq->lock);
  
@@ -318,11 +318,11 @@ Index: linux-cip-rt/kernel/sched/core.c
  	rq->clock_skip_update <<= 1; /* promote REQ to ACT */
  
  	switch_count = &prev->nivcsw;
-Index: linux-cip-rt/kernel/sched/debug.c
-===================================================================
---- linux-cip-rt.orig/kernel/sched/debug.c
-+++ linux-cip-rt/kernel/sched/debug.c
-@@ -251,6 +251,9 @@ void print_rt_rq(struct seq_file *m, int
+diff --git a/kernel/sched/debug.c b/kernel/sched/debug.c
+index 641511771ae6..a2d69b883623 100644
+--- a/kernel/sched/debug.c
++++ b/kernel/sched/debug.c
+@@ -251,6 +251,9 @@ void print_rt_rq(struct seq_file *m, int cpu, struct rt_rq *rt_rq)
  	P(rt_throttled);
  	PN(rt_time);
  	PN(rt_runtime);
@@ -332,7 +332,7 @@ Index: linux-cip-rt/kernel/sched/debug.c
  
  #undef PN
  #undef P
-@@ -635,6 +638,10 @@ void proc_sched_show_task(struct task_st
+@@ -635,6 +638,10 @@ void proc_sched_show_task(struct task_struct *p, struct seq_file *m)
  #endif
  	P(policy);
  	P(prio);
@@ -343,11 +343,11 @@ Index: linux-cip-rt/kernel/sched/debug.c
  #undef PN
  #undef __PN
  #undef P
-Index: linux-cip-rt/lib/smp_processor_id.c
-===================================================================
---- linux-cip-rt.orig/lib/smp_processor_id.c
-+++ linux-cip-rt/lib/smp_processor_id.c
-@@ -39,8 +39,9 @@ notrace static unsigned int check_preemp
+diff --git a/lib/smp_processor_id.c b/lib/smp_processor_id.c
+index 1afec32de6f2..11fa431046a8 100644
+--- a/lib/smp_processor_id.c
++++ b/lib/smp_processor_id.c
+@@ -39,8 +39,9 @@ notrace static unsigned int check_preemption_disabled(const char *what1,
  	if (!printk_ratelimit())
  		goto out_enable;
  
@@ -359,3 +359,6 @@ Index: linux-cip-rt/lib/smp_processor_id.c
  
  	print_symbol("caller is %s\n", (long)__builtin_return_address(0));
  	dump_stack();
+-- 
+2.9.5
+

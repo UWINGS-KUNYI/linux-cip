@@ -1,4 +1,4 @@
-From ce6e6157ad41512246a535555b2cb9f01f59cdfa Mon Sep 17 00:00:00 2001
+From 0e112bc7bdb53b7a92e3902c339086d9b26bb311 Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Thu, 14 Jul 2011 09:56:44 +0200
 Subject: [PATCH 093/376] sched: Take RT softirq semantics into account in
@@ -15,11 +15,11 @@ Signed-off-by: Thomas Gleixner <tglx@linutronix.de>
  kernel/sched/core.c   | 2 ++
  2 files changed, 6 insertions(+)
 
-Index: linux-cip-rt/include/linux/sched.h
-===================================================================
---- linux-cip-rt.orig/include/linux/sched.h
-+++ linux-cip-rt/include/linux/sched.h
-@@ -2996,12 +2996,16 @@ extern int __cond_resched_lock(spinlock_
+diff --git a/include/linux/sched.h b/include/linux/sched.h
+index 49d8cc707dc5..0ddb5773382c 100644
+--- a/include/linux/sched.h
++++ b/include/linux/sched.h
+@@ -2996,12 +2996,16 @@ extern int __cond_resched_lock(spinlock_t *lock);
  	__cond_resched_lock(lock);				\
  })
  
@@ -36,11 +36,11 @@ Index: linux-cip-rt/include/linux/sched.h
  
  static inline void cond_resched_rcu(void)
  {
-Index: linux-cip-rt/kernel/sched/core.c
-===================================================================
---- linux-cip-rt.orig/kernel/sched/core.c
-+++ linux-cip-rt/kernel/sched/core.c
-@@ -4858,6 +4858,7 @@ int __cond_resched_lock(spinlock_t *lock
+diff --git a/kernel/sched/core.c b/kernel/sched/core.c
+index 388e6112bfa2..3f6480f59ddc 100644
+--- a/kernel/sched/core.c
++++ b/kernel/sched/core.c
+@@ -4858,6 +4858,7 @@ int __cond_resched_lock(spinlock_t *lock)
  }
  EXPORT_SYMBOL(__cond_resched_lock);
  
@@ -56,3 +56,6 @@ Index: linux-cip-rt/kernel/sched/core.c
  
  /**
   * yield - yield the current processor to other threads.
+-- 
+2.9.5
+

@@ -1,4 +1,4 @@
-From 5c2d0cc0e7d72bccbeb1c36c9d5687d9678a2d69 Mon Sep 17 00:00:00 2001
+From 3a55dd1301663fb708f54446dcdac065a9fec5d8 Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Tue, 14 Jul 2015 14:26:34 +0200
 Subject: [PATCH 187/376] powerpc: Use generic rwsem on RT
@@ -10,10 +10,10 @@ Signed-off-by: Thomas Gleixner <tglx@linutronix.de>
  arch/powerpc/Kconfig | 3 ++-
  1 file changed, 2 insertions(+), 1 deletion(-)
 
-Index: linux-cip-rt/arch/powerpc/Kconfig
-===================================================================
---- linux-cip-rt.orig/arch/powerpc/Kconfig
-+++ linux-cip-rt/arch/powerpc/Kconfig
+diff --git a/arch/powerpc/Kconfig b/arch/powerpc/Kconfig
+index db49e0d796b1..3261b112c80a 100644
+--- a/arch/powerpc/Kconfig
++++ b/arch/powerpc/Kconfig
 @@ -60,10 +60,11 @@ config LOCKDEP_SUPPORT
  
  config RWSEM_GENERIC_SPINLOCK
@@ -27,3 +27,6 @@ Index: linux-cip-rt/arch/powerpc/Kconfig
  
  config GENERIC_LOCKBREAK
  	bool
+-- 
+2.9.5
+

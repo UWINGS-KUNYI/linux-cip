@@ -1,4 +1,4 @@
-From 79045bc5a2d7562cc4f510c364b484da96c46fad Mon Sep 17 00:00:00 2001
+From 0d8d01e124600e59483371c9b61dcc52aefaf229 Mon Sep 17 00:00:00 2001
 From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 Date: Fri, 8 Nov 2013 17:34:54 +0100
 Subject: [PATCH 044/376] usb: Use _nort in giveback function
@@ -42,11 +42,11 @@ Signed-off-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
  drivers/usb/core/hcd.c | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-Index: linux-cip-rt/drivers/usb/core/hcd.c
-===================================================================
---- linux-cip-rt.orig/drivers/usb/core/hcd.c
-+++ linux-cip-rt/drivers/usb/core/hcd.c
-@@ -1738,9 +1738,9 @@ static void __usb_hcd_giveback_urb(struc
+diff --git a/drivers/usb/core/hcd.c b/drivers/usb/core/hcd.c
+index b403596818db..7749181fe901 100644
+--- a/drivers/usb/core/hcd.c
++++ b/drivers/usb/core/hcd.c
+@@ -1738,9 +1738,9 @@ static void __usb_hcd_giveback_urb(struct urb *urb)
  	 * and no one may trigger the above deadlock situation when
  	 * running complete() in tasklet.
  	 */
@@ -58,3 +58,6 @@ Index: linux-cip-rt/drivers/usb/core/hcd.c
  
  	usb_anchor_resume_wakeups(anchor);
  	atomic_dec(&urb->use_count);
+-- 
+2.9.5
+

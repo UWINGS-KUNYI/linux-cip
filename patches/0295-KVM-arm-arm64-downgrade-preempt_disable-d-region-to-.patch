@@ -1,4 +1,4 @@
-From 07f04ed1cd8397959560b25eaa66a2dfec1535c6 Mon Sep 17 00:00:00 2001
+From e12b4615c247d8ee12508754e4959e2b68ded96d Mon Sep 17 00:00:00 2001
 From: Josh Cartwright <joshc@ni.com>
 Date: Thu, 11 Feb 2016 11:54:01 -0600
 Subject: [PATCH 295/376] KVM: arm/arm64: downgrade preempt_disable()d region
@@ -22,11 +22,11 @@ Signed-off-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
  arch/arm/kvm/arm.c | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-Index: linux-cip-rt/arch/arm/kvm/arm.c
-===================================================================
---- linux-cip-rt.orig/arch/arm/kvm/arm.c
-+++ linux-cip-rt/arch/arm/kvm/arm.c
-@@ -566,7 +566,7 @@ int kvm_arch_vcpu_ioctl_run(struct kvm_v
+diff --git a/arch/arm/kvm/arm.c b/arch/arm/kvm/arm.c
+index 0310e51d7e43..64037a646f3f 100644
+--- a/arch/arm/kvm/arm.c
++++ b/arch/arm/kvm/arm.c
+@@ -566,7 +566,7 @@ int kvm_arch_vcpu_ioctl_run(struct kvm_vcpu *vcpu, struct kvm_run *run)
  		 * involves poking the GIC, which must be done in a
  		 * non-preemptible context.
  		 */
@@ -35,7 +35,7 @@ Index: linux-cip-rt/arch/arm/kvm/arm.c
  		kvm_timer_flush_hwstate(vcpu);
  		kvm_vgic_flush_hwstate(vcpu);
  
-@@ -585,7 +585,7 @@ int kvm_arch_vcpu_ioctl_run(struct kvm_v
+@@ -585,7 +585,7 @@ int kvm_arch_vcpu_ioctl_run(struct kvm_vcpu *vcpu, struct kvm_run *run)
  			local_irq_enable();
  			kvm_timer_sync_hwstate(vcpu);
  			kvm_vgic_sync_hwstate(vcpu);
@@ -44,7 +44,7 @@ Index: linux-cip-rt/arch/arm/kvm/arm.c
  			continue;
  		}
  
-@@ -639,7 +639,7 @@ int kvm_arch_vcpu_ioctl_run(struct kvm_v
+@@ -639,7 +639,7 @@ int kvm_arch_vcpu_ioctl_run(struct kvm_vcpu *vcpu, struct kvm_run *run)
  
  		kvm_vgic_sync_hwstate(vcpu);
  
@@ -53,3 +53,6 @@ Index: linux-cip-rt/arch/arm/kvm/arm.c
  
  		ret = handle_exit(vcpu, run, ret);
  	}
+-- 
+2.9.5
+

@@ -1,4 +1,4 @@
-From c068bee18b093e72bd46214a64a1ec83c01d59e0 Mon Sep 17 00:00:00 2001
+From 1778d71218d99126247548c3c49fc7556eb20c05 Mon Sep 17 00:00:00 2001
 From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 Date: Thu, 15 Sep 2016 18:25:47 +0200
 Subject: [PATCH 359/376] fs/dcache: incremental fixup of the retry routine
@@ -14,10 +14,10 @@ Signed-off-by: Steven Rostedt <rostedt@goodmis.org>
  fs/dcache.c | 7 +++----
  1 file changed, 3 insertions(+), 4 deletions(-)
 
-Index: linux-cip-rt/fs/dcache.c
-===================================================================
---- linux-cip-rt.orig/fs/dcache.c
-+++ linux-cip-rt/fs/dcache.c
+diff --git a/fs/dcache.c b/fs/dcache.c
+index b683ef3813a3..995995130191 100644
+--- a/fs/dcache.c
++++ b/fs/dcache.c
 @@ -40,8 +40,6 @@
  #include <linux/ratelimit.h>
  #include <linux/list_lru.h>
@@ -27,7 +27,7 @@ Index: linux-cip-rt/fs/dcache.c
  
  #include "internal.h"
  #include "mount.h"
-@@ -795,10 +793,11 @@ kill_it:
+@@ -795,10 +793,11 @@ void dput(struct dentry *dentry)
  		if (parent == dentry) {
  			/* the task with the highest priority won't schedule */
  			r = cond_resched();
@@ -41,3 +41,6 @@ Index: linux-cip-rt/fs/dcache.c
  		goto repeat;
  	}
  }
+-- 
+2.9.5
+

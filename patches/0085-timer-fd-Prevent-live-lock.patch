@@ -1,4 +1,4 @@
-From 3a6263f928096969ac8c3b33ab6a6dc71bac1bfb Mon Sep 17 00:00:00 2001
+From a019a58536f373b4d61612b512fe4f10b5c28cf6 Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Wed, 25 Jan 2012 11:08:40 +0100
 Subject: [PATCH 085/376] timer-fd: Prevent live lock
@@ -14,11 +14,11 @@ Signed-off-by: Thomas Gleixner <tglx@linutronix.de>
  fs/timerfd.c | 5 ++++-
  1 file changed, 4 insertions(+), 1 deletion(-)
 
-Index: linux-cip-rt/fs/timerfd.c
-===================================================================
---- linux-cip-rt.orig/fs/timerfd.c
-+++ linux-cip-rt/fs/timerfd.c
-@@ -461,7 +461,10 @@ static int do_timerfd_settime(int ufd, i
+diff --git a/fs/timerfd.c b/fs/timerfd.c
+index 1327a02ec778..4260febcb029 100644
+--- a/fs/timerfd.c
++++ b/fs/timerfd.c
+@@ -461,7 +461,10 @@ static int do_timerfd_settime(int ufd, int flags,
  				break;
  		}
  		spin_unlock_irq(&ctx->wqh.lock);
@@ -30,3 +30,6 @@ Index: linux-cip-rt/fs/timerfd.c
  	}
  
  	/*
+-- 
+2.9.5
+

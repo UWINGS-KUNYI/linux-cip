@@ -1,4 +1,4 @@
-From 66c75993243c94795ac44dc21603da0bf92d0834 Mon Sep 17 00:00:00 2001
+From 98f294ab9c825222f258e4b1826963228fdf6a04 Mon Sep 17 00:00:00 2001
 From: Frederic Weisbecker <fweisbec@gmail.com>
 Date: Thu, 19 Nov 2015 16:47:30 +0100
 Subject: [PATCH 339/376] sched/cputime: Clarify vtime symbols and document
@@ -34,10 +34,10 @@ Signed-off-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
  kernel/sched/cputime.c | 6 +++---
  3 files changed, 8 insertions(+), 5 deletions(-)
 
-Index: linux-cip-rt/include/linux/sched.h
-===================================================================
---- linux-cip-rt.orig/include/linux/sched.h
-+++ linux-cip-rt/include/linux/sched.h
+diff --git a/include/linux/sched.h b/include/linux/sched.h
+index 127c9cd85ee8..a678e2e7b701 100644
+--- a/include/linux/sched.h
++++ b/include/linux/sched.h
 @@ -1547,8 +1547,11 @@ struct task_struct {
  	seqlock_t vtime_seqlock;
  	unsigned long long vtime_snap;
@@ -51,11 +51,11 @@ Index: linux-cip-rt/include/linux/sched.h
  		VTIME_SYS,
  	} vtime_snap_whence;
  #endif
-Index: linux-cip-rt/kernel/fork.c
-===================================================================
---- linux-cip-rt.orig/kernel/fork.c
-+++ linux-cip-rt/kernel/fork.c
-@@ -1407,7 +1407,7 @@ static struct task_struct *copy_process(
+diff --git a/kernel/fork.c b/kernel/fork.c
+index ff2e5334bab6..3b700b1ad132 100644
+--- a/kernel/fork.c
++++ b/kernel/fork.c
+@@ -1407,7 +1407,7 @@ static struct task_struct *copy_process(unsigned long clone_flags,
  #ifdef CONFIG_VIRT_CPU_ACCOUNTING_GEN
  	seqlock_init(&p->vtime_seqlock);
  	p->vtime_snap = 0;
@@ -64,11 +64,11 @@ Index: linux-cip-rt/kernel/fork.c
  #endif
  
  #if defined(SPLIT_RSS_COUNTING)
-Index: linux-cip-rt/kernel/sched/cputime.c
-===================================================================
---- linux-cip-rt.orig/kernel/sched/cputime.c
-+++ linux-cip-rt/kernel/sched/cputime.c
-@@ -685,7 +685,7 @@ static cputime_t get_vtime_delta(struct
+diff --git a/kernel/sched/cputime.c b/kernel/sched/cputime.c
+index a1aecbedf5b1..ac7559bbb156 100644
+--- a/kernel/sched/cputime.c
++++ b/kernel/sched/cputime.c
+@@ -685,7 +685,7 @@ static cputime_t get_vtime_delta(struct task_struct *tsk)
  {
  	unsigned long long delta = vtime_delta(tsk);
  
@@ -77,7 +77,7 @@ Index: linux-cip-rt/kernel/sched/cputime.c
  	tsk->vtime_snap += delta;
  
  	/* CHECKME: always safe to convert nsecs to cputime? */
-@@ -769,7 +769,7 @@ void vtime_account_idle(struct task_stru
+@@ -769,7 +769,7 @@ void vtime_account_idle(struct task_struct *tsk)
  void arch_vtime_task_switch(struct task_struct *prev)
  {
  	write_seqlock(&prev->vtime_seqlock);
@@ -86,7 +86,7 @@ Index: linux-cip-rt/kernel/sched/cputime.c
  	write_sequnlock(&prev->vtime_seqlock);
  
  	write_seqlock(&current->vtime_seqlock);
-@@ -834,7 +834,7 @@ fetch_task_cputime(struct task_struct *t
+@@ -834,7 +834,7 @@ fetch_task_cputime(struct task_struct *t,
  			*s_dst = *s_src;
  
  		/* Task is sleeping, nothing to add */
@@ -95,3 +95,6 @@ Index: linux-cip-rt/kernel/sched/cputime.c
  		    is_idle_task(t))
  			continue;
  
+-- 
+2.9.5
+

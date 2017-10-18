@@ -1,4 +1,4 @@
-From 4077f0a24d3cb97c3bb80a179fb9d62e23e09180 Mon Sep 17 00:00:00 2001
+From 5ac84b4616469d42f4355896f1d9a3ffbb56b6c2 Mon Sep 17 00:00:00 2001
 From: Steven Rostedt <srostedt@redhat.com>
 Date: Thu, 6 Oct 2011 10:48:39 -0400
 Subject: [PATCH 194/376] net: Avoid livelock in net_tx_action() on RT
@@ -42,10 +42,10 @@ Signed-off-by: Thomas Gleixner <tglx@linutronix.de>
  net/core/dev.c | 32 +++++++++++++++++++++++++++++++-
  1 file changed, 31 insertions(+), 1 deletion(-)
 
-Index: linux-cip-rt/net/core/dev.c
-===================================================================
---- linux-cip-rt.orig/net/core/dev.c
-+++ linux-cip-rt/net/core/dev.c
+diff --git a/net/core/dev.c b/net/core/dev.c
+index 6fdfc25ee83c..21eea95e8c15 100644
+--- a/net/core/dev.c
++++ b/net/core/dev.c
 @@ -3628,6 +3628,36 @@ int netif_rx_ni(struct sk_buff *skb)
  }
  EXPORT_SYMBOL(netif_rx_ni);
@@ -83,7 +83,7 @@ Index: linux-cip-rt/net/core/dev.c
  static void net_tx_action(struct softirq_action *h)
  {
  	struct softnet_data *sd = this_cpu_ptr(&softnet_data);
-@@ -3669,7 +3699,7 @@ static void net_tx_action(struct softirq
+@@ -3669,7 +3699,7 @@ static void net_tx_action(struct softirq_action *h)
  			head = head->next_sched;
  
  			root_lock = qdisc_lock(q);
@@ -92,3 +92,6 @@ Index: linux-cip-rt/net/core/dev.c
  				smp_mb__before_atomic();
  				clear_bit(__QDISC_STATE_SCHED,
  					  &q->state);
+-- 
+2.9.5
+

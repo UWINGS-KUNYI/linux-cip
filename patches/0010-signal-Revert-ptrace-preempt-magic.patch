@@ -1,4 +1,4 @@
-From 7f75553710f6de4a040d6585264afe7c2e5f49e8 Mon Sep 17 00:00:00 2001
+From ad720a24b6e5a969e887dce3a8abda1aeaa036ac Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Wed, 21 Sep 2011 19:57:12 +0200
 Subject: [PATCH 010/376] signal: Revert ptrace preempt magic
@@ -12,11 +12,11 @@ Signed-off-by: Thomas Gleixner <tglx@linutronix.de>
  kernel/signal.c | 8 --------
  1 file changed, 8 deletions(-)
 
-Index: linux-cip-rt/kernel/signal.c
-===================================================================
---- linux-cip-rt.orig/kernel/signal.c
-+++ linux-cip-rt/kernel/signal.c
-@@ -1854,15 +1854,7 @@ static void ptrace_stop(int exit_code, i
+diff --git a/kernel/signal.c b/kernel/signal.c
+index b92a047ddc82..0fa9e9741d01 100644
+--- a/kernel/signal.c
++++ b/kernel/signal.c
+@@ -1854,15 +1854,7 @@ static void ptrace_stop(int exit_code, int why, int clear_code, siginfo_t *info)
  		if (gstop_done && ptrace_reparented(current))
  			do_notify_parent_cldstop(current, false, why);
  
@@ -32,3 +32,6 @@ Index: linux-cip-rt/kernel/signal.c
  		freezable_schedule();
  	} else {
  		/*
+-- 
+2.9.5
+

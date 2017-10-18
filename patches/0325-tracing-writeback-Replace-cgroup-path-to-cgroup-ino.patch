@@ -1,4 +1,4 @@
-From f6611d609dbecbc4127096b863f1b08314e5ee99 Mon Sep 17 00:00:00 2001
+From 6104c9d61b1574602838bf71264a763dc13ba1d7 Mon Sep 17 00:00:00 2001
 From: Yang Shi <yang.shi@linaro.org>
 Date: Thu, 3 Mar 2016 01:08:57 -0800
 Subject: [PATCH 325/376] tracing, writeback: Replace cgroup path to cgroup ino
@@ -50,11 +50,11 @@ Signed-off-by: Steven Rostedt <rostedt@goodmis.org>
  include/trace/events/writeback.h | 121 +++++++++++++++------------------------
  1 file changed, 45 insertions(+), 76 deletions(-)
 
-Index: linux-cip-rt/include/trace/events/writeback.h
-===================================================================
---- linux-cip-rt.orig/include/trace/events/writeback.h
-+++ linux-cip-rt/include/trace/events/writeback.h
-@@ -134,58 +134,28 @@ DEFINE_EVENT(writeback_dirty_inode_templ
+diff --git a/include/trace/events/writeback.h b/include/trace/events/writeback.h
+index fff846b512e6..73614ce1d204 100644
+--- a/include/trace/events/writeback.h
++++ b/include/trace/events/writeback.h
+@@ -134,58 +134,28 @@ DEFINE_EVENT(writeback_dirty_inode_template, writeback_dirty_inode,
  #ifdef CREATE_TRACE_POINTS
  #ifdef CONFIG_CGROUP_WRITEBACK
  
@@ -122,7 +122,7 @@ Index: linux-cip-rt/include/trace/events/writeback.h
  }
  
  #endif	/* CONFIG_CGROUP_WRITEBACK */
-@@ -201,7 +171,7 @@ DECLARE_EVENT_CLASS(writeback_write_inod
+@@ -201,7 +171,7 @@ DECLARE_EVENT_CLASS(writeback_write_inode_template,
  		__array(char, name, 32)
  		__field(unsigned long, ino)
  		__field(int, sync_mode)
@@ -131,7 +131,7 @@ Index: linux-cip-rt/include/trace/events/writeback.h
  	),
  
  	TP_fast_assign(
-@@ -209,14 +179,14 @@ DECLARE_EVENT_CLASS(writeback_write_inod
+@@ -209,14 +179,14 @@ DECLARE_EVENT_CLASS(writeback_write_inode_template,
  			dev_name(inode_to_bdi(inode)->dev), 32);
  		__entry->ino		= inode->i_ino;
  		__entry->sync_mode	= wbc->sync_mode;
@@ -149,7 +149,7 @@ Index: linux-cip-rt/include/trace/events/writeback.h
  	)
  );
  
-@@ -246,7 +216,7 @@ DECLARE_EVENT_CLASS(writeback_work_class
+@@ -246,7 +216,7 @@ DECLARE_EVENT_CLASS(writeback_work_class,
  		__field(int, range_cyclic)
  		__field(int, for_background)
  		__field(int, reason)
@@ -158,7 +158,7 @@ Index: linux-cip-rt/include/trace/events/writeback.h
  	),
  	TP_fast_assign(
  		strncpy(__entry->name,
-@@ -258,10 +228,10 @@ DECLARE_EVENT_CLASS(writeback_work_class
+@@ -258,10 +228,10 @@ DECLARE_EVENT_CLASS(writeback_work_class,
  		__entry->range_cyclic = work->range_cyclic;
  		__entry->for_background	= work->for_background;
  		__entry->reason = work->reason;
@@ -171,7 +171,7 @@ Index: linux-cip-rt/include/trace/events/writeback.h
  		  __entry->name,
  		  MAJOR(__entry->sb_dev), MINOR(__entry->sb_dev),
  		  __entry->nr_pages,
-@@ -270,7 +240,7 @@ DECLARE_EVENT_CLASS(writeback_work_class
+@@ -270,7 +240,7 @@ DECLARE_EVENT_CLASS(writeback_work_class,
  		  __entry->range_cyclic,
  		  __entry->for_background,
  		  __print_symbolic(__entry->reason, WB_WORK_REASON),
@@ -361,7 +361,7 @@ Index: linux-cip-rt/include/trace/events/writeback.h
  	)
  );
  
-@@ -684,7 +653,7 @@ DECLARE_EVENT_CLASS(writeback_single_ino
+@@ -684,7 +653,7 @@ DECLARE_EVENT_CLASS(writeback_single_inode_template,
  		__field(unsigned long, writeback_index)
  		__field(long, nr_to_write)
  		__field(unsigned long, wrote)
@@ -370,7 +370,7 @@ Index: linux-cip-rt/include/trace/events/writeback.h
  	),
  
  	TP_fast_assign(
-@@ -696,11 +665,11 @@ DECLARE_EVENT_CLASS(writeback_single_ino
+@@ -696,11 +665,11 @@ DECLARE_EVENT_CLASS(writeback_single_inode_template,
  		__entry->writeback_index = inode->i_mapping->writeback_index;
  		__entry->nr_to_write	= nr_to_write;
  		__entry->wrote		= nr_to_write - wbc->nr_to_write;
@@ -384,7 +384,7 @@ Index: linux-cip-rt/include/trace/events/writeback.h
  		  __entry->name,
  		  __entry->ino,
  		  show_inode_state(__entry->state),
-@@ -709,7 +678,7 @@ DECLARE_EVENT_CLASS(writeback_single_ino
+@@ -709,7 +678,7 @@ DECLARE_EVENT_CLASS(writeback_single_inode_template,
  		  __entry->writeback_index,
  		  __entry->nr_to_write,
  		  __entry->wrote,
@@ -393,3 +393,6 @@ Index: linux-cip-rt/include/trace/events/writeback.h
  	)
  );
  
+-- 
+2.9.5
+

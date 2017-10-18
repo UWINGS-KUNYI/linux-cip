@@ -1,4 +1,4 @@
-From f9eaa318f5f3888af47c94b89844abaacc02eb7b Mon Sep 17 00:00:00 2001
+From 43051920c489aefecb5a3d1dfdf7266a58404908 Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Sun, 15 Nov 2015 18:40:17 +0100
 Subject: [PATCH 183/376] irqwork: Move irq safe work to irq context
@@ -21,11 +21,11 @@ Cc: stable-rt@vger.kernel.org
  kernel/time/timer.c      | 6 ++----
  3 files changed, 17 insertions(+), 4 deletions(-)
 
-Index: linux-cip-rt/include/linux/irq_work.h
-===================================================================
---- linux-cip-rt.orig/include/linux/irq_work.h
-+++ linux-cip-rt/include/linux/irq_work.h
-@@ -52,4 +52,10 @@ static inline bool irq_work_needs_cpu(vo
+diff --git a/include/linux/irq_work.h b/include/linux/irq_work.h
+index 0e427a9997f3..2543aab05daa 100644
+--- a/include/linux/irq_work.h
++++ b/include/linux/irq_work.h
+@@ -52,4 +52,10 @@ static inline bool irq_work_needs_cpu(void) { return false; }
  static inline void irq_work_run(void) { }
  #endif
  
@@ -36,10 +36,10 @@ Index: linux-cip-rt/include/linux/irq_work.h
 +#endif
 +
  #endif /* _LINUX_IRQ_WORK_H */
-Index: linux-cip-rt/kernel/irq_work.c
-===================================================================
---- linux-cip-rt.orig/kernel/irq_work.c
-+++ linux-cip-rt/kernel/irq_work.c
+diff --git a/kernel/irq_work.c b/kernel/irq_work.c
+index 0ddaf1e66d8c..2899ba0d23d1 100644
+--- a/kernel/irq_work.c
++++ b/kernel/irq_work.c
 @@ -200,8 +200,17 @@ void irq_work_tick(void)
  
  	if (!llist_empty(raised) && !arch_irq_work_has_interrupt())
@@ -58,10 +58,10 @@ Index: linux-cip-rt/kernel/irq_work.c
  
  /*
   * Synchronize against the irq_work @entry, ensures the entry is not
-Index: linux-cip-rt/kernel/time/timer.c
-===================================================================
---- linux-cip-rt.orig/kernel/time/timer.c
-+++ linux-cip-rt/kernel/time/timer.c
+diff --git a/kernel/time/timer.c b/kernel/time/timer.c
+index acfd69bfa194..c3314fc41316 100644
+--- a/kernel/time/timer.c
++++ b/kernel/time/timer.c
 @@ -1484,7 +1484,7 @@ void update_process_times(int user_tick)
  	scheduler_tick();
  	run_local_timers();
@@ -71,7 +71,7 @@ Index: linux-cip-rt/kernel/time/timer.c
  	if (in_irq())
  		irq_work_tick();
  #endif
-@@ -1498,9 +1498,7 @@ static void run_timer_softirq(struct sof
+@@ -1498,9 +1498,7 @@ static void run_timer_softirq(struct softirq_action *h)
  {
  	struct tvec_base *base = this_cpu_ptr(&tvec_bases);
  
@@ -82,3 +82,6 @@ Index: linux-cip-rt/kernel/time/timer.c
  
  	if (time_after_eq(jiffies, base->timer_jiffies))
  		__run_timers(base);
+-- 
+2.9.5
+

@@ -1,4 +1,4 @@
-From 6d0fc012fd10261dd3c7560ca53e39edcc1183a1 Mon Sep 17 00:00:00 2001
+From 7ad3887578d921c15a3547610142f09f4a315db2 Mon Sep 17 00:00:00 2001
 From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 Date: Fri, 5 Feb 2016 12:17:14 +0100
 Subject: [PATCH 287/376] mm: backing-dev: don't disable IRQs in
@@ -27,11 +27,11 @@ Signed-off-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
  mm/backing-dev.c | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-Index: linux-cip-rt/mm/backing-dev.c
-===================================================================
---- linux-cip-rt.orig/mm/backing-dev.c
-+++ linux-cip-rt/mm/backing-dev.c
-@@ -457,9 +457,9 @@ void wb_congested_put(struct bdi_writeba
+diff --git a/mm/backing-dev.c b/mm/backing-dev.c
+index a988d4ef39da..f2c2ee1d5191 100644
+--- a/mm/backing-dev.c
++++ b/mm/backing-dev.c
+@@ -457,9 +457,9 @@ void wb_congested_put(struct bdi_writeback_congested *congested)
  {
  	unsigned long flags;
  
@@ -43,3 +43,6 @@ Index: linux-cip-rt/mm/backing-dev.c
  		return;
  	}
  
+-- 
+2.9.5
+

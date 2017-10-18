@@ -1,4 +1,4 @@
-From e407dd16d62398e521bcf6c714135fc1bb5125c3 Mon Sep 17 00:00:00 2001
+From b205ae5f30610952961baab4b67689b37cd374b3 Mon Sep 17 00:00:00 2001
 From: Ingo Molnar <mingo@elte.hu>
 Date: Fri, 3 Jul 2009 08:29:58 -0500
 Subject: [PATCH 034/376] bug: BUG_ON/WARN_ON variants dependend on RT/!RT
@@ -11,11 +11,11 @@ Signed-off-by: Thomas Gleixner <tglx@linutronix.de>
  include/asm-generic/bug.h | 14 ++++++++++++++
  1 file changed, 14 insertions(+)
 
-Index: linux-cip-rt/include/asm-generic/bug.h
-===================================================================
---- linux-cip-rt.orig/include/asm-generic/bug.h
-+++ linux-cip-rt/include/asm-generic/bug.h
-@@ -206,6 +206,20 @@ extern void warn_slowpath_null(const cha
+diff --git a/include/asm-generic/bug.h b/include/asm-generic/bug.h
+index 630dd2372238..850e4d993a88 100644
+--- a/include/asm-generic/bug.h
++++ b/include/asm-generic/bug.h
+@@ -206,6 +206,20 @@ extern void warn_slowpath_null(const char *file, const int line);
  # define WARN_ON_SMP(x)			({0;})
  #endif
  
@@ -36,3 +36,6 @@ Index: linux-cip-rt/include/asm-generic/bug.h
  #endif /* __ASSEMBLY__ */
  
  #endif
+-- 
+2.9.5
+

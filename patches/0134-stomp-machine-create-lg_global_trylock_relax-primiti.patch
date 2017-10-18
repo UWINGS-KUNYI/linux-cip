@@ -1,4 +1,4 @@
-From e08b2e62a4c46d975e7dc9bec0e2c5ff9ffa8edf Mon Sep 17 00:00:00 2001
+From 92c751aae68d05ca733903650a276545758108b3 Mon Sep 17 00:00:00 2001
 From: Mike Galbraith <umgwanakikbuti@gmail.com>
 Date: Fri, 2 May 2014 13:13:22 +0200
 Subject: [PATCH 134/376] stomp-machine: create lg_global_trylock_relax()
@@ -16,11 +16,11 @@ Signed-off-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
  kernel/locking/rtmutex.c    |  5 +++++
  4 files changed, 37 insertions(+)
 
-Index: linux-cip-rt/include/linux/lglock.h
-===================================================================
---- linux-cip-rt.orig/include/linux/lglock.h
-+++ linux-cip-rt/include/linux/lglock.h
-@@ -82,6 +82,12 @@ void lg_double_unlock(struct lglock *lg,
+diff --git a/include/linux/lglock.h b/include/linux/lglock.h
+index 492005d40f7c..6f035f635d0e 100644
+--- a/include/linux/lglock.h
++++ b/include/linux/lglock.h
+@@ -82,6 +82,12 @@ void lg_double_unlock(struct lglock *lg, int cpu1, int cpu2);
  void lg_global_lock(struct lglock *lg);
  void lg_global_unlock(struct lglock *lg);
  
@@ -33,11 +33,11 @@ Index: linux-cip-rt/include/linux/lglock.h
  #else
  /* When !CONFIG_SMP, map lglock to spinlock */
  #define lglock spinlock
-Index: linux-cip-rt/include/linux/spinlock_rt.h
-===================================================================
---- linux-cip-rt.orig/include/linux/spinlock_rt.h
-+++ linux-cip-rt/include/linux/spinlock_rt.h
-@@ -34,6 +34,7 @@ extern int atomic_dec_and_spin_lock(atom
+diff --git a/include/linux/spinlock_rt.h b/include/linux/spinlock_rt.h
+index ca08d3b2d9e8..f757096b230c 100644
+--- a/include/linux/spinlock_rt.h
++++ b/include/linux/spinlock_rt.h
+@@ -34,6 +34,7 @@ extern int atomic_dec_and_spin_lock(atomic_t *atomic, spinlock_t *lock);
   */
  extern void __lockfunc __rt_spin_lock(struct rt_mutex *lock);
  extern void __lockfunc __rt_spin_unlock(struct rt_mutex *lock);
@@ -45,10 +45,10 @@ Index: linux-cip-rt/include/linux/spinlock_rt.h
  
  #define spin_lock(lock)				\
  	do {					\
-Index: linux-cip-rt/kernel/locking/lglock.c
-===================================================================
---- linux-cip-rt.orig/kernel/locking/lglock.c
-+++ linux-cip-rt/kernel/locking/lglock.c
+diff --git a/kernel/locking/lglock.c b/kernel/locking/lglock.c
+index 390dfc188f28..d8be4fcc14f8 100644
+--- a/kernel/locking/lglock.c
++++ b/kernel/locking/lglock.c
 @@ -127,3 +127,28 @@ void lg_global_unlock(struct lglock *lg)
  	preempt_enable_nort();
  }
@@ -78,11 +78,11 @@ Index: linux-cip-rt/kernel/locking/lglock.c
 +	}
 +}
 +#endif
-Index: linux-cip-rt/kernel/locking/rtmutex.c
-===================================================================
---- linux-cip-rt.orig/kernel/locking/rtmutex.c
-+++ linux-cip-rt/kernel/locking/rtmutex.c
-@@ -1217,6 +1217,11 @@ void __lockfunc rt_spin_unlock_wait(spin
+diff --git a/kernel/locking/rtmutex.c b/kernel/locking/rtmutex.c
+index 45f919c33bc9..27a1e584f9f9 100644
+--- a/kernel/locking/rtmutex.c
++++ b/kernel/locking/rtmutex.c
+@@ -1217,6 +1217,11 @@ void __lockfunc rt_spin_unlock_wait(spinlock_t *lock)
  }
  EXPORT_SYMBOL(rt_spin_unlock_wait);
  
@@ -94,3 +94,6 @@ Index: linux-cip-rt/kernel/locking/rtmutex.c
  int __lockfunc rt_spin_trylock(spinlock_t *lock)
  {
  	int ret = rt_mutex_trylock(&lock->lock);
+-- 
+2.9.5
+

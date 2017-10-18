@@ -1,4 +1,4 @@
-From 2ca3e5b8d1f94368187e8c5fc9de1083e08ffaec Mon Sep 17 00:00:00 2001
+From 5a1186436b60e7576a4ef8e7a95fd803badfac63 Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Wed, 15 Jun 2011 12:36:06 +0200
 Subject: [PATCH 101/376] hotplug: Lightweight get online cpus
@@ -17,11 +17,11 @@ Signed-off-by: Thomas Gleixner <tglx@linutronix.de>
  kernel/cpu.c        | 119 +++++++++++++++++++++++++++++++++++++++++++++++++++-
  2 files changed, 122 insertions(+), 4 deletions(-)
 
-Index: linux-cip-rt/include/linux/cpu.h
-===================================================================
---- linux-cip-rt.orig/include/linux/cpu.h
-+++ linux-cip-rt/include/linux/cpu.h
-@@ -215,9 +215,6 @@ static inline void smpboot_thread_init(v
+diff --git a/include/linux/cpu.h b/include/linux/cpu.h
+index 455187c31ba4..5de5f28a5ef3 100644
+--- a/include/linux/cpu.h
++++ b/include/linux/cpu.h
+@@ -215,9 +215,6 @@ static inline void smpboot_thread_init(void)
  #endif /* CONFIG_SMP */
  extern struct bus_type cpu_subsys;
  
@@ -40,7 +40,7 @@ Index: linux-cip-rt/include/linux/cpu.h
  #define hotcpu_notifier(fn, pri)	cpu_notifier(fn, pri)
  #define __hotcpu_notifier(fn, pri)	__cpu_notifier(fn, pri)
  #define register_hotcpu_notifier(nb)	register_cpu_notifier(nb)
-@@ -244,6 +243,8 @@ static inline void cpu_hotplug_done(void
+@@ -244,6 +243,8 @@ static inline void cpu_hotplug_done(void) {}
  #define put_online_cpus()	do { } while (0)
  #define cpu_hotplug_disable()	do { } while (0)
  #define cpu_hotplug_enable()	do { } while (0)
@@ -49,10 +49,10 @@ Index: linux-cip-rt/include/linux/cpu.h
  #define hotcpu_notifier(fn, pri)	do { (void)(fn); } while (0)
  #define __hotcpu_notifier(fn, pri)	do { (void)(fn); } while (0)
  /* These aren't inline functions due to a GCC bug. */
-Index: linux-cip-rt/kernel/cpu.c
-===================================================================
---- linux-cip-rt.orig/kernel/cpu.c
-+++ linux-cip-rt/kernel/cpu.c
+diff --git a/kernel/cpu.c b/kernel/cpu.c
+index 40d20bf5de28..cbc70b472665 100644
+--- a/kernel/cpu.c
++++ b/kernel/cpu.c
 @@ -89,6 +89,100 @@ static struct {
  #define cpuhp_lock_acquire()      lock_map_acquire(&cpu_hotplug.dep_map)
  #define cpuhp_lock_release()      lock_map_release(&cpu_hotplug.dep_map)
@@ -170,7 +170,7 @@ Index: linux-cip-rt/kernel/cpu.c
  
  	if (num_online_cpus() == 1)
  		return -EBUSY;
-@@ -352,7 +447,27 @@ static int _cpu_down(unsigned int cpu, i
+@@ -352,7 +447,27 @@ static int _cpu_down(unsigned int cpu, int tasks_frozen)
  	if (!cpu_online(cpu))
  		return -EINVAL;
  
@@ -198,7 +198,7 @@ Index: linux-cip-rt/kernel/cpu.c
  
  	err = __cpu_notify(CPU_DOWN_PREPARE | mod, hcpu, -1, &nr_calls);
  	if (err) {
-@@ -424,6 +539,8 @@ static int _cpu_down(unsigned int cpu, i
+@@ -424,6 +539,8 @@ static int _cpu_down(unsigned int cpu, int tasks_frozen)
  	check_for_tasks(cpu);
  
  out_release:
@@ -207,3 +207,6 @@ Index: linux-cip-rt/kernel/cpu.c
  	cpu_hotplug_done();
  	if (!err)
  		cpu_notify_nofail(CPU_POST_DEAD | mod, hcpu);
+-- 
+2.9.5
+

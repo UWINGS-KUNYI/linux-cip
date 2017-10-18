@@ -1,4 +1,4 @@
-From 99c730682c777b62601d338f543e4e9671d16885 Mon Sep 17 00:00:00 2001
+From edc40b8fa00bfb27c74dce65cddf1e728128c7ac Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Wed, 13 Feb 2013 11:03:11 +0100
 Subject: [PATCH 204/376] arm: Enable highmem for rt
@@ -12,10 +12,10 @@ Signed-off-by: Thomas Gleixner <tglx@linutronix.de>
  include/linux/highmem.h          |  1 +
  3 files changed, 49 insertions(+), 5 deletions(-)
 
-Index: linux-cip-rt/arch/arm/include/asm/switch_to.h
-===================================================================
---- linux-cip-rt.orig/arch/arm/include/asm/switch_to.h
-+++ linux-cip-rt/arch/arm/include/asm/switch_to.h
+diff --git a/arch/arm/include/asm/switch_to.h b/arch/arm/include/asm/switch_to.h
+index 12ebfcc1d539..c962084605bc 100644
+--- a/arch/arm/include/asm/switch_to.h
++++ b/arch/arm/include/asm/switch_to.h
 @@ -3,6 +3,13 @@
  
  #include <linux/thread_info.h>
@@ -30,7 +30,7 @@ Index: linux-cip-rt/arch/arm/include/asm/switch_to.h
  /*
   * For v7 SMP cores running a preemptible kernel we may be pre-empted
   * during a TLB maintenance operation, so execute an inner-shareable dsb
-@@ -25,6 +32,7 @@ extern struct task_struct *__switch_to(s
+@@ -25,6 +32,7 @@ extern struct task_struct *__switch_to(struct task_struct *, struct thread_info
  #define switch_to(prev,next,last)					\
  do {									\
  	__complete_pending_tlbi();					\
@@ -38,10 +38,10 @@ Index: linux-cip-rt/arch/arm/include/asm/switch_to.h
  	last = __switch_to(prev,task_thread_info(prev), task_thread_info(next));	\
  } while (0)
  
-Index: linux-cip-rt/arch/arm/mm/highmem.c
-===================================================================
---- linux-cip-rt.orig/arch/arm/mm/highmem.c
-+++ linux-cip-rt/arch/arm/mm/highmem.c
+diff --git a/arch/arm/mm/highmem.c b/arch/arm/mm/highmem.c
+index eb4b225d28c9..deabc36c936c 100644
+--- a/arch/arm/mm/highmem.c
++++ b/arch/arm/mm/highmem.c
 @@ -54,12 +54,13 @@ EXPORT_SYMBOL(kunmap);
  
  void *kmap_atomic(struct page *page)
@@ -136,10 +136,10 @@ Index: linux-cip-rt/arch/arm/mm/highmem.c
 +	}
 +}
 +#endif
-Index: linux-cip-rt/include/linux/highmem.h
-===================================================================
---- linux-cip-rt.orig/include/linux/highmem.h
-+++ linux-cip-rt/include/linux/highmem.h
+diff --git a/include/linux/highmem.h b/include/linux/highmem.h
+index 04ec5c35c2d5..a117a33ef72c 100644
+--- a/include/linux/highmem.h
++++ b/include/linux/highmem.h
 @@ -7,6 +7,7 @@
  #include <linux/mm.h>
  #include <linux/uaccess.h>
@@ -148,3 +148,6 @@ Index: linux-cip-rt/include/linux/highmem.h
  
  #include <asm/cacheflush.h>
  
+-- 
+2.9.5
+

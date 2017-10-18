@@ -1,4 +1,4 @@
-From 3f20c62b420504746394a9c35b44d5f7b74783cc Mon Sep 17 00:00:00 2001
+From 1f7692c23d7ace1fb26c2df928b36762b0f234e9 Mon Sep 17 00:00:00 2001
 From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 Date: Thu, 29 Jan 2015 15:10:08 +0100
 Subject: [PATCH 160/376] block/mq: don't complete requests via IPI
@@ -14,11 +14,11 @@ Signed-off-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
  include/linux/blkdev.h |  1 +
  4 files changed, 25 insertions(+)
 
-Index: linux-cip-rt/block/blk-core.c
-===================================================================
---- linux-cip-rt.orig/block/blk-core.c
-+++ linux-cip-rt/block/blk-core.c
-@@ -125,6 +125,9 @@ void blk_rq_init(struct request_queue *q
+diff --git a/block/blk-core.c b/block/blk-core.c
+index b042ecb00539..b5556a338f2e 100644
+--- a/block/blk-core.c
++++ b/block/blk-core.c
+@@ -125,6 +125,9 @@ void blk_rq_init(struct request_queue *q, struct request *rq)
  
  	INIT_LIST_HEAD(&rq->queuelist);
  	INIT_LIST_HEAD(&rq->timeout_list);
@@ -28,11 +28,11 @@ Index: linux-cip-rt/block/blk-core.c
  	rq->cpu = -1;
  	rq->q = q;
  	rq->__sector = (sector_t) -1;
-Index: linux-cip-rt/block/blk-mq.c
-===================================================================
---- linux-cip-rt.orig/block/blk-mq.c
-+++ linux-cip-rt/block/blk-mq.c
-@@ -196,6 +196,9 @@ static void blk_mq_rq_ctx_init(struct re
+diff --git a/block/blk-mq.c b/block/blk-mq.c
+index a85baf7083df..1fc2c28e5edc 100644
+--- a/block/blk-mq.c
++++ b/block/blk-mq.c
+@@ -196,6 +196,9 @@ static void blk_mq_rq_ctx_init(struct request_queue *q, struct blk_mq_ctx *ctx,
  	rq->resid_len = 0;
  	rq->sense = NULL;
  
@@ -42,7 +42,7 @@ Index: linux-cip-rt/block/blk-mq.c
  	INIT_LIST_HEAD(&rq->timeout_list);
  	rq->timeout = 0;
  
-@@ -325,6 +328,17 @@ void blk_mq_end_request(struct request *
+@@ -325,6 +328,17 @@ void blk_mq_end_request(struct request *rq, int error)
  }
  EXPORT_SYMBOL(blk_mq_end_request);
  
@@ -60,7 +60,7 @@ Index: linux-cip-rt/block/blk-mq.c
  static void __blk_mq_complete_request_remote(void *data)
  {
  	struct request *rq = data;
-@@ -332,6 +346,8 @@ static void __blk_mq_complete_request_re
+@@ -332,6 +346,8 @@ static void __blk_mq_complete_request_remote(void *data)
  	rq->q->softirq_done_fn(rq);
  }
  
@@ -69,7 +69,7 @@ Index: linux-cip-rt/block/blk-mq.c
  static void blk_mq_ipi_complete_request(struct request *rq)
  {
  	struct blk_mq_ctx *ctx = rq->mq_ctx;
-@@ -348,10 +364,14 @@ static void blk_mq_ipi_complete_request(
+@@ -348,10 +364,14 @@ static void blk_mq_ipi_complete_request(struct request *rq)
  		shared = cpus_share_cache(cpu, ctx->cpu);
  
  	if (cpu != ctx->cpu && !shared && cpu_online(ctx->cpu)) {
@@ -84,11 +84,11 @@ Index: linux-cip-rt/block/blk-mq.c
  	} else {
  		rq->q->softirq_done_fn(rq);
  	}
-Index: linux-cip-rt/include/linux/blk-mq.h
-===================================================================
---- linux-cip-rt.orig/include/linux/blk-mq.h
-+++ linux-cip-rt/include/linux/blk-mq.h
-@@ -212,6 +212,7 @@ static inline u16 blk_mq_unique_tag_to_t
+diff --git a/include/linux/blk-mq.h b/include/linux/blk-mq.h
+index daf17d70aeca..463df8954255 100644
+--- a/include/linux/blk-mq.h
++++ b/include/linux/blk-mq.h
+@@ -212,6 +212,7 @@ static inline u16 blk_mq_unique_tag_to_tag(u32 unique_tag)
  
  struct blk_mq_hw_ctx *blk_mq_map_queue(struct request_queue *, const int ctx_index);
  struct blk_mq_hw_ctx *blk_mq_alloc_single_hw_queue(struct blk_mq_tag_set *, unsigned int, int);
@@ -96,10 +96,10 @@ Index: linux-cip-rt/include/linux/blk-mq.h
  
  int blk_mq_request_started(struct request *rq);
  void blk_mq_start_request(struct request *rq);
-Index: linux-cip-rt/include/linux/blkdev.h
-===================================================================
---- linux-cip-rt.orig/include/linux/blkdev.h
-+++ linux-cip-rt/include/linux/blkdev.h
+diff --git a/include/linux/blkdev.h b/include/linux/blkdev.h
+index fe14382f9664..d78d06782b8e 100644
+--- a/include/linux/blkdev.h
++++ b/include/linux/blkdev.h
 @@ -89,6 +89,7 @@ struct request {
  	struct list_head queuelist;
  	union {
@@ -108,3 +108,6 @@ Index: linux-cip-rt/include/linux/blkdev.h
  		unsigned long fifo_time;
  	};
  
+-- 
+2.9.5
+

@@ -1,4 +1,4 @@
-From ce1d0198aeb0d320a4a03f8f6faa479784b8e6e6 Mon Sep 17 00:00:00 2001
+From 24feec2db9637000e57a97811b5ab04b791f432c Mon Sep 17 00:00:00 2001
 From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 Date: Mon, 11 Apr 2016 16:55:02 +0200
 Subject: [PATCH 337/376] tty: serial: 8250: don't take the trylock during oops
@@ -13,11 +13,11 @@ Signed-off-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
  drivers/tty/serial/8250/8250_port.c | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-Index: linux-cip-rt/drivers/tty/serial/8250/8250_port.c
-===================================================================
---- linux-cip-rt.orig/drivers/tty/serial/8250/8250_port.c
-+++ linux-cip-rt/drivers/tty/serial/8250/8250_port.c
-@@ -2844,9 +2844,9 @@ void serial8250_console_write(struct uar
+diff --git a/drivers/tty/serial/8250/8250_port.c b/drivers/tty/serial/8250/8250_port.c
+index 91b831a1cc1c..a0b9e854672c 100644
+--- a/drivers/tty/serial/8250/8250_port.c
++++ b/drivers/tty/serial/8250/8250_port.c
+@@ -2844,9 +2844,9 @@ void serial8250_console_write(struct uart_8250_port *up, const char *s,
  
  	serial8250_rpm_get(up);
  
@@ -29,3 +29,6 @@ Index: linux-cip-rt/drivers/tty/serial/8250/8250_port.c
  		locked = spin_trylock_irqsave(&port->lock, flags);
  	else
  		spin_lock_irqsave(&port->lock, flags);
+-- 
+2.9.5
+

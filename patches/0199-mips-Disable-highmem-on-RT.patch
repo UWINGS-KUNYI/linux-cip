@@ -1,4 +1,4 @@
-From 2a61379c3d2d84e845cc18f83dc061ebf0db3751 Mon Sep 17 00:00:00 2001
+From 30db867ff1c0116b1e9da94a6666c5b29d5f8076 Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Mon, 18 Jul 2011 17:10:12 +0200
 Subject: [PATCH 199/376] mips: Disable highmem on RT
@@ -10,10 +10,10 @@ Signed-off-by: Thomas Gleixner <tglx@linutronix.de>
  arch/mips/Kconfig | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-Index: linux-cip-rt/arch/mips/Kconfig
-===================================================================
---- linux-cip-rt.orig/arch/mips/Kconfig
-+++ linux-cip-rt/arch/mips/Kconfig
+diff --git a/arch/mips/Kconfig b/arch/mips/Kconfig
+index 8b0424abc84c..5422d4c0bbdf 100644
+--- a/arch/mips/Kconfig
++++ b/arch/mips/Kconfig
 @@ -2411,7 +2411,7 @@ config CPU_R4400_WORKAROUNDS
  #
  config HIGHMEM
@@ -23,3 +23,6 @@ Index: linux-cip-rt/arch/mips/Kconfig
  
  config CPU_SUPPORTS_HIGHMEM
  	bool
+-- 
+2.9.5
+

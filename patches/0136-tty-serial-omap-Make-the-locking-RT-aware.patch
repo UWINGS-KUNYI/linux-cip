@@ -1,4 +1,4 @@
-From e19a702bd338f7b275414e8b5a1264de9b7f4517 Mon Sep 17 00:00:00 2001
+From bde65e87704750116f2c1b8e554095ab5ceb42ef Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Thu, 28 Jul 2011 13:32:57 +0200
 Subject: [PATCH 136/376] tty/serial/omap: Make the locking RT aware
@@ -12,11 +12,11 @@ Signed-off-by: Thomas Gleixner <tglx@linutronix.de>
  drivers/tty/serial/omap-serial.c | 12 ++++--------
  1 file changed, 4 insertions(+), 8 deletions(-)
 
-Index: linux-cip-rt/drivers/tty/serial/omap-serial.c
-===================================================================
---- linux-cip-rt.orig/drivers/tty/serial/omap-serial.c
-+++ linux-cip-rt/drivers/tty/serial/omap-serial.c
-@@ -1257,13 +1257,10 @@ serial_omap_console_write(struct console
+diff --git a/drivers/tty/serial/omap-serial.c b/drivers/tty/serial/omap-serial.c
+index de1c143b475f..3fef536a1844 100644
+--- a/drivers/tty/serial/omap-serial.c
++++ b/drivers/tty/serial/omap-serial.c
+@@ -1257,13 +1257,10 @@ serial_omap_console_write(struct console *co, const char *s,
  
  	pm_runtime_get_sync(up->dev);
  
@@ -33,7 +33,7 @@ Index: linux-cip-rt/drivers/tty/serial/omap-serial.c
  
  	/*
  	 * First save the IER then disable the interrupts
-@@ -1292,8 +1289,7 @@ serial_omap_console_write(struct console
+@@ -1292,8 +1289,7 @@ serial_omap_console_write(struct console *co, const char *s,
  	pm_runtime_mark_last_busy(up->dev);
  	pm_runtime_put_autosuspend(up->dev);
  	if (locked)
@@ -43,3 +43,6 @@ Index: linux-cip-rt/drivers/tty/serial/omap-serial.c
  }
  
  static int __init
+-- 
+2.9.5
+

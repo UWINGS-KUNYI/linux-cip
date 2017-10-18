@@ -1,4 +1,4 @@
-From 4649d1225cc88f7e412fb20700c213ebaeebe624 Mon Sep 17 00:00:00 2001
+From 530ce54040d11341944cc36113de793d78e76c16 Mon Sep 17 00:00:00 2001
 From: Ingo Molnar <mingo@elte.hu>
 Date: Tue, 29 Nov 2011 20:18:22 -0500
 Subject: [PATCH 108/376] tasklet: Prevent tasklets from going into infinite
@@ -42,11 +42,11 @@ Signed-off-by: Thomas Gleixner <tglx@linutronix.de>
  kernel/softirq.c          | 201 +++++++++++++++++++++++++++++++++-------------
  2 files changed, 162 insertions(+), 72 deletions(-)
 
-Index: linux-cip-rt/include/linux/interrupt.h
-===================================================================
---- linux-cip-rt.orig/include/linux/interrupt.h
-+++ linux-cip-rt/include/linux/interrupt.h
-@@ -482,8 +482,9 @@ static inline struct task_struct *this_c
+diff --git a/include/linux/interrupt.h b/include/linux/interrupt.h
+index 248380d4ec36..8564dba5fd44 100644
+--- a/include/linux/interrupt.h
++++ b/include/linux/interrupt.h
+@@ -482,8 +482,9 @@ static inline struct task_struct *this_cpu_ksoftirqd(void)
       to be executed on some cpu at least once after this.
     * If the tasklet is already scheduled, but its execution is still not
       started, it will be executed only once.
@@ -58,7 +58,7 @@ Index: linux-cip-rt/include/linux/interrupt.h
     * Tasklet is strictly serialized wrt itself, but not
       wrt another tasklets. If client needs some intertask synchronization,
       he makes it with spinlocks.
-@@ -508,27 +509,36 @@ struct tasklet_struct name = { NULL, 0,
+@@ -508,27 +509,36 @@ struct tasklet_struct name = { NULL, 0, ATOMIC_INIT(1), func, data }
  enum
  {
  	TASKLET_STATE_SCHED,	/* Tasklet is scheduled for execution */
@@ -101,7 +101,7 @@ Index: linux-cip-rt/include/linux/interrupt.h
  #define tasklet_unlock_wait(t) do { } while (0)
  #define tasklet_unlock(t) do { } while (0)
  #endif
-@@ -577,12 +587,7 @@ static inline void tasklet_disable(struc
+@@ -577,12 +587,7 @@ static inline void tasklet_disable(struct tasklet_struct *t)
  	smp_mb();
  }
  
@@ -115,10 +115,10 @@ Index: linux-cip-rt/include/linux/interrupt.h
  extern void tasklet_kill(struct tasklet_struct *t);
  extern void tasklet_kill_immediate(struct tasklet_struct *t, unsigned int cpu);
  extern void tasklet_init(struct tasklet_struct *t,
-Index: linux-cip-rt/kernel/softirq.c
-===================================================================
---- linux-cip-rt.orig/kernel/softirq.c
-+++ linux-cip-rt/kernel/softirq.c
+diff --git a/kernel/softirq.c b/kernel/softirq.c
+index 479e4436f787..b7e9846d5906 100644
+--- a/kernel/softirq.c
++++ b/kernel/softirq.c
 @@ -21,6 +21,7 @@
  #include <linux/freezer.h>
  #include <linux/kthread.h>
@@ -177,7 +177,7 @@ Index: linux-cip-rt/kernel/softirq.c
  	local_irq_restore(flags);
  }
  EXPORT_SYMBOL(__tasklet_schedule);
-@@ -464,10 +495,7 @@ void __tasklet_hi_schedule(struct taskle
+@@ -464,10 +495,7 @@ void __tasklet_hi_schedule(struct tasklet_struct *t)
  	unsigned long flags;
  
  	local_irq_save(flags);
@@ -189,7 +189,7 @@ Index: linux-cip-rt/kernel/softirq.c
  	local_irq_restore(flags);
  }
  EXPORT_SYMBOL(__tasklet_hi_schedule);
-@@ -476,82 +504,122 @@ void __tasklet_hi_schedule_first(struct
+@@ -476,82 +504,122 @@ void __tasklet_hi_schedule_first(struct tasklet_struct *t)
  {
  	BUG_ON(!irqs_disabled());
  
@@ -361,7 +361,7 @@ Index: linux-cip-rt/kernel/softirq.c
  }
  
  void tasklet_init(struct tasklet_struct *t,
-@@ -572,7 +640,7 @@ void tasklet_kill(struct tasklet_struct
+@@ -572,7 +640,7 @@ void tasklet_kill(struct tasklet_struct *t)
  
  	while (test_and_set_bit(TASKLET_STATE_SCHED, &t->state)) {
  		do {
@@ -394,3 +394,6 @@ Index: linux-cip-rt/kernel/softirq.c
  static int ksoftirqd_should_run(unsigned int cpu)
  {
  	return local_softirq_pending();
+-- 
+2.9.5
+

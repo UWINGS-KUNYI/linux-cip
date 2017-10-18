@@ -1,4 +1,4 @@
-From a511e8f42044fdff75bc783b5e9d46c14efe168d Mon Sep 17 00:00:00 2001
+From 04bdc3d85180fe03f6c5c75f61fa4b41ac9afbf5 Mon Sep 17 00:00:00 2001
 From: Alexandre Belloni <alexandre.belloni@free-electrons.com>
 Date: Wed, 30 Sep 2015 01:08:33 +0200
 Subject: [PATCH 313/376] ARM: at91: pm: simply call at91_pm_init
@@ -13,10 +13,10 @@ Signed-off-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
  arch/arm/mach-at91/pm.c | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-Index: linux-cip-rt/arch/arm/mach-at91/pm.c
-===================================================================
---- linux-cip-rt.orig/arch/arm/mach-at91/pm.c
-+++ linux-cip-rt/arch/arm/mach-at91/pm.c
+diff --git a/arch/arm/mach-at91/pm.c b/arch/arm/mach-at91/pm.c
+index d687f860a2da..b4dc2e9cc739 100644
+--- a/arch/arm/mach-at91/pm.c
++++ b/arch/arm/mach-at91/pm.c
 @@ -448,7 +448,7 @@ void __init at91sam9260_pm_init(void)
  	at91_dt_ramc();
  	at91_pm_data.memctrl = AT91_MEMCTRL_SDRAMC;
@@ -42,3 +42,6 @@ Index: linux-cip-rt/arch/arm/mach-at91/pm.c
 -	return at91_pm_init();
 +	at91_pm_init();
  }
+-- 
+2.9.5
+

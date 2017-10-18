@@ -1,4 +1,4 @@
-From dd80c059b0f3d21768554e68c083cb57084b8a39 Mon Sep 17 00:00:00 2001
+From b2eed482ac788f0a78b5de9e7d71d96125129598 Mon Sep 17 00:00:00 2001
 From: Yang Shi <yang.shi@windriver.com>
 Date: Tue, 23 Feb 2016 13:23:23 -0800
 Subject: [PATCH 302/376] trace: Use rcuidle version for preemptoff_hist trace
@@ -51,10 +51,10 @@ Signed-off-by: Thomas Gleixner <tglx@linutronix.de>
  kernel/trace/trace_irqsoff.c | 8 ++++----
  1 file changed, 4 insertions(+), 4 deletions(-)
 
-Index: linux-cip-rt/kernel/trace/trace_irqsoff.c
-===================================================================
---- linux-cip-rt.orig/kernel/trace/trace_irqsoff.c
-+++ linux-cip-rt/kernel/trace/trace_irqsoff.c
+diff --git a/kernel/trace/trace_irqsoff.c b/kernel/trace/trace_irqsoff.c
+index 5c3fcb7cf9ae..553e71254ad6 100644
+--- a/kernel/trace/trace_irqsoff.c
++++ b/kernel/trace/trace_irqsoff.c
 @@ -425,13 +425,13 @@ void start_critical_timings(void)
  {
  	if (preempt_trace() || irq_trace())
@@ -71,7 +71,7 @@ Index: linux-cip-rt/kernel/trace/trace_irqsoff.c
  	if (preempt_trace() || irq_trace())
  		stop_critical_timing(CALLER_ADDR0, CALLER_ADDR1);
  }
-@@ -441,7 +441,7 @@ EXPORT_SYMBOL_GPL(stop_critical_timings)
+@@ -441,7 +441,7 @@ EXPORT_SYMBOL_GPL(stop_critical_timings);
  #ifdef CONFIG_PROVE_LOCKING
  void time_hardirqs_on(unsigned long a0, unsigned long a1)
  {
@@ -80,7 +80,7 @@ Index: linux-cip-rt/kernel/trace/trace_irqsoff.c
  	if (!preempt_trace() && irq_trace())
  		stop_critical_timing(a0, a1);
  }
-@@ -450,7 +450,7 @@ void time_hardirqs_off(unsigned long a0,
+@@ -450,7 +450,7 @@ void time_hardirqs_off(unsigned long a0, unsigned long a1)
  {
  	if (!preempt_trace() && irq_trace())
  		start_critical_timing(a0, a1);
@@ -89,3 +89,6 @@ Index: linux-cip-rt/kernel/trace/trace_irqsoff.c
  }
  
  #else /* !CONFIG_PROVE_LOCKING */
+-- 
+2.9.5
+

@@ -1,4 +1,4 @@
-From c00a07e834b2df4c5243a5a305bb8f333abec3c6 Mon Sep 17 00:00:00 2001
+From 1a45aaaf62734ae9c3c66df430acb97bebd4b259 Mon Sep 17 00:00:00 2001
 From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 Date: Wed, 21 Aug 2013 17:48:46 +0200
 Subject: [PATCH 056/376] genirq: Do not invoke the affinity callback via a
@@ -16,10 +16,10 @@ Signed-off-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
  kernel/irq/manage.c       | 79 +++++++++++++++++++++++++++++++++++++++++++++--
  2 files changed, 77 insertions(+), 3 deletions(-)
 
-Index: linux-cip-rt/include/linux/interrupt.h
-===================================================================
---- linux-cip-rt.orig/include/linux/interrupt.h
-+++ linux-cip-rt/include/linux/interrupt.h
+diff --git a/include/linux/interrupt.h b/include/linux/interrupt.h
+index 48407e6d3441..248380d4ec36 100644
+--- a/include/linux/interrupt.h
++++ b/include/linux/interrupt.h
 @@ -217,6 +217,7 @@ struct irq_affinity_notify {
  	unsigned int irq;
  	struct kref kref;
@@ -28,10 +28,10 @@ Index: linux-cip-rt/include/linux/interrupt.h
  	void (*notify)(struct irq_affinity_notify *, const cpumask_t *mask);
  	void (*release)(struct kref *ref);
  };
-Index: linux-cip-rt/kernel/irq/manage.c
-===================================================================
---- linux-cip-rt.orig/kernel/irq/manage.c
-+++ linux-cip-rt/kernel/irq/manage.c
+diff --git a/kernel/irq/manage.c b/kernel/irq/manage.c
+index eb7cc2c15629..2984ebaf0414 100644
+--- a/kernel/irq/manage.c
++++ b/kernel/irq/manage.c
 @@ -183,6 +183,62 @@ static inline void
  irq_get_pending(struct cpumask *mask, struct irq_desc *desc) { }
  #endif
@@ -95,7 +95,7 @@ Index: linux-cip-rt/kernel/irq/manage.c
  int irq_do_set_affinity(struct irq_data *data, const struct cpumask *mask,
  			bool force)
  {
-@@ -222,7 +278,17 @@ int irq_set_affinity_locked(struct irq_d
+@@ -222,7 +278,17 @@ int irq_set_affinity_locked(struct irq_data *data, const struct cpumask *mask,
  
  	if (desc->affinity_notify) {
  		kref_get(&desc->affinity_notify->kref);
@@ -113,7 +113,7 @@ Index: linux-cip-rt/kernel/irq/manage.c
  	}
  	irqd_set(data, IRQD_AFFINITY_SET);
  
-@@ -260,10 +326,8 @@ int irq_set_affinity_hint(unsigned int i
+@@ -260,10 +326,8 @@ int irq_set_affinity_hint(unsigned int irq, const struct cpumask *m)
  }
  EXPORT_SYMBOL_GPL(irq_set_affinity_hint);
  
@@ -125,7 +125,7 @@ Index: linux-cip-rt/kernel/irq/manage.c
  	struct irq_desc *desc = irq_to_desc(notify->irq);
  	cpumask_var_t cpumask;
  	unsigned long flags;
-@@ -285,6 +349,13 @@ out:
+@@ -285,6 +349,13 @@ static void irq_affinity_notify(struct work_struct *work)
  	kref_put(&notify->kref, notify->release);
  }
  
@@ -139,7 +139,7 @@ Index: linux-cip-rt/kernel/irq/manage.c
  /**
   *	irq_set_affinity_notifier - control notification of IRQ affinity changes
   *	@irq:		Interrupt for which to enable/disable notification
-@@ -314,6 +385,8 @@ irq_set_affinity_notifier(unsigned int i
+@@ -314,6 +385,8 @@ irq_set_affinity_notifier(unsigned int irq, struct irq_affinity_notify *notify)
  		notify->irq = irq;
  		kref_init(&notify->kref);
  		INIT_WORK(&notify->work, irq_affinity_notify);
@@ -148,3 +148,6 @@ Index: linux-cip-rt/kernel/irq/manage.c
  	}
  
  	raw_spin_lock_irqsave(&desc->lock, flags);
+-- 
+2.9.5
+

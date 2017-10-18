@@ -1,4 +1,4 @@
-From 8922668950f5beb4aaef4e1d58fa2cc6f4b1b33f Mon Sep 17 00:00:00 2001
+From 8217f7ecbaeaf6cd3fd33f3351d29c6ffcd95e43 Mon Sep 17 00:00:00 2001
 From: Yong Zhang <yong.zhang0@gmail.com>
 Date: Thu, 28 Jul 2011 11:16:00 +0800
 Subject: [PATCH 103/376] hotplug: Reread hotplug_pcp on pin_current_cpu()
@@ -19,11 +19,11 @@ Signed-off-by: Thomas Gleixner <tglx@linutronix.de>
  kernel/cpu.c | 4 +++-
  1 file changed, 3 insertions(+), 1 deletion(-)
 
-Index: linux-cip-rt/kernel/cpu.c
-===================================================================
---- linux-cip-rt.orig/kernel/cpu.c
-+++ linux-cip-rt/kernel/cpu.c
-@@ -107,9 +107,11 @@ static DEFINE_PER_CPU(struct hotplug_pcp
+diff --git a/kernel/cpu.c b/kernel/cpu.c
+index 9897d70cb531..e343dbda85b6 100644
+--- a/kernel/cpu.c
++++ b/kernel/cpu.c
+@@ -107,9 +107,11 @@ static DEFINE_PER_CPU(struct hotplug_pcp, hotplug_pcp);
   */
  void pin_current_cpu(void)
  {
@@ -36,3 +36,6 @@ Index: linux-cip-rt/kernel/cpu.c
  	if (!hp->unplug || hp->refcount || preempt_count() > 1 ||
  	    hp->unplug == current) {
  		hp->refcount++;
+-- 
+2.9.5
+

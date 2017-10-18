@@ -1,4 +1,4 @@
-From b9d5df38ef24bd6454ba514ee99e44a37f8e308b Mon Sep 17 00:00:00 2001
+From 8b21ca16a8a749e5800d5d6f905b865d67adabfe Mon Sep 17 00:00:00 2001
 From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 Date: Fri, 13 Feb 2015 15:52:24 +0100
 Subject: [PATCH 249/376] cgroups: use simple wait in css_release()
@@ -33,10 +33,10 @@ Signed-off-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
  kernel/cgroup.c             | 9 +++++----
  2 files changed, 7 insertions(+), 4 deletions(-)
 
-Index: linux-cip-rt/include/linux/cgroup-defs.h
-===================================================================
---- linux-cip-rt.orig/include/linux/cgroup-defs.h
-+++ linux-cip-rt/include/linux/cgroup-defs.h
+diff --git a/include/linux/cgroup-defs.h b/include/linux/cgroup-defs.h
+index 8da263299754..1c12de3bedbe 100644
+--- a/include/linux/cgroup-defs.h
++++ b/include/linux/cgroup-defs.h
 @@ -16,6 +16,7 @@
  #include <linux/percpu-refcount.h>
  #include <linux/percpu-rwsem.h>
@@ -53,11 +53,11 @@ Index: linux-cip-rt/include/linux/cgroup-defs.h
  };
  
  /*
-Index: linux-cip-rt/kernel/cgroup.c
-===================================================================
---- linux-cip-rt.orig/kernel/cgroup.c
-+++ linux-cip-rt/kernel/cgroup.c
-@@ -4741,10 +4741,10 @@ static void css_free_rcu_fn(struct rcu_h
+diff --git a/kernel/cgroup.c b/kernel/cgroup.c
+index 4cb94b678e9f..8c41ee8a6fee 100644
+--- a/kernel/cgroup.c
++++ b/kernel/cgroup.c
+@@ -4741,10 +4741,10 @@ static void css_free_rcu_fn(struct rcu_head *rcu_head)
  	queue_work(cgroup_destroy_wq, &css->destroy_work);
  }
  
@@ -70,7 +70,7 @@ Index: linux-cip-rt/kernel/cgroup.c
  	struct cgroup_subsys *ss = css->ss;
  	struct cgroup *cgrp = css->cgroup;
  
-@@ -4783,8 +4783,8 @@ static void css_release(struct percpu_re
+@@ -4783,8 +4783,8 @@ static void css_release(struct percpu_ref *ref)
  	struct cgroup_subsys_state *css =
  		container_of(ref, struct cgroup_subsys_state, refcnt);
  
@@ -89,3 +89,6 @@ Index: linux-cip-rt/kernel/cgroup.c
  
  	/*
  	 * Used to destroy pidlists and separate to serve as flush domain.
+-- 
+2.9.5
+

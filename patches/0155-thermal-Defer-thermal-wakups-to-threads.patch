@@ -1,4 +1,4 @@
-From f2ddba64e96ad0b645c35ca3c186757f76da9b4d Mon Sep 17 00:00:00 2001
+From 95ad9424a863a93515c5465d776b76139e2b3307 Mon Sep 17 00:00:00 2001
 From: Daniel Wagner <wagi@monom.org>
 Date: Tue, 17 Feb 2015 09:37:44 +0100
 Subject: [PATCH 155/376] thermal: Defer thermal wakups to threads
@@ -27,10 +27,10 @@ Signed-off-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
  drivers/thermal/x86_pkg_temp_thermal.c | 50 ++++++++++++++++++++++++++++++++--
  1 file changed, 47 insertions(+), 3 deletions(-)
 
-Index: linux-cip-rt/drivers/thermal/x86_pkg_temp_thermal.c
-===================================================================
---- linux-cip-rt.orig/drivers/thermal/x86_pkg_temp_thermal.c
-+++ linux-cip-rt/drivers/thermal/x86_pkg_temp_thermal.c
+diff --git a/drivers/thermal/x86_pkg_temp_thermal.c b/drivers/thermal/x86_pkg_temp_thermal.c
+index 7fc919f7da4d..a774f0c8d22b 100644
+--- a/drivers/thermal/x86_pkg_temp_thermal.c
++++ b/drivers/thermal/x86_pkg_temp_thermal.c
 @@ -29,6 +29,7 @@
  #include <linux/pm.h>
  #include <linux/thermal.h>
@@ -39,7 +39,7 @@ Index: linux-cip-rt/drivers/thermal/x86_pkg_temp_thermal.c
  #include <asm/cpu_device_id.h>
  #include <asm/mce.h>
  
-@@ -352,7 +353,7 @@ static void pkg_temp_thermal_threshold_w
+@@ -352,7 +353,7 @@ static void pkg_temp_thermal_threshold_work_fn(struct work_struct *work)
  	}
  }
  
@@ -48,7 +48,7 @@ Index: linux-cip-rt/drivers/thermal/x86_pkg_temp_thermal.c
  {
  	unsigned long flags;
  	int cpu = smp_processor_id();
-@@ -369,7 +370,7 @@ static int pkg_temp_thermal_platform_the
+@@ -369,7 +370,7 @@ static int pkg_temp_thermal_platform_thermal_notify(__u64 msr_val)
  			pkg_work_scheduled[phy_id]) {
  		disable_pkg_thres_interrupt();
  		spin_unlock_irqrestore(&pkg_work_lock, flags);
@@ -57,7 +57,7 @@ Index: linux-cip-rt/drivers/thermal/x86_pkg_temp_thermal.c
  	}
  	pkg_work_scheduled[phy_id] = 1;
  	spin_unlock_irqrestore(&pkg_work_lock, flags);
-@@ -378,9 +379,48 @@ static int pkg_temp_thermal_platform_the
+@@ -378,9 +379,48 @@ static int pkg_temp_thermal_platform_thermal_notify(__u64 msr_val)
  	schedule_delayed_work_on(cpu,
  				&per_cpu(pkg_temp_thermal_threshold_work, cpu),
  				msecs_to_jiffies(notify_delay_ms));
@@ -106,7 +106,7 @@ Index: linux-cip-rt/drivers/thermal/x86_pkg_temp_thermal.c
  static int find_siblings_cpu(int cpu)
  {
  	int i;
-@@ -584,6 +624,9 @@ static int __init pkg_temp_thermal_init(
+@@ -584,6 +624,9 @@ static int __init pkg_temp_thermal_init(void)
  	if (!x86_match_cpu(pkg_temp_thermal_ids))
  		return -ENODEV;
  
@@ -116,7 +116,7 @@ Index: linux-cip-rt/drivers/thermal/x86_pkg_temp_thermal.c
  	spin_lock_init(&pkg_work_lock);
  	platform_thermal_package_notify =
  			pkg_temp_thermal_platform_thermal_notify;
-@@ -608,7 +651,7 @@ err_ret:
+@@ -608,7 +651,7 @@ static int __init pkg_temp_thermal_init(void)
  	kfree(pkg_work_scheduled);
  	platform_thermal_package_notify = NULL;
  	platform_thermal_package_rate_control = NULL;
@@ -125,7 +125,7 @@ Index: linux-cip-rt/drivers/thermal/x86_pkg_temp_thermal.c
  	return -ENODEV;
  }
  
-@@ -633,6 +676,7 @@ static void __exit pkg_temp_thermal_exit
+@@ -633,6 +676,7 @@ static void __exit pkg_temp_thermal_exit(void)
  	mutex_unlock(&phy_dev_list_mutex);
  	platform_thermal_package_notify = NULL;
  	platform_thermal_package_rate_control = NULL;
@@ -133,3 +133,6 @@ Index: linux-cip-rt/drivers/thermal/x86_pkg_temp_thermal.c
  	for_each_online_cpu(i)
  		cancel_delayed_work_sync(
  			&per_cpu(pkg_temp_thermal_threshold_work, i));
+-- 
+2.9.5
+

@@ -1,4 +1,4 @@
-From afed335211ea52a99b4b04af22cc52bbd5a282cc Mon Sep 17 00:00:00 2001
+From ec2a02f63dda9b728b2f7f63a326ba54afa79934 Mon Sep 17 00:00:00 2001
 From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 Date: Thu, 25 Apr 2013 18:12:52 +0200
 Subject: [PATCH 247/376] drm/i915: drop trace_i915_gem_ring_dispatch on rt
@@ -45,11 +45,11 @@ Signed-off-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
  drivers/gpu/drm/i915/i915_gem_execbuffer.c | 2 ++
  1 file changed, 2 insertions(+)
 
-Index: linux-cip-rt/drivers/gpu/drm/i915/i915_gem_execbuffer.c
-===================================================================
---- linux-cip-rt.orig/drivers/gpu/drm/i915/i915_gem_execbuffer.c
-+++ linux-cip-rt/drivers/gpu/drm/i915/i915_gem_execbuffer.c
-@@ -1264,7 +1264,9 @@ i915_gem_ringbuffer_submission(struct i9
+diff --git a/drivers/gpu/drm/i915/i915_gem_execbuffer.c b/drivers/gpu/drm/i915/i915_gem_execbuffer.c
+index 6ed7d63a0688..9da7482ad256 100644
+--- a/drivers/gpu/drm/i915/i915_gem_execbuffer.c
++++ b/drivers/gpu/drm/i915/i915_gem_execbuffer.c
+@@ -1264,7 +1264,9 @@ i915_gem_ringbuffer_submission(struct i915_execbuffer_params *params,
  	if (ret)
  		return ret;
  
@@ -59,3 +59,6 @@ Index: linux-cip-rt/drivers/gpu/drm/i915/i915_gem_execbuffer.c
  
  	i915_gem_execbuffer_move_to_active(vmas, params->request);
  	i915_gem_execbuffer_retire_commands(params);
+-- 
+2.9.5
+

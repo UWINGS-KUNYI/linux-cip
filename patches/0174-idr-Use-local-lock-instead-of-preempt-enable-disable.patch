@@ -1,4 +1,4 @@
-From 8f13723ea42f224197db147183f90b1332567cba Mon Sep 17 00:00:00 2001
+From e381f04ff2814bbf810c35ecc257686c76ef3e16 Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Tue, 14 Jul 2015 14:26:34 +0200
 Subject: [PATCH 174/376] idr: Use local lock instead of preempt enable/disable
@@ -11,10 +11,10 @@ Signed-off-by: Thomas Gleixner <tglx@linutronix.de>
  lib/idr.c           | 43 +++++++++++++++++++++++++++++++++++++------
  2 files changed, 41 insertions(+), 6 deletions(-)
 
-Index: linux-cip-rt/include/linux/idr.h
-===================================================================
---- linux-cip-rt.orig/include/linux/idr.h
-+++ linux-cip-rt/include/linux/idr.h
+diff --git a/include/linux/idr.h b/include/linux/idr.h
+index 013fd9bc4cb6..f62be0aec911 100644
+--- a/include/linux/idr.h
++++ b/include/linux/idr.h
 @@ -95,10 +95,14 @@ bool idr_is_empty(struct idr *idp);
   * Each idr_preload() should be matched with an invocation of this
   * function.  See idr_preload() for details.
@@ -30,10 +30,10 @@ Index: linux-cip-rt/include/linux/idr.h
  
  /**
   * idr_find - return pointer for given id
-Index: linux-cip-rt/lib/idr.c
-===================================================================
---- linux-cip-rt.orig/lib/idr.c
-+++ linux-cip-rt/lib/idr.c
+diff --git a/lib/idr.c b/lib/idr.c
+index 6098336df267..9decbe914595 100644
+--- a/lib/idr.c
++++ b/lib/idr.c
 @@ -30,6 +30,7 @@
  #include <linux/idr.h>
  #include <linux/spinlock.h>
@@ -42,7 +42,7 @@ Index: linux-cip-rt/lib/idr.c
  
  #define MAX_IDR_SHIFT		(sizeof(int) * 8 - 1)
  #define MAX_IDR_BIT		(1U << MAX_IDR_SHIFT)
-@@ -45,6 +46,37 @@ static DEFINE_PER_CPU(struct idr_layer *
+@@ -45,6 +46,37 @@ static DEFINE_PER_CPU(struct idr_layer *, idr_preload_head);
  static DEFINE_PER_CPU(int, idr_preload_cnt);
  static DEFINE_SPINLOCK(simple_ida_lock);
  
@@ -80,7 +80,7 @@ Index: linux-cip-rt/lib/idr.c
  /* the maximum ID which can be allocated given idr->layers */
  static int idr_max(int layers)
  {
-@@ -115,14 +147,14 @@ static struct idr_layer *idr_layer_alloc
+@@ -115,14 +147,14 @@ static struct idr_layer *idr_layer_alloc(gfp_t gfp_mask, struct idr *layer_idr)
  	 * context.  See idr_preload() for details.
  	 */
  	if (!in_interrupt()) {
@@ -97,7 +97,7 @@ Index: linux-cip-rt/lib/idr.c
  		if (new)
  			return new;
  	}
-@@ -366,7 +398,6 @@ static void idr_fill_slot(struct idr *id
+@@ -366,7 +398,6 @@ static void idr_fill_slot(struct idr *idr, void *ptr, int id,
  	idr_mark_full(pa, id);
  }
  
@@ -126,3 +126,6 @@ Index: linux-cip-rt/lib/idr.c
  		if (!new)
  			break;
  
+-- 
+2.9.5
+

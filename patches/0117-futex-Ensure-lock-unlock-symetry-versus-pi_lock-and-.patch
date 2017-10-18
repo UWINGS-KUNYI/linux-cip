@@ -1,4 +1,4 @@
-From 7cbbc02d38d2177e5b878c37f959aa89afdbd659 Mon Sep 17 00:00:00 2001
+From a2e6ef9c67d9bec9a16aff4f032d01e6520ae8ca Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Fri, 1 Mar 2013 11:17:42 +0100
 Subject: [PATCH 117/376] futex: Ensure lock/unlock symetry versus pi_lock and
@@ -30,11 +30,11 @@ Signed-off-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
  kernel/futex.c | 2 ++
  1 file changed, 2 insertions(+)
 
-Index: linux-cip-rt/kernel/futex.c
-===================================================================
---- linux-cip-rt.orig/kernel/futex.c
-+++ linux-cip-rt/kernel/futex.c
-@@ -815,7 +815,9 @@ void exit_pi_state_list(struct task_stru
+diff --git a/kernel/futex.c b/kernel/futex.c
+index 6dd8db042b7a..2c3b866400b4 100644
+--- a/kernel/futex.c
++++ b/kernel/futex.c
+@@ -815,7 +815,9 @@ void exit_pi_state_list(struct task_struct *curr)
  		 * task still owns the PI-state:
  		 */
  		if (head->next != next) {
@@ -44,3 +44,6 @@ Index: linux-cip-rt/kernel/futex.c
  			continue;
  		}
  
+-- 
+2.9.5
+

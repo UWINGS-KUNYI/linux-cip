@@ -1,4 +1,4 @@
-From bf18a2559e36cbe651df3a3247480bed7987427e Mon Sep 17 00:00:00 2001
+From 6eaaa6f18ba3545238727dd03b2f8338525b419e Mon Sep 17 00:00:00 2001
 From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 Date: Tue, 14 Jul 2015 14:26:34 +0200
 Subject: [PATCH 246/376] gpu/i915: don't open code these things
@@ -11,11 +11,11 @@ Signed-off-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
  drivers/gpu/drm/i915/i915_gem_shrinker.c | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-Index: linux-cip-rt/drivers/gpu/drm/i915/i915_gem_shrinker.c
-===================================================================
---- linux-cip-rt.orig/drivers/gpu/drm/i915/i915_gem_shrinker.c
-+++ linux-cip-rt/drivers/gpu/drm/i915/i915_gem_shrinker.c
-@@ -39,7 +39,7 @@ static bool mutex_is_locked_by(struct mu
+diff --git a/drivers/gpu/drm/i915/i915_gem_shrinker.c b/drivers/gpu/drm/i915/i915_gem_shrinker.c
+index c0a96f1ee18e..deb1e207fa3c 100644
+--- a/drivers/gpu/drm/i915/i915_gem_shrinker.c
++++ b/drivers/gpu/drm/i915/i915_gem_shrinker.c
+@@ -39,7 +39,7 @@ static bool mutex_is_locked_by(struct mutex *mutex, struct task_struct *task)
  	if (!mutex_is_locked(mutex))
  		return false;
  
@@ -24,3 +24,6 @@ Index: linux-cip-rt/drivers/gpu/drm/i915/i915_gem_shrinker.c
  	return mutex->owner == task;
  #else
  	/* Since UP may be pre-empted, we cannot assume that we own the lock */
+-- 
+2.9.5
+

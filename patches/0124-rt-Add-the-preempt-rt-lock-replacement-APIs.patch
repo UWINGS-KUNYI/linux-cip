@@ -1,4 +1,4 @@
-From aa8592866112ccd7fd6cfd3d454351ec628cee94 Mon Sep 17 00:00:00 2001
+From ad7d0c4970a069f80dd419ffccbfec6eab076c72 Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Sun, 26 Jul 2009 19:39:56 +0200
 Subject: [PATCH 124/376] rt: Add the preempt-rt lock replacement APIs
@@ -41,10 +41,10 @@ Signed-off-by: Thomas Gleixner <tglx@linutronix.de>
  create mode 100644 include/linux/spinlock_types_rt.h
  create mode 100644 kernel/locking/rt.c
 
-Index: linux-cip-rt/include/linux/kernel.h
-===================================================================
---- linux-cip-rt.orig/include/linux/kernel.h
-+++ linux-cip-rt/include/linux/kernel.h
+diff --git a/include/linux/kernel.h b/include/linux/kernel.h
+index ce50a6c22963..7fba4faff30f 100644
+--- a/include/linux/kernel.h
++++ b/include/linux/kernel.h
 @@ -188,6 +188,9 @@ extern int _cond_resched(void);
   */
  # define might_sleep() \
@@ -63,10 +63,10 @@ Index: linux-cip-rt/include/linux/kernel.h
  # define sched_annotate_sleep() do { } while (0)
  #endif
  
-Index: linux-cip-rt/include/linux/locallock.h
-===================================================================
---- linux-cip-rt.orig/include/linux/locallock.h
-+++ linux-cip-rt/include/linux/locallock.h
+diff --git a/include/linux/locallock.h b/include/linux/locallock.h
+index 58056edcbb93..339ba00adb9a 100644
+--- a/include/linux/locallock.h
++++ b/include/linux/locallock.h
 @@ -42,9 +42,15 @@ struct local_irq_lock {
   * already takes care of the migrate_disable/enable
   * for CONFIG_PREEMPT_BASE map to the normal spin_* calls.
@@ -83,10 +83,10 @@ Index: linux-cip-rt/include/linux/locallock.h
  
  static inline void __local_lock(struct local_irq_lock *lv)
  {
-Index: linux-cip-rt/include/linux/mutex.h
-===================================================================
---- linux-cip-rt.orig/include/linux/mutex.h
-+++ linux-cip-rt/include/linux/mutex.h
+diff --git a/include/linux/mutex.h b/include/linux/mutex.h
+index 2cb7531e7d7a..b3fdfc820216 100644
+--- a/include/linux/mutex.h
++++ b/include/linux/mutex.h
 @@ -19,6 +19,17 @@
  #include <asm/processor.h>
  #include <linux/osq_lock.h>
@@ -119,7 +119,7 @@ Index: linux-cip-rt/include/linux/mutex.h
  #define __MUTEX_INITIALIZER(lockname) \
  		{ .count = ATOMIC_INIT(1) \
  		, .wait_lock = __SPIN_LOCK_UNLOCKED(lockname.wait_lock) \
-@@ -173,6 +177,8 @@ extern int __must_check mutex_lock_killa
+@@ -173,6 +177,8 @@ extern int __must_check mutex_lock_killable(struct mutex *lock);
  extern int mutex_trylock(struct mutex *lock);
  extern void mutex_unlock(struct mutex *lock);
  
@@ -128,10 +128,11 @@ Index: linux-cip-rt/include/linux/mutex.h
  extern int atomic_dec_and_mutex_lock(atomic_t *cnt, struct mutex *lock);
  
  #endif /* __LINUX_MUTEX_H */
-Index: linux-cip-rt/include/linux/mutex_rt.h
-===================================================================
+diff --git a/include/linux/mutex_rt.h b/include/linux/mutex_rt.h
+new file mode 100644
+index 000000000000..c38a44b14da5
 --- /dev/null
-+++ linux-cip-rt/include/linux/mutex_rt.h
++++ b/include/linux/mutex_rt.h
 @@ -0,0 +1,84 @@
 +#ifndef __LINUX_MUTEX_RT_H
 +#define __LINUX_MUTEX_RT_H
@@ -217,10 +218,10 @@ Index: linux-cip-rt/include/linux/mutex_rt.h
 +} while (0)
 +
 +#endif
-Index: linux-cip-rt/include/linux/rtmutex.h
-===================================================================
---- linux-cip-rt.orig/include/linux/rtmutex.h
-+++ linux-cip-rt/include/linux/rtmutex.h
+diff --git a/include/linux/rtmutex.h b/include/linux/rtmutex.h
+index 2ed41c408043..30211c627511 100644
+--- a/include/linux/rtmutex.h
++++ b/include/linux/rtmutex.h
 @@ -13,11 +13,15 @@
  #define __LINUX_RT_MUTEX_H
  
@@ -287,10 +288,11 @@ Index: linux-cip-rt/include/linux/rtmutex.h
  
  #define DEFINE_RT_MUTEX(mutexname) \
  	struct rt_mutex mutexname = __RT_MUTEX_INITIALIZER(mutexname)
-Index: linux-cip-rt/include/linux/rwlock_rt.h
-===================================================================
+diff --git a/include/linux/rwlock_rt.h b/include/linux/rwlock_rt.h
+new file mode 100644
+index 000000000000..49ed2d45d3be
 --- /dev/null
-+++ linux-cip-rt/include/linux/rwlock_rt.h
++++ b/include/linux/rwlock_rt.h
 @@ -0,0 +1,99 @@
 +#ifndef __LINUX_RWLOCK_RT_H
 +#define __LINUX_RWLOCK_RT_H
@@ -391,10 +393,11 @@ Index: linux-cip-rt/include/linux/rwlock_rt.h
 +	} while (0)
 +
 +#endif
-Index: linux-cip-rt/include/linux/rwlock_types_rt.h
-===================================================================
+diff --git a/include/linux/rwlock_types_rt.h b/include/linux/rwlock_types_rt.h
+new file mode 100644
+index 000000000000..b13832119591
 --- /dev/null
-+++ linux-cip-rt/include/linux/rwlock_types_rt.h
++++ b/include/linux/rwlock_types_rt.h
 @@ -0,0 +1,33 @@
 +#ifndef __LINUX_RWLOCK_TYPES_RT_H
 +#define __LINUX_RWLOCK_TYPES_RT_H
@@ -429,10 +432,10 @@ Index: linux-cip-rt/include/linux/rwlock_types_rt.h
 +	rwlock_t name __cacheline_aligned_in_smp = __RW_LOCK_UNLOCKED(name)
 +
 +#endif
-Index: linux-cip-rt/include/linux/rwsem.h
-===================================================================
---- linux-cip-rt.orig/include/linux/rwsem.h
-+++ linux-cip-rt/include/linux/rwsem.h
+diff --git a/include/linux/rwsem.h b/include/linux/rwsem.h
+index 8f498cdde280..2b2148431f14 100644
+--- a/include/linux/rwsem.h
++++ b/include/linux/rwsem.h
 @@ -18,6 +18,10 @@
  #include <linux/osq_lock.h>
  #endif
@@ -444,17 +447,18 @@ Index: linux-cip-rt/include/linux/rwsem.h
  struct rw_semaphore;
  
  #ifdef CONFIG_RWSEM_GENERIC_SPINLOCK
-@@ -177,4 +181,6 @@ extern void up_read_non_owner(struct rw_
+@@ -177,4 +181,6 @@ extern void up_read_non_owner(struct rw_semaphore *sem);
  # define up_read_non_owner(sem)			up_read(sem)
  #endif
  
 +#endif /* !PREEMPT_RT_FULL */
 +
  #endif /* _LINUX_RWSEM_H */
-Index: linux-cip-rt/include/linux/rwsem_rt.h
-===================================================================
+diff --git a/include/linux/rwsem_rt.h b/include/linux/rwsem_rt.h
+new file mode 100644
+index 000000000000..f97860b2e2a4
 --- /dev/null
-+++ linux-cip-rt/include/linux/rwsem_rt.h
++++ b/include/linux/rwsem_rt.h
 @@ -0,0 +1,152 @@
 +#ifndef _LINUX_RWSEM_RT_H
 +#define _LINUX_RWSEM_RT_H
@@ -608,11 +612,11 @@ Index: linux-cip-rt/include/linux/rwsem_rt.h
 +}
 +#endif
 +#endif
-Index: linux-cip-rt/include/linux/sched.h
-===================================================================
---- linux-cip-rt.orig/include/linux/sched.h
-+++ linux-cip-rt/include/linux/sched.h
-@@ -311,6 +311,11 @@ extern char ___assert_task_state[1 - 2*!
+diff --git a/include/linux/sched.h b/include/linux/sched.h
+index c39c7be07df0..64a0d40ee5f2 100644
+--- a/include/linux/sched.h
++++ b/include/linux/sched.h
+@@ -311,6 +311,11 @@ extern char ___assert_task_state[1 - 2*!!(
  
  #endif
  
@@ -645,11 +649,11 @@ Index: linux-cip-rt/include/linux/sched.h
  
  /*
   * sched-domains (multiprocessor balancing) declarations:
-Index: linux-cip-rt/include/linux/spinlock.h
-===================================================================
---- linux-cip-rt.orig/include/linux/spinlock.h
-+++ linux-cip-rt/include/linux/spinlock.h
-@@ -271,7 +271,11 @@ static inline void do_raw_spin_unlock(ra
+diff --git a/include/linux/spinlock.h b/include/linux/spinlock.h
+index 47dd0cebd204..b241cc044bd3 100644
+--- a/include/linux/spinlock.h
++++ b/include/linux/spinlock.h
+@@ -271,7 +271,11 @@ static inline void do_raw_spin_unlock(raw_spinlock_t *lock) __releases(lock)
  #define raw_spin_can_lock(lock)	(!raw_spin_is_locked(lock))
  
  /* Include rwlock functions */
@@ -662,7 +666,7 @@ Index: linux-cip-rt/include/linux/spinlock.h
  
  /*
   * Pull the _spin_*()/_read_*()/_write_*() functions/declarations:
-@@ -282,6 +286,10 @@ static inline void do_raw_spin_unlock(ra
+@@ -282,6 +286,10 @@ static inline void do_raw_spin_unlock(raw_spinlock_t *lock) __releases(lock)
  # include <linux/spinlock_api_up.h>
  #endif
  
@@ -673,18 +677,18 @@ Index: linux-cip-rt/include/linux/spinlock.h
  /*
   * Map the spin_lock functions to the raw variants for PREEMPT_RT=n
   */
-@@ -416,4 +424,6 @@ extern int _atomic_dec_and_lock(atomic_t
+@@ -416,4 +424,6 @@ extern int _atomic_dec_and_lock(atomic_t *atomic, spinlock_t *lock);
  #define atomic_dec_and_lock(atomic, lock) \
  		__cond_lock(lock, _atomic_dec_and_lock(atomic, lock))
  
 +#endif /* !PREEMPT_RT_FULL */
 +
  #endif /* __LINUX_SPINLOCK_H */
-Index: linux-cip-rt/include/linux/spinlock_api_smp.h
-===================================================================
---- linux-cip-rt.orig/include/linux/spinlock_api_smp.h
-+++ linux-cip-rt/include/linux/spinlock_api_smp.h
-@@ -189,6 +189,8 @@ static inline int __raw_spin_trylock_bh(
+diff --git a/include/linux/spinlock_api_smp.h b/include/linux/spinlock_api_smp.h
+index 5344268e6e62..043263f30e81 100644
+--- a/include/linux/spinlock_api_smp.h
++++ b/include/linux/spinlock_api_smp.h
+@@ -189,6 +189,8 @@ static inline int __raw_spin_trylock_bh(raw_spinlock_t *lock)
  	return 0;
  }
  
@@ -694,10 +698,11 @@ Index: linux-cip-rt/include/linux/spinlock_api_smp.h
 +#endif
  
  #endif /* __LINUX_SPINLOCK_API_SMP_H */
-Index: linux-cip-rt/include/linux/spinlock_rt.h
-===================================================================
+diff --git a/include/linux/spinlock_rt.h b/include/linux/spinlock_rt.h
+new file mode 100644
+index 000000000000..ca08d3b2d9e8
 --- /dev/null
-+++ linux-cip-rt/include/linux/spinlock_rt.h
++++ b/include/linux/spinlock_rt.h
 @@ -0,0 +1,173 @@
 +#ifndef __LINUX_SPINLOCK_RT_H
 +#define __LINUX_SPINLOCK_RT_H
@@ -872,10 +877,10 @@ Index: linux-cip-rt/include/linux/spinlock_rt.h
 +	atomic_dec_and_spin_lock(atomic, lock)
 +
 +#endif
-Index: linux-cip-rt/include/linux/spinlock_types.h
-===================================================================
---- linux-cip-rt.orig/include/linux/spinlock_types.h
-+++ linux-cip-rt/include/linux/spinlock_types.h
+diff --git a/include/linux/spinlock_types.h b/include/linux/spinlock_types.h
+index 5c8664d57fb8..10bac715ea96 100644
+--- a/include/linux/spinlock_types.h
++++ b/include/linux/spinlock_types.h
 @@ -11,8 +11,13 @@
  
  #include <linux/spinlock_types_raw.h>
@@ -893,10 +898,11 @@ Index: linux-cip-rt/include/linux/spinlock_types.h
 +#endif
  
  #endif /* __LINUX_SPINLOCK_TYPES_H */
-Index: linux-cip-rt/include/linux/spinlock_types_rt.h
-===================================================================
+diff --git a/include/linux/spinlock_types_rt.h b/include/linux/spinlock_types_rt.h
+new file mode 100644
+index 000000000000..9fd431967abc
 --- /dev/null
-+++ linux-cip-rt/include/linux/spinlock_types_rt.h
++++ b/include/linux/spinlock_types_rt.h
 @@ -0,0 +1,51 @@
 +#ifndef __LINUX_SPINLOCK_TYPES_RT_H
 +#define __LINUX_SPINLOCK_TYPES_RT_H
@@ -949,11 +955,11 @@ Index: linux-cip-rt/include/linux/spinlock_types_rt.h
 +	spinlock_t name __cacheline_aligned_in_smp = __SPIN_LOCK_UNLOCKED(name)
 +
 +#endif
-Index: linux-cip-rt/kernel/futex.c
-===================================================================
---- linux-cip-rt.orig/kernel/futex.c
-+++ linux-cip-rt/kernel/futex.c
-@@ -1212,6 +1212,7 @@ static int wake_futex_pi(u32 __user *uad
+diff --git a/kernel/futex.c b/kernel/futex.c
+index 2c3b866400b4..c615d3a2631c 100644
+--- a/kernel/futex.c
++++ b/kernel/futex.c
+@@ -1212,6 +1212,7 @@ static int wake_futex_pi(u32 __user *uaddr, u32 uval, struct futex_q *this,
  	struct futex_pi_state *pi_state = this->pi_state;
  	u32 uninitialized_var(curval), newval;
  	WAKE_Q(wake_q);
@@ -961,7 +967,7 @@ Index: linux-cip-rt/kernel/futex.c
  	bool deboost;
  	int ret = 0;
  
-@@ -1278,7 +1279,8 @@ static int wake_futex_pi(u32 __user *uad
+@@ -1278,7 +1279,8 @@ static int wake_futex_pi(u32 __user *uaddr, u32 uval, struct futex_q *this,
  
  	raw_spin_unlock(&pi_state->pi_mutex.wait_lock);
  
@@ -971,7 +977,7 @@ Index: linux-cip-rt/kernel/futex.c
  
  	/*
  	 * First unlock HB so the waiter does not spin on it once he got woken
-@@ -1288,6 +1290,7 @@ static int wake_futex_pi(u32 __user *uad
+@@ -1288,6 +1290,7 @@ static int wake_futex_pi(u32 __user *uaddr, u32 uval, struct futex_q *this,
  	 */
  	spin_unlock(&hb->lock);
  	wake_up_q(&wake_q);
@@ -979,7 +985,7 @@ Index: linux-cip-rt/kernel/futex.c
  	if (deboost)
  		rt_mutex_adjust_prio(current);
  
-@@ -2727,10 +2730,7 @@ static int futex_wait_requeue_pi(u32 __u
+@@ -2727,10 +2730,7 @@ static int futex_wait_requeue_pi(u32 __user *uaddr, unsigned int flags,
  	 * The waiter is allocated on our stack, manipulated by the requeue
  	 * code while we sleep on uaddr.
  	 */
@@ -991,10 +997,10 @@ Index: linux-cip-rt/kernel/futex.c
  
  	ret = get_futex_key(uaddr2, flags & FLAGS_SHARED, &key2, VERIFY_WRITE);
  	if (unlikely(ret != 0))
-Index: linux-cip-rt/kernel/locking/Makefile
-===================================================================
---- linux-cip-rt.orig/kernel/locking/Makefile
-+++ linux-cip-rt/kernel/locking/Makefile
+diff --git a/kernel/locking/Makefile b/kernel/locking/Makefile
+index 8e96f6cc2a4a..447b03082d88 100644
+--- a/kernel/locking/Makefile
++++ b/kernel/locking/Makefile
 @@ -1,5 +1,5 @@
  
 -obj-y += mutex.o semaphore.o rwsem.o percpu-rwsem.o
@@ -1002,7 +1008,7 @@ Index: linux-cip-rt/kernel/locking/Makefile
  
  ifdef CONFIG_FUNCTION_TRACER
  CFLAGS_REMOVE_lockdep.o = $(CC_FLAGS_FTRACE)
-@@ -8,7 +8,11 @@ CFLAGS_REMOVE_mutex-debug.o = $(CC_FLAGS
+@@ -8,7 +8,11 @@ CFLAGS_REMOVE_mutex-debug.o = $(CC_FLAGS_FTRACE)
  CFLAGS_REMOVE_rtmutex-debug.o = $(CC_FLAGS_FTRACE)
  endif
  
@@ -1025,10 +1031,11 @@ Index: linux-cip-rt/kernel/locking/Makefile
 +obj-$(CONFIG_PREEMPT_RT_FULL) += rt.o
  obj-$(CONFIG_QUEUED_RWLOCKS) += qrwlock.o
  obj-$(CONFIG_LOCK_TORTURE_TEST) += locktorture.o
-Index: linux-cip-rt/kernel/locking/rt.c
-===================================================================
+diff --git a/kernel/locking/rt.c b/kernel/locking/rt.c
+new file mode 100644
+index 000000000000..1bbbcad5e360
 --- /dev/null
-+++ linux-cip-rt/kernel/locking/rt.c
++++ b/kernel/locking/rt.c
 @@ -0,0 +1,476 @@
 +/*
 + * kernel/rt.c
@@ -1506,10 +1513,10 @@ Index: linux-cip-rt/kernel/locking/rt.c
 +	return 1;
 +}
 +EXPORT_SYMBOL(atomic_dec_and_mutex_lock);
-Index: linux-cip-rt/kernel/locking/rtmutex.c
-===================================================================
---- linux-cip-rt.orig/kernel/locking/rtmutex.c
-+++ linux-cip-rt/kernel/locking/rtmutex.c
+diff --git a/kernel/locking/rtmutex.c b/kernel/locking/rtmutex.c
+index dbc57672c3dc..cfd4ec1247f7 100644
+--- a/kernel/locking/rtmutex.c
++++ b/kernel/locking/rtmutex.c
 @@ -7,6 +7,11 @@
   *  Copyright (C) 2005-2006 Timesys Corp., Thomas Gleixner <tglx@timesys.com>
   *  Copyright (C) 2005 Kihon Technologies Inc., Steven Rostedt
@@ -1522,7 +1529,7 @@ Index: linux-cip-rt/kernel/locking/rtmutex.c
   *
   *  See Documentation/locking/rt-mutex-design.txt for details.
   */
-@@ -418,6 +423,14 @@ static bool rt_mutex_cond_detect_deadloc
+@@ -418,6 +423,14 @@ static bool rt_mutex_cond_detect_deadlock(struct rt_mutex_waiter *waiter,
  	return debug_rt_mutex_detect_deadlock(waiter, chwalk);
  }
  
@@ -1537,7 +1544,7 @@ Index: linux-cip-rt/kernel/locking/rtmutex.c
  /*
   * Max number of times we'll walk the boosting chain:
   */
-@@ -725,13 +738,16 @@ static int rt_mutex_adjust_prio_chain(st
+@@ -725,13 +738,16 @@ static int rt_mutex_adjust_prio_chain(struct task_struct *task,
  	 * follow here. This is the end of the chain we are walking.
  	 */
  	if (!rt_mutex_owner(lock)) {
@@ -1556,7 +1563,7 @@ Index: linux-cip-rt/kernel/locking/rtmutex.c
  		raw_spin_unlock(&lock->wait_lock);
  		return 0;
  	}
-@@ -824,6 +840,25 @@ static int rt_mutex_adjust_prio_chain(st
+@@ -824,6 +840,25 @@ static int rt_mutex_adjust_prio_chain(struct task_struct *task,
  	return ret;
  }
  
@@ -1582,7 +1589,7 @@ Index: linux-cip-rt/kernel/locking/rtmutex.c
  /*
   * Try to take an rt-mutex
   *
-@@ -834,8 +869,9 @@ static int rt_mutex_adjust_prio_chain(st
+@@ -834,8 +869,9 @@ static int rt_mutex_adjust_prio_chain(struct task_struct *task,
   * @waiter: The waiter that is queued to the lock's wait tree if the
   *	    callsite called task_blocked_on_lock(), otherwise NULL
   */
@@ -1594,7 +1601,7 @@ Index: linux-cip-rt/kernel/locking/rtmutex.c
  {
  	unsigned long flags;
  
-@@ -874,8 +910,10 @@ static int try_to_take_rt_mutex(struct r
+@@ -874,8 +910,10 @@ static int try_to_take_rt_mutex(struct rt_mutex *lock, struct task_struct *task,
  		 * If waiter is not the highest priority waiter of
  		 * @lock, give up.
  		 */
@@ -1606,7 +1613,7 @@ Index: linux-cip-rt/kernel/locking/rtmutex.c
  
  		/*
  		 * We can acquire the lock. Remove the waiter from the
-@@ -893,14 +931,10 @@ static int try_to_take_rt_mutex(struct r
+@@ -893,14 +931,10 @@ static int try_to_take_rt_mutex(struct rt_mutex *lock, struct task_struct *task,
  		 * not need to be dequeued.
  		 */
  		if (rt_mutex_has_waiters(lock)) {
@@ -1624,7 +1631,7 @@ Index: linux-cip-rt/kernel/locking/rtmutex.c
  			/*
  			 * The current top waiter stays enqueued. We
  			 * don't have to change anything in the lock
-@@ -949,6 +983,315 @@ takeit:
+@@ -949,6 +983,315 @@ static int try_to_take_rt_mutex(struct rt_mutex *lock, struct task_struct *task,
  	return 1;
  }
  
@@ -1940,7 +1947,7 @@ Index: linux-cip-rt/kernel/locking/rtmutex.c
  /*
   * Task blocks on lock.
   *
-@@ -1062,6 +1405,7 @@ static int task_blocks_on_rt_mutex(struc
+@@ -1062,6 +1405,7 @@ static int task_blocks_on_rt_mutex(struct rt_mutex *lock,
   * Called with lock->wait_lock held.
   */
  static void mark_wakeup_next_waiter(struct wake_q_head *wake_q,
@@ -1948,7 +1955,7 @@ Index: linux-cip-rt/kernel/locking/rtmutex.c
  				    struct rt_mutex *lock)
  {
  	struct rt_mutex_waiter *waiter;
-@@ -1091,7 +1435,10 @@ static void mark_wakeup_next_waiter(stru
+@@ -1091,7 +1435,10 @@ static void mark_wakeup_next_waiter(struct wake_q_head *wake_q,
  
  	raw_spin_unlock_irqrestore(&current->pi_lock, flags);
  
@@ -1960,7 +1967,7 @@ Index: linux-cip-rt/kernel/locking/rtmutex.c
  }
  
  /*
-@@ -1173,11 +1520,11 @@ void rt_mutex_adjust_pi(struct task_stru
+@@ -1173,11 +1520,11 @@ void rt_mutex_adjust_pi(struct task_struct *task)
  		return;
  	}
  	next_lock = waiter->lock;
@@ -1973,7 +1980,7 @@ Index: linux-cip-rt/kernel/locking/rtmutex.c
  	rt_mutex_adjust_prio_chain(task, RT_MUTEX_MIN_CHAINWALK, NULL,
  				   next_lock, NULL, task);
  }
-@@ -1263,9 +1610,7 @@ rt_mutex_slowlock(struct rt_mutex *lock,
+@@ -1263,9 +1610,7 @@ rt_mutex_slowlock(struct rt_mutex *lock, int state,
  	struct rt_mutex_waiter waiter;
  	int ret = 0;
  
@@ -1984,7 +1991,7 @@ Index: linux-cip-rt/kernel/locking/rtmutex.c
  
  	raw_spin_lock(&lock->wait_lock);
  
-@@ -1350,7 +1695,8 @@ static inline int rt_mutex_slowtrylock(s
+@@ -1350,7 +1695,8 @@ static inline int rt_mutex_slowtrylock(struct rt_mutex *lock)
   * Return whether the current task needs to undo a potential priority boosting.
   */
  static bool __sched rt_mutex_slowunlock(struct rt_mutex *lock,
@@ -1994,7 +2001,7 @@ Index: linux-cip-rt/kernel/locking/rtmutex.c
  {
  	raw_spin_lock(&lock->wait_lock);
  
-@@ -1403,7 +1749,7 @@ static bool __sched rt_mutex_slowunlock(
+@@ -1403,7 +1749,7 @@ static bool __sched rt_mutex_slowunlock(struct rt_mutex *lock,
  	 *
  	 * Queue the next waiter for wakeup once we release the wait_lock.
  	 */
@@ -2003,7 +2010,7 @@ Index: linux-cip-rt/kernel/locking/rtmutex.c
  
  	raw_spin_unlock(&lock->wait_lock);
  
-@@ -1460,17 +1806,20 @@ rt_mutex_fasttrylock(struct rt_mutex *lo
+@@ -1460,17 +1806,20 @@ rt_mutex_fasttrylock(struct rt_mutex *lock,
  static inline void
  rt_mutex_fastunlock(struct rt_mutex *lock,
  		    bool (*slowfn)(struct rt_mutex *lock,
@@ -2067,7 +2074,7 @@ Index: linux-cip-rt/kernel/locking/rtmutex.c
  	debug_rt_mutex_proxy_lock(lock, proxy_owner);
  	rt_mutex_set_owner(lock, proxy_owner);
  	rt_mutex_deadlock_account_lock(lock, proxy_owner);
-@@ -1829,3 +2178,25 @@ int rt_mutex_finish_proxy_lock(struct rt
+@@ -1829,3 +2178,25 @@ int rt_mutex_finish_proxy_lock(struct rt_mutex *lock,
  
  	return ret;
  }
@@ -2093,10 +2100,10 @@ Index: linux-cip-rt/kernel/locking/rtmutex.c
 +}
 +EXPORT_SYMBOL_GPL(ww_mutex_unlock);
 +#endif
-Index: linux-cip-rt/kernel/locking/rtmutex_common.h
-===================================================================
---- linux-cip-rt.orig/kernel/locking/rtmutex_common.h
-+++ linux-cip-rt/kernel/locking/rtmutex_common.h
+diff --git a/kernel/locking/rtmutex_common.h b/kernel/locking/rtmutex_common.h
+index ebe955d856b0..f457c7574920 100644
+--- a/kernel/locking/rtmutex_common.h
++++ b/kernel/locking/rtmutex_common.h
 @@ -27,6 +27,7 @@ struct rt_mutex_waiter {
  	struct rb_node          pi_tree_entry;
  	struct task_struct	*task;
@@ -2105,7 +2112,7 @@ Index: linux-cip-rt/kernel/locking/rtmutex_common.h
  #ifdef CONFIG_DEBUG_RT_MUTEXES
  	unsigned long		ip;
  	struct pid		*deadlock_task_pid;
-@@ -114,7 +115,8 @@ extern int rt_mutex_finish_proxy_lock(st
+@@ -114,7 +115,8 @@ extern int rt_mutex_finish_proxy_lock(struct rt_mutex *lock,
  				      struct rt_mutex_waiter *waiter);
  extern int rt_mutex_timed_futex_lock(struct rt_mutex *l, struct hrtimer_sleeper *to);
  extern bool rt_mutex_futex_unlock(struct rt_mutex *lock,
@@ -2115,7 +2122,7 @@ Index: linux-cip-rt/kernel/locking/rtmutex_common.h
  extern void rt_mutex_adjust_prio(struct task_struct *task);
  
  #ifdef CONFIG_DEBUG_RT_MUTEXES
-@@ -123,4 +125,14 @@ extern void rt_mutex_adjust_prio(struct
+@@ -123,4 +125,14 @@ extern void rt_mutex_adjust_prio(struct task_struct *task);
  # include "rtmutex.h"
  #endif
  
@@ -2130,11 +2137,11 @@ Index: linux-cip-rt/kernel/locking/rtmutex_common.h
 +}
 +
  #endif
-Index: linux-cip-rt/kernel/locking/spinlock.c
-===================================================================
---- linux-cip-rt.orig/kernel/locking/spinlock.c
-+++ linux-cip-rt/kernel/locking/spinlock.c
-@@ -124,8 +124,11 @@ void __lockfunc __raw_##op##_lock_bh(loc
+diff --git a/kernel/locking/spinlock.c b/kernel/locking/spinlock.c
+index db3ccb1dd614..909779647bd1 100644
+--- a/kernel/locking/spinlock.c
++++ b/kernel/locking/spinlock.c
+@@ -124,8 +124,11 @@ void __lockfunc __raw_##op##_lock_bh(locktype##_t *lock)		\
   *         __[spin|read|write]_lock_bh()
   */
  BUILD_LOCK_OPS(spin, raw_spinlock);
@@ -2146,7 +2153,7 @@ Index: linux-cip-rt/kernel/locking/spinlock.c
  
  #endif
  
-@@ -209,6 +212,8 @@ void __lockfunc _raw_spin_unlock_bh(raw_
+@@ -209,6 +212,8 @@ void __lockfunc _raw_spin_unlock_bh(raw_spinlock_t *lock)
  EXPORT_SYMBOL(_raw_spin_unlock_bh);
  #endif
  
@@ -2155,7 +2162,7 @@ Index: linux-cip-rt/kernel/locking/spinlock.c
  #ifndef CONFIG_INLINE_READ_TRYLOCK
  int __lockfunc _raw_read_trylock(rwlock_t *lock)
  {
-@@ -353,6 +358,8 @@ void __lockfunc _raw_write_unlock_bh(rwl
+@@ -353,6 +358,8 @@ void __lockfunc _raw_write_unlock_bh(rwlock_t *lock)
  EXPORT_SYMBOL(_raw_write_unlock_bh);
  #endif
  
@@ -2164,11 +2171,11 @@ Index: linux-cip-rt/kernel/locking/spinlock.c
  #ifdef CONFIG_DEBUG_LOCK_ALLOC
  
  void __lockfunc _raw_spin_lock_nested(raw_spinlock_t *lock, int subclass)
-Index: linux-cip-rt/kernel/locking/spinlock_debug.c
-===================================================================
---- linux-cip-rt.orig/kernel/locking/spinlock_debug.c
-+++ linux-cip-rt/kernel/locking/spinlock_debug.c
-@@ -31,6 +31,7 @@ void __raw_spin_lock_init(raw_spinlock_t
+diff --git a/kernel/locking/spinlock_debug.c b/kernel/locking/spinlock_debug.c
+index 0374a596cffa..94970338d518 100644
+--- a/kernel/locking/spinlock_debug.c
++++ b/kernel/locking/spinlock_debug.c
+@@ -31,6 +31,7 @@ void __raw_spin_lock_init(raw_spinlock_t *lock, const char *name,
  
  EXPORT_SYMBOL(__raw_spin_lock_init);
  
@@ -2176,7 +2183,7 @@ Index: linux-cip-rt/kernel/locking/spinlock_debug.c
  void __rwlock_init(rwlock_t *lock, const char *name,
  		   struct lock_class_key *key)
  {
-@@ -48,6 +49,7 @@ void __rwlock_init(rwlock_t *lock, const
+@@ -48,6 +49,7 @@ void __rwlock_init(rwlock_t *lock, const char *name,
  }
  
  EXPORT_SYMBOL(__rwlock_init);
@@ -2184,7 +2191,7 @@ Index: linux-cip-rt/kernel/locking/spinlock_debug.c
  
  static void spin_dump(raw_spinlock_t *lock, const char *msg)
  {
-@@ -159,6 +161,7 @@ void do_raw_spin_unlock(raw_spinlock_t *
+@@ -159,6 +161,7 @@ void do_raw_spin_unlock(raw_spinlock_t *lock)
  	arch_spin_unlock(&lock->raw_lock);
  }
  
@@ -2198,11 +2205,11 @@ Index: linux-cip-rt/kernel/locking/spinlock_debug.c
  }
 +
 +#endif
-Index: linux-cip-rt/kernel/sched/core.c
-===================================================================
---- linux-cip-rt.orig/kernel/sched/core.c
-+++ linux-cip-rt/kernel/sched/core.c
-@@ -547,7 +547,7 @@ void wake_q_add(struct wake_q_head *head
+diff --git a/kernel/sched/core.c b/kernel/sched/core.c
+index 6640e1b694d2..9a944bda7042 100644
+--- a/kernel/sched/core.c
++++ b/kernel/sched/core.c
+@@ -547,7 +547,7 @@ void wake_q_add(struct wake_q_head *head, struct task_struct *task)
  	head->lastp = &node->next;
  }
  
@@ -2223,3 +2230,6 @@ Index: linux-cip-rt/kernel/sched/core.c
  		put_task_struct(task);
  	}
  }
+-- 
+2.9.5
+

@@ -1,4 +1,4 @@
-From 6af1e554c284e55f03fcb3503aa6954f6ae3305f Mon Sep 17 00:00:00 2001
+From 28f31880f2d85723c156b08949c76ca024ae464f Mon Sep 17 00:00:00 2001
 From: Paul Gortmaker <paul.gortmaker@windriver.com>
 Date: Sun, 31 May 2015 14:44:42 -0400
 Subject: [PATCH 189/376] powerpc: ps3/device-init.c - adapt to completions
@@ -20,11 +20,11 @@ Signed-off-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
  arch/powerpc/platforms/ps3/device-init.c | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-Index: linux-cip-rt/arch/powerpc/platforms/ps3/device-init.c
-===================================================================
---- linux-cip-rt.orig/arch/powerpc/platforms/ps3/device-init.c
-+++ linux-cip-rt/arch/powerpc/platforms/ps3/device-init.c
-@@ -752,7 +752,7 @@ static int ps3_notification_read_write(s
+diff --git a/arch/powerpc/platforms/ps3/device-init.c b/arch/powerpc/platforms/ps3/device-init.c
+index 3f175e8aedb4..c4c02f91904c 100644
+--- a/arch/powerpc/platforms/ps3/device-init.c
++++ b/arch/powerpc/platforms/ps3/device-init.c
+@@ -752,7 +752,7 @@ static int ps3_notification_read_write(struct ps3_notification_device *dev,
  	}
  	pr_debug("%s:%u: notification %s issued\n", __func__, __LINE__, op);
  
@@ -33,3 +33,6 @@ Index: linux-cip-rt/arch/powerpc/platforms/ps3/device-init.c
  				       dev->done.done || kthread_should_stop());
  	if (kthread_should_stop())
  		res = -EINTR;
+-- 
+2.9.5
+

@@ -1,4 +1,4 @@
-From 0da325da117eede2c39d8861868ee7f6ddba622d Mon Sep 17 00:00:00 2001
+From 81e49fcee89ef310a8887b26a95a4fa679342174 Mon Sep 17 00:00:00 2001
 From: Peter Zijlstra <peterz@infradead.org>
 Date: Fri, 21 Aug 2009 11:56:45 +0200
 Subject: [PATCH 079/376] timer: delay waking softirqs from the jiffy tick
@@ -56,10 +56,10 @@ Signed-off-by: Thomas Gleixner <tglx@linutronix.de>
  kernel/time/timer.c | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-Index: linux-cip-rt/kernel/time/timer.c
-===================================================================
---- linux-cip-rt.orig/kernel/time/timer.c
-+++ linux-cip-rt/kernel/time/timer.c
+diff --git a/kernel/time/timer.c b/kernel/time/timer.c
+index 2230419c5155..f1a3c4a095ef 100644
+--- a/kernel/time/timer.c
++++ b/kernel/time/timer.c
 @@ -1456,13 +1456,13 @@ void update_process_times(int user_tick)
  
  	/* Note: this timer irq context must be accounted for as well. */
@@ -75,3 +75,6 @@ Index: linux-cip-rt/kernel/time/timer.c
  	run_posix_cpu_timers(p);
  }
  
+-- 
+2.9.5
+

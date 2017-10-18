@@ -1,4 +1,4 @@
-From b7d91ff12c0d9ec50b01e82136edb7134e9828f3 Mon Sep 17 00:00:00 2001
+From d494abf25ce76a23f5bb0438267d99658927feaa Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Wed, 7 Mar 2012 21:10:04 +0100
 Subject: [PATCH 169/376] net: Use cpu_chill() instead of cpu_relax()
@@ -13,10 +13,10 @@ Signed-off-by: Thomas Gleixner <tglx@linutronix.de>
  net/rds/ib_rdma.c      | 3 ++-
  2 files changed, 5 insertions(+), 3 deletions(-)
 
-Index: linux-cip-rt/net/packet/af_packet.c
-===================================================================
---- linux-cip-rt.orig/net/packet/af_packet.c
-+++ linux-cip-rt/net/packet/af_packet.c
+diff --git a/net/packet/af_packet.c b/net/packet/af_packet.c
+index f8d6a0ca9c03..f6be45510cf6 100644
+--- a/net/packet/af_packet.c
++++ b/net/packet/af_packet.c
 @@ -63,6 +63,7 @@
  #include <linux/if_packet.h>
  #include <linux/wireless.h>
@@ -25,7 +25,7 @@ Index: linux-cip-rt/net/packet/af_packet.c
  #include <linux/kmod.h>
  #include <linux/slab.h>
  #include <linux/vmalloc.h>
-@@ -694,7 +695,7 @@ static void prb_retire_rx_blk_timer_expi
+@@ -694,7 +695,7 @@ static void prb_retire_rx_blk_timer_expired(unsigned long data)
  	if (BLOCK_NUM_PKTS(pbd)) {
  		while (atomic_read(&pkc->blk_fill_in_prog)) {
  			/* Waiting for skb_copy_bits to finish... */
@@ -34,7 +34,7 @@ Index: linux-cip-rt/net/packet/af_packet.c
  		}
  	}
  
-@@ -956,7 +957,7 @@ static void prb_retire_current_block(str
+@@ -956,7 +957,7 @@ static void prb_retire_current_block(struct tpacket_kbdq_core *pkc,
  		if (!(status & TP_STATUS_BLK_TMO)) {
  			while (atomic_read(&pkc->blk_fill_in_prog)) {
  				/* Waiting for skb_copy_bits to finish... */
@@ -43,10 +43,10 @@ Index: linux-cip-rt/net/packet/af_packet.c
  			}
  		}
  		prb_close_block(pkc, pbd, po, status);
-Index: linux-cip-rt/net/rds/ib_rdma.c
-===================================================================
---- linux-cip-rt.orig/net/rds/ib_rdma.c
-+++ linux-cip-rt/net/rds/ib_rdma.c
+diff --git a/net/rds/ib_rdma.c b/net/rds/ib_rdma.c
+index a2340748ec86..19123a97b354 100644
+--- a/net/rds/ib_rdma.c
++++ b/net/rds/ib_rdma.c
 @@ -34,6 +34,7 @@
  #include <linux/slab.h>
  #include <linux/rculist.h>
@@ -55,7 +55,7 @@ Index: linux-cip-rt/net/rds/ib_rdma.c
  
  #include "rds.h"
  #include "ib.h"
-@@ -313,7 +314,7 @@ static inline void wait_clean_list_grace
+@@ -313,7 +314,7 @@ static inline void wait_clean_list_grace(void)
  	for_each_online_cpu(cpu) {
  		flag = &per_cpu(clean_list_grace, cpu);
  		while (test_bit(CLEAN_LIST_BUSY_BIT, flag))
@@ -64,3 +64,6 @@ Index: linux-cip-rt/net/rds/ib_rdma.c
  	}
  }
  
+-- 
+2.9.5
+

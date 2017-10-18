@@ -1,4 +1,4 @@
-From 1214886246f3ce5b322f77c7a54f58fea89226fc Mon Sep 17 00:00:00 2001
+From 7fd997db970d7da5cfa76db8f389d62ba14d6617 Mon Sep 17 00:00:00 2001
 From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 Date: Thu, 21 Mar 2013 19:01:05 +0100
 Subject: [PATCH 186/376] printk: Drop the logbuf_lock more often
@@ -11,11 +11,11 @@ Signed-off-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
  kernel/printk/printk.c | 27 ++++++++++++++++++++++++++-
  1 file changed, 26 insertions(+), 1 deletion(-)
 
-Index: linux-cip-rt/kernel/printk/printk.c
-===================================================================
---- linux-cip-rt.orig/kernel/printk/printk.c
-+++ linux-cip-rt/kernel/printk/printk.c
-@@ -1203,6 +1203,7 @@ static int syslog_print_all(char __user
+diff --git a/kernel/printk/printk.c b/kernel/printk/printk.c
+index 6acc38bf67b0..07c0b000c8ed 100644
+--- a/kernel/printk/printk.c
++++ b/kernel/printk/printk.c
+@@ -1203,6 +1203,7 @@ static int syslog_print_all(char __user *buf, int size, bool clear)
  {
  	char *text;
  	int len = 0;
@@ -23,7 +23,7 @@ Index: linux-cip-rt/kernel/printk/printk.c
  
  	text = kmalloc(LOG_LINE_MAX + PREFIX_MAX, GFP_KERNEL);
  	if (!text)
-@@ -1214,7 +1215,14 @@ static int syslog_print_all(char __user
+@@ -1214,7 +1215,14 @@ static int syslog_print_all(char __user *buf, int size, bool clear)
  		u64 seq;
  		u32 idx;
  		enum log_flags prev;
@@ -39,7 +39,7 @@ Index: linux-cip-rt/kernel/printk/printk.c
  		if (clear_seq < log_first_seq) {
  			/* messages are gone, move to first available one */
  			clear_seq = log_first_seq;
-@@ -1235,6 +1243,14 @@ static int syslog_print_all(char __user
+@@ -1235,6 +1243,14 @@ static int syslog_print_all(char __user *buf, int size, bool clear)
  			prev = msg->flags;
  			idx = log_next(idx);
  			seq++;
@@ -54,7 +54,7 @@ Index: linux-cip-rt/kernel/printk/printk.c
  		}
  
  		/* move first record forward until length fits into the buffer */
-@@ -1248,6 +1264,14 @@ static int syslog_print_all(char __user
+@@ -1248,6 +1264,14 @@ static int syslog_print_all(char __user *buf, int size, bool clear)
  			prev = msg->flags;
  			idx = log_next(idx);
  			seq++;
@@ -69,7 +69,7 @@ Index: linux-cip-rt/kernel/printk/printk.c
  		}
  
  		/* last message fitting into this dump */
-@@ -1288,6 +1312,7 @@ static int syslog_print_all(char __user
+@@ -1288,6 +1312,7 @@ static int syslog_print_all(char __user *buf, int size, bool clear)
  		clear_seq = log_next_seq;
  		clear_idx = log_next_idx;
  	}
@@ -77,3 +77,6 @@ Index: linux-cip-rt/kernel/printk/printk.c
  	raw_spin_unlock_irq(&logbuf_lock);
  
  	kfree(text);
+-- 
+2.9.5
+

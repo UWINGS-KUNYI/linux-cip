@@ -1,4 +1,4 @@
-From 836b3a456879aaa5e62ccb722ee6f9078ec33030 Mon Sep 17 00:00:00 2001
+From 9867237bab5c4aebda97ea0349a8161ed6f07fad Mon Sep 17 00:00:00 2001
 From: Alexandre Belloni <alexandre.belloni@free-electrons.com>
 Date: Wed, 27 Jan 2016 14:59:47 +0100
 Subject: [PATCH 311/376] clk: at91: pmc: merge at91_pmc_init in
@@ -14,11 +14,11 @@ Signed-off-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
  drivers/clk/at91/pmc.c | 34 +++++++++-------------------------
  1 file changed, 9 insertions(+), 25 deletions(-)
 
-Index: linux-cip-rt/drivers/clk/at91/pmc.c
-===================================================================
---- linux-cip-rt.orig/drivers/clk/at91/pmc.c
-+++ linux-cip-rt/drivers/clk/at91/pmc.c
-@@ -110,30 +110,6 @@ static const struct at91_pmc_caps sama5d
+diff --git a/drivers/clk/at91/pmc.c b/drivers/clk/at91/pmc.c
+index f17a2a1f1e85..01d049d4248a 100644
+--- a/drivers/clk/at91/pmc.c
++++ b/drivers/clk/at91/pmc.c
+@@ -110,30 +110,6 @@ static const struct at91_pmc_caps sama5d3_caps = {
  			  AT91_PMC_CFDEV,
  };
  
@@ -49,7 +49,7 @@ Index: linux-cip-rt/drivers/clk/at91/pmc.c
  static void __init of_at91_pmc_setup(struct device_node *np,
  				     const struct at91_pmc_caps *caps)
  {
-@@ -141,13 +117,21 @@ static void __init of_at91_pmc_setup(str
+@@ -141,13 +117,21 @@ static void __init of_at91_pmc_setup(struct device_node *np,
  	void __iomem *regbase = of_iomap(np, 0);
  	struct regmap *regmap;
  
@@ -72,3 +72,6 @@ Index: linux-cip-rt/drivers/clk/at91/pmc.c
  }
  
  static void __init of_at91rm9200_pmc_setup(struct device_node *np)
+-- 
+2.9.5
+

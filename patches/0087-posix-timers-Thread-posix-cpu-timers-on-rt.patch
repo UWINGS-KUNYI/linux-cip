@@ -1,4 +1,4 @@
-From 8d653a3089435469fff058f0b0678d16b08cdda4 Mon Sep 17 00:00:00 2001
+From 814e57d95592704abee55fb5c8450b81b657f2f9 Mon Sep 17 00:00:00 2001
 From: John Stultz <johnstul@us.ibm.com>
 Date: Fri, 3 Jul 2009 08:29:58 -0500
 Subject: [PATCH 087/376] posix-timers: Thread posix-cpu-timers on -rt
@@ -17,11 +17,11 @@ Signed-off-by: Thomas Gleixner <tglx@linutronix.de>
  kernel/time/posix-cpu-timers.c | 193 ++++++++++++++++++++++++++++++++++++++++-
  4 files changed, 202 insertions(+), 4 deletions(-)
 
-Index: linux-cip-rt/include/linux/init_task.h
-===================================================================
---- linux-cip-rt.orig/include/linux/init_task.h
-+++ linux-cip-rt/include/linux/init_task.h
-@@ -148,6 +148,12 @@ extern struct task_group root_task_group
+diff --git a/include/linux/init_task.h b/include/linux/init_task.h
+index 6b42f297c53e..d8ec0f202eee 100644
+--- a/include/linux/init_task.h
++++ b/include/linux/init_task.h
+@@ -148,6 +148,12 @@ extern struct task_group root_task_group;
  # define INIT_PERF_EVENTS(tsk)
  #endif
  
@@ -34,7 +34,7 @@ Index: linux-cip-rt/include/linux/init_task.h
  #ifdef CONFIG_VIRT_CPU_ACCOUNTING_GEN
  # define INIT_VTIME(tsk)						\
  	.vtime_lock = __RAW_SPIN_LOCK_UNLOCKED(tsk.vtime_lock),	\
-@@ -240,6 +246,7 @@ extern struct task_group root_task_group
+@@ -240,6 +246,7 @@ extern struct task_group root_task_group;
  	.cpu_timers	= INIT_CPU_TIMERS(tsk.cpu_timers),		\
  	.pi_lock	= __RAW_SPIN_LOCK_UNLOCKED(tsk.pi_lock),	\
  	.timer_slack_ns = 50000, /* 50 usec default slack */		\
@@ -42,10 +42,10 @@ Index: linux-cip-rt/include/linux/init_task.h
  	.pids = {							\
  		[PIDTYPE_PID]  = INIT_PID_LINK(PIDTYPE_PID),		\
  		[PIDTYPE_PGID] = INIT_PID_LINK(PIDTYPE_PGID),		\
-Index: linux-cip-rt/include/linux/sched.h
-===================================================================
---- linux-cip-rt.orig/include/linux/sched.h
-+++ linux-cip-rt/include/linux/sched.h
+diff --git a/include/linux/sched.h b/include/linux/sched.h
+index cb3004560f9a..8f10c94803f8 100644
+--- a/include/linux/sched.h
++++ b/include/linux/sched.h
 @@ -1549,6 +1549,9 @@ struct task_struct {
  
  	struct task_cputime cputime_expires;
@@ -56,11 +56,11 @@ Index: linux-cip-rt/include/linux/sched.h
  
  /* process credentials */
  	const struct cred __rcu *ptracer_cred; /* Tracer's credentials at attach */
-Index: linux-cip-rt/kernel/fork.c
-===================================================================
---- linux-cip-rt.orig/kernel/fork.c
-+++ linux-cip-rt/kernel/fork.c
-@@ -1243,6 +1243,9 @@ static void rt_mutex_init_task(struct ta
+diff --git a/kernel/fork.c b/kernel/fork.c
+index 402953f4ca4f..788a95dc4957 100644
+--- a/kernel/fork.c
++++ b/kernel/fork.c
+@@ -1243,6 +1243,9 @@ static void rt_mutex_init_task(struct task_struct *p)
   */
  static void posix_cpu_timers_init(struct task_struct *tsk)
  {
@@ -70,10 +70,10 @@ Index: linux-cip-rt/kernel/fork.c
  	tsk->cputime_expires.prof_exp = 0;
  	tsk->cputime_expires.virt_exp = 0;
  	tsk->cputime_expires.sched_exp = 0;
-Index: linux-cip-rt/kernel/time/posix-cpu-timers.c
-===================================================================
---- linux-cip-rt.orig/kernel/time/posix-cpu-timers.c
-+++ linux-cip-rt/kernel/time/posix-cpu-timers.c
+diff --git a/kernel/time/posix-cpu-timers.c b/kernel/time/posix-cpu-timers.c
+index 80016b329d94..b7342b6e6a5a 100644
+--- a/kernel/time/posix-cpu-timers.c
++++ b/kernel/time/posix-cpu-timers.c
 @@ -3,6 +3,7 @@
   */
  
@@ -82,7 +82,7 @@ Index: linux-cip-rt/kernel/time/posix-cpu-timers.c
  #include <linux/posix-timers.h>
  #include <linux/errno.h>
  #include <linux/math64.h>
-@@ -650,7 +651,7 @@ static int posix_cpu_timer_set(struct k_
+@@ -650,7 +651,7 @@ static int posix_cpu_timer_set(struct k_itimer *timer, int timer_flags,
  	/*
  	 * Disarm any old timer after extracting its expiry time.
  	 */
@@ -91,7 +91,7 @@ Index: linux-cip-rt/kernel/time/posix-cpu-timers.c
  
  	ret = 0;
  	old_incr = timer->it.cpu.incr;
-@@ -1092,7 +1093,7 @@ void posix_cpu_timer_schedule(struct k_i
+@@ -1092,7 +1093,7 @@ void posix_cpu_timer_schedule(struct k_itimer *timer)
  	/*
  	 * Now re-arm for the new expiry time.
  	 */
@@ -100,7 +100,7 @@ Index: linux-cip-rt/kernel/time/posix-cpu-timers.c
  	arm_timer(timer);
  	unlock_task_sighand(p, &flags);
  
-@@ -1183,13 +1184,13 @@ static inline int fastpath_timer_check(s
+@@ -1183,13 +1184,13 @@ static inline int fastpath_timer_check(struct task_struct *tsk)
   * already updated our counts.  We need to check if any timers fire now.
   * Interrupts are disabled.
   */
@@ -116,7 +116,7 @@ Index: linux-cip-rt/kernel/time/posix-cpu-timers.c
  
  	/*
  	 * The fast path checks that there are no expired thread or thread
-@@ -1243,6 +1244,190 @@ void run_posix_cpu_timers(struct task_st
+@@ -1243,6 +1244,190 @@ void run_posix_cpu_timers(struct task_struct *tsk)
  	}
  }
  
@@ -307,3 +307,6 @@ Index: linux-cip-rt/kernel/time/posix-cpu-timers.c
  /*
   * Set one of the process-wide special case CPU timers or RLIMIT_CPU.
   * The tsk->sighand->siglock must be held by the caller.
+-- 
+2.9.5
+

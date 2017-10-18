@@ -1,4 +1,4 @@
-From 53e582fe27cb4ddbcdad5ed4a78bee3596931343 Mon Sep 17 00:00:00 2001
+From b01e64b20a6b7520e0a6ab649829528509356589 Mon Sep 17 00:00:00 2001
 From: Alexandre Belloni <alexandre.belloni@free-electrons.com>
 Date: Wed, 30 Sep 2015 01:58:40 +0200
 Subject: [PATCH 315/376] ARM: at91: pm: move idle functions to pm.c
@@ -18,10 +18,10 @@ Signed-off-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
  drivers/clk/at91/pmc.c          | 15 ---------------
  6 files changed, 35 insertions(+), 29 deletions(-)
 
-Index: linux-cip-rt/arch/arm/mach-at91/at91rm9200.c
-===================================================================
---- linux-cip-rt.orig/arch/arm/mach-at91/at91rm9200.c
-+++ linux-cip-rt/arch/arm/mach-at91/at91rm9200.c
+diff --git a/arch/arm/mach-at91/at91rm9200.c b/arch/arm/mach-at91/at91rm9200.c
+index c1a7c6cc00e1..63b4fa25b48a 100644
+--- a/arch/arm/mach-at91/at91rm9200.c
++++ b/arch/arm/mach-at91/at91rm9200.c
 @@ -12,7 +12,6 @@
  #include <linux/of_platform.h>
  
@@ -30,7 +30,7 @@ Index: linux-cip-rt/arch/arm/mach-at91/at91rm9200.c
  
  #include "generic.h"
  #include "soc.h"
-@@ -33,7 +32,6 @@ static void __init at91rm9200_dt_device_
+@@ -33,7 +32,6 @@ static void __init at91rm9200_dt_device_init(void)
  
  	of_platform_populate(NULL, of_default_bus_match_table, NULL, soc_dev);
  
@@ -38,11 +38,11 @@ Index: linux-cip-rt/arch/arm/mach-at91/at91rm9200.c
  	at91rm9200_pm_init();
  }
  
-Index: linux-cip-rt/arch/arm/mach-at91/at91sam9.c
-===================================================================
---- linux-cip-rt.orig/arch/arm/mach-at91/at91sam9.c
-+++ linux-cip-rt/arch/arm/mach-at91/at91sam9.c
-@@ -62,8 +62,6 @@ static void __init at91sam9_common_init(
+diff --git a/arch/arm/mach-at91/at91sam9.c b/arch/arm/mach-at91/at91sam9.c
+index 7eb64f763034..cada2a6412b3 100644
+--- a/arch/arm/mach-at91/at91sam9.c
++++ b/arch/arm/mach-at91/at91sam9.c
+@@ -62,8 +62,6 @@ static void __init at91sam9_common_init(void)
  		soc_dev = soc_device_to_device(soc);
  
  	of_platform_populate(NULL, of_default_bus_match_table, NULL, soc_dev);
@@ -51,10 +51,10 @@ Index: linux-cip-rt/arch/arm/mach-at91/at91sam9.c
  }
  
  static void __init at91sam9_dt_device_init(void)
-Index: linux-cip-rt/arch/arm/mach-at91/generic.h
-===================================================================
---- linux-cip-rt.orig/arch/arm/mach-at91/generic.h
-+++ linux-cip-rt/arch/arm/mach-at91/generic.h
+diff --git a/arch/arm/mach-at91/generic.h b/arch/arm/mach-at91/generic.h
+index b0fa7dc7286d..d224e195706a 100644
+--- a/arch/arm/mach-at91/generic.h
++++ b/arch/arm/mach-at91/generic.h
 @@ -18,20 +18,18 @@
  extern void __init at91_map_io(void);
  extern void __init at91_alt_map_io(void);
@@ -78,10 +78,10 @@ Index: linux-cip-rt/arch/arm/mach-at91/generic.h
  #endif
  
  #endif /* _AT91_GENERIC_H */
-Index: linux-cip-rt/arch/arm/mach-at91/pm.c
-===================================================================
---- linux-cip-rt.orig/arch/arm/mach-at91/pm.c
-+++ linux-cip-rt/arch/arm/mach-at91/pm.c
+diff --git a/arch/arm/mach-at91/pm.c b/arch/arm/mach-at91/pm.c
+index 9ca99c1cda20..ab53332a9637 100644
+--- a/arch/arm/mach-at91/pm.c
++++ b/arch/arm/mach-at91/pm.c
 @@ -31,6 +31,7 @@
  #include <asm/mach/irq.h>
  #include <asm/fncpy.h>
@@ -112,7 +112,7 @@ Index: linux-cip-rt/arch/arm/mach-at91/pm.c
  static void __init at91_pm_sram_init(void)
  {
  	struct gen_pool *sram_pool;
-@@ -427,7 +443,7 @@ static const struct of_device_id atmel_p
+@@ -427,7 +443,7 @@ static const struct of_device_id atmel_pmc_ids[] __initconst = {
  	{ /* sentinel */ },
  };
  
@@ -173,11 +173,11 @@ Index: linux-cip-rt/arch/arm/mach-at91/pm.c
 +	at91_pm_data.memctrl = AT91_MEMCTRL_DDRSDR;
 +	at91_pm_init(NULL);
  }
-Index: linux-cip-rt/arch/arm/mach-at91/sama5.c
-===================================================================
---- linux-cip-rt.orig/arch/arm/mach-at91/sama5.c
-+++ linux-cip-rt/arch/arm/mach-at91/sama5.c
-@@ -51,7 +51,7 @@ static void __init sama5_dt_device_init(
+diff --git a/arch/arm/mach-at91/sama5.c b/arch/arm/mach-at91/sama5.c
+index d9cf6799aec0..df8fdf1cf66d 100644
+--- a/arch/arm/mach-at91/sama5.c
++++ b/arch/arm/mach-at91/sama5.c
+@@ -51,7 +51,7 @@ static void __init sama5_dt_device_init(void)
  		soc_dev = soc_device_to_device(soc);
  
  	of_platform_populate(NULL, of_default_bus_match_table, NULL, soc_dev);
@@ -186,10 +186,10 @@ Index: linux-cip-rt/arch/arm/mach-at91/sama5.c
  }
  
  static const char *const sama5_dt_board_compat[] __initconst = {
-Index: linux-cip-rt/drivers/clk/at91/pmc.c
-===================================================================
---- linux-cip-rt.orig/drivers/clk/at91/pmc.c
-+++ linux-cip-rt/drivers/clk/at91/pmc.c
+diff --git a/drivers/clk/at91/pmc.c b/drivers/clk/at91/pmc.c
+index 0b255e7fc718..361ea0c1d3c9 100644
+--- a/drivers/clk/at91/pmc.c
++++ b/drivers/clk/at91/pmc.c
 @@ -32,21 +32,6 @@ struct at91_pmc {
  void __iomem *at91_pmc_base;
  EXPORT_SYMBOL_GPL(at91_pmc_base);
@@ -212,3 +212,6 @@ Index: linux-cip-rt/drivers/clk/at91/pmc.c
  int of_at91_get_clk_range(struct device_node *np, const char *propname,
  			  struct clk_range *range)
  {
+-- 
+2.9.5
+

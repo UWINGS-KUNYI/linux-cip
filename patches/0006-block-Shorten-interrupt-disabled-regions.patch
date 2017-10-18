@@ -1,4 +1,4 @@
-From 09b20eba2a0c14f13f3f3723798607e41d54c82f Mon Sep 17 00:00:00 2001
+From 6a77b502e68a1c9ad6c4506affd0fcd6b86455dc Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Wed, 22 Jun 2011 19:47:02 +0200
 Subject: [PATCH 006/376] block: Shorten interrupt disabled regions
@@ -46,11 +46,11 @@ Link: http://lkml.kernel.org/r/20110622174919.025446432@linutronix.de
  block/blk-core.c | 12 ++----------
  1 file changed, 2 insertions(+), 10 deletions(-)
 
-Index: linux-cip-rt/block/blk-core.c
-===================================================================
---- linux-cip-rt.orig/block/blk-core.c
-+++ linux-cip-rt/block/blk-core.c
-@@ -3222,7 +3222,7 @@ static void queue_unplugged(struct reque
+diff --git a/block/blk-core.c b/block/blk-core.c
+index ef083e7a37c5..0260ed7c2f64 100644
+--- a/block/blk-core.c
++++ b/block/blk-core.c
+@@ -3222,7 +3222,7 @@ static void queue_unplugged(struct request_queue *q, unsigned int depth,
  		blk_run_queue_async(q);
  	else
  		__blk_run_queue(q);
@@ -67,7 +67,7 @@ Index: linux-cip-rt/block/blk-core.c
  	struct request *rq;
  	LIST_HEAD(list);
  	unsigned int depth;
-@@ -3290,11 +3289,6 @@ void blk_flush_plug_list(struct blk_plug
+@@ -3290,11 +3289,6 @@ void blk_flush_plug_list(struct blk_plug *plug, bool from_schedule)
  	q = NULL;
  	depth = 0;
  
@@ -79,7 +79,7 @@ Index: linux-cip-rt/block/blk-core.c
  	while (!list_empty(&list)) {
  		rq = list_entry_rq(list.next);
  		list_del_init(&rq->queuelist);
-@@ -3307,7 +3301,7 @@ void blk_flush_plug_list(struct blk_plug
+@@ -3307,7 +3301,7 @@ void blk_flush_plug_list(struct blk_plug *plug, bool from_schedule)
  				queue_unplugged(q, depth, from_schedule);
  			q = rq->q;
  			depth = 0;
@@ -88,7 +88,7 @@ Index: linux-cip-rt/block/blk-core.c
  		}
  
  		/*
-@@ -3334,8 +3328,6 @@ void blk_flush_plug_list(struct blk_plug
+@@ -3334,8 +3328,6 @@ void blk_flush_plug_list(struct blk_plug *plug, bool from_schedule)
  	 */
  	if (q)
  		queue_unplugged(q, depth, from_schedule);
@@ -97,3 +97,6 @@ Index: linux-cip-rt/block/blk-core.c
  }
  
  void blk_finish_plug(struct blk_plug *plug)
+-- 
+2.9.5
+

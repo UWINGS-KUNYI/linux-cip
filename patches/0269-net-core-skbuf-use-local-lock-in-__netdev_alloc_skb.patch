@@ -1,4 +1,4 @@
-From 03fd419ce99ec6dad49cec295d14b94ee6264c36 Mon Sep 17 00:00:00 2001
+From 1436a9372d309d4680838a4ad10046dba19d4e87 Mon Sep 17 00:00:00 2001
 From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 Date: Fri, 15 Jan 2016 14:51:34 +0100
 Subject: [PATCH 269/376] net/core: skbuf use local lock in
@@ -12,11 +12,11 @@ Signed-off-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
  net/core/skbuff.c | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-Index: linux-cip-rt/net/core/skbuff.c
-===================================================================
---- linux-cip-rt.orig/net/core/skbuff.c
-+++ linux-cip-rt/net/core/skbuff.c
-@@ -436,13 +436,13 @@ struct sk_buff *__netdev_alloc_skb(struc
+diff --git a/net/core/skbuff.c b/net/core/skbuff.c
+index 075c640401e7..62f62810cddd 100644
+--- a/net/core/skbuff.c
++++ b/net/core/skbuff.c
+@@ -436,13 +436,13 @@ struct sk_buff *__netdev_alloc_skb(struct net_device *dev, unsigned int len,
  	if (sk_memalloc_socks())
  		gfp_mask |= __GFP_MEMALLOC;
  
@@ -32,3 +32,6 @@ Index: linux-cip-rt/net/core/skbuff.c
  
  	if (unlikely(!data))
  		return NULL;
+-- 
+2.9.5
+

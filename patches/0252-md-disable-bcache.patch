@@ -1,4 +1,4 @@
-From 32a98e83632926ac402cbde25a669cdbb162229d Mon Sep 17 00:00:00 2001
+From 617e74a6398f19f522f845d88fded3e871b5f1f6 Mon Sep 17 00:00:00 2001
 From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 Date: Thu, 29 Aug 2013 11:48:57 +0200
 Subject: [PATCH 252/376] md: disable bcache
@@ -23,10 +23,10 @@ Signed-off-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
  drivers/md/bcache/Kconfig | 1 +
  1 file changed, 1 insertion(+)
 
-Index: linux-cip-rt/drivers/md/bcache/Kconfig
-===================================================================
---- linux-cip-rt.orig/drivers/md/bcache/Kconfig
-+++ linux-cip-rt/drivers/md/bcache/Kconfig
+diff --git a/drivers/md/bcache/Kconfig b/drivers/md/bcache/Kconfig
+index 4d200883c505..98b64ed5cb81 100644
+--- a/drivers/md/bcache/Kconfig
++++ b/drivers/md/bcache/Kconfig
 @@ -1,6 +1,7 @@
  
  config BCACHE
@@ -35,3 +35,6 @@ Index: linux-cip-rt/drivers/md/bcache/Kconfig
  	---help---
  	Allows a block device to be used as cache for other devices; uses
  	a btree for indexing and the layout is optimized for SSDs.
+-- 
+2.9.5
+

@@ -1,4 +1,4 @@
-From 4c56e21d1f1afa06ca8556bd350f472f2ef2f4a1 Mon Sep 17 00:00:00 2001
+From 6eae6f2eaad0a7cdf39aaccc21c0f334fbd15161 Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Wed, 9 Jan 2013 10:33:09 +0100
 Subject: [PATCH 064/376] mm: bounce: Use local_irq_save_nort
@@ -10,11 +10,11 @@ Signed-off-by: Thomas Gleixner <tglx@linutronix.de>
  block/bounce.c | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-Index: linux-cip-rt/block/bounce.c
-===================================================================
---- linux-cip-rt.orig/block/bounce.c
-+++ linux-cip-rt/block/bounce.c
-@@ -55,11 +55,11 @@ static void bounce_copy_vec(struct bio_v
+diff --git a/block/bounce.c b/block/bounce.c
+index 1cb5dd3a5da1..2f1ec8a67cbe 100644
+--- a/block/bounce.c
++++ b/block/bounce.c
+@@ -55,11 +55,11 @@ static void bounce_copy_vec(struct bio_vec *to, unsigned char *vfrom)
  	unsigned long flags;
  	unsigned char *vto;
  
@@ -28,3 +28,6 @@ Index: linux-cip-rt/block/bounce.c
  }
  
  #else /* CONFIG_HIGHMEM */
+-- 
+2.9.5
+

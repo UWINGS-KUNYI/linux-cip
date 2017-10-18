@@ -1,4 +1,4 @@
-From fbacde79e90bf5a4d140a2437dd8588b60b0f551 Mon Sep 17 00:00:00 2001
+From 1d3b5bf6db7b3d74761d9925f2f084a047de99c1 Mon Sep 17 00:00:00 2001
 From: Marcelo Tosatti <mtosatti@redhat.com>
 Date: Wed, 8 Apr 2015 20:33:24 -0300
 Subject: [PATCH 208/376] KVM: use simple waitqueue for vcpu->wq
@@ -45,11 +45,11 @@ Signed-off-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
  virt/kvm/kvm_main.c                 | 16 ++++++++--------
  10 files changed, 37 insertions(+), 38 deletions(-)
 
-Index: linux-cip-rt/arch/arm/kvm/arm.c
-===================================================================
---- linux-cip-rt.orig/arch/arm/kvm/arm.c
-+++ linux-cip-rt/arch/arm/kvm/arm.c
-@@ -496,18 +496,18 @@ static void kvm_arm_resume_guest(struct
+diff --git a/arch/arm/kvm/arm.c b/arch/arm/kvm/arm.c
+index d7bef2144760..0310e51d7e43 100644
+--- a/arch/arm/kvm/arm.c
++++ b/arch/arm/kvm/arm.c
+@@ -496,18 +496,18 @@ static void kvm_arm_resume_guest(struct kvm *kvm)
  	struct kvm_vcpu *vcpu;
  
  	kvm_for_each_vcpu(i, vcpu, kvm) {
@@ -72,11 +72,11 @@ Index: linux-cip-rt/arch/arm/kvm/arm.c
  				       (!vcpu->arch.pause)));
  }
  
-Index: linux-cip-rt/arch/arm/kvm/psci.c
-===================================================================
---- linux-cip-rt.orig/arch/arm/kvm/psci.c
-+++ linux-cip-rt/arch/arm/kvm/psci.c
-@@ -70,7 +70,7 @@ static unsigned long kvm_psci_vcpu_on(st
+diff --git a/arch/arm/kvm/psci.c b/arch/arm/kvm/psci.c
+index 443db0c43d7c..43a1cb360e34 100644
+--- a/arch/arm/kvm/psci.c
++++ b/arch/arm/kvm/psci.c
+@@ -70,7 +70,7 @@ static unsigned long kvm_psci_vcpu_on(struct kvm_vcpu *source_vcpu)
  {
  	struct kvm *kvm = source_vcpu->kvm;
  	struct kvm_vcpu *vcpu = NULL;
@@ -85,7 +85,7 @@ Index: linux-cip-rt/arch/arm/kvm/psci.c
  	unsigned long cpu_id;
  	unsigned long context_id;
  	phys_addr_t target_pc;
-@@ -119,7 +119,7 @@ static unsigned long kvm_psci_vcpu_on(st
+@@ -119,7 +119,7 @@ static unsigned long kvm_psci_vcpu_on(struct kvm_vcpu *source_vcpu)
  	smp_mb();		/* Make sure the above is visible */
  
  	wq = kvm_arch_vcpu_wq(vcpu);
@@ -94,10 +94,10 @@ Index: linux-cip-rt/arch/arm/kvm/psci.c
  
  	return PSCI_RET_SUCCESS;
  }
-Index: linux-cip-rt/arch/powerpc/include/asm/kvm_host.h
-===================================================================
---- linux-cip-rt.orig/arch/powerpc/include/asm/kvm_host.h
-+++ linux-cip-rt/arch/powerpc/include/asm/kvm_host.h
+diff --git a/arch/powerpc/include/asm/kvm_host.h b/arch/powerpc/include/asm/kvm_host.h
+index a92d95aee42d..b5766efb5848 100644
+--- a/arch/powerpc/include/asm/kvm_host.h
++++ b/arch/powerpc/include/asm/kvm_host.h
 @@ -286,7 +286,7 @@ struct kvmppc_vcore {
  	struct list_head runnable_threads;
  	struct list_head preempt_list;
@@ -116,10 +116,10 @@ Index: linux-cip-rt/arch/powerpc/include/asm/kvm_host.h
  	struct kvmppc_vcore *vcore;
  	int ret;
  	int trap;
-Index: linux-cip-rt/arch/powerpc/kvm/book3s_hv.c
-===================================================================
---- linux-cip-rt.orig/arch/powerpc/kvm/book3s_hv.c
-+++ linux-cip-rt/arch/powerpc/kvm/book3s_hv.c
+diff --git a/arch/powerpc/kvm/book3s_hv.c b/arch/powerpc/kvm/book3s_hv.c
+index 396dc44e783b..b639d1fea6ac 100644
+--- a/arch/powerpc/kvm/book3s_hv.c
++++ b/arch/powerpc/kvm/book3s_hv.c
 @@ -114,11 +114,11 @@ static bool kvmppc_ipi_thread(int cpu)
  static void kvmppc_fast_vcpu_kick_hv(struct kvm_vcpu *vcpu)
  {
@@ -135,7 +135,7 @@ Index: linux-cip-rt/arch/powerpc/kvm/book3s_hv.c
  		++vcpu->stat.halt_wakeup;
  	}
  
-@@ -707,8 +707,8 @@ int kvmppc_pseries_do_hcall(struct kvm_v
+@@ -707,8 +707,8 @@ int kvmppc_pseries_do_hcall(struct kvm_vcpu *vcpu)
  		tvcpu->arch.prodded = 1;
  		smp_mb();
  		if (vcpu->arch.ceded) {
@@ -146,7 +146,7 @@ Index: linux-cip-rt/arch/powerpc/kvm/book3s_hv.c
  				vcpu->stat.halt_wakeup++;
  			}
  		}
-@@ -1453,7 +1453,7 @@ static struct kvmppc_vcore *kvmppc_vcore
+@@ -1453,7 +1453,7 @@ static struct kvmppc_vcore *kvmppc_vcore_create(struct kvm *kvm, int core)
  	INIT_LIST_HEAD(&vcore->runnable_threads);
  	spin_lock_init(&vcore->lock);
  	spin_lock_init(&vcore->stoltb_lock);
@@ -155,7 +155,7 @@ Index: linux-cip-rt/arch/powerpc/kvm/book3s_hv.c
  	vcore->preempt_tb = TB_NIL;
  	vcore->lpcr = kvm->arch.lpcr;
  	vcore->first_vcpuid = core * threads_per_subcore;
-@@ -2525,10 +2525,9 @@ static void kvmppc_vcore_blocked(struct
+@@ -2525,10 +2525,9 @@ static void kvmppc_vcore_blocked(struct kvmppc_vcore *vc)
  {
  	struct kvm_vcpu *vcpu;
  	int do_sleep = 1;
@@ -168,7 +168,7 @@ Index: linux-cip-rt/arch/powerpc/kvm/book3s_hv.c
  
  	/*
  	 * Check one last time for pending exceptions and ceded state after
-@@ -2542,7 +2541,7 @@ static void kvmppc_vcore_blocked(struct
+@@ -2542,7 +2541,7 @@ static void kvmppc_vcore_blocked(struct kvmppc_vcore *vc)
  	}
  
  	if (!do_sleep) {
@@ -177,7 +177,7 @@ Index: linux-cip-rt/arch/powerpc/kvm/book3s_hv.c
  		return;
  	}
  
-@@ -2550,7 +2549,7 @@ static void kvmppc_vcore_blocked(struct
+@@ -2550,7 +2549,7 @@ static void kvmppc_vcore_blocked(struct kvmppc_vcore *vc)
  	trace_kvmppc_vcore_blocked(vc, 0);
  	spin_unlock(&vc->lock);
  	schedule();
@@ -186,7 +186,7 @@ Index: linux-cip-rt/arch/powerpc/kvm/book3s_hv.c
  	spin_lock(&vc->lock);
  	vc->vcore_state = VCORE_INACTIVE;
  	trace_kvmppc_vcore_blocked(vc, 1);
-@@ -2606,7 +2605,7 @@ static int kvmppc_run_vcpu(struct kvm_ru
+@@ -2606,7 +2605,7 @@ static int kvmppc_run_vcpu(struct kvm_run *kvm_run, struct kvm_vcpu *vcpu)
  			kvmppc_start_thread(vcpu, vc);
  			trace_kvm_guest_enter(vcpu);
  		} else if (vc->vcore_state == VCORE_SLEEPING) {
@@ -195,10 +195,10 @@ Index: linux-cip-rt/arch/powerpc/kvm/book3s_hv.c
  		}
  
  	}
-Index: linux-cip-rt/arch/s390/include/asm/kvm_host.h
-===================================================================
---- linux-cip-rt.orig/arch/s390/include/asm/kvm_host.h
-+++ linux-cip-rt/arch/s390/include/asm/kvm_host.h
+diff --git a/arch/s390/include/asm/kvm_host.h b/arch/s390/include/asm/kvm_host.h
+index e9a983f40a24..2a84c76265ec 100644
+--- a/arch/s390/include/asm/kvm_host.h
++++ b/arch/s390/include/asm/kvm_host.h
 @@ -427,7 +427,7 @@ struct kvm_s390_irq_payload {
  struct kvm_s390_local_interrupt {
  	spinlock_t lock;
@@ -208,11 +208,11 @@ Index: linux-cip-rt/arch/s390/include/asm/kvm_host.h
  	atomic_t *cpuflags;
  	DECLARE_BITMAP(sigp_emerg_pending, KVM_MAX_VCPUS);
  	struct kvm_s390_irq_payload irq;
-Index: linux-cip-rt/arch/s390/kvm/interrupt.c
-===================================================================
---- linux-cip-rt.orig/arch/s390/kvm/interrupt.c
-+++ linux-cip-rt/arch/s390/kvm/interrupt.c
-@@ -868,13 +868,13 @@ no_timer:
+diff --git a/arch/s390/kvm/interrupt.c b/arch/s390/kvm/interrupt.c
+index 6a75352f453c..8b4516b99bcd 100644
+--- a/arch/s390/kvm/interrupt.c
++++ b/arch/s390/kvm/interrupt.c
+@@ -868,13 +868,13 @@ int kvm_s390_handle_wait(struct kvm_vcpu *vcpu)
  
  void kvm_s390_vcpu_wakeup(struct kvm_vcpu *vcpu)
  {
@@ -228,11 +228,11 @@ Index: linux-cip-rt/arch/s390/kvm/interrupt.c
  		vcpu->stat.halt_wakeup++;
  	}
  }
-Index: linux-cip-rt/arch/x86/kvm/lapic.c
-===================================================================
---- linux-cip-rt.orig/arch/x86/kvm/lapic.c
-+++ linux-cip-rt/arch/x86/kvm/lapic.c
-@@ -1195,7 +1195,7 @@ static void apic_update_lvtt(struct kvm_
+diff --git a/arch/x86/kvm/lapic.c b/arch/x86/kvm/lapic.c
+index 907edd921e26..bdb69368cd8e 100644
+--- a/arch/x86/kvm/lapic.c
++++ b/arch/x86/kvm/lapic.c
+@@ -1195,7 +1195,7 @@ static void apic_update_lvtt(struct kvm_lapic *apic)
  static void apic_timer_expired(struct kvm_lapic *apic)
  {
  	struct kvm_vcpu *vcpu = apic->vcpu;
@@ -241,7 +241,7 @@ Index: linux-cip-rt/arch/x86/kvm/lapic.c
  	struct kvm_timer *ktimer = &apic->lapic_timer;
  
  	if (atomic_read(&apic->lapic_timer.pending))
-@@ -1204,8 +1204,8 @@ static void apic_timer_expired(struct kv
+@@ -1204,8 +1204,8 @@ static void apic_timer_expired(struct kvm_lapic *apic)
  	atomic_inc(&apic->lapic_timer.pending);
  	kvm_set_pending_timer(vcpu);
  
@@ -252,10 +252,10 @@ Index: linux-cip-rt/arch/x86/kvm/lapic.c
  
  	if (apic_lvtt_tscdeadline(apic))
  		ktimer->expired_tscdeadline = ktimer->tscdeadline;
-Index: linux-cip-rt/include/linux/kvm_host.h
-===================================================================
---- linux-cip-rt.orig/include/linux/kvm_host.h
-+++ linux-cip-rt/include/linux/kvm_host.h
+diff --git a/include/linux/kvm_host.h b/include/linux/kvm_host.h
+index d7ce4e3280db..2f94ffad9425 100644
+--- a/include/linux/kvm_host.h
++++ b/include/linux/kvm_host.h
 @@ -243,7 +243,7 @@ struct kvm_vcpu {
  	int fpu_active;
  	int guest_fpu_loaded, guest_xcr0_loaded;
@@ -265,7 +265,7 @@ Index: linux-cip-rt/include/linux/kvm_host.h
  	struct pid *pid;
  	int sigset_active;
  	sigset_t sigset;
-@@ -794,7 +794,7 @@ static inline bool kvm_arch_has_assigned
+@@ -794,7 +794,7 @@ static inline bool kvm_arch_has_assigned_device(struct kvm *kvm)
  }
  #endif
  
@@ -274,11 +274,11 @@ Index: linux-cip-rt/include/linux/kvm_host.h
  {
  #ifdef __KVM_HAVE_ARCH_WQP
  	return vcpu->arch.wqp;
-Index: linux-cip-rt/virt/kvm/async_pf.c
-===================================================================
---- linux-cip-rt.orig/virt/kvm/async_pf.c
-+++ linux-cip-rt/virt/kvm/async_pf.c
-@@ -98,8 +98,8 @@ static void async_pf_execute(struct work
+diff --git a/virt/kvm/async_pf.c b/virt/kvm/async_pf.c
+index 4f70d12e392d..57d9436f7a9c 100644
+--- a/virt/kvm/async_pf.c
++++ b/virt/kvm/async_pf.c
+@@ -98,8 +98,8 @@ static void async_pf_execute(struct work_struct *work)
  	 * This memory barrier pairs with prepare_to_wait's set_current_state()
  	 */
  	smp_mb();
@@ -289,11 +289,11 @@ Index: linux-cip-rt/virt/kvm/async_pf.c
  
  	mmput(mm);
  	kvm_put_kvm(vcpu->kvm);
-Index: linux-cip-rt/virt/kvm/kvm_main.c
-===================================================================
---- linux-cip-rt.orig/virt/kvm/kvm_main.c
-+++ linux-cip-rt/virt/kvm/kvm_main.c
-@@ -229,7 +229,7 @@ int kvm_vcpu_init(struct kvm_vcpu *vcpu,
+diff --git a/virt/kvm/kvm_main.c b/virt/kvm/kvm_main.c
+index cb092bd9965b..4132d601ba16 100644
+--- a/virt/kvm/kvm_main.c
++++ b/virt/kvm/kvm_main.c
+@@ -229,7 +229,7 @@ int kvm_vcpu_init(struct kvm_vcpu *vcpu, struct kvm *kvm, unsigned id)
  	vcpu->vcpu_id = id;
  	vcpu->pid = NULL;
  	vcpu->halt_poll_ns = 0;
@@ -302,7 +302,7 @@ Index: linux-cip-rt/virt/kvm/kvm_main.c
  	kvm_async_pf_vcpu_init(vcpu);
  
  	vcpu->pre_pcpu = -1;
-@@ -2008,7 +2008,7 @@ static int kvm_vcpu_check_block(struct k
+@@ -2008,7 +2008,7 @@ static int kvm_vcpu_check_block(struct kvm_vcpu *vcpu)
  void kvm_vcpu_block(struct kvm_vcpu *vcpu)
  {
  	ktime_t start, cur;
@@ -311,7 +311,7 @@ Index: linux-cip-rt/virt/kvm/kvm_main.c
  	bool waited = false;
  	u64 block_ns;
  
-@@ -2033,7 +2033,7 @@ void kvm_vcpu_block(struct kvm_vcpu *vcp
+@@ -2033,7 +2033,7 @@ void kvm_vcpu_block(struct kvm_vcpu *vcpu)
  	kvm_arch_vcpu_blocking(vcpu);
  
  	for (;;) {
@@ -320,7 +320,7 @@ Index: linux-cip-rt/virt/kvm/kvm_main.c
  
  		if (kvm_vcpu_check_block(vcpu) < 0)
  			break;
-@@ -2042,7 +2042,7 @@ void kvm_vcpu_block(struct kvm_vcpu *vcp
+@@ -2042,7 +2042,7 @@ void kvm_vcpu_block(struct kvm_vcpu *vcpu)
  		schedule();
  	}
  
@@ -329,7 +329,7 @@ Index: linux-cip-rt/virt/kvm/kvm_main.c
  	cur = ktime_get();
  
  	kvm_arch_vcpu_unblocking(vcpu);
-@@ -2074,11 +2074,11 @@ void kvm_vcpu_kick(struct kvm_vcpu *vcpu
+@@ -2074,11 +2074,11 @@ void kvm_vcpu_kick(struct kvm_vcpu *vcpu)
  {
  	int me;
  	int cpu = vcpu->cpu;
@@ -344,7 +344,7 @@ Index: linux-cip-rt/virt/kvm/kvm_main.c
  		++vcpu->stat.halt_wakeup;
  	}
  
-@@ -2179,7 +2179,7 @@ void kvm_vcpu_on_spin(struct kvm_vcpu *m
+@@ -2179,7 +2179,7 @@ void kvm_vcpu_on_spin(struct kvm_vcpu *me)
  				continue;
  			if (vcpu == me)
  				continue;
@@ -353,3 +353,6 @@ Index: linux-cip-rt/virt/kvm/kvm_main.c
  				continue;
  			if (!kvm_vcpu_eligible_for_directed_yield(vcpu))
  				continue;
+-- 
+2.9.5
+

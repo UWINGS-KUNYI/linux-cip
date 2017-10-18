@@ -1,4 +1,4 @@
-From 27f45797f1805fc8f79a3ead083c9856440ea8c4 Mon Sep 17 00:00:00 2001
+From c72c698d38da621b71d36015d28914750b2b216f Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Wed, 7 Mar 2012 20:51:03 +0100
 Subject: [PATCH 162/376] rt: Introduce cpu_chill()
@@ -86,11 +86,11 @@ Signed-off-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
  kernel/time/hrtimer.c | 19 +++++++++++++++++++
  2 files changed, 25 insertions(+)
 
-Index: linux-cip-rt/include/linux/delay.h
-===================================================================
---- linux-cip-rt.orig/include/linux/delay.h
-+++ linux-cip-rt/include/linux/delay.h
-@@ -52,4 +52,10 @@ static inline void ssleep(unsigned int s
+diff --git a/include/linux/delay.h b/include/linux/delay.h
+index a6ecb34cf547..37caab306336 100644
+--- a/include/linux/delay.h
++++ b/include/linux/delay.h
+@@ -52,4 +52,10 @@ static inline void ssleep(unsigned int seconds)
  	msleep(seconds * 1000);
  }
  
@@ -101,11 +101,11 @@ Index: linux-cip-rt/include/linux/delay.h
 +#endif
 +
  #endif /* defined(_LINUX_DELAY_H) */
-Index: linux-cip-rt/kernel/time/hrtimer.c
-===================================================================
---- linux-cip-rt.orig/kernel/time/hrtimer.c
-+++ linux-cip-rt/kernel/time/hrtimer.c
-@@ -1800,6 +1800,25 @@ SYSCALL_DEFINE2(nanosleep, struct timesp
+diff --git a/kernel/time/hrtimer.c b/kernel/time/hrtimer.c
+index a6295ae8d16c..83e44715e365 100644
+--- a/kernel/time/hrtimer.c
++++ b/kernel/time/hrtimer.c
+@@ -1800,6 +1800,25 @@ SYSCALL_DEFINE2(nanosleep, struct timespec __user *, rqtp,
  	return hrtimer_nanosleep(&tu, rmtp, HRTIMER_MODE_REL, CLOCK_MONOTONIC);
  }
  
@@ -131,3 +131,6 @@ Index: linux-cip-rt/kernel/time/hrtimer.c
  /*
   * Functions related to boot-time initialization:
   */
+-- 
+2.9.5
+

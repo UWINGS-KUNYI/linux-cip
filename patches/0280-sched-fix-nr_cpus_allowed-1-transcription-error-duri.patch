@@ -1,4 +1,4 @@
-From 2d7e9bdac2df4f0e09339dc935f9ca04b68f47e4 Mon Sep 17 00:00:00 2001
+From 2b2ad9f431d1c454fac94fb82fe759fa7c345fba Mon Sep 17 00:00:00 2001
 From: Mike Galbraith <umgwanakikbuti@gmail.com>
 Date: Sat, 23 Jan 2016 08:11:53 +0100
 Subject: [PATCH 280/376] sched: fix ->nr_cpus_allowed = 1 transcription error
@@ -13,10 +13,10 @@ Signed-off-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
  kernel/sched/core.c | 1 -
  1 file changed, 1 deletion(-)
 
-Index: linux-cip-rt/kernel/sched/core.c
-===================================================================
---- linux-cip-rt.orig/kernel/sched/core.c
-+++ linux-cip-rt/kernel/sched/core.c
+diff --git a/kernel/sched/core.c b/kernel/sched/core.c
+index bdf5dbff8070..8c9ea72776d8 100644
+--- a/kernel/sched/core.c
++++ b/kernel/sched/core.c
 @@ -3206,7 +3206,6 @@ void migrate_disable(void)
  	preempt_lazy_disable();
  	pin_current_cpu();
@@ -25,3 +25,6 @@ Index: linux-cip-rt/kernel/sched/core.c
  	preempt_enable();
  }
  EXPORT_SYMBOL(migrate_disable);
+-- 
+2.9.5
+

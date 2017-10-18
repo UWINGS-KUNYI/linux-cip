@@ -1,4 +1,4 @@
-From d383df093d454e27655bd7721cbeb41f652a5811 Mon Sep 17 00:00:00 2001
+From 6d373780c085971666f7357e721c944dfdb2c4ee Mon Sep 17 00:00:00 2001
 From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 Date: Wed, 13 Jan 2016 17:44:47 +0100
 Subject: [PATCH 258/376] Revert "mm/rmap: retry lock check in anon_vma_free()"
@@ -11,11 +11,11 @@ Signed-off-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
  mm/rmap.c | 12 +-----------
  1 file changed, 1 insertion(+), 11 deletions(-)
 
-Index: linux-cip-rt/mm/rmap.c
-===================================================================
---- linux-cip-rt.orig/mm/rmap.c
-+++ linux-cip-rt/mm/rmap.c
-@@ -89,10 +89,8 @@ static inline struct anon_vma *anon_vma_
+diff --git a/mm/rmap.c b/mm/rmap.c
+index 950d79743e8f..b577fbb98d4b 100644
+--- a/mm/rmap.c
++++ b/mm/rmap.c
+@@ -89,10 +89,8 @@ static inline struct anon_vma *anon_vma_alloc(void)
  	return anon_vma;
  }
  
@@ -27,7 +27,7 @@ Index: linux-cip-rt/mm/rmap.c
  	VM_BUG_ON(atomic_read(&anon_vma->refcount));
  
  	/*
-@@ -113,17 +111,9 @@ static void anon_vma_free(struct anon_vm
+@@ -113,17 +111,9 @@ static void anon_vma_free(struct anon_vma *anon_vma)
  	 * happen _before_ what follows.
  	 */
  	might_sleep();
@@ -45,3 +45,6 @@ Index: linux-cip-rt/mm/rmap.c
  	}
  
  	kmem_cache_free(anon_vma_cachep, anon_vma);
+-- 
+2.9.5
+

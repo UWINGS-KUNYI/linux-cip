@@ -1,4 +1,4 @@
-From 1ec4db3386bf9d8985734b7f60f89eb6868a1dd1 Mon Sep 17 00:00:00 2001
+From 579794de360ca09f04bceee5f6822efd9fdd6a5c Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Tue, 28 Jun 2011 10:59:58 +0200
 Subject: [PATCH 019/376] net-flip-lock-dep-thingy.patch
@@ -94,11 +94,11 @@ Signed-off-by: Thomas Gleixner <tglx@linutronix.de>
  net/core/sock.c | 3 +--
  1 file changed, 1 insertion(+), 2 deletions(-)
 
-Index: linux-cip-rt/net/core/sock.c
-===================================================================
---- linux-cip-rt.orig/net/core/sock.c
-+++ linux-cip-rt/net/core/sock.c
-@@ -2447,12 +2447,11 @@ void lock_sock_nested(struct sock *sk, i
+diff --git a/net/core/sock.c b/net/core/sock.c
+index bd2fad27891e..897e9c93ae49 100644
+--- a/net/core/sock.c
++++ b/net/core/sock.c
+@@ -2447,12 +2447,11 @@ void lock_sock_nested(struct sock *sk, int subclass)
  	if (sk->sk_lock.owned)
  		__lock_sock(sk);
  	sk->sk_lock.owned = 1;
@@ -112,3 +112,6 @@ Index: linux-cip-rt/net/core/sock.c
  }
  EXPORT_SYMBOL(lock_sock_nested);
  
+-- 
+2.9.5
+

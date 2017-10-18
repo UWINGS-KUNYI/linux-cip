@@ -1,4 +1,4 @@
-From dd733a6be92117ee4dc12ed86bdbf83d124b312a Mon Sep 17 00:00:00 2001
+From 5897b2e38f869790990f5e99691af91d58046ab5 Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Wed, 29 Jun 2011 20:06:39 +0200
 Subject: [PATCH 122/376] rtmutex: Avoid include hell
@@ -11,10 +11,10 @@ Signed-off-by: Thomas Gleixner <tglx@linutronix.de>
  include/linux/rtmutex.h | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-Index: linux-cip-rt/include/linux/rtmutex.h
-===================================================================
---- linux-cip-rt.orig/include/linux/rtmutex.h
-+++ linux-cip-rt/include/linux/rtmutex.h
+diff --git a/include/linux/rtmutex.h b/include/linux/rtmutex.h
+index 51dc12e3860c..2ed41c408043 100644
+--- a/include/linux/rtmutex.h
++++ b/include/linux/rtmutex.h
 @@ -14,7 +14,7 @@
  
  #include <linux/linkage.h>
@@ -24,3 +24,6 @@ Index: linux-cip-rt/include/linux/rtmutex.h
  
  extern int max_lock_depth; /* for sysctl */
  
+-- 
+2.9.5
+

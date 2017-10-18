@@ -1,4 +1,4 @@
-From 780b1786afab9918f7dc66e47c8ada7815888c85 Mon Sep 17 00:00:00 2001
+From 5df39beb9a972a9a3e854c452fe5bf3241381ac2 Mon Sep 17 00:00:00 2001
 From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 Date: Fri, 7 Jun 2013 22:37:06 +0200
 Subject: [PATCH 221/376] kernel/cpu: fix cpu down problem if kthread's cpu is
@@ -26,10 +26,10 @@ Signed-off-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
  kernel/cpu.c | 15 +++++++++++++--
  1 file changed, 13 insertions(+), 2 deletions(-)
 
-Index: linux-cip-rt/kernel/cpu.c
-===================================================================
---- linux-cip-rt.orig/kernel/cpu.c
-+++ linux-cip-rt/kernel/cpu.c
+diff --git a/kernel/cpu.c b/kernel/cpu.c
+index b90f087335b8..7e67afa35779 100644
+--- a/kernel/cpu.c
++++ b/kernel/cpu.c
 @@ -109,6 +109,7 @@ struct hotplug_pcp {
  	int refcount;
  	int grab_lock;
@@ -38,7 +38,7 @@ Index: linux-cip-rt/kernel/cpu.c
  #ifdef CONFIG_PREEMPT_RT_FULL
  	/*
  	 * Note, on PREEMPT_RT, the hotplug lock must save the state of
-@@ -212,6 +213,7 @@ static int sync_unplug_thread(void *data
+@@ -212,6 +213,7 @@ static int sync_unplug_thread(void *data)
  {
  	struct hotplug_pcp *hp = data;
  
@@ -46,7 +46,7 @@ Index: linux-cip-rt/kernel/cpu.c
  	preempt_disable();
  	hp->unplug = current;
  	wait_for_pinned_cpus(hp);
-@@ -277,6 +279,14 @@ static void __cpu_unplug_sync(struct hot
+@@ -277,6 +279,14 @@ static void __cpu_unplug_sync(struct hotplug_pcp *hp)
  	wait_for_completion(&hp->synced);
  }
  
@@ -61,7 +61,7 @@ Index: linux-cip-rt/kernel/cpu.c
  /*
   * Start the sync_unplug_thread on the target cpu and wait for it to
   * complete.
-@@ -300,6 +310,7 @@ static int cpu_unplug_begin(unsigned int
+@@ -300,6 +310,7 @@ static int cpu_unplug_begin(unsigned int cpu)
  	tell_sched_cpu_down_begin(cpu);
  
  	init_completion(&hp->synced);
@@ -69,7 +69,7 @@ Index: linux-cip-rt/kernel/cpu.c
  
  	hp->sync_tsk = kthread_create(sync_unplug_thread, hp, "sync_unplug/%d", cpu);
  	if (IS_ERR(hp->sync_tsk)) {
-@@ -315,8 +326,7 @@ static int cpu_unplug_begin(unsigned int
+@@ -315,8 +326,7 @@ static int cpu_unplug_begin(unsigned int cpu)
  	 * wait for tasks that are going to enter these sections and
  	 * we must not have them block.
  	 */
@@ -79,7 +79,7 @@ Index: linux-cip-rt/kernel/cpu.c
  	return 0;
  }
  
-@@ -671,6 +681,7 @@ static int _cpu_down(unsigned int cpu, i
+@@ -671,6 +681,7 @@ static int _cpu_down(unsigned int cpu, int tasks_frozen)
  	else
  		synchronize_rcu();
  
@@ -87,3 +87,6 @@ Index: linux-cip-rt/kernel/cpu.c
  	smpboot_park_threads(cpu);
  
  	/* Notifiers are done. Don't let any more tasks pin this CPU. */
+-- 
+2.9.5
+

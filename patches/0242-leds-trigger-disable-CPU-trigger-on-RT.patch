@@ -1,4 +1,4 @@
-From 017e9866bd2882eae21f698b5c93180a5b58184b Mon Sep 17 00:00:00 2001
+From d6e28c16dd99241cf7a4ec33ab45a3d5fc3b1222 Mon Sep 17 00:00:00 2001
 From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 Date: Thu, 23 Jan 2014 14:45:59 +0100
 Subject: [PATCH 242/376] leds: trigger: disable CPU trigger on -RT
@@ -23,10 +23,10 @@ Signed-off-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
  drivers/leds/trigger/Kconfig | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-Index: linux-cip-rt/drivers/leds/trigger/Kconfig
-===================================================================
---- linux-cip-rt.orig/drivers/leds/trigger/Kconfig
-+++ linux-cip-rt/drivers/leds/trigger/Kconfig
+diff --git a/drivers/leds/trigger/Kconfig b/drivers/leds/trigger/Kconfig
+index 5bda6a9b56bb..d6286584c807 100644
+--- a/drivers/leds/trigger/Kconfig
++++ b/drivers/leds/trigger/Kconfig
 @@ -61,7 +61,7 @@ config LEDS_TRIGGER_BACKLIGHT
  
  config LEDS_TRIGGER_CPU
@@ -36,3 +36,6 @@ Index: linux-cip-rt/drivers/leds/trigger/Kconfig
  	help
  	  This allows LEDs to be controlled by active CPUs. This shows
  	  the active CPUs across an array of LEDs so you can see which
+-- 
+2.9.5
+

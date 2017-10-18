@@ -1,4 +1,4 @@
-From e9c1f4a89c5dfd7d1e20b1d61b9d46ebfee460d5 Mon Sep 17 00:00:00 2001
+From 841b90127057c8c27eb5d4496f94e270b9ade3c4 Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Mon, 18 Jul 2011 17:08:34 +0200
 Subject: [PATCH 198/376] powerpc: Disable highmem on RT
@@ -10,10 +10,10 @@ Signed-off-by: Thomas Gleixner <tglx@linutronix.de>
  arch/powerpc/Kconfig | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-Index: linux-cip-rt/arch/powerpc/Kconfig
-===================================================================
---- linux-cip-rt.orig/arch/powerpc/Kconfig
-+++ linux-cip-rt/arch/powerpc/Kconfig
+diff --git a/arch/powerpc/Kconfig b/arch/powerpc/Kconfig
+index 3261b112c80a..52a9853b8ebf 100644
+--- a/arch/powerpc/Kconfig
++++ b/arch/powerpc/Kconfig
 @@ -320,7 +320,7 @@ menu "Kernel options"
  
  config HIGHMEM
@@ -23,3 +23,6 @@ Index: linux-cip-rt/arch/powerpc/Kconfig
  
  source kernel/Kconfig.hz
  source kernel/Kconfig.preempt
+-- 
+2.9.5
+

@@ -1,4 +1,4 @@
-From e8f54be6ab32cbc72eb1c404dac322786c8017a2 Mon Sep 17 00:00:00 2001
+From 596e3c9586191a2df8a3a394f8553383904c4d65 Mon Sep 17 00:00:00 2001
 From: Mike Galbraith <umgwanakikbuti@gmail.com>
 Date: Sat, 27 Feb 2016 08:34:43 +0100
 Subject: [PATCH 299/376] locking/lglocks: Use preempt_enable/disable_nort() in
@@ -14,11 +14,11 @@ Signed-off-by: Thomas Gleixner <tglx@linutronix.de>
  kernel/locking/lglock.c | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-Index: linux-cip-rt/kernel/locking/lglock.c
-===================================================================
---- linux-cip-rt.orig/kernel/locking/lglock.c
-+++ linux-cip-rt/kernel/locking/lglock.c
-@@ -86,7 +86,7 @@ void lg_double_lock(struct lglock *lg, i
+diff --git a/kernel/locking/lglock.c b/kernel/locking/lglock.c
+index 51bfe64e7d16..57e0ea72c28a 100644
+--- a/kernel/locking/lglock.c
++++ b/kernel/locking/lglock.c
+@@ -86,7 +86,7 @@ void lg_double_lock(struct lglock *lg, int cpu1, int cpu2)
  	if (cpu2 < cpu1)
  		swap(cpu1, cpu2);
  
@@ -27,7 +27,7 @@ Index: linux-cip-rt/kernel/locking/lglock.c
  	lock_acquire_shared(&lg->lock_dep_map, 0, 0, NULL, _RET_IP_);
  	lg_do_lock(per_cpu_ptr(lg->lock, cpu1));
  	lg_do_lock(per_cpu_ptr(lg->lock, cpu2));
-@@ -97,7 +97,7 @@ void lg_double_unlock(struct lglock *lg,
+@@ -97,7 +97,7 @@ void lg_double_unlock(struct lglock *lg, int cpu1, int cpu2)
  	lock_release(&lg->lock_dep_map, 1, _RET_IP_);
  	lg_do_unlock(per_cpu_ptr(lg->lock, cpu1));
  	lg_do_unlock(per_cpu_ptr(lg->lock, cpu2));
@@ -36,3 +36,6 @@ Index: linux-cip-rt/kernel/locking/lglock.c
  }
  
  void lg_global_lock(struct lglock *lg)
+-- 
+2.9.5
+

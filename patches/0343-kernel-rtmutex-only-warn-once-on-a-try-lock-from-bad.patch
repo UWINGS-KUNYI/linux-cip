@@ -1,4 +1,4 @@
-From 24f7c4c48da7674348569e86690b3e85d13e24d1 Mon Sep 17 00:00:00 2001
+From 46d8024c74d6ec1ea5f33041fde845765698f5ba Mon Sep 17 00:00:00 2001
 From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 Date: Thu, 19 May 2016 17:12:34 +0200
 Subject: [PATCH 343/376] kernel/rtmutex: only warn once on a try lock from bad
@@ -14,10 +14,10 @@ Signed-off-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
  kernel/locking/rtmutex.c | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-Index: linux-cip-rt/kernel/locking/rtmutex.c
-===================================================================
---- linux-cip-rt.orig/kernel/locking/rtmutex.c
-+++ linux-cip-rt/kernel/locking/rtmutex.c
+diff --git a/kernel/locking/rtmutex.c b/kernel/locking/rtmutex.c
+index 7a312baaf420..4d13dfa8b35a 100644
+--- a/kernel/locking/rtmutex.c
++++ b/kernel/locking/rtmutex.c
 @@ -2123,7 +2123,7 @@ EXPORT_SYMBOL_GPL(rt_mutex_timed_lock);
  int __sched rt_mutex_trylock(struct rt_mutex *lock)
  {
@@ -27,3 +27,6 @@ Index: linux-cip-rt/kernel/locking/rtmutex.c
  #else
  	if (WARN_ON(in_irq() || in_nmi() || in_serving_softirq()))
  #endif
+-- 
+2.9.5
+

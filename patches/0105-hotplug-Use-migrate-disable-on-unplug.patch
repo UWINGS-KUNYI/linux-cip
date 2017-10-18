@@ -1,4 +1,4 @@
-From ab7c80999a9559fea0cd124cadaf803e09955e12 Mon Sep 17 00:00:00 2001
+From 5e882d085edf2fc817db7075cb8f0b5596de694a Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Sun, 17 Jul 2011 19:35:29 +0200
 Subject: [PATCH 105/376] hotplug: Use migrate disable on unplug
@@ -11,11 +11,11 @@ Signed-off-by: Thomas Gleixner <tglx@linutronix.de>
  kernel/cpu.c | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-Index: linux-cip-rt/kernel/cpu.c
-===================================================================
---- linux-cip-rt.orig/kernel/cpu.c
-+++ linux-cip-rt/kernel/cpu.c
-@@ -455,14 +455,13 @@ static int _cpu_down(unsigned int cpu, i
+diff --git a/kernel/cpu.c b/kernel/cpu.c
+index e343dbda85b6..5f1a6763094b 100644
+--- a/kernel/cpu.c
++++ b/kernel/cpu.c
+@@ -455,14 +455,13 @@ static int _cpu_down(unsigned int cpu, int tasks_frozen)
  	cpumask_andnot(cpumask, cpu_online_mask, cpumask_of(cpu));
  	set_cpus_allowed_ptr(current, cpumask);
  	free_cpumask_var(cpumask);
@@ -32,7 +32,7 @@ Index: linux-cip-rt/kernel/cpu.c
  
  	cpu_hotplug_begin();
  	err = cpu_unplug_begin(cpu);
-@@ -543,6 +542,7 @@ static int _cpu_down(unsigned int cpu, i
+@@ -543,6 +542,7 @@ static int _cpu_down(unsigned int cpu, int tasks_frozen)
  out_release:
  	cpu_unplug_done(cpu);
  out_cancel:
@@ -40,3 +40,6 @@ Index: linux-cip-rt/kernel/cpu.c
  	cpu_hotplug_done();
  	if (!err)
  		cpu_notify_nofail(CPU_POST_DEAD | mod, hcpu);
+-- 
+2.9.5
+

@@ -1,4 +1,4 @@
-From c6fcacd76460584e1578c86b81df0aa1847bec22 Mon Sep 17 00:00:00 2001
+From 9aad81ddadd38544c81ffa2566ce1e9463a45052 Mon Sep 17 00:00:00 2001
 From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 Date: Fri, 1 Apr 2016 11:47:54 +0200
 Subject: [PATCH 329/376] completion: filter out suspend
@@ -14,10 +14,10 @@ Signed-off-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
  kernel/sched/swait.c     | 5 ++++-
  4 files changed, 22 insertions(+), 1 deletion(-)
 
-Index: linux-cip-rt/include/linux/suspend.h
-===================================================================
---- linux-cip-rt.orig/include/linux/suspend.h
-+++ linux-cip-rt/include/linux/suspend.h
+diff --git a/include/linux/suspend.h b/include/linux/suspend.h
+index 8b6ec7ef0854..9b77d4cc929f 100644
+--- a/include/linux/suspend.h
++++ b/include/linux/suspend.h
 @@ -194,6 +194,12 @@ struct platform_freeze_ops {
  	void (*end)(void);
  };
@@ -31,10 +31,10 @@ Index: linux-cip-rt/include/linux/suspend.h
  #ifdef CONFIG_SUSPEND
  /**
   * suspend_set_ops - set platform dependent suspend operations
-Index: linux-cip-rt/kernel/power/hibernate.c
-===================================================================
---- linux-cip-rt.orig/kernel/power/hibernate.c
-+++ linux-cip-rt/kernel/power/hibernate.c
+diff --git a/kernel/power/hibernate.c b/kernel/power/hibernate.c
+index facb957b54c3..eb11eb56f2ed 100644
+--- a/kernel/power/hibernate.c
++++ b/kernel/power/hibernate.c
 @@ -649,6 +649,10 @@ static void power_down(void)
  		cpu_relax();
  }
@@ -63,11 +63,11 @@ Index: linux-cip-rt/kernel/power/hibernate.c
  	return error;
  }
  
-Index: linux-cip-rt/kernel/power/suspend.c
-===================================================================
---- linux-cip-rt.orig/kernel/power/suspend.c
-+++ linux-cip-rt/kernel/power/suspend.c
-@@ -522,6 +522,8 @@ static int enter_state(suspend_state_t s
+diff --git a/kernel/power/suspend.c b/kernel/power/suspend.c
+index 80ebc0726290..393bc342c586 100644
+--- a/kernel/power/suspend.c
++++ b/kernel/power/suspend.c
+@@ -522,6 +522,8 @@ static int enter_state(suspend_state_t state)
  	return error;
  }
  
@@ -93,10 +93,10 @@ Index: linux-cip-rt/kernel/power/suspend.c
  	return error;
  }
  EXPORT_SYMBOL(pm_suspend);
-Index: linux-cip-rt/kernel/sched/swait.c
-===================================================================
---- linux-cip-rt.orig/kernel/sched/swait.c
-+++ linux-cip-rt/kernel/sched/swait.c
+diff --git a/kernel/sched/swait.c b/kernel/sched/swait.c
+index 8459561f0379..205fe36868f9 100644
+--- a/kernel/sched/swait.c
++++ b/kernel/sched/swait.c
 @@ -1,5 +1,6 @@
  #include <linux/sched.h>
  #include <linux/swait.h>
@@ -104,7 +104,7 @@ Index: linux-cip-rt/kernel/sched/swait.c
  
  void __init_swait_queue_head(struct swait_queue_head *q, const char *name,
  			     struct lock_class_key *key)
-@@ -42,7 +43,9 @@ void swake_up_all_locked(struct swait_qu
+@@ -42,7 +43,9 @@ void swake_up_all_locked(struct swait_queue_head *q)
  		list_del_init(&curr->task_list);
  		wakes++;
  	}
@@ -115,3 +115,6 @@ Index: linux-cip-rt/kernel/sched/swait.c
  }
  EXPORT_SYMBOL(swake_up_all_locked);
  
+-- 
+2.9.5
+

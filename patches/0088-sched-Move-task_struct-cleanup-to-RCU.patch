@@ -1,4 +1,4 @@
-From 7bee1f4fc247556960f69429d6048e904fa9376c Mon Sep 17 00:00:00 2001
+From eeb365597b3990d566cfe4d643a3d2030290aad5 Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Tue, 31 May 2011 16:59:16 +0200
 Subject: [PATCH 088/376] sched: Move task_struct cleanup to RCU
@@ -12,10 +12,10 @@ Signed-off-by: Thomas Gleixner <tglx@linutronix.de>
  kernel/fork.c         | 15 ++++++++++++++-
  2 files changed, 27 insertions(+), 1 deletion(-)
 
-Index: linux-cip-rt/include/linux/sched.h
-===================================================================
---- linux-cip-rt.orig/include/linux/sched.h
-+++ linux-cip-rt/include/linux/sched.h
+diff --git a/include/linux/sched.h b/include/linux/sched.h
+index 8f10c94803f8..2be990e9ba51 100644
+--- a/include/linux/sched.h
++++ b/include/linux/sched.h
 @@ -1840,6 +1840,9 @@ struct task_struct {
  	unsigned int	sequential_io;
  	unsigned int	sequential_io_avg;
@@ -42,7 +42,7 @@ Index: linux-cip-rt/include/linux/sched.h
  extern void __put_task_struct(struct task_struct *t);
  
  static inline void put_task_struct(struct task_struct *t)
-@@ -2056,6 +2068,7 @@ static inline void put_task_struct(struc
+@@ -2056,6 +2068,7 @@ static inline void put_task_struct(struct task_struct *t)
  	if (atomic_dec_and_test(&t->usage))
  		__put_task_struct(t);
  }
@@ -50,11 +50,11 @@ Index: linux-cip-rt/include/linux/sched.h
  
  #ifdef CONFIG_VIRT_CPU_ACCOUNTING_GEN
  extern void task_cputime(struct task_struct *t,
-Index: linux-cip-rt/kernel/fork.c
-===================================================================
---- linux-cip-rt.orig/kernel/fork.c
-+++ linux-cip-rt/kernel/fork.c
-@@ -244,7 +244,9 @@ static inline void put_signal_struct(str
+diff --git a/kernel/fork.c b/kernel/fork.c
+index 788a95dc4957..7185ea1f9ae1 100644
+--- a/kernel/fork.c
++++ b/kernel/fork.c
+@@ -244,7 +244,9 @@ static inline void put_signal_struct(struct signal_struct *sig)
  	if (atomic_dec_and_test(&sig->sigcnt))
  		free_signal_struct(sig);
  }
@@ -65,7 +65,7 @@ Index: linux-cip-rt/kernel/fork.c
  void __put_task_struct(struct task_struct *tsk)
  {
  	WARN_ON(!tsk->exit_state);
-@@ -261,7 +263,18 @@ void __put_task_struct(struct task_struc
+@@ -261,7 +263,18 @@ void __put_task_struct(struct task_struct *tsk)
  	if (!profile_handoff_task(tsk))
  		free_task(tsk);
  }
@@ -84,3 +84,6 @@ Index: linux-cip-rt/kernel/fork.c
  
  void __init __weak arch_task_cache_init(void) { }
  
+-- 
+2.9.5
+

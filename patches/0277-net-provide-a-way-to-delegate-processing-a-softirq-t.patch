@@ -1,4 +1,4 @@
-From d5db0ab8e773884a5528fb1cde2d0a2b743dab4a Mon Sep 17 00:00:00 2001
+From 7b241c624adda856302755142c6c7b846fddf2ad Mon Sep 17 00:00:00 2001
 From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 Date: Wed, 20 Jan 2016 15:39:05 +0100
 Subject: [PATCH 277/376] net: provide a way to delegate processing a softirq
@@ -19,10 +19,10 @@ Signed-off-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
  net/core/dev.c            |  2 +-
  3 files changed, 30 insertions(+), 1 deletion(-)
 
-Index: linux-cip-rt/include/linux/interrupt.h
-===================================================================
---- linux-cip-rt.orig/include/linux/interrupt.h
-+++ linux-cip-rt/include/linux/interrupt.h
+diff --git a/include/linux/interrupt.h b/include/linux/interrupt.h
+index 79a9622b5a38..655cee096aed 100644
+--- a/include/linux/interrupt.h
++++ b/include/linux/interrupt.h
 @@ -465,6 +465,14 @@ extern void thread_do_softirq(void);
  extern void open_softirq(int nr, void (*action)(struct softirq_action *));
  extern void softirq_init(void);
@@ -38,11 +38,11 @@ Index: linux-cip-rt/include/linux/interrupt.h
  
  extern void raise_softirq_irqoff(unsigned int nr);
  extern void raise_softirq(unsigned int nr);
-Index: linux-cip-rt/kernel/softirq.c
-===================================================================
---- linux-cip-rt.orig/kernel/softirq.c
-+++ linux-cip-rt/kernel/softirq.c
-@@ -673,6 +673,27 @@ void __raise_softirq_irqoff(unsigned int
+diff --git a/kernel/softirq.c b/kernel/softirq.c
+index aff764fad236..d1e999e74d23 100644
+--- a/kernel/softirq.c
++++ b/kernel/softirq.c
+@@ -673,6 +673,27 @@ void __raise_softirq_irqoff(unsigned int nr)
  }
  
  /*
@@ -70,11 +70,11 @@ Index: linux-cip-rt/kernel/softirq.c
   * This function must run with irqs disabled!
   */
  void raise_softirq_irqoff(unsigned int nr)
-Index: linux-cip-rt/net/core/dev.c
-===================================================================
---- linux-cip-rt.orig/net/core/dev.c
-+++ linux-cip-rt/net/core/dev.c
-@@ -5004,7 +5004,7 @@ static void net_rx_action(struct softirq
+diff --git a/net/core/dev.c b/net/core/dev.c
+index a7159f2e750f..e82bd3955b65 100644
+--- a/net/core/dev.c
++++ b/net/core/dev.c
+@@ -5004,7 +5004,7 @@ static void net_rx_action(struct softirq_action *h)
  	list_splice_tail(&repoll, &list);
  	list_splice(&list, &sd->poll_list);
  	if (!list_empty(&sd->poll_list))
@@ -83,3 +83,6 @@ Index: linux-cip-rt/net/core/dev.c
  
  	net_rps_action_and_irq_enable(sd);
  }
+-- 
+2.9.5
+

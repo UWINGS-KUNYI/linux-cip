@@ -1,4 +1,4 @@
-From 9297b1c2b5e9586a9a017479ad5f3cf54b838049 Mon Sep 17 00:00:00 2001
+From c3f4323a73b72436bfdc32b92ec24006765b8360 Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Fri, 3 Jul 2009 08:29:20 -0500
 Subject: [PATCH 012/376] posix-timers: Prevent broadcast signals
@@ -11,11 +11,11 @@ Signed-off-by: Thomas Gleixner <tglx@linutronix.de>
  kernel/time/posix-timers.c | 4 +++-
  1 file changed, 3 insertions(+), 1 deletion(-)
 
-Index: linux-cip-rt/kernel/time/posix-timers.c
-===================================================================
---- linux-cip-rt.orig/kernel/time/posix-timers.c
-+++ linux-cip-rt/kernel/time/posix-timers.c
-@@ -506,6 +506,7 @@ static enum hrtimer_restart posix_timer_
+diff --git a/kernel/time/posix-timers.c b/kernel/time/posix-timers.c
+index f2826c35e918..81aec84e65e7 100644
+--- a/kernel/time/posix-timers.c
++++ b/kernel/time/posix-timers.c
+@@ -506,6 +506,7 @@ static enum hrtimer_restart posix_timer_fn(struct hrtimer *timer)
  static struct pid *good_sigevent(sigevent_t * event)
  {
  	struct task_struct *rtn = current->group_leader;
@@ -23,7 +23,7 @@ Index: linux-cip-rt/kernel/time/posix-timers.c
  
  	if ((event->sigev_notify & SIGEV_THREAD_ID ) &&
  		(!(rtn = find_task_by_vpid(event->sigev_notify_thread_id)) ||
-@@ -514,7 +515,8 @@ static struct pid *good_sigevent(sigeven
+@@ -514,7 +515,8 @@ static struct pid *good_sigevent(sigevent_t * event)
  		return NULL;
  
  	if (((event->sigev_notify & ~SIGEV_THREAD_ID) != SIGEV_NONE) &&
@@ -33,3 +33,6 @@ Index: linux-cip-rt/kernel/time/posix-timers.c
  		return NULL;
  
  	return task_pid(rtn);
+-- 
+2.9.5
+

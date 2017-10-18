@@ -1,4 +1,4 @@
-From 15b28f93c9440d53b6aa1d6c86c87b88cfa7a5b5 Mon Sep 17 00:00:00 2001
+From b2975fb245d6b2ce3ab9a3a374a9f6f33d7c49ce Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Wed, 9 Jan 2013 12:11:12 +0100
 Subject: [PATCH 244/376] mmci: Remove bogus local_irq_save()
@@ -11,11 +11,11 @@ Signed-off-by: Thomas Gleixner <tglx@linutronix.de>
  drivers/mmc/host/mmci.c | 5 -----
  1 file changed, 5 deletions(-)
 
-Index: linux-cip-rt/drivers/mmc/host/mmci.c
-===================================================================
---- linux-cip-rt.orig/drivers/mmc/host/mmci.c
-+++ linux-cip-rt/drivers/mmc/host/mmci.c
-@@ -1155,15 +1155,12 @@ static irqreturn_t mmci_pio_irq(int irq,
+diff --git a/drivers/mmc/host/mmci.c b/drivers/mmc/host/mmci.c
+index acece3299756..58ea04a03fa9 100644
+--- a/drivers/mmc/host/mmci.c
++++ b/drivers/mmc/host/mmci.c
+@@ -1155,15 +1155,12 @@ static irqreturn_t mmci_pio_irq(int irq, void *dev_id)
  	struct sg_mapping_iter *sg_miter = &host->sg_miter;
  	struct variant_data *variant = host->variant;
  	void __iomem *base = host->base;
@@ -31,7 +31,7 @@ Index: linux-cip-rt/drivers/mmc/host/mmci.c
  	do {
  		unsigned int remain, len;
  		char *buffer;
-@@ -1203,8 +1200,6 @@ static irqreturn_t mmci_pio_irq(int irq,
+@@ -1203,8 +1200,6 @@ static irqreturn_t mmci_pio_irq(int irq, void *dev_id)
  
  	sg_miter_stop(sg_miter);
  
@@ -40,3 +40,6 @@ Index: linux-cip-rt/drivers/mmc/host/mmci.c
  	/*
  	 * If we have less than the fifo 'half-full' threshold to transfer,
  	 * trigger a PIO interrupt as soon as any data is available.
+-- 
+2.9.5
+

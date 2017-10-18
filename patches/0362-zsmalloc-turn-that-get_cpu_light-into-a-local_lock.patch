@@ -1,4 +1,4 @@
-From 63cdc3dadac9475dcb8cb8f40abbd8c656fa32e8 Mon Sep 17 00:00:00 2001
+From 88ab2431ceef515202c61a86bfe0c459470d15ed Mon Sep 17 00:00:00 2001
 From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 Date: Thu, 20 Oct 2016 12:49:10 +0200
 Subject: [PATCH 362/376] zsmalloc: turn that get_cpu_light() into a
@@ -14,10 +14,10 @@ Signed-off-by: Steven Rostedt <rostedt@goodmis.org>
  mm/zsmalloc.c | 6 ++++--
  1 file changed, 4 insertions(+), 2 deletions(-)
 
-Index: linux-cip-rt/mm/zsmalloc.c
-===================================================================
---- linux-cip-rt.orig/mm/zsmalloc.c
-+++ linux-cip-rt/mm/zsmalloc.c
+diff --git a/mm/zsmalloc.c b/mm/zsmalloc.c
+index b552fd607df8..529552c3716d 100644
+--- a/mm/zsmalloc.c
++++ b/mm/zsmalloc.c
 @@ -64,6 +64,7 @@
  #include <linux/debugfs.h>
  #include <linux/zsmalloc.h>
@@ -26,7 +26,7 @@ Index: linux-cip-rt/mm/zsmalloc.c
  
  /*
   * This must be power of 2 and greater than of equal to sizeof(link_free).
-@@ -403,6 +404,7 @@ static unsigned int get_maxobj_per_zspag
+@@ -403,6 +404,7 @@ static unsigned int get_maxobj_per_zspage(int size, int pages_per_zspage)
  
  /* per-cpu VM mapping areas for zspage accesses that cross page boundaries */
  static DEFINE_PER_CPU(struct mapping_area, zs_map_area);
@@ -34,7 +34,7 @@ Index: linux-cip-rt/mm/zsmalloc.c
  
  static int is_first_page(struct page *page)
  {
-@@ -1289,7 +1291,7 @@ void *zs_map_object(struct zs_pool *pool
+@@ -1289,7 +1291,7 @@ void *zs_map_object(struct zs_pool *pool, unsigned long handle,
  	class = pool->size_class[class_idx];
  	off = obj_idx_to_offset(page, obj_idx, class->size);
  
@@ -43,7 +43,7 @@ Index: linux-cip-rt/mm/zsmalloc.c
  	area->vm_mm = mm;
  	if (off + class->size <= PAGE_SIZE) {
  		/* this object is contained entirely within a page */
-@@ -1342,7 +1344,7 @@ void zs_unmap_object(struct zs_pool *poo
+@@ -1342,7 +1344,7 @@ void zs_unmap_object(struct zs_pool *pool, unsigned long handle)
  
  		__zs_unmap_object(area, pages, off, class->size);
  	}
@@ -52,3 +52,6 @@ Index: linux-cip-rt/mm/zsmalloc.c
  	unpin_tag(handle);
  }
  EXPORT_SYMBOL_GPL(zs_unmap_object);
+-- 
+2.9.5
+

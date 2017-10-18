@@ -1,4 +1,4 @@
-From a0df6c47138cbfd3c9ffd7b9aec7d837bd382958 Mon Sep 17 00:00:00 2001
+From af1a41f850e5f1fa6f2169b1a875c1bdd3ea1099 Mon Sep 17 00:00:00 2001
 From: Mike Galbraith <umgwanakikbuti@gmail.com>
 Date: Sun, 21 Feb 2016 16:11:30 +0100
 Subject: [PATCH 298/376] sched,rt: __always_inline preemptible_lazy()
@@ -18,11 +18,11 @@ Signed-off-by: Thomas Gleixner <tglx@linutronix.de>
  kernel/sched/core.c | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-Index: linux-cip-rt/kernel/sched/core.c
-===================================================================
---- linux-cip-rt.orig/kernel/sched/core.c
-+++ linux-cip-rt/kernel/sched/core.c
-@@ -3495,7 +3495,7 @@ static void __sched notrace preempt_sche
+diff --git a/kernel/sched/core.c b/kernel/sched/core.c
+index 6cd3a24ef58e..c028e47b9afd 100644
+--- a/kernel/sched/core.c
++++ b/kernel/sched/core.c
+@@ -3495,7 +3495,7 @@ static void __sched notrace preempt_schedule_common(void)
   * set by a RT task. Oterwise we try to avoid beeing scheduled out as long as
   * preempt_lazy_count counter >0.
   */
@@ -31,3 +31,6 @@ Index: linux-cip-rt/kernel/sched/core.c
  {
  	if (test_thread_flag(TIF_NEED_RESCHED))
  		return 1;
+-- 
+2.9.5
+

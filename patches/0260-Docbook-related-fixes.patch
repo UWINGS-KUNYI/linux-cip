@@ -1,4 +1,4 @@
-From 2089f4dd3ca1d4226f65a623dc0ed3ff914c1d59 Mon Sep 17 00:00:00 2001
+From d5c3a2f2b87299b46366137d42b778305dfd4784 Mon Sep 17 00:00:00 2001
 From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 Date: Wed, 13 Jan 2016 17:49:11 +0100
 Subject: [PATCH 260/376] Docbook related fixes
@@ -10,10 +10,10 @@ Signed-off-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
  include/linux/interrupt.h | 1 +
  2 files changed, 5 insertions(+)
 
-Index: linux-cip-rt/include/linux/hrtimer.h
-===================================================================
---- linux-cip-rt.orig/include/linux/hrtimer.h
-+++ linux-cip-rt/include/linux/hrtimer.h
+diff --git a/include/linux/hrtimer.h b/include/linux/hrtimer.h
+index 6f78ca13ffdf..8fbcdfa5dc77 100644
+--- a/include/linux/hrtimer.h
++++ b/include/linux/hrtimer.h
 @@ -87,6 +87,9 @@ enum hrtimer_restart {
   * @function:	timer expiry callback function
   * @base:	pointer to the timer base (per cpu and per clock)
@@ -32,10 +32,10 @@ Index: linux-cip-rt/include/linux/hrtimer.h
   * @get_time:		function to retrieve the current time of the clock
   * @offset:		offset of this clock to the monotonic base
   */
-Index: linux-cip-rt/include/linux/interrupt.h
-===================================================================
---- linux-cip-rt.orig/include/linux/interrupt.h
-+++ linux-cip-rt/include/linux/interrupt.h
+diff --git a/include/linux/interrupt.h b/include/linux/interrupt.h
+index 47d38a0e4a81..79a9622b5a38 100644
+--- a/include/linux/interrupt.h
++++ b/include/linux/interrupt.h
 @@ -208,6 +208,7 @@ extern void resume_device_irqs(void);
   * @irq:		Interrupt to which notification applies
   * @kref:		Reference count, for internal use
@@ -44,3 +44,6 @@ Index: linux-cip-rt/include/linux/interrupt.h
   * @notify:		Function to be called on change.  This will be
   *			called in process context.
   * @release:		Function to be called on release.  This will be
+-- 
+2.9.5
+

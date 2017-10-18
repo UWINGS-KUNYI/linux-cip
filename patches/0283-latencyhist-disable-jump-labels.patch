@@ -1,4 +1,4 @@
-From 55a6bdeddbbb6183200478ff7a97f0dcc2309fd8 Mon Sep 17 00:00:00 2001
+From 72027cd1477aada8fe0ca4c53e551398ebafa83d Mon Sep 17 00:00:00 2001
 From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 Date: Thu, 4 Feb 2016 14:08:06 +0100
 Subject: [PATCH 283/376] latencyhist: disable jump-labels
@@ -50,10 +50,10 @@ Signed-off-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
  arch/Kconfig | 1 +
  1 file changed, 1 insertion(+)
 
-Index: linux-cip-rt/arch/Kconfig
-===================================================================
---- linux-cip-rt.orig/arch/Kconfig
-+++ linux-cip-rt/arch/Kconfig
+diff --git a/arch/Kconfig b/arch/Kconfig
+index 57dab3cbbefa..0e00e86fd44f 100644
+--- a/arch/Kconfig
++++ b/arch/Kconfig
 @@ -53,6 +53,7 @@ config KPROBES
  config JUMP_LABEL
         bool "Optimize very unlikely/likely branches"
@@ -62,3 +62,6 @@ Index: linux-cip-rt/arch/Kconfig
         help
           This option enables a transparent branch optimization that
  	 makes certain almost-always-true or almost-always-false branch
+-- 
+2.9.5
+

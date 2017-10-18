@@ -1,4 +1,4 @@
-From 2b85b0885b4dab81dfc34f97f8a772b3efc5a865 Mon Sep 17 00:00:00 2001
+From 1b2a4e5cb094769808b6320d6fcb8390a3ce056f Mon Sep 17 00:00:00 2001
 From: Jason Wessel <jason.wessel@windriver.com>
 Date: Thu, 28 Jul 2011 12:42:23 -0500
 Subject: [PATCH 196/376] kgdb/serial: Short term workaround
@@ -23,10 +23,10 @@ Jason.
  kernel/debug/kdb/kdb_io.c           | 6 ++----
  3 files changed, 6 insertions(+), 5 deletions(-)
 
-Index: linux-cip-rt/drivers/tty/serial/8250/8250_port.c
-===================================================================
---- linux-cip-rt.orig/drivers/tty/serial/8250/8250_port.c
-+++ linux-cip-rt/drivers/tty/serial/8250/8250_port.c
+diff --git a/drivers/tty/serial/8250/8250_port.c b/drivers/tty/serial/8250/8250_port.c
+index 56ccbcefdd85..91b831a1cc1c 100644
+--- a/drivers/tty/serial/8250/8250_port.c
++++ b/drivers/tty/serial/8250/8250_port.c
 @@ -35,6 +35,7 @@
  #include <linux/nmi.h>
  #include <linux/mutex.h>
@@ -35,7 +35,7 @@ Index: linux-cip-rt/drivers/tty/serial/8250/8250_port.c
  #include <linux/uaccess.h>
  #include <linux/pm_runtime.h>
  
-@@ -2845,7 +2846,7 @@ void serial8250_console_write(struct uar
+@@ -2845,7 +2846,7 @@ void serial8250_console_write(struct uart_8250_port *up, const char *s,
  
  	if (port->sysrq)
  		locked = 0;
@@ -44,11 +44,11 @@ Index: linux-cip-rt/drivers/tty/serial/8250/8250_port.c
  		locked = spin_trylock_irqsave(&port->lock, flags);
  	else
  		spin_lock_irqsave(&port->lock, flags);
-Index: linux-cip-rt/include/linux/kdb.h
-===================================================================
---- linux-cip-rt.orig/include/linux/kdb.h
-+++ linux-cip-rt/include/linux/kdb.h
-@@ -167,6 +167,7 @@ extern __printf(2, 0) int vkdb_printf(en
+diff --git a/include/linux/kdb.h b/include/linux/kdb.h
+index a19bcf9e762e..897495386446 100644
+--- a/include/linux/kdb.h
++++ b/include/linux/kdb.h
+@@ -167,6 +167,7 @@ extern __printf(2, 0) int vkdb_printf(enum kdb_msgsrc src, const char *fmt,
  extern __printf(1, 2) int kdb_printf(const char *, ...);
  typedef __printf(1, 2) int (*kdb_printf_t)(const char *, ...);
  
@@ -56,7 +56,7 @@ Index: linux-cip-rt/include/linux/kdb.h
  extern void kdb_init(int level);
  
  /* Access to kdb specific polling devices */
-@@ -201,6 +202,7 @@ extern int kdb_register_flags(char *, kd
+@@ -201,6 +202,7 @@ extern int kdb_register_flags(char *, kdb_func_t, char *, char *,
  extern int kdb_unregister(char *);
  #else /* ! CONFIG_KGDB_KDB */
  static inline __printf(1, 2) int kdb_printf(const char *fmt, ...) { return 0; }
@@ -64,11 +64,11 @@ Index: linux-cip-rt/include/linux/kdb.h
  static inline void kdb_init(int level) {}
  static inline int kdb_register(char *cmd, kdb_func_t func, char *usage,
  			       char *help, short minlen) { return 0; }
-Index: linux-cip-rt/kernel/debug/kdb/kdb_io.c
-===================================================================
---- linux-cip-rt.orig/kernel/debug/kdb/kdb_io.c
-+++ linux-cip-rt/kernel/debug/kdb/kdb_io.c
-@@ -554,7 +554,6 @@ int vkdb_printf(enum kdb_msgsrc src, con
+diff --git a/kernel/debug/kdb/kdb_io.c b/kernel/debug/kdb/kdb_io.c
+index fc1ef736253c..83c666537a7a 100644
+--- a/kernel/debug/kdb/kdb_io.c
++++ b/kernel/debug/kdb/kdb_io.c
+@@ -554,7 +554,6 @@ int vkdb_printf(enum kdb_msgsrc src, const char *fmt, va_list ap)
  	int linecount;
  	int colcount;
  	int logging, saved_loglevel = 0;
@@ -76,7 +76,7 @@ Index: linux-cip-rt/kernel/debug/kdb/kdb_io.c
  	int got_printf_lock = 0;
  	int retlen = 0;
  	int fnd, len;
-@@ -565,8 +564,6 @@ int vkdb_printf(enum kdb_msgsrc src, con
+@@ -565,8 +564,6 @@ int vkdb_printf(enum kdb_msgsrc src, const char *fmt, va_list ap)
  	unsigned long uninitialized_var(flags);
  
  	preempt_disable();
@@ -85,7 +85,7 @@ Index: linux-cip-rt/kernel/debug/kdb/kdb_io.c
  
  	/* Serialize kdb_printf if multiple cpus try to write at once.
  	 * But if any cpu goes recursive in kdb, just print the output,
-@@ -855,7 +852,6 @@ kdb_print_out:
+@@ -855,7 +852,6 @@ int vkdb_printf(enum kdb_msgsrc src, const char *fmt, va_list ap)
  	} else {
  		__release(kdb_printf_lock);
  	}
@@ -105,3 +105,6 @@ Index: linux-cip-rt/kernel/debug/kdb/kdb_io.c
  
  	return r;
  }
+-- 
+2.9.5
+

@@ -1,4 +1,4 @@
-From 57b0227c85de115272cf2a1446cd285132e7f521 Mon Sep 17 00:00:00 2001
+From 89cc0767fe8557809ca76420606ef1eed1716baa Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Sun, 17 Jul 2011 21:41:35 +0200
 Subject: [PATCH 176/376] debugobjects: Make RT aware
@@ -10,11 +10,11 @@ Signed-off-by: Thomas Gleixner <tglx@linutronix.de>
  lib/debugobjects.c | 5 ++++-
  1 file changed, 4 insertions(+), 1 deletion(-)
 
-Index: linux-cip-rt/lib/debugobjects.c
-===================================================================
---- linux-cip-rt.orig/lib/debugobjects.c
-+++ linux-cip-rt/lib/debugobjects.c
-@@ -309,7 +309,10 @@ __debug_object_init(void *addr, struct d
+diff --git a/lib/debugobjects.c b/lib/debugobjects.c
+index 547f7f923dbc..8fcdbc2fc6d0 100644
+--- a/lib/debugobjects.c
++++ b/lib/debugobjects.c
+@@ -309,7 +309,10 @@ __debug_object_init(void *addr, struct debug_obj_descr *descr, int onstack)
  	struct debug_obj *obj;
  	unsigned long flags;
  
@@ -26,3 +26,6 @@ Index: linux-cip-rt/lib/debugobjects.c
  
  	db = get_bucket((unsigned long) addr);
  
+-- 
+2.9.5
+

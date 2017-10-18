@@ -1,4 +1,4 @@
-From 19ec09330bdfcb7697b9a580c6f573e2fb6ee3d9 Mon Sep 17 00:00:00 2001
+From dcbea6a572565b5eeeda10aa604c745c02325224 Mon Sep 17 00:00:00 2001
 From: Grygorii Strashko <grygorii.strashko@ti.com>
 Date: Fri, 15 Jan 2016 16:20:47 +0200
 Subject: [PATCH 270/376] ARM: highmem: take into account FIX_KMAP_BEGIN in
@@ -24,11 +24,11 @@ Signed-off-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
  arch/arm/mm/highmem.c | 15 ++++++++++-----
  1 file changed, 10 insertions(+), 5 deletions(-)
 
-Index: linux-cip-rt/arch/arm/mm/highmem.c
-===================================================================
---- linux-cip-rt.orig/arch/arm/mm/highmem.c
-+++ linux-cip-rt/arch/arm/mm/highmem.c
-@@ -34,6 +34,11 @@ static inline pte_t get_fixmap_pte(unsig
+diff --git a/arch/arm/mm/highmem.c b/arch/arm/mm/highmem.c
+index deabc36c936c..542692dbd40a 100644
+--- a/arch/arm/mm/highmem.c
++++ b/arch/arm/mm/highmem.c
+@@ -34,6 +34,11 @@ static inline pte_t get_fixmap_pte(unsigned long vaddr)
  	return *ptep;
  }
  
@@ -67,7 +67,7 @@ Index: linux-cip-rt/arch/arm/mm/highmem.c
  	vaddr = __fix_to_virt(idx);
  #ifdef CONFIG_DEBUG_HIGHMEM
  	BUG_ON(!pte_none(get_fixmap_pte(vaddr)));
-@@ -167,7 +172,7 @@ void switch_kmaps(struct task_struct *pr
+@@ -167,7 +172,7 @@ void switch_kmaps(struct task_struct *prev_p, struct task_struct *next_p)
  	 * Clear @prev's kmap_atomic mappings
  	 */
  	for (i = 0; i < prev_p->kmap_idx; i++) {
@@ -76,7 +76,7 @@ Index: linux-cip-rt/arch/arm/mm/highmem.c
  
  		set_fixmap_pte(idx, __pte(0));
  	}
-@@ -175,7 +180,7 @@ void switch_kmaps(struct task_struct *pr
+@@ -175,7 +180,7 @@ void switch_kmaps(struct task_struct *prev_p, struct task_struct *next_p)
  	 * Restore @next_p's kmap_atomic mappings
  	 */
  	for (i = 0; i < next_p->kmap_idx; i++) {
@@ -85,3 +85,6 @@ Index: linux-cip-rt/arch/arm/mm/highmem.c
  
  		if (!pte_none(next_p->kmap_pte[i]))
  			set_fixmap_pte(idx, next_p->kmap_pte[i]);
+-- 
+2.9.5
+

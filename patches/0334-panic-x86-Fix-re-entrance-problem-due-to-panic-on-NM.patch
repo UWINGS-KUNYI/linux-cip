@@ -1,4 +1,4 @@
-From 6a9b0f0cfe4beaeb291151c071b0b1ccc16fb0c2 Mon Sep 17 00:00:00 2001
+From 91646e1ede422d89958dc5dfd224c94a765d50ae Mon Sep 17 00:00:00 2001
 From: Hidehiro Kawai <hidehiro.kawai.ez@hitachi.com>
 Date: Mon, 14 Dec 2015 11:19:09 +0100
 Subject: [PATCH 334/376] panic, x86: Fix re-entrance problem due to panic on
@@ -60,11 +60,11 @@ Signed-off-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
  kernel/watchdog.c      |  2 +-
  4 files changed, 46 insertions(+), 8 deletions(-)
 
-Index: linux-cip-rt/arch/x86/kernel/nmi.c
-===================================================================
---- linux-cip-rt.orig/arch/x86/kernel/nmi.c
-+++ linux-cip-rt/arch/x86/kernel/nmi.c
-@@ -231,7 +231,7 @@ pci_serr_error(unsigned char reason, str
+diff --git a/arch/x86/kernel/nmi.c b/arch/x86/kernel/nmi.c
+index 697f90db0e37..fca87938d739 100644
+--- a/arch/x86/kernel/nmi.c
++++ b/arch/x86/kernel/nmi.c
+@@ -231,7 +231,7 @@ pci_serr_error(unsigned char reason, struct pt_regs *regs)
  #endif
  
  	if (panic_on_unrecovered_nmi)
@@ -73,7 +73,7 @@ Index: linux-cip-rt/arch/x86/kernel/nmi.c
  
  	pr_emerg("Dazed and confused, but trying to continue\n");
  
-@@ -255,8 +255,16 @@ io_check_error(unsigned char reason, str
+@@ -255,8 +255,16 @@ io_check_error(unsigned char reason, struct pt_regs *regs)
  		 reason, smp_processor_id());
  	show_regs(regs);
  
@@ -92,7 +92,7 @@ Index: linux-cip-rt/arch/x86/kernel/nmi.c
  
  	/* Re-enable the IOCK line, wait for a few seconds */
  	reason = (reason & NMI_REASON_CLEAR_MASK) | NMI_REASON_CLEAR_IOCHK;
-@@ -297,7 +305,7 @@ unknown_nmi_error(unsigned char reason,
+@@ -297,7 +305,7 @@ unknown_nmi_error(unsigned char reason, struct pt_regs *regs)
  
  	pr_emerg("Do you have a strange power saving mode enabled?\n");
  	if (unknown_nmi_panic || panic_on_unrecovered_nmi)
@@ -101,11 +101,11 @@ Index: linux-cip-rt/arch/x86/kernel/nmi.c
  
  	pr_emerg("Dazed and confused, but trying to continue\n");
  }
-Index: linux-cip-rt/include/linux/kernel.h
-===================================================================
---- linux-cip-rt.orig/include/linux/kernel.h
-+++ linux-cip-rt/include/linux/kernel.h
-@@ -452,6 +452,26 @@ extern int sysctl_panic_on_stackoverflow
+diff --git a/include/linux/kernel.h b/include/linux/kernel.h
+index 7fba4faff30f..031a22a2174b 100644
+--- a/include/linux/kernel.h
++++ b/include/linux/kernel.h
+@@ -452,6 +452,26 @@ extern int sysctl_panic_on_stackoverflow;
  extern bool crash_kexec_post_notifiers;
  
  /*
@@ -132,10 +132,10 @@ Index: linux-cip-rt/include/linux/kernel.h
   * Only to be used by arch init code. If the user over-wrote the default
   * CONFIG_PANIC_TIMEOUT, honor it.
   */
-Index: linux-cip-rt/kernel/panic.c
-===================================================================
---- linux-cip-rt.orig/kernel/panic.c
-+++ linux-cip-rt/kernel/panic.c
+diff --git a/kernel/panic.c b/kernel/panic.c
+index 50d4ae2e7d1b..bde9df363d58 100644
+--- a/kernel/panic.c
++++ b/kernel/panic.c
 @@ -61,6 +61,8 @@ void __weak panic_smp_self_stop(void)
  		cpu_relax();
  }
@@ -183,11 +183,11 @@ Index: linux-cip-rt/kernel/panic.c
  		panic_smp_self_stop();
  
  	console_verbose();
-Index: linux-cip-rt/kernel/watchdog.c
-===================================================================
---- linux-cip-rt.orig/kernel/watchdog.c
-+++ linux-cip-rt/kernel/watchdog.c
-@@ -360,7 +360,7 @@ static void watchdog_overflow_callback(s
+diff --git a/kernel/watchdog.c b/kernel/watchdog.c
+index b690180506b3..ca9f4bf94da3 100644
+--- a/kernel/watchdog.c
++++ b/kernel/watchdog.c
+@@ -360,7 +360,7 @@ static void watchdog_overflow_callback(struct perf_event *event,
  
  		raw_spin_unlock(&watchdog_output_lock);
  		if (hardlockup_panic)
@@ -196,3 +196,6 @@ Index: linux-cip-rt/kernel/watchdog.c
  
  		__this_cpu_write(hard_watchdog_warn, true);
  		return;
+-- 
+2.9.5
+

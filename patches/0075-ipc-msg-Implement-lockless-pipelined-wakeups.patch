@@ -1,4 +1,4 @@
-From 654ade73e56553c94e6129cc50896d6ee0a9167b Mon Sep 17 00:00:00 2001
+From 133983649f76281bb4bc520a46b3ff459c3ef6eb Mon Sep 17 00:00:00 2001
 From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 Date: Fri, 30 Oct 2015 11:59:07 +0100
 Subject: [PATCH 075/376] ipc/msg: Implement lockless pipelined wakeups
@@ -24,11 +24,11 @@ Signed-off-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
  ipc/msg.c | 101 +++++++++++++++++---------------------------------------------
  1 file changed, 28 insertions(+), 73 deletions(-)
 
-Index: linux-cip-rt/ipc/msg.c
-===================================================================
---- linux-cip-rt.orig/ipc/msg.c
-+++ linux-cip-rt/ipc/msg.c
-@@ -183,20 +183,14 @@ static void ss_wakeup(struct list_head *
+diff --git a/ipc/msg.c b/ipc/msg.c
+index c6521c205cb4..996d89023552 100644
+--- a/ipc/msg.c
++++ b/ipc/msg.c
+@@ -183,20 +183,14 @@ static void ss_wakeup(struct list_head *h, int kill)
  	}
  }
  
@@ -53,7 +53,7 @@ Index: linux-cip-rt/ipc/msg.c
  		msr->r_msg = ERR_PTR(res);
  	}
  }
-@@ -213,11 +207,13 @@ static void freeque(struct ipc_namespace
+@@ -213,11 +207,13 @@ static void freeque(struct ipc_namespace *ns, struct kern_ipc_perm *ipcp)
  {
  	struct msg_msg *msg, *t;
  	struct msg_queue *msq = container_of(ipcp, struct msg_queue, q_perm);
@@ -68,7 +68,7 @@ Index: linux-cip-rt/ipc/msg.c
  	rcu_read_unlock();
  
  	list_for_each_entry_safe(msg, t, &msq->q_messages, m_list) {
-@@ -342,6 +338,7 @@ static int msgctl_down(struct ipc_namesp
+@@ -342,6 +338,7 @@ static int msgctl_down(struct ipc_namespace *ns, int msqid, int cmd,
  	struct kern_ipc_perm *ipcp;
  	struct msqid64_ds uninitialized_var(msqid64);
  	struct msg_queue *msq;
@@ -76,7 +76,7 @@ Index: linux-cip-rt/ipc/msg.c
  	int err;
  
  	if (cmd == IPC_SET) {
-@@ -389,7 +386,7 @@ static int msgctl_down(struct ipc_namesp
+@@ -389,7 +386,7 @@ static int msgctl_down(struct ipc_namespace *ns, int msqid, int cmd,
  		/* sleeping receivers might be excluded by
  		 * stricter permissions.
  		 */
@@ -85,7 +85,7 @@ Index: linux-cip-rt/ipc/msg.c
  		/* sleeping senders might be able to send
  		 * due to a larger queue size.
  		 */
-@@ -402,6 +399,7 @@ static int msgctl_down(struct ipc_namesp
+@@ -402,6 +399,7 @@ static int msgctl_down(struct ipc_namespace *ns, int msqid, int cmd,
  
  out_unlock0:
  	ipc_unlock_object(&msq->q_perm);
@@ -93,7 +93,7 @@ Index: linux-cip-rt/ipc/msg.c
  out_unlock1:
  	rcu_read_unlock();
  out_up:
-@@ -566,7 +564,8 @@ static int testmsg(struct msg_msg *msg,
+@@ -566,7 +564,8 @@ static int testmsg(struct msg_msg *msg, long type, int mode)
  	return 0;
  }
  
@@ -103,7 +103,7 @@ Index: linux-cip-rt/ipc/msg.c
  {
  	struct msg_receiver *msr, *t;
  
-@@ -577,27 +576,13 @@ static inline int pipelined_send(struct
+@@ -577,27 +576,13 @@ static inline int pipelined_send(struct msg_queue *msq, struct msg_msg *msg)
  
  			list_del(&msr->r_list);
  			if (msr->r_maxsize < msg->m_ts) {
@@ -133,7 +133,7 @@ Index: linux-cip-rt/ipc/msg.c
  				return 1;
  			}
  		}
-@@ -613,6 +598,7 @@ long do_msgsnd(int msqid, long mtype, vo
+@@ -613,6 +598,7 @@ long do_msgsnd(int msqid, long mtype, void __user *mtext,
  	struct msg_msg *msg;
  	int err;
  	struct ipc_namespace *ns;
@@ -141,7 +141,7 @@ Index: linux-cip-rt/ipc/msg.c
  
  	ns = current->nsproxy->ipc_ns;
  
-@@ -698,7 +684,7 @@ long do_msgsnd(int msqid, long mtype, vo
+@@ -698,7 +684,7 @@ long do_msgsnd(int msqid, long mtype, void __user *mtext,
  	msq->q_lspid = task_tgid_vnr(current);
  	msq->q_stime = get_seconds();
  
@@ -150,7 +150,7 @@ Index: linux-cip-rt/ipc/msg.c
  		/* no one is waiting for this message, enqueue it */
  		list_add_tail(&msg->m_list, &msq->q_messages);
  		msq->q_cbytes += msgsz;
-@@ -712,6 +698,7 @@ long do_msgsnd(int msqid, long mtype, vo
+@@ -712,6 +698,7 @@ long do_msgsnd(int msqid, long mtype, void __user *mtext,
  
  out_unlock0:
  	ipc_unlock_object(&msq->q_perm);
@@ -158,7 +158,7 @@ Index: linux-cip-rt/ipc/msg.c
  out_unlock1:
  	rcu_read_unlock();
  	if (msg != NULL)
-@@ -932,57 +919,25 @@ long do_msgrcv(int msqid, void __user *b
+@@ -932,57 +919,25 @@ long do_msgrcv(int msqid, void __user *buf, size_t bufsz, long msgtyp, int msgfl
  		rcu_read_lock();
  
  		/* Lockless receive, part 2:
@@ -227,3 +227,6 @@ Index: linux-cip-rt/ipc/msg.c
  		msg = (struct msg_msg *)msr_d.r_msg;
  		if (msg != ERR_PTR(-EAGAIN))
  			goto out_unlock0;
+-- 
+2.9.5
+

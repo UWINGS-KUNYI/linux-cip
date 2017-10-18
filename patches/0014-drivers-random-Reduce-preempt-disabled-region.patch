@@ -1,4 +1,4 @@
-From 322e70c3eadfa682f7bad0e9aad951e318914d16 Mon Sep 17 00:00:00 2001
+From 5902e05b0b3da8ec04061772bf01cd9728968fe1 Mon Sep 17 00:00:00 2001
 From: Ingo Molnar <mingo@elte.hu>
 Date: Fri, 3 Jul 2009 08:29:30 -0500
 Subject: [PATCH 014/376] drivers: random: Reduce preempt disabled region
@@ -11,11 +11,11 @@ Signed-off-by: Thomas Gleixner <tglx@linutronix.de>
  drivers/char/random.c | 3 ---
  1 file changed, 3 deletions(-)
 
-Index: linux-cip-rt/drivers/char/random.c
-===================================================================
---- linux-cip-rt.orig/drivers/char/random.c
-+++ linux-cip-rt/drivers/char/random.c
-@@ -799,8 +799,6 @@ static void add_timer_randomness(struct
+diff --git a/drivers/char/random.c b/drivers/char/random.c
+index 1822472dffab..ca6d0ffcd94c 100644
+--- a/drivers/char/random.c
++++ b/drivers/char/random.c
+@@ -799,8 +799,6 @@ static void add_timer_randomness(struct timer_rand_state *state, unsigned num)
  	} sample;
  	long delta, delta2, delta3;
  
@@ -24,7 +24,7 @@ Index: linux-cip-rt/drivers/char/random.c
  	sample.jiffies = jiffies;
  	sample.cycles = random_get_entropy();
  	sample.num = num;
-@@ -841,7 +839,6 @@ static void add_timer_randomness(struct
+@@ -841,7 +839,6 @@ static void add_timer_randomness(struct timer_rand_state *state, unsigned num)
  		 */
  		credit_entropy_bits(r, min_t(int, fls(delta>>1), 11));
  	}
@@ -32,3 +32,6 @@ Index: linux-cip-rt/drivers/char/random.c
  }
  
  void add_input_randomness(unsigned int type, unsigned int code,
+-- 
+2.9.5
+

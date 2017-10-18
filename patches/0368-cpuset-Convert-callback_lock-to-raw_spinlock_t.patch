@@ -1,4 +1,4 @@
-From 19e400a012b509f2aeb819c9552242fbcd77af64 Mon Sep 17 00:00:00 2001
+From 3c68d31f85ca16e66dfb566a316393a3e6c7db68 Mon Sep 17 00:00:00 2001
 From: Mike Galbraith <efault@gmx.de>
 Date: Sun, 8 Jan 2017 09:32:25 +0100
 Subject: [PATCH 368/376] cpuset: Convert callback_lock to raw_spinlock_t
@@ -50,10 +50,10 @@ Signed-off-by: Steven Rostedt (VMware) <rostedt@goodmis.org>
  kernel/cpuset.c | 66 ++++++++++++++++++++++++++++-----------------------------
  1 file changed, 33 insertions(+), 33 deletions(-)
 
-Index: linux-cip-rt/kernel/cpuset.c
-===================================================================
---- linux-cip-rt.orig/kernel/cpuset.c
-+++ linux-cip-rt/kernel/cpuset.c
+diff --git a/kernel/cpuset.c b/kernel/cpuset.c
+index 3b5e5430f5d0..b553719dde79 100644
+--- a/kernel/cpuset.c
++++ b/kernel/cpuset.c
 @@ -283,7 +283,7 @@ static struct cpuset top_cpuset = {
   */
  
@@ -63,7 +63,7 @@ Index: linux-cip-rt/kernel/cpuset.c
  
  static struct workqueue_struct *cpuset_migrate_mm_wq;
  
-@@ -906,9 +906,9 @@ static void update_cpumasks_hier(struct
+@@ -906,9 +906,9 @@ static void update_cpumasks_hier(struct cpuset *cs, struct cpumask *new_cpus)
  			continue;
  		rcu_read_unlock();
  
@@ -75,7 +75,7 @@ Index: linux-cip-rt/kernel/cpuset.c
  
  		WARN_ON(!cgroup_subsys_on_dfl(cpuset_cgrp_subsys) &&
  			!cpumask_equal(cp->cpus_allowed, cp->effective_cpus));
-@@ -973,9 +973,9 @@ static int update_cpumask(struct cpuset
+@@ -973,9 +973,9 @@ static int update_cpumask(struct cpuset *cs, struct cpuset *trialcs,
  	if (retval < 0)
  		return retval;
  
@@ -87,7 +87,7 @@ Index: linux-cip-rt/kernel/cpuset.c
  
  	/* use trialcs->cpus_allowed as a temp variable */
  	update_cpumasks_hier(cs, trialcs->cpus_allowed);
-@@ -1184,9 +1184,9 @@ static void update_nodemasks_hier(struct
+@@ -1184,9 +1184,9 @@ static void update_nodemasks_hier(struct cpuset *cs, nodemask_t *new_mems)
  			continue;
  		rcu_read_unlock();
  
@@ -99,7 +99,7 @@ Index: linux-cip-rt/kernel/cpuset.c
  
  		WARN_ON(!cgroup_subsys_on_dfl(cpuset_cgrp_subsys) &&
  			!nodes_equal(cp->mems_allowed, cp->effective_mems));
-@@ -1254,9 +1254,9 @@ static int update_nodemask(struct cpuset
+@@ -1254,9 +1254,9 @@ static int update_nodemask(struct cpuset *cs, struct cpuset *trialcs,
  	if (retval < 0)
  		goto done;
  
@@ -111,7 +111,7 @@ Index: linux-cip-rt/kernel/cpuset.c
  
  	/* use trialcs->mems_allowed as a temp variable */
  	update_nodemasks_hier(cs, &trialcs->mems_allowed);
-@@ -1347,9 +1347,9 @@ static int update_flag(cpuset_flagbits_t
+@@ -1347,9 +1347,9 @@ static int update_flag(cpuset_flagbits_t bit, struct cpuset *cs,
  	spread_flag_changed = ((is_spread_slab(cs) != is_spread_slab(trialcs))
  			|| (is_spread_page(cs) != is_spread_page(trialcs)));
  
@@ -123,7 +123,7 @@ Index: linux-cip-rt/kernel/cpuset.c
  
  	if (!cpumask_empty(trialcs->cpus_allowed) && balance_flag_changed)
  		rebuild_sched_domains_locked();
-@@ -1761,7 +1761,7 @@ static int cpuset_common_seq_show(struct
+@@ -1761,7 +1761,7 @@ static int cpuset_common_seq_show(struct seq_file *sf, void *v)
  	cpuset_filetype_t type = seq_cft(sf)->private;
  	int ret = 0;
  
@@ -132,7 +132,7 @@ Index: linux-cip-rt/kernel/cpuset.c
  
  	switch (type) {
  	case FILE_CPULIST:
-@@ -1780,7 +1780,7 @@ static int cpuset_common_seq_show(struct
+@@ -1780,7 +1780,7 @@ static int cpuset_common_seq_show(struct seq_file *sf, void *v)
  		ret = -EINVAL;
  	}
  
@@ -141,7 +141,7 @@ Index: linux-cip-rt/kernel/cpuset.c
  	return ret;
  }
  
-@@ -1994,12 +1994,12 @@ static int cpuset_css_online(struct cgro
+@@ -1994,12 +1994,12 @@ static int cpuset_css_online(struct cgroup_subsys_state *css)
  
  	cpuset_inc();
  
@@ -156,7 +156,7 @@ Index: linux-cip-rt/kernel/cpuset.c
  
  	if (!test_bit(CGRP_CPUSET_CLONE_CHILDREN, &css->cgroup->flags))
  		goto out_unlock;
-@@ -2026,12 +2026,12 @@ static int cpuset_css_online(struct cgro
+@@ -2026,12 +2026,12 @@ static int cpuset_css_online(struct cgroup_subsys_state *css)
  	}
  	rcu_read_unlock();
  
@@ -171,7 +171,7 @@ Index: linux-cip-rt/kernel/cpuset.c
  out_unlock:
  	mutex_unlock(&cpuset_mutex);
  	return 0;
-@@ -2070,7 +2070,7 @@ static void cpuset_css_free(struct cgrou
+@@ -2070,7 +2070,7 @@ static void cpuset_css_free(struct cgroup_subsys_state *css)
  static void cpuset_bind(struct cgroup_subsys_state *root_css)
  {
  	mutex_lock(&cpuset_mutex);
@@ -180,7 +180,7 @@ Index: linux-cip-rt/kernel/cpuset.c
  
  	if (cgroup_subsys_on_dfl(cpuset_cgrp_subsys)) {
  		cpumask_copy(top_cpuset.cpus_allowed, cpu_possible_mask);
-@@ -2081,7 +2081,7 @@ static void cpuset_bind(struct cgroup_su
+@@ -2081,7 +2081,7 @@ static void cpuset_bind(struct cgroup_subsys_state *root_css)
  		top_cpuset.mems_allowed = top_cpuset.effective_mems;
  	}
  
@@ -189,7 +189,7 @@ Index: linux-cip-rt/kernel/cpuset.c
  	mutex_unlock(&cpuset_mutex);
  }
  
-@@ -2182,12 +2182,12 @@ hotplug_update_tasks_legacy(struct cpuse
+@@ -2182,12 +2182,12 @@ hotplug_update_tasks_legacy(struct cpuset *cs,
  {
  	bool is_empty;
  
@@ -217,7 +217,7 @@ Index: linux-cip-rt/kernel/cpuset.c
  
  	if (cpus_updated)
  		update_tasks_cpumask(cs);
-@@ -2313,21 +2313,21 @@ static void cpuset_hotplug_workfn(struct
+@@ -2313,21 +2313,21 @@ static void cpuset_hotplug_workfn(struct work_struct *work)
  
  	/* synchronize cpus_allowed to cpu_active_mask */
  	if (cpus_updated) {
@@ -243,7 +243,7 @@ Index: linux-cip-rt/kernel/cpuset.c
  		update_tasks_nodemask(&top_cpuset);
  	}
  
-@@ -2425,11 +2425,11 @@ void cpuset_cpus_allowed(struct task_str
+@@ -2425,11 +2425,11 @@ void cpuset_cpus_allowed(struct task_struct *tsk, struct cpumask *pmask)
  {
  	unsigned long flags;
  
@@ -257,7 +257,7 @@ Index: linux-cip-rt/kernel/cpuset.c
  }
  
  void cpuset_cpus_allowed_fallback(struct task_struct *tsk)
-@@ -2477,11 +2477,11 @@ nodemask_t cpuset_mems_allowed(struct ta
+@@ -2477,11 +2477,11 @@ nodemask_t cpuset_mems_allowed(struct task_struct *tsk)
  	nodemask_t mask;
  	unsigned long flags;
  
@@ -271,7 +271,7 @@ Index: linux-cip-rt/kernel/cpuset.c
  
  	return mask;
  }
-@@ -2573,14 +2573,14 @@ int __cpuset_node_allowed(int node, gfp_
+@@ -2573,14 +2573,14 @@ int __cpuset_node_allowed(int node, gfp_t gfp_mask)
  		return 1;
  
  	/* Not hardwall and node outside mems_allowed: scan up cpusets */
@@ -288,3 +288,6 @@ Index: linux-cip-rt/kernel/cpuset.c
  	return allowed;
  }
  
+-- 
+2.9.5
+

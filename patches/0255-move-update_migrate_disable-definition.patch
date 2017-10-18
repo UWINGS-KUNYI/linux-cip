@@ -1,4 +1,4 @@
-From 4456ef06e82264a2ac82f7b409cb221f5eb4c9d8 Mon Sep 17 00:00:00 2001
+From 99e469bd9ba89a452026278c54096dcb49909fde Mon Sep 17 00:00:00 2001
 From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 Date: Wed, 13 Jan 2016 17:41:53 +0100
 Subject: [PATCH 255/376] move update_migrate_disable() definition
@@ -11,11 +11,11 @@ Signed-off-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
  kernel/sched/core.c | 18 +++++++++---------
  1 file changed, 9 insertions(+), 9 deletions(-)
 
-Index: linux-cip-rt/kernel/sched/core.c
-===================================================================
---- linux-cip-rt.orig/kernel/sched/core.c
-+++ linux-cip-rt/kernel/sched/core.c
-@@ -1095,6 +1095,15 @@ void check_preempt_curr(struct rq *rq, s
+diff --git a/kernel/sched/core.c b/kernel/sched/core.c
+index 811062593937..ddfcbf3c3fde 100644
+--- a/kernel/sched/core.c
++++ b/kernel/sched/core.c
+@@ -1095,6 +1095,15 @@ void check_preempt_curr(struct rq *rq, struct task_struct *p, int flags)
  		rq_clock_skip_update(rq, true);
  }
  
@@ -31,7 +31,7 @@ Index: linux-cip-rt/kernel/sched/core.c
  #ifdef CONFIG_SMP
  /*
   * This is how migration works:
-@@ -1212,15 +1221,6 @@ void set_cpus_allowed_common(struct task
+@@ -1212,15 +1221,6 @@ void set_cpus_allowed_common(struct task_struct *p, const struct cpumask *new_ma
  	p->nr_cpus_allowed = cpumask_weight(new_mask);
  }
  
@@ -47,3 +47,6 @@ Index: linux-cip-rt/kernel/sched/core.c
  void do_set_cpus_allowed(struct task_struct *p, const struct cpumask *new_mask)
  {
  	struct rq *rq = task_rq(p);
+-- 
+2.9.5
+

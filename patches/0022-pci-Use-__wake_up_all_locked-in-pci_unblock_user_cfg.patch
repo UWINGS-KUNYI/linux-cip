@@ -1,4 +1,4 @@
-From 517c85ec3bb0101e127e1dd2b18a86e3cd31197a Mon Sep 17 00:00:00 2001
+From 217ca9c03b8537ca5e0645914a304b4c83e641ab Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Thu, 1 Dec 2011 00:07:16 +0100
 Subject: [PATCH 022/376] pci: Use __wake_up_all_locked in
@@ -13,11 +13,11 @@ Signed-off-by: Thomas Gleixner <tglx@linutronix.de>
  drivers/pci/access.c | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-Index: linux-cip-rt/drivers/pci/access.c
-===================================================================
---- linux-cip-rt.orig/drivers/pci/access.c
-+++ linux-cip-rt/drivers/pci/access.c
-@@ -561,7 +561,7 @@ void pci_cfg_access_unlock(struct pci_de
+diff --git a/drivers/pci/access.c b/drivers/pci/access.c
+index 59ac36fe7c42..7a45a20af78a 100644
+--- a/drivers/pci/access.c
++++ b/drivers/pci/access.c
+@@ -561,7 +561,7 @@ void pci_cfg_access_unlock(struct pci_dev *dev)
  	WARN_ON(!dev->block_cfg_access);
  
  	dev->block_cfg_access = 0;
@@ -26,3 +26,6 @@ Index: linux-cip-rt/drivers/pci/access.c
  	raw_spin_unlock_irqrestore(&pci_lock, flags);
  }
  EXPORT_SYMBOL_GPL(pci_cfg_access_unlock);
+-- 
+2.9.5
+

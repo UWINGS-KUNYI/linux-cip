@@ -1,4 +1,4 @@
-From 3b8fb2e3226418cd0be7622641918cf994023e65 Mon Sep 17 00:00:00 2001
+From d796532728d60916ce2e08e7f306ce45e1b6aba6 Mon Sep 17 00:00:00 2001
 From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 Date: Wed, 20 Jan 2016 16:34:17 +0100
 Subject: [PATCH 276/376] softirq: split timer softirqs out of ksoftirqd
@@ -26,10 +26,10 @@ Signed-off-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
  kernel/softirq.c | 85 ++++++++++++++++++++++++++++++++++++++++++++++++--------
  1 file changed, 74 insertions(+), 11 deletions(-)
 
-Index: linux-cip-rt/kernel/softirq.c
-===================================================================
---- linux-cip-rt.orig/kernel/softirq.c
-+++ linux-cip-rt/kernel/softirq.c
+diff --git a/kernel/softirq.c b/kernel/softirq.c
+index f4c2e679a7d7..aff764fad236 100644
+--- a/kernel/softirq.c
++++ b/kernel/softirq.c
 @@ -58,6 +58,10 @@ EXPORT_SYMBOL(irq_stat);
  static struct softirq_action softirq_vec[NR_SOFTIRQS] __cacheline_aligned_in_smp;
  
@@ -59,7 +59,7 @@ Index: linux-cip-rt/kernel/softirq.c
  static void handle_softirq(unsigned int vec_nr)
  {
  	struct softirq_action *h = softirq_vec + vec_nr;
-@@ -473,7 +488,6 @@ void __raise_softirq_irqoff(unsigned int
+@@ -473,7 +488,6 @@ void __raise_softirq_irqoff(unsigned int nr)
  static inline void local_bh_disable_nort(void) { local_bh_disable(); }
  static inline void _local_bh_enable_nort(void) { _local_bh_enable(); }
  static void ksoftirqd_set_sched_params(unsigned int cpu) { }
@@ -81,7 +81,7 @@ Index: linux-cip-rt/kernel/softirq.c
  
  	/*
  	 * If we are not in a hard interrupt and inside a bh disabled
-@@ -628,16 +646,30 @@ static void do_raise_softirq_irqoff(unsi
+@@ -628,16 +646,30 @@ static void do_raise_softirq_irqoff(unsigned int nr)
  	 * delegate it to ksoftirqd.
  	 */
  	if (!in_irq() && current->softirq_nestcnt)
@@ -116,7 +116,7 @@ Index: linux-cip-rt/kernel/softirq.c
  }
  
  /*
-@@ -663,7 +695,7 @@ void raise_softirq_irqoff(unsigned int n
+@@ -663,7 +695,7 @@ void raise_softirq_irqoff(unsigned int nr)
  	 * raise a WARN() if the condition is met.
  	 */
  	if (!current->softirq_nestcnt)
@@ -125,7 +125,7 @@ Index: linux-cip-rt/kernel/softirq.c
  }
  
  static inline int ksoftirqd_softirq_pending(void)
-@@ -676,22 +708,37 @@ static inline void _local_bh_enable_nort
+@@ -676,22 +708,37 @@ static inline void _local_bh_enable_nort(void) { }
  
  static inline void ksoftirqd_set_sched_params(unsigned int cpu)
  {
@@ -208,3 +208,6 @@ Index: linux-cip-rt/kernel/softirq.c
  
  	return 0;
  }
+-- 
+2.9.5
+

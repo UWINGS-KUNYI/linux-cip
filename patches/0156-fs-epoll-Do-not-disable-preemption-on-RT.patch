@@ -1,4 +1,4 @@
-From 94c87206e667fb1539af0cacd2aef2ef411fc4a9 Mon Sep 17 00:00:00 2001
+From 8858582c4ff6e0ce63e19b74254bec02c687aef8 Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Fri, 8 Jul 2011 16:35:35 +0200
 Subject: [PATCH 156/376] fs/epoll: Do not disable preemption on RT
@@ -12,11 +12,11 @@ Signed-off-by: Thomas Gleixner <tglx@linutronix.de>
  fs/eventpoll.c | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-Index: linux-cip-rt/fs/eventpoll.c
-===================================================================
---- linux-cip-rt.orig/fs/eventpoll.c
-+++ linux-cip-rt/fs/eventpoll.c
-@@ -505,12 +505,12 @@ static int ep_poll_wakeup_proc(void *pri
+diff --git a/fs/eventpoll.c b/fs/eventpoll.c
+index 1e009cad8d5c..d0c12504d3b4 100644
+--- a/fs/eventpoll.c
++++ b/fs/eventpoll.c
+@@ -505,12 +505,12 @@ static int ep_poll_wakeup_proc(void *priv, void *cookie, int call_nests)
   */
  static void ep_poll_safewake(wait_queue_head_t *wq)
  {
@@ -31,3 +31,6 @@ Index: linux-cip-rt/fs/eventpoll.c
  }
  
  static void ep_remove_wait_queue(struct eppoll_entry *pwq)
+-- 
+2.9.5
+

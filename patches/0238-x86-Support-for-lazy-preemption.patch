@@ -1,4 +1,4 @@
-From d50c5cc064844f21aecc8b9393e65373b77ac838 Mon Sep 17 00:00:00 2001
+From a9eef0a3d3511db287deb61c38dd80b2065deed1 Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Thu, 1 Nov 2012 11:03:47 +0100
 Subject: [PATCH 238/376] x86: Support for lazy preemption
@@ -15,10 +15,10 @@ Signed-off-by: Thomas Gleixner <tglx@linutronix.de>
  arch/x86/kernel/asm-offsets.c      |  2 ++
  6 files changed, 42 insertions(+), 1 deletion(-)
 
-Index: linux-cip-rt/arch/x86/Kconfig
-===================================================================
---- linux-cip-rt.orig/arch/x86/Kconfig
-+++ linux-cip-rt/arch/x86/Kconfig
+diff --git a/arch/x86/Kconfig b/arch/x86/Kconfig
+index 51aefcc31ff9..2b5de6d9f5c7 100644
+--- a/arch/x86/Kconfig
++++ b/arch/x86/Kconfig
 @@ -17,6 +17,7 @@ config X86_64
  ### Arch settings
  config X86
@@ -27,11 +27,11 @@ Index: linux-cip-rt/arch/x86/Kconfig
  	select ACPI_LEGACY_TABLES_LOOKUP	if ACPI
  	select ACPI_SYSTEM_POWER_STATES_SUPPORT	if ACPI
  	select ANON_INODES
-Index: linux-cip-rt/arch/x86/entry/common.c
-===================================================================
---- linux-cip-rt.orig/arch/x86/entry/common.c
-+++ linux-cip-rt/arch/x86/entry/common.c
-@@ -236,7 +236,7 @@ static void exit_to_usermode_loop(struct
+diff --git a/arch/x86/entry/common.c b/arch/x86/entry/common.c
+index d6db3ad6c18f..0f241053e8bf 100644
+--- a/arch/x86/entry/common.c
++++ b/arch/x86/entry/common.c
+@@ -236,7 +236,7 @@ static void exit_to_usermode_loop(struct pt_regs *regs, u32 cached_flags)
  		/* We have work to do. */
  		local_irq_enable();
  
@@ -40,10 +40,10 @@ Index: linux-cip-rt/arch/x86/entry/common.c
  			schedule();
  
  #ifdef ARCH_RT_DELAYS_SIGNAL_SEND
-Index: linux-cip-rt/arch/x86/entry/entry_32.S
-===================================================================
---- linux-cip-rt.orig/arch/x86/entry/entry_32.S
-+++ linux-cip-rt/arch/x86/entry/entry_32.S
+diff --git a/arch/x86/entry/entry_32.S b/arch/x86/entry/entry_32.S
+index ae678ad128a9..3bcef8bdb911 100644
+--- a/arch/x86/entry/entry_32.S
++++ b/arch/x86/entry/entry_32.S
 @@ -278,8 +278,24 @@ END(ret_from_exception)
  ENTRY(resume_kernel)
  	DISABLE_INTERRUPTS(CLBR_ANY)
@@ -69,11 +69,11 @@ Index: linux-cip-rt/arch/x86/entry/entry_32.S
  	testl	$X86_EFLAGS_IF, PT_EFLAGS(%esp)	# interrupts off (exception path) ?
  	jz	restore_all
  	call	preempt_schedule_irq
-Index: linux-cip-rt/arch/x86/entry/entry_64.S
-===================================================================
---- linux-cip-rt.orig/arch/x86/entry/entry_64.S
-+++ linux-cip-rt/arch/x86/entry/entry_64.S
-@@ -579,7 +579,23 @@ retint_kernel:
+diff --git a/arch/x86/entry/entry_64.S b/arch/x86/entry/entry_64.S
+index 5783f8f5ef2c..316081a2ca85 100644
+--- a/arch/x86/entry/entry_64.S
++++ b/arch/x86/entry/entry_64.S
+@@ -579,7 +579,23 @@ GLOBAL(retint_user)
  	bt	$9, EFLAGS(%rsp)		/* were interrupts off? */
  	jnc	1f
  0:	cmpl	$0, PER_CPU_VAR(__preempt_count)
@@ -97,10 +97,10 @@ Index: linux-cip-rt/arch/x86/entry/entry_64.S
  	call	preempt_schedule_irq
  	jmp	0b
  1:
-Index: linux-cip-rt/arch/x86/include/asm/thread_info.h
-===================================================================
---- linux-cip-rt.orig/arch/x86/include/asm/thread_info.h
-+++ linux-cip-rt/arch/x86/include/asm/thread_info.h
+diff --git a/arch/x86/include/asm/thread_info.h b/arch/x86/include/asm/thread_info.h
+index c7b551028740..ddb63bd90e3c 100644
+--- a/arch/x86/include/asm/thread_info.h
++++ b/arch/x86/include/asm/thread_info.h
 @@ -58,6 +58,8 @@ struct thread_info {
  	__u32			status;		/* thread synchronous flags */
  	__u32			cpu;		/* current CPU */
@@ -135,10 +135,10 @@ Index: linux-cip-rt/arch/x86/include/asm/thread_info.h
  #define STACK_WARN		(THREAD_SIZE/8)
  
  /*
-Index: linux-cip-rt/arch/x86/kernel/asm-offsets.c
-===================================================================
---- linux-cip-rt.orig/arch/x86/kernel/asm-offsets.c
-+++ linux-cip-rt/arch/x86/kernel/asm-offsets.c
+diff --git a/arch/x86/kernel/asm-offsets.c b/arch/x86/kernel/asm-offsets.c
+index 439df975bc7a..b7954ddd6a0a 100644
+--- a/arch/x86/kernel/asm-offsets.c
++++ b/arch/x86/kernel/asm-offsets.c
 @@ -32,6 +32,7 @@ void common(void) {
  	OFFSET(TI_flags, thread_info, flags);
  	OFFSET(TI_status, thread_info, status);
@@ -153,3 +153,6 @@ Index: linux-cip-rt/arch/x86/kernel/asm-offsets.c
  	DEFINE(PTREGS_SIZE, sizeof(struct pt_regs));
 +	DEFINE(_PREEMPT_ENABLED, PREEMPT_ENABLED);
  }
+-- 
+2.9.5
+

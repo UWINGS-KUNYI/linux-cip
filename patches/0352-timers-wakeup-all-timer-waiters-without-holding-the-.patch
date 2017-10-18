@@ -1,4 +1,4 @@
-From affcd196eeedbdaef908f9d1ed174b999cc5ea2d Mon Sep 17 00:00:00 2001
+From 6bf39770aa672369e09fbda5ee72a9013492ca81 Mon Sep 17 00:00:00 2001
 From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 Date: Wed, 13 Jul 2016 17:13:23 +0200
 Subject: [PATCH 352/376] timers: wakeup all timer waiters without holding the
@@ -15,11 +15,11 @@ Signed-off-by: Steven Rostedt <rostedt@goodmis.org>
  kernel/time/timer.c | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-Index: linux-cip-rt/kernel/time/timer.c
-===================================================================
---- linux-cip-rt.orig/kernel/time/timer.c
-+++ linux-cip-rt/kernel/time/timer.c
-@@ -1313,8 +1313,8 @@ static inline void __run_timers(struct t
+diff --git a/kernel/time/timer.c b/kernel/time/timer.c
+index d5212147ae19..603699ff9411 100644
+--- a/kernel/time/timer.c
++++ b/kernel/time/timer.c
+@@ -1313,8 +1313,8 @@ static inline void __run_timers(struct tvec_base *base)
  			}
  		}
  	}
@@ -29,3 +29,6 @@ Index: linux-cip-rt/kernel/time/timer.c
  }
  
  #ifdef CONFIG_NO_HZ_COMMON
+-- 
+2.9.5
+

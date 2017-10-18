@@ -1,4 +1,4 @@
-From 2b0cda24a2e207a2b9a7aae07cd8d5572acd4ee6 Mon Sep 17 00:00:00 2001
+From 29b485f0aa7457953343d7c12893914e9389d501 Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Tue, 12 Jul 2011 15:38:34 +0200
 Subject: [PATCH 180/376] net: Use skbufhead with raw lock
@@ -14,10 +14,10 @@ Signed-off-by: Thomas Gleixner <tglx@linutronix.de>
  net/core/dev.c            | 19 +++++++++++++------
  3 files changed, 21 insertions(+), 6 deletions(-)
 
-Index: linux-cip-rt/include/linux/netdevice.h
-===================================================================
---- linux-cip-rt.orig/include/linux/netdevice.h
-+++ linux-cip-rt/include/linux/netdevice.h
+diff --git a/include/linux/netdevice.h b/include/linux/netdevice.h
+index 4035bbe40971..9fb9f532de5c 100644
+--- a/include/linux/netdevice.h
++++ b/include/linux/netdevice.h
 @@ -2610,6 +2610,7 @@ struct softnet_data {
  	unsigned int		dropped;
  	struct sk_buff_head	input_pkt_queue;
@@ -26,10 +26,10 @@ Index: linux-cip-rt/include/linux/netdevice.h
  
  };
  
-Index: linux-cip-rt/include/linux/skbuff.h
-===================================================================
---- linux-cip-rt.orig/include/linux/skbuff.h
-+++ linux-cip-rt/include/linux/skbuff.h
+diff --git a/include/linux/skbuff.h b/include/linux/skbuff.h
+index 3f61c647fc5c..8499d0300c38 100644
+--- a/include/linux/skbuff.h
++++ b/include/linux/skbuff.h
 @@ -203,6 +203,7 @@ struct sk_buff_head {
  
  	__u32		qlen;
@@ -38,7 +38,7 @@ Index: linux-cip-rt/include/linux/skbuff.h
  };
  
  struct sk_buff;
-@@ -1462,6 +1463,12 @@ static inline void skb_queue_head_init(s
+@@ -1462,6 +1463,12 @@ static inline void skb_queue_head_init(struct sk_buff_head *list)
  	__skb_queue_head_init(list);
  }
  
@@ -51,11 +51,11 @@ Index: linux-cip-rt/include/linux/skbuff.h
  static inline void skb_queue_head_init_class(struct sk_buff_head *list,
  		struct lock_class_key *class)
  {
-Index: linux-cip-rt/net/core/dev.c
-===================================================================
---- linux-cip-rt.orig/net/core/dev.c
-+++ linux-cip-rt/net/core/dev.c
-@@ -207,14 +207,14 @@ static inline struct hlist_head *dev_ind
+diff --git a/net/core/dev.c b/net/core/dev.c
+index 8b8152c523db..2800f1ea296e 100644
+--- a/net/core/dev.c
++++ b/net/core/dev.c
+@@ -207,14 +207,14 @@ static inline struct hlist_head *dev_index_hash(struct net *net, int ifindex)
  static inline void rps_lock(struct softnet_data *sd)
  {
  #ifdef CONFIG_RPS
@@ -96,7 +96,7 @@ Index: linux-cip-rt/net/core/dev.c
  }
  
  static int napi_gro_complete(struct sk_buff *skb)
-@@ -7521,6 +7524,9 @@ static int dev_cpu_callback(struct notif
+@@ -7521,6 +7524,9 @@ static int dev_cpu_callback(struct notifier_block *nfb,
  		netif_rx_ni(skb);
  		input_queue_head_incr(oldsd);
  	}
@@ -118,3 +118,6 @@ Index: linux-cip-rt/net/core/dev.c
  		INIT_LIST_HEAD(&sd->poll_list);
  		sd->output_queue_tailp = &sd->output_queue;
  #ifdef CONFIG_RPS
+-- 
+2.9.5
+

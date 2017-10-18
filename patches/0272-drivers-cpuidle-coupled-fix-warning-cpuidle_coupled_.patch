@@ -1,4 +1,4 @@
-From edeab4c49e2d697130156e433a91a9e5160499c2 Mon Sep 17 00:00:00 2001
+From ab7787a5f23208375a5f635d78016e16e3dff095 Mon Sep 17 00:00:00 2001
 From: Anders Roxell <anders.roxell@linaro.org>
 Date: Fri, 15 Jan 2016 20:21:12 +0100
 Subject: [PATCH 272/376] drivers/cpuidle: coupled: fix warning
@@ -15,10 +15,10 @@ Signed-off-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
  drivers/cpuidle/coupled.c | 1 -
  1 file changed, 1 deletion(-)
 
-Index: linux-cip-rt/drivers/cpuidle/coupled.c
-===================================================================
---- linux-cip-rt.orig/drivers/cpuidle/coupled.c
-+++ linux-cip-rt/drivers/cpuidle/coupled.c
+diff --git a/drivers/cpuidle/coupled.c b/drivers/cpuidle/coupled.c
+index 344058f8501a..d5657d50ac40 100644
+--- a/drivers/cpuidle/coupled.c
++++ b/drivers/cpuidle/coupled.c
 @@ -119,7 +119,6 @@ struct cpuidle_coupled {
  
  #define CPUIDLE_COUPLED_NOT_IDLE	(-1)
@@ -27,3 +27,6 @@ Index: linux-cip-rt/drivers/cpuidle/coupled.c
  static DEFINE_PER_CPU(struct call_single_data, cpuidle_coupled_poke_cb);
  
  /*
+-- 
+2.9.5
+

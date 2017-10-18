@@ -1,4 +1,4 @@
-From 954135ce435a15321a2b6d3c920aa2c2f5d9db24 Mon Sep 17 00:00:00 2001
+From 1dc5711dc4ebf40b21d0e0971f49a5288fa3605e Mon Sep 17 00:00:00 2001
 From: Ingo Molnar <mingo@elte.hu>
 Date: Fri, 3 Jul 2009 08:29:34 -0500
 Subject: [PATCH 081/376] hrtimers: Prepare full preemption
@@ -15,10 +15,10 @@ Signed-off-by: Thomas Gleixner <tglx@linutronix.de>
  kernel/time/posix-timers.c | 33 +++++++++++++++++++++++++++++++++
  4 files changed, 77 insertions(+), 2 deletions(-)
 
-Index: linux-cip-rt/include/linux/hrtimer.h
-===================================================================
---- linux-cip-rt.orig/include/linux/hrtimer.h
-+++ linux-cip-rt/include/linux/hrtimer.h
+diff --git a/include/linux/hrtimer.h b/include/linux/hrtimer.h
+index 4a2e499a8b9b..cbbbff1b325a 100644
+--- a/include/linux/hrtimer.h
++++ b/include/linux/hrtimer.h
 @@ -206,6 +206,9 @@ struct hrtimer_cpu_base {
  	unsigned int			nr_hangs;
  	unsigned int			max_hang_time;
@@ -29,7 +29,7 @@ Index: linux-cip-rt/include/linux/hrtimer.h
  	struct hrtimer_clock_base	clock_base[HRTIMER_MAX_CLOCK_BASES];
  } ____cacheline_aligned;
  
-@@ -415,6 +418,13 @@ static inline void hrtimer_restart(struc
+@@ -415,6 +418,13 @@ static inline void hrtimer_restart(struct hrtimer *timer)
  	hrtimer_start_expires(timer, HRTIMER_MODE_ABS);
  }
  
@@ -43,7 +43,7 @@ Index: linux-cip-rt/include/linux/hrtimer.h
  /* Query timers: */
  extern ktime_t __hrtimer_get_remaining(const struct hrtimer *timer, bool adjust);
  
-@@ -439,7 +449,7 @@ static inline int hrtimer_is_queued(stru
+@@ -439,7 +449,7 @@ static inline int hrtimer_is_queued(struct hrtimer *timer)
   * Helper function to check, whether the timer is running the callback
   * function
   */
@@ -52,11 +52,11 @@ Index: linux-cip-rt/include/linux/hrtimer.h
  {
  	return timer->base->cpu_base->running == timer;
  }
-Index: linux-cip-rt/kernel/time/hrtimer.c
-===================================================================
---- linux-cip-rt.orig/kernel/time/hrtimer.c
-+++ linux-cip-rt/kernel/time/hrtimer.c
-@@ -871,6 +871,32 @@ u64 hrtimer_forward(struct hrtimer *time
+diff --git a/kernel/time/hrtimer.c b/kernel/time/hrtimer.c
+index 38a56d55ba38..08dcbf4e681e 100644
+--- a/kernel/time/hrtimer.c
++++ b/kernel/time/hrtimer.c
+@@ -871,6 +871,32 @@ u64 hrtimer_forward(struct hrtimer *timer, ktime_t now, ktime_t interval)
  }
  EXPORT_SYMBOL_GPL(hrtimer_forward);
  
@@ -89,7 +89,7 @@ Index: linux-cip-rt/kernel/time/hrtimer.c
  /*
   * enqueue_hrtimer - internal function to (re)start a timer
   *
-@@ -1088,7 +1114,7 @@ int hrtimer_cancel(struct hrtimer *timer
+@@ -1088,7 +1114,7 @@ int hrtimer_cancel(struct hrtimer *timer)
  
  		if (ret >= 0)
  			return ret;
@@ -117,11 +117,11 @@ Index: linux-cip-rt/kernel/time/hrtimer.c
  }
  
  #ifdef CONFIG_HOTPLUG_CPU
-Index: linux-cip-rt/kernel/time/itimer.c
-===================================================================
---- linux-cip-rt.orig/kernel/time/itimer.c
-+++ linux-cip-rt/kernel/time/itimer.c
-@@ -213,6 +213,7 @@ again:
+diff --git a/kernel/time/itimer.c b/kernel/time/itimer.c
+index 1d5c7204ddc9..184de6751180 100644
+--- a/kernel/time/itimer.c
++++ b/kernel/time/itimer.c
+@@ -213,6 +213,7 @@ int do_setitimer(int which, struct itimerval *value, struct itimerval *ovalue)
  		/* We are sharing ->siglock with it_real_fn() */
  		if (hrtimer_try_to_cancel(timer) < 0) {
  			spin_unlock_irq(&tsk->sighand->siglock);
@@ -129,11 +129,11 @@ Index: linux-cip-rt/kernel/time/itimer.c
  			goto again;
  		}
  		expires = timeval_to_ktime(value->it_value);
-Index: linux-cip-rt/kernel/time/posix-timers.c
-===================================================================
---- linux-cip-rt.orig/kernel/time/posix-timers.c
-+++ linux-cip-rt/kernel/time/posix-timers.c
-@@ -828,6 +828,20 @@ SYSCALL_DEFINE1(timer_getoverrun, timer_
+diff --git a/kernel/time/posix-timers.c b/kernel/time/posix-timers.c
+index 81aec84e65e7..464a98155a0e 100644
+--- a/kernel/time/posix-timers.c
++++ b/kernel/time/posix-timers.c
+@@ -828,6 +828,20 @@ SYSCALL_DEFINE1(timer_getoverrun, timer_t, timer_id)
  	return overrun;
  }
  
@@ -154,7 +154,7 @@ Index: linux-cip-rt/kernel/time/posix-timers.c
  /* Set a POSIX.1b interval timer. */
  /* timr->it_lock is taken. */
  static int
-@@ -905,6 +919,7 @@ retry:
+@@ -905,6 +919,7 @@ SYSCALL_DEFINE4(timer_settime, timer_t, timer_id, int, flags,
  	if (!timr)
  		return -EINVAL;
  
@@ -162,7 +162,7 @@ Index: linux-cip-rt/kernel/time/posix-timers.c
  	kc = clockid_to_kclock(timr->it_clock);
  	if (WARN_ON_ONCE(!kc || !kc->timer_set))
  		error = -EINVAL;
-@@ -913,9 +928,12 @@ retry:
+@@ -913,9 +928,12 @@ SYSCALL_DEFINE4(timer_settime, timer_t, timer_id, int, flags,
  
  	unlock_timer(timr, flag);
  	if (error == TIMER_RETRY) {
@@ -175,7 +175,7 @@ Index: linux-cip-rt/kernel/time/posix-timers.c
  
  	if (old_setting && !error &&
  	    copy_to_user(old_setting, &old_spec, sizeof (old_spec)))
-@@ -953,10 +971,15 @@ retry_delete:
+@@ -953,10 +971,15 @@ SYSCALL_DEFINE1(timer_delete, timer_t, timer_id)
  	if (!timer)
  		return -EINVAL;
  
@@ -191,7 +191,7 @@ Index: linux-cip-rt/kernel/time/posix-timers.c
  
  	spin_lock(&current->sighand->siglock);
  	list_del(&timer->list);
-@@ -982,8 +1005,18 @@ static void itimer_delete(struct k_itime
+@@ -982,8 +1005,18 @@ static void itimer_delete(struct k_itimer *timer)
  retry_delete:
  	spin_lock_irqsave(&timer->it_lock, flags);
  
@@ -210,3 +210,6 @@ Index: linux-cip-rt/kernel/time/posix-timers.c
  		goto retry_delete;
  	}
  	list_del(&timer->list);
+-- 
+2.9.5
+

@@ -1,4 +1,4 @@
-From cb9a5f6c1ae839b4e94f115ab3e025bcab49a806 Mon Sep 17 00:00:00 2001
+From 71151709ba9a01230d43cde62f64a43f210ffb81 Mon Sep 17 00:00:00 2001
 From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 Date: Fri, 27 May 2016 15:11:51 +0200
 Subject: [PATCH 346/376] locallock: add local_lock_on()
@@ -9,11 +9,11 @@ Signed-off-by: Steven Rostedt <rostedt@goodmis.org>
  include/linux/locallock.h | 6 ++++++
  1 file changed, 6 insertions(+)
 
-Index: linux-cip-rt/include/linux/locallock.h
-===================================================================
---- linux-cip-rt.orig/include/linux/locallock.h
-+++ linux-cip-rt/include/linux/locallock.h
-@@ -66,6 +66,9 @@ static inline void __local_lock(struct l
+diff --git a/include/linux/locallock.h b/include/linux/locallock.h
+index 6fe5928fc2ab..e572a3971631 100644
+--- a/include/linux/locallock.h
++++ b/include/linux/locallock.h
+@@ -66,6 +66,9 @@ static inline void __local_lock(struct local_irq_lock *lv)
  #define local_lock(lvar)					\
  	do { __local_lock(&get_local_var(lvar)); } while (0)
  
@@ -23,7 +23,7 @@ Index: linux-cip-rt/include/linux/locallock.h
  static inline int __local_trylock(struct local_irq_lock *lv)
  {
  	if (lv->owner != current && spin_trylock_local(&lv->lock)) {
-@@ -104,6 +107,9 @@ static inline void __local_unlock(struct
+@@ -104,6 +107,9 @@ static inline void __local_unlock(struct local_irq_lock *lv)
  		put_local_var(lvar);				\
  	} while (0)
  
@@ -33,3 +33,6 @@ Index: linux-cip-rt/include/linux/locallock.h
  static inline void __local_lock_irq(struct local_irq_lock *lv)
  {
  	spin_lock_irqsave(&lv->lock, lv->flags);
+-- 
+2.9.5
+

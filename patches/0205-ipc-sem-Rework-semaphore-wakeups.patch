@@ -1,4 +1,4 @@
-From 8634a03987220b2e33e17e3f473b897c3fc97a52 Mon Sep 17 00:00:00 2001
+From 869681a283548d05ab78b2fe960ede13d7644f2c Mon Sep 17 00:00:00 2001
 From: Peter Zijlstra <peterz@infradead.org>
 Date: Wed, 14 Sep 2011 11:57:04 +0200
 Subject: [PATCH 205/376] ipc/sem: Rework semaphore wakeups
@@ -28,11 +28,11 @@ Signed-off-by: Thomas Gleixner <tglx@linutronix.de>
  ipc/sem.c | 10 ++++++++++
  1 file changed, 10 insertions(+)
 
-Index: linux-cip-rt/ipc/sem.c
-===================================================================
---- linux-cip-rt.orig/ipc/sem.c
-+++ linux-cip-rt/ipc/sem.c
-@@ -708,6 +708,13 @@ undo:
+diff --git a/ipc/sem.c b/ipc/sem.c
+index 9862c3d1c26d..ef34d7376697 100644
+--- a/ipc/sem.c
++++ b/ipc/sem.c
+@@ -708,6 +708,13 @@ static int perform_atomic_semop(struct sem_array *sma, struct sem_queue *q)
  static void wake_up_sem_queue_prepare(struct list_head *pt,
  				struct sem_queue *q, int error)
  {
@@ -46,7 +46,7 @@ Index: linux-cip-rt/ipc/sem.c
  	if (list_empty(pt)) {
  		/*
  		 * Hold preempt off so that we don't get preempted and have the
-@@ -719,6 +726,7 @@ static void wake_up_sem_queue_prepare(st
+@@ -719,6 +726,7 @@ static void wake_up_sem_queue_prepare(struct list_head *pt,
  	q->pid = error;
  
  	list_add_tail(&q->list, pt);
@@ -54,7 +54,7 @@ Index: linux-cip-rt/ipc/sem.c
  }
  
  /**
-@@ -732,6 +740,7 @@ static void wake_up_sem_queue_prepare(st
+@@ -732,6 +740,7 @@ static void wake_up_sem_queue_prepare(struct list_head *pt,
   */
  static void wake_up_sem_queue_do(struct list_head *pt)
  {
@@ -62,7 +62,7 @@ Index: linux-cip-rt/ipc/sem.c
  	struct sem_queue *q, *t;
  	int did_something;
  
-@@ -744,6 +753,7 @@ static void wake_up_sem_queue_do(struct
+@@ -744,6 +753,7 @@ static void wake_up_sem_queue_do(struct list_head *pt)
  	}
  	if (did_something)
  		preempt_enable();
@@ -70,3 +70,6 @@ Index: linux-cip-rt/ipc/sem.c
  }
  
  static void unlink_queue(struct sem_array *sma, struct sem_queue *q)
+-- 
+2.9.5
+

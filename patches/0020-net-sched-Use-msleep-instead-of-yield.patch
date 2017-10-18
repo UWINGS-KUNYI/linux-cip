@@ -1,4 +1,4 @@
-From d33daa221d8b1bee85631c347c8420af449a3727 Mon Sep 17 00:00:00 2001
+From 560a17e96ecefa811101035a7c15d67ba0a8c42d Mon Sep 17 00:00:00 2001
 From: Marc Kleine-Budde <mkl@pengutronix.de>
 Date: Wed, 5 Mar 2014 00:49:47 +0100
 Subject: [PATCH 020/376] net: sched: Use msleep() instead of yield()
@@ -45,11 +45,11 @@ Signed-off-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
  net/sched/sch_generic.c | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-Index: linux-cip-rt/net/sched/sch_generic.c
-===================================================================
---- linux-cip-rt.orig/net/sched/sch_generic.c
-+++ linux-cip-rt/net/sched/sch_generic.c
-@@ -893,7 +893,7 @@ void dev_deactivate_many(struct list_hea
+diff --git a/net/sched/sch_generic.c b/net/sched/sch_generic.c
+index aa4725038f94..00b81cab28f3 100644
+--- a/net/sched/sch_generic.c
++++ b/net/sched/sch_generic.c
+@@ -893,7 +893,7 @@ void dev_deactivate_many(struct list_head *head)
  	/* Wait for outstanding qdisc_run calls. */
  	list_for_each_entry(dev, head, close_list)
  		while (some_qdisc_is_busy(dev))
@@ -58,3 +58,6 @@ Index: linux-cip-rt/net/sched/sch_generic.c
  }
  
  void dev_deactivate(struct net_device *dev)
+-- 
+2.9.5
+

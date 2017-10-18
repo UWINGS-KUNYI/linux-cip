@@ -1,4 +1,4 @@
-From 0c0fb67c7eb0427184956b42d0b2cf7c24a93fae Mon Sep 17 00:00:00 2001
+From 9c1f4773550e20eaa8ba9e038d4ef4509a2c2f2c Mon Sep 17 00:00:00 2001
 From: Ingo Molnar <mingo@elte.hu>
 Date: Fri, 3 Jul 2009 08:30:27 -0500
 Subject: [PATCH 099/376] stop_machine: convert stop_machine_run() to
@@ -15,11 +15,11 @@ Signed-off-by: Thomas Gleixner <tglx@linutronix.de>
  kernel/stop_machine.c | 10 ++++++++++
  1 file changed, 10 insertions(+)
 
-Index: linux-cip-rt/kernel/stop_machine.c
-===================================================================
---- linux-cip-rt.orig/kernel/stop_machine.c
-+++ linux-cip-rt/kernel/stop_machine.c
-@@ -450,6 +450,16 @@ repeat:
+diff --git a/kernel/stop_machine.c b/kernel/stop_machine.c
+index a3bbaee77c58..4ef69a3cc811 100644
+--- a/kernel/stop_machine.c
++++ b/kernel/stop_machine.c
+@@ -450,6 +450,16 @@ static void cpu_stopper_thread(unsigned int cpu)
  		struct cpu_stop_done *done = work->done;
  		char ksym_buf[KSYM_NAME_LEN] __maybe_unused;
  
@@ -36,3 +36,6 @@ Index: linux-cip-rt/kernel/stop_machine.c
  		/* cpu stop callbacks are not allowed to sleep */
  		preempt_disable();
  
+-- 
+2.9.5
+

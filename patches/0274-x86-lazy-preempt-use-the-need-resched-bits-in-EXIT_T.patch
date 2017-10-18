@@ -1,4 +1,4 @@
-From ef5b9aae1dc52611c389723184d04d9e56a1756c Mon Sep 17 00:00:00 2001
+From c30839c14d89ad454384ce089e7354ebbc6fddf8 Mon Sep 17 00:00:00 2001
 From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 Date: Thu, 21 Jan 2016 16:05:35 +0100
 Subject: [PATCH 274/376] x86: lazy preempt: use the need resched bits in
@@ -12,11 +12,11 @@ Signed-off-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
  arch/x86/entry/common.c | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-Index: linux-cip-rt/arch/x86/entry/common.c
-===================================================================
---- linux-cip-rt.orig/arch/x86/entry/common.c
-+++ linux-cip-rt/arch/x86/entry/common.c
-@@ -220,7 +220,7 @@ long syscall_trace_enter(struct pt_regs
+diff --git a/arch/x86/entry/common.c b/arch/x86/entry/common.c
+index 0f241053e8bf..75a301b6a5b6 100644
+--- a/arch/x86/entry/common.c
++++ b/arch/x86/entry/common.c
+@@ -220,7 +220,7 @@ long syscall_trace_enter(struct pt_regs *regs)
  
  #define EXIT_TO_USERMODE_LOOP_FLAGS				\
  	(_TIF_SIGPENDING | _TIF_NOTIFY_RESUME | _TIF_UPROBE |	\
@@ -25,3 +25,6 @@ Index: linux-cip-rt/arch/x86/entry/common.c
  
  static void exit_to_usermode_loop(struct pt_regs *regs, u32 cached_flags)
  {
+-- 
+2.9.5
+

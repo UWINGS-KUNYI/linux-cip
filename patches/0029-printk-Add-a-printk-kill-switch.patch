@@ -1,4 +1,4 @@
-From ac8fad4a83e78f3151a2663aa946adff0f92244f Mon Sep 17 00:00:00 2001
+From c65acaec4f156a07868735aa45fc27cf35b96d12 Mon Sep 17 00:00:00 2001
 From: Ingo Molnar <mingo@elte.hu>
 Date: Fri, 22 Jul 2011 17:58:40 +0200
 Subject: [PATCH 029/376] printk: Add a printk kill switch
@@ -13,10 +13,10 @@ Signed-off-by: Thomas Gleixner <tglx@linutronix.de>
  kernel/watchdog.c      | 10 +++++++
  3 files changed, 68 insertions(+), 20 deletions(-)
 
-Index: linux-cip-rt/include/linux/printk.h
-===================================================================
---- linux-cip-rt.orig/include/linux/printk.h
-+++ linux-cip-rt/include/linux/printk.h
+diff --git a/include/linux/printk.h b/include/linux/printk.h
+index 9729565c25ff..9cdca696b718 100644
+--- a/include/linux/printk.h
++++ b/include/linux/printk.h
 @@ -117,9 +117,11 @@ int no_printk(const char *fmt, ...)
  #ifdef CONFIG_EARLY_PRINTK
  extern asmlinkage __printf(1, 2)
@@ -29,11 +29,11 @@ Index: linux-cip-rt/include/linux/printk.h
  #endif
  
  typedef __printf(1, 0) int (*printk_func_t)(const char *fmt, va_list args);
-Index: linux-cip-rt/kernel/printk/printk.c
-===================================================================
---- linux-cip-rt.orig/kernel/printk/printk.c
-+++ linux-cip-rt/kernel/printk/printk.c
-@@ -1656,6 +1656,55 @@ static size_t cont_print_text(char *text
+diff --git a/kernel/printk/printk.c b/kernel/printk/printk.c
+index 0b5613554769..3ca5ce2facf9 100644
+--- a/kernel/printk/printk.c
++++ b/kernel/printk/printk.c
+@@ -1656,6 +1656,55 @@ static size_t cont_print_text(char *text, size_t size)
  	return textlen;
  }
  
@@ -89,7 +89,7 @@ Index: linux-cip-rt/kernel/printk/printk.c
  asmlinkage int vprintk_emit(int facility, int level,
  			    const char *dict, size_t dictlen,
  			    const char *fmt, va_list args)
-@@ -1672,6 +1721,13 @@ asmlinkage int vprintk_emit(int facility
+@@ -1672,6 +1721,13 @@ asmlinkage int vprintk_emit(int facility, int level,
  	/* cpu currently holding logbuf_lock in this function */
  	static unsigned int logbuf_cpu = UINT_MAX;
  
@@ -103,7 +103,7 @@ Index: linux-cip-rt/kernel/printk/printk.c
  	if (level == LOGLEVEL_SCHED) {
  		level = LOGLEVEL_DEFAULT;
  		in_sched = true;
-@@ -1961,26 +2017,6 @@ DEFINE_PER_CPU(printk_func_t, printk_fun
+@@ -1961,26 +2017,6 @@ DEFINE_PER_CPU(printk_func_t, printk_func);
  
  #endif /* CONFIG_PRINTK */
  
@@ -130,11 +130,11 @@ Index: linux-cip-rt/kernel/printk/printk.c
  static int __add_preferred_console(char *name, int idx, char *options,
  				   char *brl_options)
  {
-Index: linux-cip-rt/kernel/watchdog.c
-===================================================================
---- linux-cip-rt.orig/kernel/watchdog.c
-+++ linux-cip-rt/kernel/watchdog.c
-@@ -299,6 +299,8 @@ static int is_softlockup(unsigned long t
+diff --git a/kernel/watchdog.c b/kernel/watchdog.c
+index c1e0b5f429b6..4f107e320fe8 100644
+--- a/kernel/watchdog.c
++++ b/kernel/watchdog.c
+@@ -299,6 +299,8 @@ static int is_softlockup(unsigned long touch_ts)
  
  #ifdef CONFIG_HARDLOCKUP_DETECTOR
  
@@ -143,7 +143,7 @@ Index: linux-cip-rt/kernel/watchdog.c
  static struct perf_event_attr wd_hw_attr = {
  	.type		= PERF_TYPE_HARDWARE,
  	.config		= PERF_COUNT_HW_CPU_CYCLES,
-@@ -332,6 +334,13 @@ static void watchdog_overflow_callback(s
+@@ -332,6 +334,13 @@ static void watchdog_overflow_callback(struct perf_event *event,
  		/* only print hardlockups once */
  		if (__this_cpu_read(hard_watchdog_warn) == true)
  			return;
@@ -157,7 +157,7 @@ Index: linux-cip-rt/kernel/watchdog.c
  
  		pr_emerg("Watchdog detected hard LOCKUP on cpu %d", this_cpu);
  		print_modules();
-@@ -349,6 +358,7 @@ static void watchdog_overflow_callback(s
+@@ -349,6 +358,7 @@ static void watchdog_overflow_callback(struct perf_event *event,
  				!test_and_set_bit(0, &hardlockup_allcpu_dumped))
  			trigger_allbutself_cpu_backtrace();
  
@@ -165,3 +165,6 @@ Index: linux-cip-rt/kernel/watchdog.c
  		if (hardlockup_panic)
  			panic("Hard LOCKUP");
  
+-- 
+2.9.5
+

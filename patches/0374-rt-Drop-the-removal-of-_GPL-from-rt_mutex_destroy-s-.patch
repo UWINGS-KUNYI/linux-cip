@@ -1,4 +1,4 @@
-From 2ed59f705e045b5660f554d505055a3397e508c8 Mon Sep 17 00:00:00 2001
+From 0da3d4bc9ffdd30f36d22b04c0af976c88035867 Mon Sep 17 00:00:00 2001
 From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 Date: Sun, 19 Feb 2017 16:24:04 +0100
 Subject: [PATCH 374/376] rt: Drop the removal of _GPL from
@@ -13,11 +13,11 @@ Signed-off-by: Steven Rostedt (VMware) <rostedt@goodmis.org>
  kernel/locking/rtmutex.c | 3 ++-
  1 file changed, 2 insertions(+), 1 deletion(-)
 
-Index: linux-cip-rt/kernel/locking/rtmutex.c
-===================================================================
---- linux-cip-rt.orig/kernel/locking/rtmutex.c
-+++ linux-cip-rt/kernel/locking/rtmutex.c
-@@ -2216,7 +2216,8 @@ void rt_mutex_destroy(struct rt_mutex *l
+diff --git a/kernel/locking/rtmutex.c b/kernel/locking/rtmutex.c
+index 56f5f1a9baf8..0e9a6260441d 100644
+--- a/kernel/locking/rtmutex.c
++++ b/kernel/locking/rtmutex.c
+@@ -2216,7 +2216,8 @@ void rt_mutex_destroy(struct rt_mutex *lock)
  	lock->magic = NULL;
  #endif
  }
@@ -27,3 +27,6 @@ Index: linux-cip-rt/kernel/locking/rtmutex.c
  
  /**
   * __rt_mutex_init - initialize the rt lock
+-- 
+2.9.5
+

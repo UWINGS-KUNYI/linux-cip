@@ -1,4 +1,4 @@
-From ec3adef54eacaf51a1525e685115c531e50bec64 Mon Sep 17 00:00:00 2001
+From 6a109733970b6f87ddeeee3876d6230f041ef0d7 Mon Sep 17 00:00:00 2001
 From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 Date: Wed, 13 Jan 2016 17:42:54 +0100
 Subject: [PATCH 256/376] kernel/time/timer: SMP=n fix
@@ -9,11 +9,11 @@ Signed-off-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
  kernel/time/timer.c | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-Index: linux-cip-rt/kernel/time/timer.c
-===================================================================
---- linux-cip-rt.orig/kernel/time/timer.c
-+++ linux-cip-rt/kernel/time/timer.c
-@@ -1118,7 +1118,7 @@ int try_to_del_timer_sync(struct timer_l
+diff --git a/kernel/time/timer.c b/kernel/time/timer.c
+index c3314fc41316..a460cbb60055 100644
+--- a/kernel/time/timer.c
++++ b/kernel/time/timer.c
+@@ -1118,7 +1118,7 @@ int try_to_del_timer_sync(struct timer_list *timer)
  }
  EXPORT_SYMBOL(try_to_del_timer_sync);
  
@@ -22,3 +22,6 @@ Index: linux-cip-rt/kernel/time/timer.c
  /**
   * del_timer_sync - deactivate a timer and wait for the handler to finish.
   * @timer: the timer to be deactivated
+-- 
+2.9.5
+

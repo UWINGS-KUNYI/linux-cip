@@ -1,4 +1,4 @@
-From 9a8290cbb4c57cb2737e60671550c5819a58043c Mon Sep 17 00:00:00 2001
+From ecb703516fffd71136ce0a5dfa57418e42fd6dea Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Thu, 16 Dec 2010 14:25:18 +0100
 Subject: [PATCH 152/376] x86: stackprotector: Avoid random pool on rt
@@ -17,10 +17,10 @@ Signed-off-by: Thomas Gleixner <tglx@linutronix.de>
  arch/x86/include/asm/stackprotector.h | 9 ++++++++-
  1 file changed, 8 insertions(+), 1 deletion(-)
 
-Index: linux-cip-rt/arch/x86/include/asm/stackprotector.h
-===================================================================
---- linux-cip-rt.orig/arch/x86/include/asm/stackprotector.h
-+++ linux-cip-rt/arch/x86/include/asm/stackprotector.h
+diff --git a/arch/x86/include/asm/stackprotector.h b/arch/x86/include/asm/stackprotector.h
+index 58505f01962f..02fa39652cd6 100644
+--- a/arch/x86/include/asm/stackprotector.h
++++ b/arch/x86/include/asm/stackprotector.h
 @@ -59,7 +59,7 @@
   */
  static __always_inline void boot_init_stack_canary(void)
@@ -30,7 +30,7 @@ Index: linux-cip-rt/arch/x86/include/asm/stackprotector.h
  	u64 tsc;
  
  #ifdef CONFIG_X86_64
-@@ -70,8 +70,15 @@ static __always_inline void boot_init_st
+@@ -70,8 +70,15 @@ static __always_inline void boot_init_stack_canary(void)
  	 * of randomness. The TSC only matters for very early init,
  	 * there it already has some randomness on most systems. Later
  	 * on during the bootup the random pool has true entropy too.
@@ -46,3 +46,6 @@ Index: linux-cip-rt/arch/x86/include/asm/stackprotector.h
  	tsc = rdtsc();
  	canary += tsc + (tsc << 32UL);
  
+-- 
+2.9.5
+

@@ -1,4 +1,4 @@
-From 6d7a88e8522e61e490012328fc1df357ef74872e Mon Sep 17 00:00:00 2001
+From 88b629dbafe4a7c0aa9bb9adc4b0a4e2c059cac1 Mon Sep 17 00:00:00 2001
 From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 Date: Thu, 19 May 2016 17:45:27 +0200
 Subject: [PATCH 344/376] kernel/printk: Don't try to print from IRQ/NMI region
@@ -14,11 +14,11 @@ Signed-off-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
  kernel/printk/printk.c | 10 ++++++++++
  1 file changed, 10 insertions(+)
 
-Index: linux-cip-rt/kernel/printk/printk.c
-===================================================================
---- linux-cip-rt.orig/kernel/printk/printk.c
-+++ linux-cip-rt/kernel/printk/printk.c
-@@ -1527,6 +1527,11 @@ static void call_console_drivers(int lev
+diff --git a/kernel/printk/printk.c b/kernel/printk/printk.c
+index 01e6db7a3532..99deb2617308 100644
+--- a/kernel/printk/printk.c
++++ b/kernel/printk/printk.c
+@@ -1527,6 +1527,11 @@ static void call_console_drivers(int level,
  	if (!console_drivers)
  		return;
  
@@ -42,3 +42,6 @@ Index: linux-cip-rt/kernel/printk/printk.c
  	/*
  	 * console_unblank can no longer be called in interrupt context unless
  	 * oops_in_progress is set to 1..
+-- 
+2.9.5
+

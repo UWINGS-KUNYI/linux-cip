@@ -1,4 +1,4 @@
-From c21bbd11b657731579af4e3cab8bcedeba868902 Mon Sep 17 00:00:00 2001
+From 0fc11e0e1cf321aac31b8920225029e5fdfbbafd Mon Sep 17 00:00:00 2001
 From: Alexandre Belloni <alexandre.belloni@free-electrons.com>
 Date: Thu, 17 Sep 2015 15:26:46 +0200
 Subject: [PATCH 312/376] clk: at91: pmc: move pmc structures to C file
@@ -15,10 +15,10 @@ Signed-off-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
  drivers/clk/at91/pmc.h | 9 ---------
  2 files changed, 9 insertions(+), 9 deletions(-)
 
-Index: linux-cip-rt/drivers/clk/at91/pmc.c
-===================================================================
---- linux-cip-rt.orig/drivers/clk/at91/pmc.c
-+++ linux-cip-rt/drivers/clk/at91/pmc.c
+diff --git a/drivers/clk/at91/pmc.c b/drivers/clk/at91/pmc.c
+index 01d049d4248a..0b255e7fc718 100644
+--- a/drivers/clk/at91/pmc.c
++++ b/drivers/clk/at91/pmc.c
 @@ -20,6 +20,15 @@
  
  #include "pmc.h"
@@ -35,10 +35,10 @@ Index: linux-cip-rt/drivers/clk/at91/pmc.c
  void __iomem *at91_pmc_base;
  EXPORT_SYMBOL_GPL(at91_pmc_base);
  
-Index: linux-cip-rt/drivers/clk/at91/pmc.h
-===================================================================
---- linux-cip-rt.orig/drivers/clk/at91/pmc.h
-+++ linux-cip-rt/drivers/clk/at91/pmc.h
+diff --git a/drivers/clk/at91/pmc.h b/drivers/clk/at91/pmc.h
+index b06a332b056a..5771fff0ee3f 100644
+--- a/drivers/clk/at91/pmc.h
++++ b/drivers/clk/at91/pmc.h
 @@ -26,15 +26,6 @@ struct clk_range {
  
  #define CLK_RANGE(MIN, MAX) {.min = MIN, .max = MAX,}
@@ -55,3 +55,6 @@ Index: linux-cip-rt/drivers/clk/at91/pmc.h
  int of_at91_get_clk_range(struct device_node *np, const char *propname,
  			  struct clk_range *range);
  
+-- 
+2.9.5
+

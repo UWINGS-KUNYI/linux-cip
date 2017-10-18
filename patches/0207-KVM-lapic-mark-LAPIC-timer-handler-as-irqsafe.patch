@@ -1,4 +1,4 @@
-From fe72a580bd2fefad0f734ea12f9820dc879630fd Mon Sep 17 00:00:00 2001
+From 2e823cb391189953f06052c27b2b8d15c710733c Mon Sep 17 00:00:00 2001
 From: Marcelo Tosatti <mtosatti@redhat.com>
 Date: Wed, 8 Apr 2015 20:33:25 -0300
 Subject: [PATCH 207/376] KVM: lapic: mark LAPIC timer handler as irqsafe
@@ -14,11 +14,11 @@ Signed-off-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
  arch/x86/kvm/lapic.c | 1 +
  1 file changed, 1 insertion(+)
 
-Index: linux-cip-rt/arch/x86/kvm/lapic.c
-===================================================================
---- linux-cip-rt.orig/arch/x86/kvm/lapic.c
-+++ linux-cip-rt/arch/x86/kvm/lapic.c
-@@ -1801,6 +1801,7 @@ int kvm_create_lapic(struct kvm_vcpu *vc
+diff --git a/arch/x86/kvm/lapic.c b/arch/x86/kvm/lapic.c
+index 1c96f09367ae..907edd921e26 100644
+--- a/arch/x86/kvm/lapic.c
++++ b/arch/x86/kvm/lapic.c
+@@ -1801,6 +1801,7 @@ int kvm_create_lapic(struct kvm_vcpu *vcpu)
  	hrtimer_init(&apic->lapic_timer.timer, CLOCK_MONOTONIC,
  		     HRTIMER_MODE_ABS);
  	apic->lapic_timer.timer.function = apic_timer_fn;
@@ -26,3 +26,6 @@ Index: linux-cip-rt/arch/x86/kvm/lapic.c
  
  	/*
  	 * APIC is created enabled. This will prevent kvm_lapic_set_base from
+-- 
+2.9.5
+

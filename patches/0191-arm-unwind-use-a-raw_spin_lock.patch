@@ -1,4 +1,4 @@
-From d49e89095548eb433ebb6705398eedf4ec92d117 Mon Sep 17 00:00:00 2001
+From 521e8f5f6203b463caaf9d58daffd3212d3340b7 Mon Sep 17 00:00:00 2001
 From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 Date: Fri, 20 Sep 2013 14:31:54 +0200
 Subject: [PATCH 191/376] arm/unwind: use a raw_spin_lock
@@ -29,11 +29,11 @@ Signed-off-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
  arch/arm/kernel/unwind.c | 14 +++++++-------
  1 file changed, 7 insertions(+), 7 deletions(-)
 
-Index: linux-cip-rt/arch/arm/kernel/unwind.c
-===================================================================
---- linux-cip-rt.orig/arch/arm/kernel/unwind.c
-+++ linux-cip-rt/arch/arm/kernel/unwind.c
-@@ -93,7 +93,7 @@ extern const struct unwind_idx __start_u
+diff --git a/arch/arm/kernel/unwind.c b/arch/arm/kernel/unwind.c
+index 0bee233fef9a..314cfb232a63 100644
+--- a/arch/arm/kernel/unwind.c
++++ b/arch/arm/kernel/unwind.c
+@@ -93,7 +93,7 @@ extern const struct unwind_idx __start_unwind_idx[];
  static const struct unwind_idx *__origin_unwind_idx;
  extern const struct unwind_idx __stop_unwind_idx[];
  
@@ -42,7 +42,7 @@ Index: linux-cip-rt/arch/arm/kernel/unwind.c
  static LIST_HEAD(unwind_tables);
  
  /* Convert a prel31 symbol to an absolute address */
-@@ -201,7 +201,7 @@ static const struct unwind_idx *unwind_f
+@@ -201,7 +201,7 @@ static const struct unwind_idx *unwind_find_idx(unsigned long addr)
  		/* module unwind tables */
  		struct unwind_table *table;
  
@@ -51,7 +51,7 @@ Index: linux-cip-rt/arch/arm/kernel/unwind.c
  		list_for_each_entry(table, &unwind_tables, list) {
  			if (addr >= table->begin_addr &&
  			    addr < table->end_addr) {
-@@ -213,7 +213,7 @@ static const struct unwind_idx *unwind_f
+@@ -213,7 +213,7 @@ static const struct unwind_idx *unwind_find_idx(unsigned long addr)
  				break;
  			}
  		}
@@ -60,7 +60,7 @@ Index: linux-cip-rt/arch/arm/kernel/unwind.c
  	}
  
  	pr_debug("%s: idx = %p\n", __func__, idx);
-@@ -529,9 +529,9 @@ struct unwind_table *unwind_table_add(un
+@@ -529,9 +529,9 @@ struct unwind_table *unwind_table_add(unsigned long start, unsigned long size,
  	tab->begin_addr = text_addr;
  	tab->end_addr = text_addr + text_size;
  
@@ -72,7 +72,7 @@ Index: linux-cip-rt/arch/arm/kernel/unwind.c
  
  	return tab;
  }
-@@ -543,9 +543,9 @@ void unwind_table_del(struct unwind_tabl
+@@ -543,9 +543,9 @@ void unwind_table_del(struct unwind_table *tab)
  	if (!tab)
  		return;
  
@@ -84,3 +84,6 @@ Index: linux-cip-rt/arch/arm/kernel/unwind.c
  
  	kfree(tab);
  }
+-- 
+2.9.5
+

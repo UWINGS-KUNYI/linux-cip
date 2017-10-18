@@ -1,4 +1,4 @@
-From 6fc39e42f1f3c351f02285dfa5bc06842e6866d9 Mon Sep 17 00:00:00 2001
+From 00f9d8a5b8e7fbe67ff7a1e0d66493b97ee38fb2 Mon Sep 17 00:00:00 2001
 From: Boris Brezillon <boris.brezillon@free-electrons.com>
 Date: Fri, 5 Sep 2014 09:54:13 +0200
 Subject: [PATCH 308/376] clk: at91: make use of syscon to share PMC registers
@@ -23,10 +23,10 @@ Signed-off-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
  drivers/clk/at91/pmc.h     | 11 ++++++++---
  3 files changed, 17 insertions(+), 7 deletions(-)
 
-Index: linux-cip-rt/arch/arm/mach-at91/Kconfig
-===================================================================
---- linux-cip-rt.orig/arch/arm/mach-at91/Kconfig
-+++ linux-cip-rt/arch/arm/mach-at91/Kconfig
+diff --git a/arch/arm/mach-at91/Kconfig b/arch/arm/mach-at91/Kconfig
+index 28656c2b54a0..3f501305ca26 100644
+--- a/arch/arm/mach-at91/Kconfig
++++ b/arch/arm/mach-at91/Kconfig
 @@ -99,6 +99,7 @@ config HAVE_AT91_USB_CLK
  config COMMON_CLK_AT91
  	bool
@@ -35,10 +35,10 @@ Index: linux-cip-rt/arch/arm/mach-at91/Kconfig
  
  config HAVE_AT91_SMD
  	bool
-Index: linux-cip-rt/drivers/clk/at91/pmc.c
-===================================================================
---- linux-cip-rt.orig/drivers/clk/at91/pmc.c
-+++ linux-cip-rt/drivers/clk/at91/pmc.c
+diff --git a/drivers/clk/at91/pmc.c b/drivers/clk/at91/pmc.c
+index 8476b570779b..481146029b2e 100644
+--- a/drivers/clk/at91/pmc.c
++++ b/drivers/clk/at91/pmc.c
 @@ -19,6 +19,7 @@
  #include <linux/irqchip/chained_irq.h>
  #include <linux/irqdomain.h>
@@ -47,7 +47,7 @@ Index: linux-cip-rt/drivers/clk/at91/pmc.c
  
  #include <asm/proc-fns.h>
  
-@@ -223,6 +224,7 @@ static const struct at91_pmc_caps sama5d
+@@ -223,6 +224,7 @@ static const struct at91_pmc_caps sama5d3_caps = {
  };
  
  static struct at91_pmc *__init at91_pmc_init(struct device_node *np,
@@ -55,7 +55,7 @@ Index: linux-cip-rt/drivers/clk/at91/pmc.c
  					     void __iomem *regbase, int virq,
  					     const struct at91_pmc_caps *caps)
  {
-@@ -238,7 +240,7 @@ static struct at91_pmc *__init at91_pmc_
+@@ -238,7 +240,7 @@ static struct at91_pmc *__init at91_pmc_init(struct device_node *np,
  		return NULL;
  
  	spin_lock_init(&pmc->lock);
@@ -64,7 +64,7 @@ Index: linux-cip-rt/drivers/clk/at91/pmc.c
  	pmc->virq = virq;
  	pmc->caps = caps;
  
-@@ -394,16 +396,18 @@ static void __init of_at91_pmc_setup(str
+@@ -394,16 +396,18 @@ static void __init of_at91_pmc_setup(struct device_node *np,
  	void (*clk_setup)(struct device_node *, struct at91_pmc *);
  	const struct of_device_id *clk_id;
  	void __iomem *regbase = of_iomap(np, 0);
@@ -86,10 +86,10 @@ Index: linux-cip-rt/drivers/clk/at91/pmc.c
  	if (!pmc)
  		return;
  	for_each_child_of_node(np, childnp) {
-Index: linux-cip-rt/drivers/clk/at91/pmc.h
-===================================================================
---- linux-cip-rt.orig/drivers/clk/at91/pmc.h
-+++ linux-cip-rt/drivers/clk/at91/pmc.h
+diff --git a/drivers/clk/at91/pmc.h b/drivers/clk/at91/pmc.h
+index f65739272779..e1fc0b0e1d8c 100644
+--- a/drivers/clk/at91/pmc.h
++++ b/drivers/clk/at91/pmc.h
 @@ -14,6 +14,7 @@
  
  #include <linux/io.h>
@@ -107,7 +107,7 @@ Index: linux-cip-rt/drivers/clk/at91/pmc.h
  	int virq;
  	spinlock_t lock;
  	const struct at91_pmc_caps *caps;
-@@ -48,12 +49,16 @@ static inline void pmc_unlock(struct at9
+@@ -48,12 +49,16 @@ static inline void pmc_unlock(struct at91_pmc *pmc)
  
  static inline u32 pmc_read(struct at91_pmc *pmc, int offset)
  {
@@ -126,3 +126,6 @@ Index: linux-cip-rt/drivers/clk/at91/pmc.h
  }
  
  int of_at91_get_clk_range(struct device_node *np, const char *propname,
+-- 
+2.9.5
+

@@ -1,4 +1,4 @@
-From 19387c62c5ffb8438a1b3aeadd7b52944a5e8f39 Mon Sep 17 00:00:00 2001
+From caf45f3e8f1323fb783377ab8c0e5c6458e10a62 Mon Sep 17 00:00:00 2001
 From: "Yadi.hu" <yadi.hu@windriver.com>
 Date: Wed, 10 Dec 2014 10:32:09 +0800
 Subject: [PATCH 192/376] ARM: enable irq in translation/section permission
@@ -66,11 +66,11 @@ Signed-off-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
  arch/arm/mm/fault.c | 6 ++++++
  1 file changed, 6 insertions(+)
 
-Index: linux-cip-rt/arch/arm/mm/fault.c
-===================================================================
---- linux-cip-rt.orig/arch/arm/mm/fault.c
-+++ linux-cip-rt/arch/arm/mm/fault.c
-@@ -430,6 +430,9 @@ do_translation_fault(unsigned long addr,
+diff --git a/arch/arm/mm/fault.c b/arch/arm/mm/fault.c
+index c095455d496e..276ac73f8650 100644
+--- a/arch/arm/mm/fault.c
++++ b/arch/arm/mm/fault.c
+@@ -430,6 +430,9 @@ do_translation_fault(unsigned long addr, unsigned int fsr,
  	if (addr < TASK_SIZE)
  		return do_page_fault(addr, fsr, regs);
  
@@ -80,7 +80,7 @@ Index: linux-cip-rt/arch/arm/mm/fault.c
  	if (user_mode(regs))
  		goto bad_area;
  
-@@ -497,6 +500,9 @@ do_translation_fault(unsigned long addr,
+@@ -497,6 +500,9 @@ do_translation_fault(unsigned long addr, unsigned int fsr,
  static int
  do_sect_fault(unsigned long addr, unsigned int fsr, struct pt_regs *regs)
  {
@@ -90,3 +90,6 @@ Index: linux-cip-rt/arch/arm/mm/fault.c
  	do_bad_area(addr, fsr, regs);
  	return 0;
  }
+-- 
+2.9.5
+

@@ -1,4 +1,4 @@
-From 792f07d0945334349c9ef5fef566f3a11dd3a593 Mon Sep 17 00:00:00 2001
+From bca747e7af8dbc5c53500b0a18ec6d546b82ada6 Mon Sep 17 00:00:00 2001
 From: Mike Galbraith <umgwanakikbuti@gmail.com>
 Date: Tue, 22 Mar 2016 11:16:09 +0100
 Subject: [PATCH 327/376] mm/zsmalloc: Use get/put_cpu_light in
@@ -12,11 +12,11 @@ Signed-off-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
  mm/zsmalloc.c | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-Index: linux-cip-rt/mm/zsmalloc.c
-===================================================================
---- linux-cip-rt.orig/mm/zsmalloc.c
-+++ linux-cip-rt/mm/zsmalloc.c
-@@ -1289,7 +1289,7 @@ void *zs_map_object(struct zs_pool *pool
+diff --git a/mm/zsmalloc.c b/mm/zsmalloc.c
+index c1ea19478119..b552fd607df8 100644
+--- a/mm/zsmalloc.c
++++ b/mm/zsmalloc.c
+@@ -1289,7 +1289,7 @@ void *zs_map_object(struct zs_pool *pool, unsigned long handle,
  	class = pool->size_class[class_idx];
  	off = obj_idx_to_offset(page, obj_idx, class->size);
  
@@ -25,7 +25,7 @@ Index: linux-cip-rt/mm/zsmalloc.c
  	area->vm_mm = mm;
  	if (off + class->size <= PAGE_SIZE) {
  		/* this object is contained entirely within a page */
-@@ -1342,7 +1342,7 @@ void zs_unmap_object(struct zs_pool *poo
+@@ -1342,7 +1342,7 @@ void zs_unmap_object(struct zs_pool *pool, unsigned long handle)
  
  		__zs_unmap_object(area, pages, off, class->size);
  	}
@@ -34,3 +34,6 @@ Index: linux-cip-rt/mm/zsmalloc.c
  	unpin_tag(handle);
  }
  EXPORT_SYMBOL_GPL(zs_unmap_object);
+-- 
+2.9.5
+

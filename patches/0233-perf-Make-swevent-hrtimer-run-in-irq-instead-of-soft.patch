@@ -1,4 +1,4 @@
-From 0f1f6a2bdd3d3a92a510bb6a34f5dcedcaad1c8a Mon Sep 17 00:00:00 2001
+From 42a76687f9731afadbb26903508b8c5e7b466cc5 Mon Sep 17 00:00:00 2001
 From: Yong Zhang <yong.zhang@windriver.com>
 Date: Wed, 11 Jul 2012 22:05:21 +0000
 Subject: [PATCH 233/376] perf: Make swevent hrtimer run in irq instead of
@@ -57,11 +57,11 @@ Signed-off-by: Steven Rostedt <rostedt@goodmis.org>
  kernel/events/core.c | 1 +
  1 file changed, 1 insertion(+)
 
-Index: linux-cip-rt/kernel/events/core.c
-===================================================================
---- linux-cip-rt.orig/kernel/events/core.c
-+++ linux-cip-rt/kernel/events/core.c
-@@ -7261,6 +7261,7 @@ static void perf_swevent_init_hrtimer(st
+diff --git a/kernel/events/core.c b/kernel/events/core.c
+index 22350b15b4e7..1e438af79f5b 100644
+--- a/kernel/events/core.c
++++ b/kernel/events/core.c
+@@ -7261,6 +7261,7 @@ static void perf_swevent_init_hrtimer(struct perf_event *event)
  
  	hrtimer_init(&hwc->hrtimer, CLOCK_MONOTONIC, HRTIMER_MODE_REL);
  	hwc->hrtimer.function = perf_swevent_hrtimer;
@@ -69,3 +69,6 @@ Index: linux-cip-rt/kernel/events/core.c
  
  	/*
  	 * Since hrtimers have a fixed rate, we can do a static freq->period
+-- 
+2.9.5
+

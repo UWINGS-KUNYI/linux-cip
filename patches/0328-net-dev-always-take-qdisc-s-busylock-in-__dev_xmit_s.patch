@@ -1,4 +1,4 @@
-From c36916dd7178776308ebc0383f131ea89bbdba45 Mon Sep 17 00:00:00 2001
+From 304f58bf5852c6befa095be0b5d0bafda2ba6363 Mon Sep 17 00:00:00 2001
 From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 Date: Wed, 30 Mar 2016 13:36:29 +0200
 Subject: [PATCH 328/376] net: dev: always take qdisc's busylock in
@@ -20,11 +20,11 @@ Signed-off-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
  net/core/dev.c | 4 ++++
  1 file changed, 4 insertions(+)
 
-Index: linux-cip-rt/net/core/dev.c
-===================================================================
---- linux-cip-rt.orig/net/core/dev.c
-+++ linux-cip-rt/net/core/dev.c
-@@ -2914,7 +2914,11 @@ static inline int __dev_xmit_skb(struct
+diff --git a/net/core/dev.c b/net/core/dev.c
+index 57d817a1ae59..67775721cec7 100644
+--- a/net/core/dev.c
++++ b/net/core/dev.c
+@@ -2914,7 +2914,11 @@ static inline int __dev_xmit_skb(struct sk_buff *skb, struct Qdisc *q,
  	 * This permits __QDISC___STATE_RUNNING owner to get the lock more
  	 * often and dequeue packets faster.
  	 */
@@ -36,3 +36,6 @@ Index: linux-cip-rt/net/core/dev.c
  	if (unlikely(contended))
  		spin_lock(&q->busylock);
  
+-- 
+2.9.5
+

@@ -1,4 +1,4 @@
-From 16b20bebec07c102239171a722ee10d5476282f6 Mon Sep 17 00:00:00 2001
+From f7c66f9cdde658a46fcb803cd70899a8c0599d67 Mon Sep 17 00:00:00 2001
 From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 Date: Wed, 13 Jul 2016 17:13:23 +0200
 Subject: [PATCH 351/376] timers: wakeup all timer waiters
@@ -19,11 +19,11 @@ Signed-off-by: Steven Rostedt <rostedt@goodmis.org>
  kernel/time/timer.c | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-Index: linux-cip-rt/kernel/time/timer.c
-===================================================================
---- linux-cip-rt.orig/kernel/time/timer.c
-+++ linux-cip-rt/kernel/time/timer.c
-@@ -1051,7 +1051,7 @@ static void wait_for_running_timer(struc
+diff --git a/kernel/time/timer.c b/kernel/time/timer.c
+index fee8682c209e..d5212147ae19 100644
+--- a/kernel/time/timer.c
++++ b/kernel/time/timer.c
+@@ -1051,7 +1051,7 @@ static void wait_for_running_timer(struct timer_list *timer)
  		   base->running_timer != timer);
  }
  
@@ -32,3 +32,6 @@ Index: linux-cip-rt/kernel/time/timer.c
  #else
  static inline void wait_for_running_timer(struct timer_list *timer)
  {
+-- 
+2.9.5
+

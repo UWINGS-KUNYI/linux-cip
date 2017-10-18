@@ -1,4 +1,4 @@
-From d192d433ff5faed8faa197f232a9aed5de74e4ce Mon Sep 17 00:00:00 2001
+From 6283e9bf64f53c8d095cf7ea138e569b4de3b903 Mon Sep 17 00:00:00 2001
 From: Oleg Nesterov <oleg@redhat.com>
 Date: Tue, 14 Jul 2015 14:26:34 +0200
 Subject: [PATCH 048/376] signal/x86: Delay calling signals in atomic
@@ -36,11 +36,11 @@ Signed-off-by: Thomas Gleixner <tglx@linutronix.de>
  kernel/signal.c               | 37 +++++++++++++++++++++++++++++++++++--
  4 files changed, 59 insertions(+), 2 deletions(-)
 
-Index: linux-cip-rt/arch/x86/entry/common.c
-===================================================================
---- linux-cip-rt.orig/arch/x86/entry/common.c
-+++ linux-cip-rt/arch/x86/entry/common.c
-@@ -239,6 +239,13 @@ static void exit_to_usermode_loop(struct
+diff --git a/arch/x86/entry/common.c b/arch/x86/entry/common.c
+index 1a4477cedc49..d6db3ad6c18f 100644
+--- a/arch/x86/entry/common.c
++++ b/arch/x86/entry/common.c
+@@ -239,6 +239,13 @@ static void exit_to_usermode_loop(struct pt_regs *regs, u32 cached_flags)
  		if (cached_flags & _TIF_NEED_RESCHED)
  			schedule();
  
@@ -54,10 +54,10 @@ Index: linux-cip-rt/arch/x86/entry/common.c
  		if (cached_flags & _TIF_UPROBE)
  			uprobe_notify_resume(regs);
  
-Index: linux-cip-rt/arch/x86/include/asm/signal.h
-===================================================================
---- linux-cip-rt.orig/arch/x86/include/asm/signal.h
-+++ linux-cip-rt/arch/x86/include/asm/signal.h
+diff --git a/arch/x86/include/asm/signal.h b/arch/x86/include/asm/signal.h
+index 2138c9ae19ee..a32fe27f27c3 100644
+--- a/arch/x86/include/asm/signal.h
++++ b/arch/x86/include/asm/signal.h
 @@ -23,6 +23,19 @@ typedef struct {
  	unsigned long sig[_NSIG_WORDS];
  } sigset_t;
@@ -78,10 +78,10 @@ Index: linux-cip-rt/arch/x86/include/asm/signal.h
  #ifndef CONFIG_COMPAT
  typedef sigset_t compat_sigset_t;
  #endif
-Index: linux-cip-rt/include/linux/sched.h
-===================================================================
---- linux-cip-rt.orig/include/linux/sched.h
-+++ linux-cip-rt/include/linux/sched.h
+diff --git a/include/linux/sched.h b/include/linux/sched.h
+index baf8538138c4..cb3004560f9a 100644
+--- a/include/linux/sched.h
++++ b/include/linux/sched.h
 @@ -1585,6 +1585,10 @@ struct task_struct {
  	sigset_t blocked, real_blocked;
  	sigset_t saved_sigmask;	/* restored if set_restore_sigmask() was used */
@@ -93,11 +93,11 @@ Index: linux-cip-rt/include/linux/sched.h
  
  	unsigned long sas_ss_sp;
  	size_t sas_ss_size;
-Index: linux-cip-rt/kernel/signal.c
-===================================================================
---- linux-cip-rt.orig/kernel/signal.c
-+++ linux-cip-rt/kernel/signal.c
-@@ -1224,8 +1224,8 @@ int do_send_sig_info(int sig, struct sig
+diff --git a/kernel/signal.c b/kernel/signal.c
+index 5bf1e445a874..d13eb6fda7a1 100644
+--- a/kernel/signal.c
++++ b/kernel/signal.c
+@@ -1224,8 +1224,8 @@ int do_send_sig_info(int sig, struct siginfo *info, struct task_struct *p,
   * We don't want to have recursive SIGSEGV's etc, for example,
   * that is why we also clear SIGNAL_UNKILLABLE.
   */
@@ -108,7 +108,7 @@ Index: linux-cip-rt/kernel/signal.c
  {
  	unsigned long int flags;
  	int ret, blocked, ignored;
-@@ -1250,6 +1250,39 @@ force_sig_info(int sig, struct siginfo *
+@@ -1250,6 +1250,39 @@ force_sig_info(int sig, struct siginfo *info, struct task_struct *t)
  	return ret;
  }
  
@@ -148,3 +148,6 @@ Index: linux-cip-rt/kernel/signal.c
  /*
   * Nuke all other threads in the group.
   */
+-- 
+2.9.5
+

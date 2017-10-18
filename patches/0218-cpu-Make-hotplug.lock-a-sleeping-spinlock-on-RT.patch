@@ -1,4 +1,4 @@
-From 6d1462ec1776afb751f39f8d62f6f925c0cca400 Mon Sep 17 00:00:00 2001
+From 5d092d7dfaa587e178f7078f1f2ac5b4dc3b96fe Mon Sep 17 00:00:00 2001
 From: Steven Rostedt <rostedt@goodmis.org>
 Date: Fri, 2 Mar 2012 10:36:57 -0500
 Subject: [PATCH 218/376] cpu: Make hotplug.lock a "sleeping" spinlock on RT
@@ -23,10 +23,10 @@ Signed-off-by: Thomas Gleixner <tglx@linutronix.de>
  kernel/cpu.c | 34 +++++++++++++++++++++++++++-------
  1 file changed, 27 insertions(+), 7 deletions(-)
 
-Index: linux-cip-rt/kernel/cpu.c
-===================================================================
---- linux-cip-rt.orig/kernel/cpu.c
-+++ linux-cip-rt/kernel/cpu.c
+diff --git a/kernel/cpu.c b/kernel/cpu.c
+index 5f1a6763094b..8693297766ed 100644
+--- a/kernel/cpu.c
++++ b/kernel/cpu.c
 @@ -60,10 +60,16 @@ static int cpu_hotplug_disabled;
  
  static struct {
@@ -71,7 +71,7 @@ Index: linux-cip-rt/kernel/cpu.c
  /* Lockdep annotations for get/put_online_cpus() and cpu_hotplug_begin/end() */
  #define cpuhp_lock_acquire_read() lock_map_acquire_read(&cpu_hotplug.dep_map)
  #define cpuhp_lock_acquire_tryread() \
-@@ -118,8 +138,8 @@ retry:
+@@ -118,8 +138,8 @@ void pin_current_cpu(void)
  		return;
  	}
  	preempt_enable();
@@ -117,3 +117,6 @@ Index: linux-cip-rt/kernel/cpu.c
  	cpuhp_lock_release();
  }
  
+-- 
+2.9.5
+

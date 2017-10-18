@@ -1,4 +1,4 @@
-From 6c2264bf026bf45c8734247dd297961ae1de1a9c Mon Sep 17 00:00:00 2001
+From 2409ea7f0d5d357fef2ba0e7e5c2392a78ea64b8 Mon Sep 17 00:00:00 2001
 From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 Date: Fri, 22 Jan 2016 21:33:39 +0100
 Subject: [PATCH 278/376] arm+arm64: lazy-preempt: add TIF_NEED_RESCHED_LAZY to
@@ -14,11 +14,11 @@ Signed-off-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
  arch/arm64/include/asm/thread_info.h | 3 ++-
  3 files changed, 13 insertions(+), 6 deletions(-)
 
-Index: linux-cip-rt/arch/arm/include/asm/thread_info.h
-===================================================================
---- linux-cip-rt.orig/arch/arm/include/asm/thread_info.h
-+++ linux-cip-rt/arch/arm/include/asm/thread_info.h
-@@ -143,8 +143,8 @@ extern int vfp_restore_user_hwstate(stru
+diff --git a/arch/arm/include/asm/thread_info.h b/arch/arm/include/asm/thread_info.h
+index 46cc07b5cae6..1f36a4eccc72 100644
+--- a/arch/arm/include/asm/thread_info.h
++++ b/arch/arm/include/asm/thread_info.h
+@@ -143,8 +143,8 @@ extern int vfp_restore_user_hwstate(struct user_vfp __user *,
  #define TIF_SYSCALL_TRACE	4	/* syscall trace active */
  #define TIF_SYSCALL_AUDIT	5	/* syscall auditing active */
  #define TIF_SYSCALL_TRACEPOINT	6	/* syscall tracepoint instrumentation */
@@ -29,7 +29,7 @@ Index: linux-cip-rt/arch/arm/include/asm/thread_info.h
  
  #define TIF_NOHZ		12	/* in adaptive nohz mode */
  #define TIF_USING_IWMMXT	17
-@@ -170,7 +170,8 @@ extern int vfp_restore_user_hwstate(stru
+@@ -170,7 +170,8 @@ extern int vfp_restore_user_hwstate(struct user_vfp __user *,
   * Change these and you break ASM code in entry-common.S
   */
  #define _TIF_WORK_MASK		(_TIF_NEED_RESCHED | _TIF_SIGPENDING | \
@@ -39,11 +39,11 @@ Index: linux-cip-rt/arch/arm/include/asm/thread_info.h
  
  #endif /* __KERNEL__ */
  #endif /* __ASM_ARM_THREAD_INFO_H */
-Index: linux-cip-rt/arch/arm/kernel/entry-common.S
-===================================================================
---- linux-cip-rt.orig/arch/arm/kernel/entry-common.S
-+++ linux-cip-rt/arch/arm/kernel/entry-common.S
-@@ -36,7 +36,9 @@ ret_fast_syscall:
+diff --git a/arch/arm/kernel/entry-common.S b/arch/arm/kernel/entry-common.S
+index 30a7228eaceb..c3bd6cbfce4b 100644
+--- a/arch/arm/kernel/entry-common.S
++++ b/arch/arm/kernel/entry-common.S
+@@ -36,7 +36,9 @@
   UNWIND(.cantunwind	)
  	disable_irq_notrace			@ disable interrupts
  	ldr	r1, [tsk, #TI_FLAGS]		@ re-check for syscall tracing
@@ -54,7 +54,7 @@ Index: linux-cip-rt/arch/arm/kernel/entry-common.S
  	bne	fast_work_pending
  
  	/* perform architecture specific actions before user return */
-@@ -62,8 +64,11 @@ ret_fast_syscall:
+@@ -62,8 +64,11 @@ ENDPROC(ret_fast_syscall)
  	str	r0, [sp, #S_R0 + S_OFF]!	@ save returned r0
  	disable_irq_notrace			@ disable interrupts
  	ldr	r1, [tsk, #TI_FLAGS]		@ re-check for syscall tracing
@@ -67,11 +67,11 @@ Index: linux-cip-rt/arch/arm/kernel/entry-common.S
   UNWIND(.fnend		)
  ENDPROC(ret_fast_syscall)
  
-Index: linux-cip-rt/arch/arm64/include/asm/thread_info.h
-===================================================================
---- linux-cip-rt.orig/arch/arm64/include/asm/thread_info.h
-+++ linux-cip-rt/arch/arm64/include/asm/thread_info.h
-@@ -129,7 +129,8 @@ static inline struct thread_info *curren
+diff --git a/arch/arm64/include/asm/thread_info.h b/arch/arm64/include/asm/thread_info.h
+index b229ef49a643..5f4e89fbc290 100644
+--- a/arch/arm64/include/asm/thread_info.h
++++ b/arch/arm64/include/asm/thread_info.h
+@@ -129,7 +129,8 @@ static inline struct thread_info *current_thread_info(void)
  #define _TIF_32BIT		(1 << TIF_32BIT)
  
  #define _TIF_WORK_MASK		(_TIF_NEED_RESCHED | _TIF_SIGPENDING | \
@@ -81,3 +81,6 @@ Index: linux-cip-rt/arch/arm64/include/asm/thread_info.h
  
  #define _TIF_SYSCALL_WORK	(_TIF_SYSCALL_TRACE | _TIF_SYSCALL_AUDIT | \
  				 _TIF_SYSCALL_TRACEPOINT | _TIF_SECCOMP | \
+-- 
+2.9.5
+

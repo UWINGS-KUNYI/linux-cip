@@ -1,4 +1,4 @@
-From e27c26ebfaf894b81c3f355dfc466bfe249d4d04 Mon Sep 17 00:00:00 2001
+From c480e10d082a44f6b091cf2e6e5a613ce75fa712 Mon Sep 17 00:00:00 2001
 From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 Date: Thu, 29 Sep 2016 18:49:22 +0200
 Subject: [PATCH 360/376] kernel/futex: don't deboost too early
@@ -25,11 +25,11 @@ Signed-off-by: Steven Rostedt <rostedt@goodmis.org>
  kernel/locking/rtmutex.c    | 53 +++++++++++++++++++++++++++++++++++++++------
  4 files changed, 55 insertions(+), 8 deletions(-)
 
-Index: linux-cip-rt/include/linux/spinlock.h
-===================================================================
---- linux-cip-rt.orig/include/linux/spinlock.h
-+++ linux-cip-rt/include/linux/spinlock.h
-@@ -355,6 +355,12 @@ static __always_inline void spin_unlock(
+diff --git a/include/linux/spinlock.h b/include/linux/spinlock.h
+index b241cc044bd3..02928fa5499d 100644
+--- a/include/linux/spinlock.h
++++ b/include/linux/spinlock.h
+@@ -355,6 +355,12 @@ static __always_inline void spin_unlock(spinlock_t *lock)
  	raw_spin_unlock(&lock->rlock);
  }
  
@@ -42,11 +42,11 @@ Index: linux-cip-rt/include/linux/spinlock.h
  static __always_inline void spin_unlock_bh(spinlock_t *lock)
  {
  	raw_spin_unlock_bh(&lock->rlock);
-Index: linux-cip-rt/include/linux/spinlock_rt.h
-===================================================================
---- linux-cip-rt.orig/include/linux/spinlock_rt.h
-+++ linux-cip-rt/include/linux/spinlock_rt.h
-@@ -26,6 +26,7 @@ extern void __lockfunc rt_spin_lock(spin
+diff --git a/include/linux/spinlock_rt.h b/include/linux/spinlock_rt.h
+index 3b2825537531..7eb87584e843 100644
+--- a/include/linux/spinlock_rt.h
++++ b/include/linux/spinlock_rt.h
+@@ -26,6 +26,7 @@ extern void __lockfunc rt_spin_lock(spinlock_t *lock);
  extern unsigned long __lockfunc rt_spin_lock_trace_flags(spinlock_t *lock);
  extern void __lockfunc rt_spin_lock_nested(spinlock_t *lock, int subclass);
  extern void __lockfunc rt_spin_unlock(spinlock_t *lock);
@@ -54,7 +54,7 @@ Index: linux-cip-rt/include/linux/spinlock_rt.h
  extern void __lockfunc rt_spin_unlock_wait(spinlock_t *lock);
  extern int __lockfunc rt_spin_trylock_irqsave(spinlock_t *lock, unsigned long *flags);
  extern int __lockfunc rt_spin_trylock_bh(spinlock_t *lock);
-@@ -112,6 +113,7 @@ static inline unsigned long spin_lock_tr
+@@ -112,6 +113,7 @@ static inline unsigned long spin_lock_trace_flags(spinlock_t *lock)
  #define spin_lock_nest_lock(lock, nest_lock) spin_lock_nested(lock, 0)
  
  #define spin_unlock(lock)			rt_spin_unlock(lock)
@@ -62,11 +62,11 @@ Index: linux-cip-rt/include/linux/spinlock_rt.h
  
  #define spin_unlock_bh(lock)				\
  	do {						\
-Index: linux-cip-rt/kernel/futex.c
-===================================================================
---- linux-cip-rt.orig/kernel/futex.c
-+++ linux-cip-rt/kernel/futex.c
-@@ -1288,7 +1288,7 @@ static int wake_futex_pi(u32 __user *uad
+diff --git a/kernel/futex.c b/kernel/futex.c
+index 32fe21f5db46..9604b73ada47 100644
+--- a/kernel/futex.c
++++ b/kernel/futex.c
+@@ -1288,7 +1288,7 @@ static int wake_futex_pi(u32 __user *uaddr, u32 uval, struct futex_q *this,
  	 * deboost first (and lose our higher priority), then the task might get
  	 * scheduled away before the wake up can take place.
  	 */
@@ -75,11 +75,11 @@ Index: linux-cip-rt/kernel/futex.c
  	wake_up_q(&wake_q);
  	wake_up_q_sleeper(&wake_sleeper_q);
  	if (deboost)
-Index: linux-cip-rt/kernel/locking/rtmutex.c
-===================================================================
---- linux-cip-rt.orig/kernel/locking/rtmutex.c
-+++ linux-cip-rt/kernel/locking/rtmutex.c
-@@ -1003,13 +1003,14 @@ static inline void rt_spin_lock_fastlock
+diff --git a/kernel/locking/rtmutex.c b/kernel/locking/rtmutex.c
+index 4d13dfa8b35a..0e9a6260441d 100644
+--- a/kernel/locking/rtmutex.c
++++ b/kernel/locking/rtmutex.c
+@@ -1003,13 +1003,14 @@ static inline void rt_spin_lock_fastlock(struct rt_mutex *lock,
  		slowfn(lock, do_mig_dis);
  }
  
@@ -99,7 +99,7 @@ Index: linux-cip-rt/kernel/locking/rtmutex.c
  }
  #ifdef CONFIG_SMP
  /*
-@@ -1150,7 +1151,7 @@ static void mark_wakeup_next_waiter(stru
+@@ -1150,7 +1151,7 @@ static void mark_wakeup_next_waiter(struct wake_q_head *wake_q,
  /*
   * Slow path to release a rt_mutex spin_lock style
   */
@@ -108,7 +108,7 @@ Index: linux-cip-rt/kernel/locking/rtmutex.c
  {
  	unsigned long flags;
  	WAKE_Q(wake_q);
-@@ -1165,7 +1166,7 @@ static void  noinline __sched rt_spin_lo
+@@ -1165,7 +1166,7 @@ static void  noinline __sched rt_spin_lock_slowunlock(struct rt_mutex *lock)
  	if (!rt_mutex_has_waiters(lock)) {
  		lock->owner = NULL;
  		raw_spin_unlock_irqrestore(&lock->wait_lock, flags);
@@ -117,7 +117,7 @@ Index: linux-cip-rt/kernel/locking/rtmutex.c
  	}
  
  	mark_wakeup_next_waiter(&wake_q, &wake_sleeper_q, lock);
-@@ -1176,6 +1177,33 @@ static void  noinline __sched rt_spin_lo
+@@ -1176,6 +1177,33 @@ static void  noinline __sched rt_spin_lock_slowunlock(struct rt_mutex *lock)
  
  	/* Undo pi boosting.when necessary */
  	rt_mutex_adjust_prio(current);
@@ -151,7 +151,7 @@ Index: linux-cip-rt/kernel/locking/rtmutex.c
  }
  
  void __lockfunc rt_spin_lock__no_mg(spinlock_t *lock)
-@@ -1230,6 +1258,17 @@ void __lockfunc rt_spin_unlock(spinlock_
+@@ -1230,6 +1258,17 @@ void __lockfunc rt_spin_unlock(spinlock_t *lock)
  }
  EXPORT_SYMBOL(rt_spin_unlock);
  
@@ -169,3 +169,6 @@ Index: linux-cip-rt/kernel/locking/rtmutex.c
  void __lockfunc __rt_spin_unlock(struct rt_mutex *lock)
  {
  	rt_spin_lock_fastunlock(lock, rt_spin_lock_slowunlock);
+-- 
+2.9.5
+

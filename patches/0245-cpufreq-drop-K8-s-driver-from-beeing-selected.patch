@@ -1,4 +1,4 @@
-From 0a86014b7c57b8418b68fdb12b2e22c7e0d69ba8 Mon Sep 17 00:00:00 2001
+From 691ff78ad34a1ceed038e4328a002979023bfad5 Mon Sep 17 00:00:00 2001
 From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 Date: Thu, 9 Apr 2015 15:23:01 +0200
 Subject: [PATCH 245/376] cpufreq: drop K8's driver from beeing selected
@@ -20,10 +20,10 @@ Signed-off-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
  drivers/cpufreq/Kconfig.x86 | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-Index: linux-cip-rt/drivers/cpufreq/Kconfig.x86
-===================================================================
---- linux-cip-rt.orig/drivers/cpufreq/Kconfig.x86
-+++ linux-cip-rt/drivers/cpufreq/Kconfig.x86
+diff --git a/drivers/cpufreq/Kconfig.x86 b/drivers/cpufreq/Kconfig.x86
+index c59bdcb83217..8f23161d80be 100644
+--- a/drivers/cpufreq/Kconfig.x86
++++ b/drivers/cpufreq/Kconfig.x86
 @@ -123,7 +123,7 @@ config X86_POWERNOW_K7_ACPI
  
  config X86_POWERNOW_K8
@@ -33,3 +33,6 @@ Index: linux-cip-rt/drivers/cpufreq/Kconfig.x86
  	help
  	  This adds the CPUFreq driver for K8/early Opteron/Athlon64 processors.
  	  Support for K10 and newer processors is now in acpi-cpufreq.
+-- 
+2.9.5
+

@@ -1,4 +1,4 @@
-From 8c83e01f41605550fa3e3a572f88104fd93b26f6 Mon Sep 17 00:00:00 2001
+From bc00ccfc2e683fe94b9cc445e9291787c06dc76d Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Mon, 20 Jun 2011 09:03:47 +0200
 Subject: [PATCH 038/376] rt: Add local irq locks
@@ -18,10 +18,11 @@ Signed-off-by: Thomas Gleixner <tglx@linutronix.de>
  2 files changed, 293 insertions(+)
  create mode 100644 include/linux/locallock.h
 
-Index: linux-cip-rt/include/linux/locallock.h
-===================================================================
+diff --git a/include/linux/locallock.h b/include/linux/locallock.h
+new file mode 100644
+index 000000000000..58056edcbb93
 --- /dev/null
-+++ linux-cip-rt/include/linux/locallock.h
++++ b/include/linux/locallock.h
 @@ -0,0 +1,264 @@
 +#ifndef _LINUX_LOCALLOCK_H
 +#define _LINUX_LOCALLOCK_H
@@ -287,10 +288,10 @@ Index: linux-cip-rt/include/linux/locallock.h
 +#endif
 +
 +#endif
-Index: linux-cip-rt/include/linux/percpu.h
-===================================================================
---- linux-cip-rt.orig/include/linux/percpu.h
-+++ linux-cip-rt/include/linux/percpu.h
+diff --git a/include/linux/percpu.h b/include/linux/percpu.h
+index caebf2a758dc..53a60a51c758 100644
+--- a/include/linux/percpu.h
++++ b/include/linux/percpu.h
 @@ -24,6 +24,35 @@
  	 PERCPU_MODULE_RESERVE)
  #endif
@@ -327,3 +328,6 @@ Index: linux-cip-rt/include/linux/percpu.h
  /* minimum unit size, also is the maximum supported allocation size */
  #define PCPU_MIN_UNIT_SIZE		PFN_ALIGN(32 << 10)
  
+-- 
+2.9.5
+

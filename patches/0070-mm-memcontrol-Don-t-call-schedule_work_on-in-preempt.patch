@@ -1,4 +1,4 @@
-From c05ea5a142bbb3c36b1a4c15a594c893ce5eb480 Mon Sep 17 00:00:00 2001
+From 2f4fdd3d76a294db84352b776eae2f2e67fa57b7 Mon Sep 17 00:00:00 2001
 From: Yang Shi <yang.shi@windriver.com>
 Date: Wed, 30 Oct 2013 11:48:33 -0700
 Subject: [PATCH 070/376] mm/memcontrol: Don't call schedule_work_on in
@@ -47,11 +47,11 @@ Signed-off-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
  mm/memcontrol.c | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-Index: linux-cip-rt/mm/memcontrol.c
-===================================================================
---- linux-cip-rt.orig/mm/memcontrol.c
-+++ linux-cip-rt/mm/memcontrol.c
-@@ -1945,7 +1945,7 @@ static void drain_all_stock(struct mem_c
+diff --git a/mm/memcontrol.c b/mm/memcontrol.c
+index e25b93a4267d..5578c65aa2be 100644
+--- a/mm/memcontrol.c
++++ b/mm/memcontrol.c
+@@ -1945,7 +1945,7 @@ static void drain_all_stock(struct mem_cgroup *root_memcg)
  		return;
  	/* Notify other cpus that system-wide "drain" is running */
  	get_online_cpus();
@@ -60,7 +60,7 @@ Index: linux-cip-rt/mm/memcontrol.c
  	for_each_online_cpu(cpu) {
  		struct memcg_stock_pcp *stock = &per_cpu(memcg_stock, cpu);
  		struct mem_cgroup *memcg;
-@@ -1962,7 +1962,7 @@ static void drain_all_stock(struct mem_c
+@@ -1962,7 +1962,7 @@ static void drain_all_stock(struct mem_cgroup *root_memcg)
  				schedule_work_on(cpu, &stock->work);
  		}
  	}
@@ -69,3 +69,6 @@ Index: linux-cip-rt/mm/memcontrol.c
  	put_online_cpus();
  	mutex_unlock(&percpu_charge_mutex);
  }
+-- 
+2.9.5
+

@@ -1,4 +1,4 @@
-From e9b134468d1ea39fde3816200c4bdfaa0fb0afd2 Mon Sep 17 00:00:00 2001
+From 6929a44b8cdbeb7bb15ea5316ea64f2e528bc7ab Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Wed, 26 Sep 2012 16:21:08 +0200
 Subject: [PATCH 227/376] net: Another local_irq_disable/kmalloc headache
@@ -10,10 +10,10 @@ Signed-off-by: Thomas Gleixner <tglx@linutronix.de>
  net/core/skbuff.c | 6 ++++--
  1 file changed, 4 insertions(+), 2 deletions(-)
 
-Index: linux-cip-rt/net/core/skbuff.c
-===================================================================
---- linux-cip-rt.orig/net/core/skbuff.c
-+++ linux-cip-rt/net/core/skbuff.c
+diff --git a/net/core/skbuff.c b/net/core/skbuff.c
+index 73dfd7729bc9..f34c032d2bf2 100644
+--- a/net/core/skbuff.c
++++ b/net/core/skbuff.c
 @@ -63,6 +63,7 @@
  #include <linux/errqueue.h>
  #include <linux/prefetch.h>
@@ -30,7 +30,7 @@ Index: linux-cip-rt/net/core/skbuff.c
  
  static void *__netdev_alloc_frag(unsigned int fragsz, gfp_t gfp_mask)
  {
-@@ -358,10 +360,10 @@ static void *__netdev_alloc_frag(unsigne
+@@ -358,10 +360,10 @@ static void *__netdev_alloc_frag(unsigned int fragsz, gfp_t gfp_mask)
  	unsigned long flags;
  	void *data;
  
@@ -43,3 +43,6 @@ Index: linux-cip-rt/net/core/skbuff.c
  	return data;
  }
  
+-- 
+2.9.5
+

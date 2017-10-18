@@ -1,4 +1,4 @@
-From 7bea4d1c5b72944887c6778ce9f121e3b0e21fd3 Mon Sep 17 00:00:00 2001
+From ba22adcaa08b683c9e2df4a64f0db23489a19fc1 Mon Sep 17 00:00:00 2001
 From: Frank Rowand <frank.rowand@am.sony.com>
 Date: Mon, 19 Sep 2011 14:51:14 -0700
 Subject: [PATCH 011/376] arm: Convert arm boot_lock to raw
@@ -30,10 +30,10 @@ Signed-off-by: Thomas Gleixner <tglx@linutronix.de>
  arch/arm/plat-versatile/platsmp.c | 10 +++++-----
  8 files changed, 47 insertions(+), 47 deletions(-)
 
-Index: linux-cip-rt/arch/arm/mach-exynos/platsmp.c
-===================================================================
---- linux-cip-rt.orig/arch/arm/mach-exynos/platsmp.c
-+++ linux-cip-rt/arch/arm/mach-exynos/platsmp.c
+diff --git a/arch/arm/mach-exynos/platsmp.c b/arch/arm/mach-exynos/platsmp.c
+index 98a2c0cbb833..310dce500d3e 100644
+--- a/arch/arm/mach-exynos/platsmp.c
++++ b/arch/arm/mach-exynos/platsmp.c
 @@ -230,7 +230,7 @@ static void __iomem *scu_base_addr(void)
  	return (void __iomem *)(S5P_VA_SCU);
  }
@@ -43,7 +43,7 @@ Index: linux-cip-rt/arch/arm/mach-exynos/platsmp.c
  
  static void exynos_secondary_init(unsigned int cpu)
  {
-@@ -243,8 +243,8 @@ static void exynos_secondary_init(unsign
+@@ -243,8 +243,8 @@ static void exynos_secondary_init(unsigned int cpu)
  	/*
  	 * Synchronise with the boot thread.
  	 */
@@ -54,7 +54,7 @@ Index: linux-cip-rt/arch/arm/mach-exynos/platsmp.c
  }
  
  int exynos_set_boot_addr(u32 core_id, unsigned long boot_addr)
-@@ -308,7 +308,7 @@ static int exynos_boot_secondary(unsigne
+@@ -308,7 +308,7 @@ static int exynos_boot_secondary(unsigned int cpu, struct task_struct *idle)
  	 * Set synchronisation state between this boot processor
  	 * and the secondary one
  	 */
@@ -63,7 +63,7 @@ Index: linux-cip-rt/arch/arm/mach-exynos/platsmp.c
  
  	/*
  	 * The secondary processor is waiting to be released from
-@@ -335,7 +335,7 @@ static int exynos_boot_secondary(unsigne
+@@ -335,7 +335,7 @@ static int exynos_boot_secondary(unsigned int cpu, struct task_struct *idle)
  
  		if (timeout == 0) {
  			printk(KERN_ERR "cpu1 power enable failed");
@@ -72,7 +72,7 @@ Index: linux-cip-rt/arch/arm/mach-exynos/platsmp.c
  			return -ETIMEDOUT;
  		}
  	}
-@@ -381,7 +381,7 @@ static int exynos_boot_secondary(unsigne
+@@ -381,7 +381,7 @@ static int exynos_boot_secondary(unsigned int cpu, struct task_struct *idle)
  	 * calibrations, then wait for it to finish
  	 */
  fail:
@@ -81,10 +81,10 @@ Index: linux-cip-rt/arch/arm/mach-exynos/platsmp.c
  
  	return pen_release != -1 ? ret : 0;
  }
-Index: linux-cip-rt/arch/arm/mach-hisi/platmcpm.c
-===================================================================
---- linux-cip-rt.orig/arch/arm/mach-hisi/platmcpm.c
-+++ linux-cip-rt/arch/arm/mach-hisi/platmcpm.c
+diff --git a/arch/arm/mach-hisi/platmcpm.c b/arch/arm/mach-hisi/platmcpm.c
+index b5f8f5ffda79..9753a84df9c4 100644
+--- a/arch/arm/mach-hisi/platmcpm.c
++++ b/arch/arm/mach-hisi/platmcpm.c
 @@ -61,7 +61,7 @@
  
  static void __iomem *sysctrl, *fabric;
@@ -94,7 +94,7 @@ Index: linux-cip-rt/arch/arm/mach-hisi/platmcpm.c
  static u32 fabric_phys_addr;
  /*
   * [0]: bootwrapper physical address
-@@ -113,7 +113,7 @@ static int hip04_boot_secondary(unsigned
+@@ -113,7 +113,7 @@ static int hip04_boot_secondary(unsigned int l_cpu, struct task_struct *idle)
  	if (cluster >= HIP04_MAX_CLUSTERS || cpu >= HIP04_MAX_CPUS_PER_CLUSTER)
  		return -EINVAL;
  
@@ -103,7 +103,7 @@ Index: linux-cip-rt/arch/arm/mach-hisi/platmcpm.c
  
  	if (hip04_cpu_table[cluster][cpu])
  		goto out;
-@@ -147,7 +147,7 @@ static int hip04_boot_secondary(unsigned
+@@ -147,7 +147,7 @@ static int hip04_boot_secondary(unsigned int l_cpu, struct task_struct *idle)
  
  out:
  	hip04_cpu_table[cluster][cpu]++;
@@ -112,7 +112,7 @@ Index: linux-cip-rt/arch/arm/mach-hisi/platmcpm.c
  
  	return 0;
  }
-@@ -162,11 +162,11 @@ static void hip04_cpu_die(unsigned int l
+@@ -162,11 +162,11 @@ static void hip04_cpu_die(unsigned int l_cpu)
  	cpu = MPIDR_AFFINITY_LEVEL(mpidr, 0);
  	cluster = MPIDR_AFFINITY_LEVEL(mpidr, 1);
  
@@ -126,7 +126,7 @@ Index: linux-cip-rt/arch/arm/mach-hisi/platmcpm.c
  		return;
  	} else if (hip04_cpu_table[cluster][cpu] > 1) {
  		pr_err("Cluster %d CPU%d boots multiple times\n", cluster, cpu);
-@@ -174,7 +174,7 @@ static void hip04_cpu_die(unsigned int l
+@@ -174,7 +174,7 @@ static void hip04_cpu_die(unsigned int l_cpu)
  	}
  
  	last_man = hip04_cluster_is_down(cluster);
@@ -135,7 +135,7 @@ Index: linux-cip-rt/arch/arm/mach-hisi/platmcpm.c
  	if (last_man) {
  		/* Since it's Cortex A15, disable L2 prefetching. */
  		asm volatile(
-@@ -203,7 +203,7 @@ static int hip04_cpu_kill(unsigned int l
+@@ -203,7 +203,7 @@ static int hip04_cpu_kill(unsigned int l_cpu)
  	       cpu >= HIP04_MAX_CPUS_PER_CLUSTER);
  
  	count = TIMEOUT_MSEC / POLL_MSEC;
@@ -144,7 +144,7 @@ Index: linux-cip-rt/arch/arm/mach-hisi/platmcpm.c
  	for (tries = 0; tries < count; tries++) {
  		if (hip04_cpu_table[cluster][cpu])
  			goto err;
-@@ -211,10 +211,10 @@ static int hip04_cpu_kill(unsigned int l
+@@ -211,10 +211,10 @@ static int hip04_cpu_kill(unsigned int l_cpu)
  		data = readl_relaxed(sysctrl + SC_CPU_RESET_STATUS(cluster));
  		if (data & CORE_WFI_STATUS(cpu))
  			break;
@@ -157,7 +157,7 @@ Index: linux-cip-rt/arch/arm/mach-hisi/platmcpm.c
  	}
  	if (tries >= count)
  		goto err;
-@@ -231,10 +231,10 @@ static int hip04_cpu_kill(unsigned int l
+@@ -231,10 +231,10 @@ static int hip04_cpu_kill(unsigned int l_cpu)
  		goto err;
  	if (hip04_cluster_is_down(cluster))
  		hip04_set_snoop_filter(cluster, 0);
@@ -170,10 +170,10 @@ Index: linux-cip-rt/arch/arm/mach-hisi/platmcpm.c
  	return 0;
  }
  #endif
-Index: linux-cip-rt/arch/arm/mach-omap2/omap-smp.c
-===================================================================
---- linux-cip-rt.orig/arch/arm/mach-omap2/omap-smp.c
-+++ linux-cip-rt/arch/arm/mach-omap2/omap-smp.c
+diff --git a/arch/arm/mach-omap2/omap-smp.c b/arch/arm/mach-omap2/omap-smp.c
+index 79e1f876d1c9..7e625c17f78e 100644
+--- a/arch/arm/mach-omap2/omap-smp.c
++++ b/arch/arm/mach-omap2/omap-smp.c
 @@ -43,7 +43,7 @@
  /* SCU base address */
  static void __iomem *scu_base;
@@ -183,7 +183,7 @@ Index: linux-cip-rt/arch/arm/mach-omap2/omap-smp.c
  
  void __iomem *omap4_get_scu_base(void)
  {
-@@ -74,8 +74,8 @@ static void omap4_secondary_init(unsigne
+@@ -74,8 +74,8 @@ static void omap4_secondary_init(unsigned int cpu)
  	/*
  	 * Synchronise with the boot thread.
  	 */
@@ -194,7 +194,7 @@ Index: linux-cip-rt/arch/arm/mach-omap2/omap-smp.c
  }
  
  static int omap4_boot_secondary(unsigned int cpu, struct task_struct *idle)
-@@ -89,7 +89,7 @@ static int omap4_boot_secondary(unsigned
+@@ -89,7 +89,7 @@ static int omap4_boot_secondary(unsigned int cpu, struct task_struct *idle)
  	 * Set synchronisation state between this boot processor
  	 * and the secondary one
  	 */
@@ -203,7 +203,7 @@ Index: linux-cip-rt/arch/arm/mach-omap2/omap-smp.c
  
  	/*
  	 * Update the AuxCoreBoot0 with boot state for secondary core.
-@@ -166,7 +166,7 @@ static int omap4_boot_secondary(unsigned
+@@ -166,7 +166,7 @@ static int omap4_boot_secondary(unsigned int cpu, struct task_struct *idle)
  	 * Now the secondary core is starting up let it run its
  	 * calibrations, then wait for it to finish
  	 */
@@ -212,10 +212,10 @@ Index: linux-cip-rt/arch/arm/mach-omap2/omap-smp.c
  
  	return 0;
  }
-Index: linux-cip-rt/arch/arm/mach-prima2/platsmp.c
-===================================================================
---- linux-cip-rt.orig/arch/arm/mach-prima2/platsmp.c
-+++ linux-cip-rt/arch/arm/mach-prima2/platsmp.c
+diff --git a/arch/arm/mach-prima2/platsmp.c b/arch/arm/mach-prima2/platsmp.c
+index e46c91094dde..dcb3ed0c26da 100644
+--- a/arch/arm/mach-prima2/platsmp.c
++++ b/arch/arm/mach-prima2/platsmp.c
 @@ -22,7 +22,7 @@
  
  static void __iomem *clk_base;
@@ -225,7 +225,7 @@ Index: linux-cip-rt/arch/arm/mach-prima2/platsmp.c
  
  static void sirfsoc_secondary_init(unsigned int cpu)
  {
-@@ -36,8 +36,8 @@ static void sirfsoc_secondary_init(unsig
+@@ -36,8 +36,8 @@ static void sirfsoc_secondary_init(unsigned int cpu)
  	/*
  	 * Synchronise with the boot thread.
  	 */
@@ -236,7 +236,7 @@ Index: linux-cip-rt/arch/arm/mach-prima2/platsmp.c
  }
  
  static const struct of_device_id clk_ids[]  = {
-@@ -75,7 +75,7 @@ static int sirfsoc_boot_secondary(unsign
+@@ -75,7 +75,7 @@ static int sirfsoc_boot_secondary(unsigned int cpu, struct task_struct *idle)
  	/* make sure write buffer is drained */
  	mb();
  
@@ -245,7 +245,7 @@ Index: linux-cip-rt/arch/arm/mach-prima2/platsmp.c
  
  	/*
  	 * The secondary processor is waiting to be released from
-@@ -107,7 +107,7 @@ static int sirfsoc_boot_secondary(unsign
+@@ -107,7 +107,7 @@ static int sirfsoc_boot_secondary(unsigned int cpu, struct task_struct *idle)
  	 * now the secondary core is starting up let it run its
  	 * calibrations, then wait for it to finish
  	 */
@@ -254,10 +254,10 @@ Index: linux-cip-rt/arch/arm/mach-prima2/platsmp.c
  
  	return pen_release != -1 ? -ENOSYS : 0;
  }
-Index: linux-cip-rt/arch/arm/mach-qcom/platsmp.c
-===================================================================
---- linux-cip-rt.orig/arch/arm/mach-qcom/platsmp.c
-+++ linux-cip-rt/arch/arm/mach-qcom/platsmp.c
+diff --git a/arch/arm/mach-qcom/platsmp.c b/arch/arm/mach-qcom/platsmp.c
+index 9b00123a315d..0a49fe1bc8cf 100644
+--- a/arch/arm/mach-qcom/platsmp.c
++++ b/arch/arm/mach-qcom/platsmp.c
 @@ -46,7 +46,7 @@
  
  extern void secondary_startup_arm(void);
@@ -267,7 +267,7 @@ Index: linux-cip-rt/arch/arm/mach-qcom/platsmp.c
  
  #ifdef CONFIG_HOTPLUG_CPU
  static void qcom_cpu_die(unsigned int cpu)
-@@ -60,8 +60,8 @@ static void qcom_secondary_init(unsigned
+@@ -60,8 +60,8 @@ static void qcom_secondary_init(unsigned int cpu)
  	/*
  	 * Synchronise with the boot thread.
  	 */
@@ -278,7 +278,7 @@ Index: linux-cip-rt/arch/arm/mach-qcom/platsmp.c
  }
  
  static int scss_release_secondary(unsigned int cpu)
-@@ -284,7 +284,7 @@ static int qcom_boot_secondary(unsigned
+@@ -284,7 +284,7 @@ static int qcom_boot_secondary(unsigned int cpu, int (*func)(unsigned int))
  	 * set synchronisation state between this boot processor
  	 * and the secondary one
  	 */
@@ -287,7 +287,7 @@ Index: linux-cip-rt/arch/arm/mach-qcom/platsmp.c
  
  	/*
  	 * Send the secondary CPU a soft interrupt, thereby causing
-@@ -297,7 +297,7 @@ static int qcom_boot_secondary(unsigned
+@@ -297,7 +297,7 @@ static int qcom_boot_secondary(unsigned int cpu, int (*func)(unsigned int))
  	 * now the secondary core is starting up let it run its
  	 * calibrations, then wait for it to finish
  	 */
@@ -296,10 +296,10 @@ Index: linux-cip-rt/arch/arm/mach-qcom/platsmp.c
  
  	return ret;
  }
-Index: linux-cip-rt/arch/arm/mach-spear/platsmp.c
-===================================================================
---- linux-cip-rt.orig/arch/arm/mach-spear/platsmp.c
-+++ linux-cip-rt/arch/arm/mach-spear/platsmp.c
+diff --git a/arch/arm/mach-spear/platsmp.c b/arch/arm/mach-spear/platsmp.c
+index fd4297713d67..b0553b2c2d53 100644
+--- a/arch/arm/mach-spear/platsmp.c
++++ b/arch/arm/mach-spear/platsmp.c
 @@ -32,7 +32,7 @@ static void write_pen_release(int val)
  	sync_cache_w(&pen_release);
  }
@@ -309,7 +309,7 @@ Index: linux-cip-rt/arch/arm/mach-spear/platsmp.c
  
  static void __iomem *scu_base = IOMEM(VA_SCU_BASE);
  
-@@ -47,8 +47,8 @@ static void spear13xx_secondary_init(uns
+@@ -47,8 +47,8 @@ static void spear13xx_secondary_init(unsigned int cpu)
  	/*
  	 * Synchronise with the boot thread.
  	 */
@@ -320,7 +320,7 @@ Index: linux-cip-rt/arch/arm/mach-spear/platsmp.c
  }
  
  static int spear13xx_boot_secondary(unsigned int cpu, struct task_struct *idle)
-@@ -59,7 +59,7 @@ static int spear13xx_boot_secondary(unsi
+@@ -59,7 +59,7 @@ static int spear13xx_boot_secondary(unsigned int cpu, struct task_struct *idle)
  	 * set synchronisation state between this boot processor
  	 * and the secondary one
  	 */
@@ -329,7 +329,7 @@ Index: linux-cip-rt/arch/arm/mach-spear/platsmp.c
  
  	/*
  	 * The secondary processor is waiting to be released from
-@@ -84,7 +84,7 @@ static int spear13xx_boot_secondary(unsi
+@@ -84,7 +84,7 @@ static int spear13xx_boot_secondary(unsigned int cpu, struct task_struct *idle)
  	 * now the secondary core is starting up let it run its
  	 * calibrations, then wait for it to finish
  	 */
@@ -338,10 +338,10 @@ Index: linux-cip-rt/arch/arm/mach-spear/platsmp.c
  
  	return pen_release != -1 ? -ENOSYS : 0;
  }
-Index: linux-cip-rt/arch/arm/mach-sti/platsmp.c
-===================================================================
---- linux-cip-rt.orig/arch/arm/mach-sti/platsmp.c
-+++ linux-cip-rt/arch/arm/mach-sti/platsmp.c
+diff --git a/arch/arm/mach-sti/platsmp.c b/arch/arm/mach-sti/platsmp.c
+index c4ad6eae67fa..e830b20b212f 100644
+--- a/arch/arm/mach-sti/platsmp.c
++++ b/arch/arm/mach-sti/platsmp.c
 @@ -35,7 +35,7 @@ static void write_pen_release(int val)
  	sync_cache_w(&pen_release);
  }
@@ -351,7 +351,7 @@ Index: linux-cip-rt/arch/arm/mach-sti/platsmp.c
  
  static void sti_secondary_init(unsigned int cpu)
  {
-@@ -48,8 +48,8 @@ static void sti_secondary_init(unsigned
+@@ -48,8 +48,8 @@ static void sti_secondary_init(unsigned int cpu)
  	/*
  	 * Synchronise with the boot thread.
  	 */
@@ -362,7 +362,7 @@ Index: linux-cip-rt/arch/arm/mach-sti/platsmp.c
  }
  
  static int sti_boot_secondary(unsigned int cpu, struct task_struct *idle)
-@@ -60,7 +60,7 @@ static int sti_boot_secondary(unsigned i
+@@ -60,7 +60,7 @@ static int sti_boot_secondary(unsigned int cpu, struct task_struct *idle)
  	 * set synchronisation state between this boot processor
  	 * and the secondary one
  	 */
@@ -371,7 +371,7 @@ Index: linux-cip-rt/arch/arm/mach-sti/platsmp.c
  
  	/*
  	 * The secondary processor is waiting to be released from
-@@ -91,7 +91,7 @@ static int sti_boot_secondary(unsigned i
+@@ -91,7 +91,7 @@ static int sti_boot_secondary(unsigned int cpu, struct task_struct *idle)
  	 * now the secondary core is starting up let it run its
  	 * calibrations, then wait for it to finish
  	 */
@@ -380,10 +380,10 @@ Index: linux-cip-rt/arch/arm/mach-sti/platsmp.c
  
  	return pen_release != -1 ? -ENOSYS : 0;
  }
-Index: linux-cip-rt/arch/arm/plat-versatile/platsmp.c
-===================================================================
---- linux-cip-rt.orig/arch/arm/plat-versatile/platsmp.c
-+++ linux-cip-rt/arch/arm/plat-versatile/platsmp.c
+diff --git a/arch/arm/plat-versatile/platsmp.c b/arch/arm/plat-versatile/platsmp.c
+index 53feb90c840c..b4a8d54fc3f3 100644
+--- a/arch/arm/plat-versatile/platsmp.c
++++ b/arch/arm/plat-versatile/platsmp.c
 @@ -30,7 +30,7 @@ static void write_pen_release(int val)
  	sync_cache_w(&pen_release);
  }
@@ -393,7 +393,7 @@ Index: linux-cip-rt/arch/arm/plat-versatile/platsmp.c
  
  void versatile_secondary_init(unsigned int cpu)
  {
-@@ -43,8 +43,8 @@ void versatile_secondary_init(unsigned i
+@@ -43,8 +43,8 @@ void versatile_secondary_init(unsigned int cpu)
  	/*
  	 * Synchronise with the boot thread.
  	 */
@@ -404,7 +404,7 @@ Index: linux-cip-rt/arch/arm/plat-versatile/platsmp.c
  }
  
  int versatile_boot_secondary(unsigned int cpu, struct task_struct *idle)
-@@ -55,7 +55,7 @@ int versatile_boot_secondary(unsigned in
+@@ -55,7 +55,7 @@ int versatile_boot_secondary(unsigned int cpu, struct task_struct *idle)
  	 * Set synchronisation state between this boot processor
  	 * and the secondary one
  	 */
@@ -413,7 +413,7 @@ Index: linux-cip-rt/arch/arm/plat-versatile/platsmp.c
  
  	/*
  	 * This is really belt and braces; we hold unintended secondary
-@@ -85,7 +85,7 @@ int versatile_boot_secondary(unsigned in
+@@ -85,7 +85,7 @@ int versatile_boot_secondary(unsigned int cpu, struct task_struct *idle)
  	 * now the secondary core is starting up let it run its
  	 * calibrations, then wait for it to finish
  	 */
@@ -422,3 +422,6 @@ Index: linux-cip-rt/arch/arm/plat-versatile/platsmp.c
  
  	return pen_release != -1 ? -ENOSYS : 0;
  }
+-- 
+2.9.5
+

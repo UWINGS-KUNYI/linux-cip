@@ -1,4 +1,4 @@
-From 7806a9d5ce32799e98adae62d033de5090580763 Mon Sep 17 00:00:00 2001
+From 3a106381fb366050a1d0a2a9227d97e7c110432e Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Wed, 29 Jun 2011 11:01:51 +0200
 Subject: [PATCH 100/376] stop_machine: Use raw spinlocks
@@ -10,10 +10,10 @@ Signed-off-by: Thomas Gleixner <tglx@linutronix.de>
  kernel/stop_machine.c | 64 +++++++++++++++++++++++++++++++++++----------------
  1 file changed, 44 insertions(+), 20 deletions(-)
 
-Index: linux-cip-rt/kernel/stop_machine.c
-===================================================================
---- linux-cip-rt.orig/kernel/stop_machine.c
-+++ linux-cip-rt/kernel/stop_machine.c
+diff --git a/kernel/stop_machine.c b/kernel/stop_machine.c
+index 4ef69a3cc811..f33914197161 100644
+--- a/kernel/stop_machine.c
++++ b/kernel/stop_machine.c
 @@ -30,14 +30,14 @@ struct cpu_stop_done {
  	atomic_t		nr_todo;	/* nr left to execute */
  	bool			executed;	/* actually executed? */
@@ -31,7 +31,7 @@ Index: linux-cip-rt/kernel/stop_machine.c
  	bool			enabled;	/* is this stopper enabled? */
  	struct list_head	works;		/* list of pending works */
  
-@@ -59,7 +59,7 @@ static void cpu_stop_init_done(struct cp
+@@ -59,7 +59,7 @@ static void cpu_stop_init_done(struct cpu_stop_done *done, unsigned int nr_todo)
  {
  	memset(done, 0, sizeof(*done));
  	atomic_set(&done->nr_todo, nr_todo);
@@ -40,7 +40,7 @@ Index: linux-cip-rt/kernel/stop_machine.c
  }
  
  /* signal completion unless @done is NULL */
-@@ -68,8 +68,10 @@ static void cpu_stop_signal_done(struct
+@@ -68,8 +68,10 @@ static void cpu_stop_signal_done(struct cpu_stop_done *done, bool executed)
  	if (done) {
  		if (executed)
  			done->executed = true;
@@ -53,7 +53,7 @@ Index: linux-cip-rt/kernel/stop_machine.c
  	}
  }
  
-@@ -86,12 +88,28 @@ static void cpu_stop_queue_work(unsigned
+@@ -86,12 +88,28 @@ static void cpu_stop_queue_work(unsigned int cpu, struct cpu_stop_work *work)
  	struct cpu_stopper *stopper = &per_cpu(cpu_stopper, cpu);
  	unsigned long flags;
  
@@ -84,7 +84,7 @@ Index: linux-cip-rt/kernel/stop_machine.c
  }
  
  /**
-@@ -125,7 +143,7 @@ int stop_one_cpu(unsigned int cpu, cpu_s
+@@ -125,7 +143,7 @@ int stop_one_cpu(unsigned int cpu, cpu_stop_fn_t fn, void *arg)
  
  	cpu_stop_init_done(&done, 1);
  	cpu_stop_queue_work(cpu, &work);
@@ -93,7 +93,7 @@ Index: linux-cip-rt/kernel/stop_machine.c
  	return done.executed ? done.ret : -ENOENT;
  }
  
-@@ -224,8 +242,8 @@ static int cpu_stop_queue_two_works(int
+@@ -224,8 +242,8 @@ static int cpu_stop_queue_two_works(int cpu1, struct cpu_stop_work *work1,
  	int err;
  
  	lg_double_lock(&stop_cpus_lock, cpu1, cpu2);
@@ -104,7 +104,7 @@ Index: linux-cip-rt/kernel/stop_machine.c
  
  	err = -ENOENT;
  	if (!stopper1->enabled || !stopper2->enabled)
-@@ -235,8 +253,8 @@ static int cpu_stop_queue_two_works(int
+@@ -235,8 +253,8 @@ static int cpu_stop_queue_two_works(int cpu1, struct cpu_stop_work *work1,
  	__cpu_stop_queue_work(stopper1, work1);
  	__cpu_stop_queue_work(stopper2, work2);
  unlock:
@@ -115,7 +115,7 @@ Index: linux-cip-rt/kernel/stop_machine.c
  	lg_double_unlock(&stop_cpus_lock, cpu1, cpu2);
  
  	return err;
-@@ -284,7 +302,7 @@ int stop_two_cpus(unsigned int cpu1, uns
+@@ -284,7 +302,7 @@ int stop_two_cpus(unsigned int cpu1, unsigned int cpu2, cpu_stop_fn_t fn, void *
  
  	preempt_enable();
  
@@ -124,7 +124,7 @@ Index: linux-cip-rt/kernel/stop_machine.c
  
  	return done.executed ? done.ret : -ENOENT;
  }
-@@ -343,7 +361,7 @@ static int __stop_cpus(const struct cpum
+@@ -343,7 +361,7 @@ static int __stop_cpus(const struct cpumask *cpumask,
  
  	cpu_stop_init_done(&done, cpumask_weight(cpumask));
  	queue_stop_cpus_work(cpumask, fn, arg, &done);
@@ -133,7 +133,7 @@ Index: linux-cip-rt/kernel/stop_machine.c
  	return done.executed ? done.ret : -ENOENT;
  }
  
-@@ -422,9 +440,9 @@ static int cpu_stop_should_run(unsigned
+@@ -422,9 +440,9 @@ static int cpu_stop_should_run(unsigned int cpu)
  	unsigned long flags;
  	int run;
  
@@ -145,7 +145,7 @@ Index: linux-cip-rt/kernel/stop_machine.c
  	return run;
  }
  
-@@ -436,13 +454,13 @@ static void cpu_stopper_thread(unsigned
+@@ -436,13 +454,13 @@ static void cpu_stopper_thread(unsigned int cpu)
  
  repeat:
  	work = NULL;
@@ -161,7 +161,7 @@ Index: linux-cip-rt/kernel/stop_machine.c
  
  	if (work) {
  		cpu_stop_fn_t fn = work->fn;
-@@ -474,7 +492,13 @@ repeat:
+@@ -474,7 +492,13 @@ static void cpu_stopper_thread(unsigned int cpu)
  			  kallsyms_lookup((unsigned long)fn, NULL, NULL, NULL,
  					  ksym_buf), arg);
  
@@ -184,7 +184,7 @@ Index: linux-cip-rt/kernel/stop_machine.c
  		INIT_LIST_HEAD(&stopper->works);
  	}
  
-@@ -634,7 +658,7 @@ int stop_machine_from_inactive_cpu(cpu_s
+@@ -634,7 +658,7 @@ int stop_machine_from_inactive_cpu(cpu_stop_fn_t fn, void *data,
  	ret = multi_cpu_stop(&msdata);
  
  	/* Busy wait for completion. */
@@ -193,3 +193,6 @@ Index: linux-cip-rt/kernel/stop_machine.c
  		cpu_relax();
  
  	mutex_unlock(&stop_cpus_mutex);
+-- 
+2.9.5
+

@@ -1,4 +1,4 @@
-From 5ec4e1ce3198cf9eb3a954289188632b813e0b4b Mon Sep 17 00:00:00 2001
+From a93fc47579a58e5c6eef6a1f5ba5d88c3a5c8c93 Mon Sep 17 00:00:00 2001
 From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 Date: Wed, 25 Jan 2017 16:34:27 +0100
 Subject: [PATCH 369/376] radix-tree: use local locks
@@ -17,11 +17,11 @@ Signed-off-by: Steven Rostedt (VMware) <rostedt@goodmis.org>
  lib/radix-tree.c           | 23 ++++++++++++++---------
  2 files changed, 16 insertions(+), 19 deletions(-)
 
-Index: linux-cip-rt/include/linux/radix-tree.h
-===================================================================
---- linux-cip-rt.orig/include/linux/radix-tree.h
-+++ linux-cip-rt/include/linux/radix-tree.h
-@@ -277,13 +277,10 @@ radix_tree_gang_lookup(struct radix_tree
+diff --git a/include/linux/radix-tree.h b/include/linux/radix-tree.h
+index 8ddbd6e15a3c..327dddaf4c8f 100644
+--- a/include/linux/radix-tree.h
++++ b/include/linux/radix-tree.h
+@@ -277,13 +277,10 @@ radix_tree_gang_lookup(struct radix_tree_root *root, void **results,
  unsigned int radix_tree_gang_lookup_slot(struct radix_tree_root *root,
  			void ***results, unsigned long *indices,
  			unsigned long first_index, unsigned int max_items);
@@ -37,7 +37,7 @@ Index: linux-cip-rt/include/linux/radix-tree.h
  void radix_tree_init(void);
  void *radix_tree_tag_set(struct radix_tree_root *root,
  			unsigned long index, unsigned int tag);
-@@ -306,11 +303,6 @@ unsigned long radix_tree_range_tag_if_ta
+@@ -306,11 +303,6 @@ unsigned long radix_tree_range_tag_if_tagged(struct radix_tree_root *root,
  int radix_tree_tagged(struct radix_tree_root *root, unsigned int tag);
  unsigned long radix_tree_locate_item(struct radix_tree_root *root, void *item);
  
@@ -49,10 +49,10 @@ Index: linux-cip-rt/include/linux/radix-tree.h
  /**
   * struct radix_tree_iter - radix tree iterator state
   *
-Index: linux-cip-rt/lib/radix-tree.c
-===================================================================
---- linux-cip-rt.orig/lib/radix-tree.c
-+++ linux-cip-rt/lib/radix-tree.c
+diff --git a/lib/radix-tree.c b/lib/radix-tree.c
+index f27e0bcb74f7..44bf36a396a9 100644
+--- a/lib/radix-tree.c
++++ b/lib/radix-tree.c
 @@ -34,7 +34,7 @@
  #include <linux/bitops.h>
  #include <linux/rcupdate.h>
@@ -70,7 +70,7 @@ Index: linux-cip-rt/lib/radix-tree.c
  
  static inline void *ptr_to_indirect(void *ptr)
  {
-@@ -196,14 +197,14 @@ radix_tree_node_alloc(struct radix_tree_
+@@ -196,14 +197,14 @@ radix_tree_node_alloc(struct radix_tree_root *root)
  		 * succeed in getting a node here (and never reach
  		 * kmem_cache_alloc)
  		 */
@@ -87,7 +87,7 @@ Index: linux-cip-rt/lib/radix-tree.c
  		/*
  		 * Update the allocation stack trace as this is more useful
  		 * for debugging.
-@@ -243,7 +244,6 @@ radix_tree_node_free(struct radix_tree_n
+@@ -243,7 +244,6 @@ radix_tree_node_free(struct radix_tree_node *node)
  	call_rcu(&node->rcu_head, radix_tree_node_rcu_free);
  }
  
@@ -95,7 +95,7 @@ Index: linux-cip-rt/lib/radix-tree.c
  /*
   * Load up this CPU's radix_tree_node buffer with sufficient objects to
   * ensure that the addition of a single element in the tree cannot fail.  On
-@@ -259,14 +259,14 @@ static int __radix_tree_preload(gfp_t gf
+@@ -259,14 +259,14 @@ static int __radix_tree_preload(gfp_t gfp_mask)
  	struct radix_tree_node *node;
  	int ret = -ENOMEM;
  
@@ -113,7 +113,7 @@ Index: linux-cip-rt/lib/radix-tree.c
  		rtp = this_cpu_ptr(&radix_tree_preloads);
  		if (rtp->nr < RADIX_TREE_PRELOAD_SIZE) {
  			node->private_data = rtp->nodes;
-@@ -308,11 +308,16 @@ int radix_tree_maybe_preload(gfp_t gfp_m
+@@ -308,11 +308,16 @@ int radix_tree_maybe_preload(gfp_t gfp_mask)
  	if (gfpflags_allow_blocking(gfp_mask))
  		return __radix_tree_preload(gfp_mask);
  	/* Preloading doesn't help anything with this gfp mask, skip it */
@@ -132,3 +132,6 @@ Index: linux-cip-rt/lib/radix-tree.c
  
  /*
   *	Return the maximum key which can be store into a
+-- 
+2.9.5
+

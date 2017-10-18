@@ -1,4 +1,4 @@
-From 7bce3204fedefe5c66faf7c5c6d7653f5e6e9e10 Mon Sep 17 00:00:00 2001
+From 261854c875bb8f2a875d6cf7e8532b88795a3565 Mon Sep 17 00:00:00 2001
 From: "Paul E. McKenney" <paulmck@linux.vnet.ibm.com>
 Date: Mon, 4 Nov 2013 13:21:10 -0800
 Subject: [PATCH 235/376] rcu: Eliminate softirq processing from rcutree
@@ -22,10 +22,10 @@ Signed-off-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
  kernel/rcu/tree_plugin.h | 153 +++++++----------------------------------------
  3 files changed, 123 insertions(+), 147 deletions(-)
 
-Index: linux-cip-rt/kernel/rcu/tree.c
-===================================================================
---- linux-cip-rt.orig/kernel/rcu/tree.c
-+++ linux-cip-rt/kernel/rcu/tree.c
+diff --git a/kernel/rcu/tree.c b/kernel/rcu/tree.c
+index a0b2db46d900..5359091fecaa 100644
+--- a/kernel/rcu/tree.c
++++ b/kernel/rcu/tree.c
 @@ -56,6 +56,11 @@
  #include <linux/random.h>
  #include <linux/trace_events.h>
@@ -38,7 +38,7 @@ Index: linux-cip-rt/kernel/rcu/tree.c
  
  #include "tree.h"
  #include "rcu.h"
-@@ -2956,18 +2961,17 @@ __rcu_process_callbacks(struct rcu_state
+@@ -2956,18 +2961,17 @@ __rcu_process_callbacks(struct rcu_state *rsp)
  /*
   * Do RCU core processing for the current CPU.
   */
@@ -59,12 +59,15 @@ Index: linux-cip-rt/kernel/rcu/tree.c
  /*
   * Schedule RCU callback invocation.  If the specified type of RCU
   * does not support RCU priority boosting, just do a direct call,
-@@ -2979,18 +2983,105 @@ static void invoke_rcu_callbacks(struct
+@@ -2979,18 +2983,105 @@ static void invoke_rcu_callbacks(struct rcu_state *rsp, struct rcu_data *rdp)
  {
  	if (unlikely(!READ_ONCE(rcu_scheduler_fully_active)))
  		return;
 -	if (likely(!rsp->boost)) {
 -		rcu_do_batch(rsp, rdp);
+-		return;
+-	}
+-	invoke_rcu_callbacks_kthread();
 +	rcu_do_batch(rsp, rdp);
 +}
 +
@@ -76,18 +79,20 @@ Index: linux-cip-rt/kernel/rcu/tree.c
 +	 */
 +	if (t && (status != RCU_KTHREAD_YIELDING || is_idle_task(current)))
 +		wake_up_process(t);
-+}
-+
+ }
+ 
 +/*
 + * Wake up this CPU's rcuc kthread to do RCU core processing.
 + */
-+static void invoke_rcu_core(void)
-+{
+ static void invoke_rcu_core(void)
+ {
+-	if (cpu_online(smp_processor_id()))
+-		raise_softirq(RCU_SOFTIRQ);
 +	unsigned long flags;
 +	struct task_struct *t;
 +
 +	if (!cpu_online(smp_processor_id()))
- 		return;
++		return;
 +	local_irq_save(flags);
 +	__this_cpu_write(rcu_cpu_has_work, 1);
 +	t = __this_cpu_read(rcu_cpu_kthread_task);
@@ -134,16 +139,14 @@ Index: linux-cip-rt/kernel/rcu/tree.c
 +			*statusp = RCU_KTHREAD_WAITING;
 +			return;
 +		}
- 	}
--	invoke_rcu_callbacks_kthread();
++	}
 +	*statusp = RCU_KTHREAD_YIELDING;
 +	trace_rcu_utilization(TPS("Start CPU kthread@rcu_yield"));
 +	schedule_timeout_interruptible(2);
 +	trace_rcu_utilization(TPS("End CPU kthread@rcu_yield"));
 +	*statusp = RCU_KTHREAD_WAITING;
- }
- 
--static void invoke_rcu_core(void)
++}
++
 +static struct smp_hotplug_thread rcu_cpu_thread_spec = {
 +	.store			= &rcu_cpu_kthread_task,
 +	.thread_should_run	= rcu_cpu_kthread_should_run,
@@ -157,9 +160,7 @@ Index: linux-cip-rt/kernel/rcu/tree.c
 + * Spawn per-CPU RCU core processing kthreads.
 + */
 +static int __init rcu_spawn_core_kthreads(void)
- {
--	if (cpu_online(smp_processor_id()))
--		raise_softirq(RCU_SOFTIRQ);
++{
 +	int cpu;
 +
 +	for_each_possible_cpu(cpu)
@@ -179,10 +180,10 @@ Index: linux-cip-rt/kernel/rcu/tree.c
  
  	/*
  	 * We don't need protection against CPU-hotplug here because
-Index: linux-cip-rt/kernel/rcu/tree.h
-===================================================================
---- linux-cip-rt.orig/kernel/rcu/tree.h
-+++ linux-cip-rt/kernel/rcu/tree.h
+diff --git a/kernel/rcu/tree.h b/kernel/rcu/tree.h
+index e7e0939d12cf..588509d94bbd 100644
+--- a/kernel/rcu/tree.h
++++ b/kernel/rcu/tree.h
 @@ -563,12 +563,10 @@ extern struct rcu_state rcu_bh_state;
  extern struct rcu_state rcu_preempt_state;
  #endif /* #ifdef CONFIG_PREEMPT_RCU */
@@ -196,7 +197,7 @@ Index: linux-cip-rt/kernel/rcu/tree.h
  
  #ifndef RCU_TREE_NONCORE
  
-@@ -588,10 +586,9 @@ void call_rcu(struct rcu_head *head, rcu
+@@ -588,10 +586,9 @@ void call_rcu(struct rcu_head *head, rcu_callback_t func);
  static void __init __rcu_init_preempt(void);
  static void rcu_initiate_boost(struct rcu_node *rnp, unsigned long flags);
  static void rcu_preempt_boost_start_gp(struct rcu_node *rnp);
@@ -208,10 +209,10 @@ Index: linux-cip-rt/kernel/rcu/tree.h
  static int rcu_spawn_one_boost_kthread(struct rcu_state *rsp,
  						 struct rcu_node *rnp);
  #endif /* #ifdef CONFIG_RCU_BOOST */
-Index: linux-cip-rt/kernel/rcu/tree_plugin.h
-===================================================================
---- linux-cip-rt.orig/kernel/rcu/tree_plugin.h
-+++ linux-cip-rt/kernel/rcu/tree_plugin.h
+diff --git a/kernel/rcu/tree_plugin.h b/kernel/rcu/tree_plugin.h
+index 86af12335cd2..246cbd8324b9 100644
+--- a/kernel/rcu/tree_plugin.h
++++ b/kernel/rcu/tree_plugin.h
 @@ -24,26 +24,10 @@
   *	   Paul E. McKenney <paulmck@linux.vnet.ibm.com>
   */
@@ -254,7 +255,7 @@ Index: linux-cip-rt/kernel/rcu/tree_plugin.h
  #ifdef CONFIG_RCU_NOCB_CPU
  static cpumask_var_t rcu_nocb_mask; /* CPUs to have callbacks offloaded. */
  static bool have_rcu_nocb_mask;	    /* Was rcu_nocb_mask allocated? */
-@@ -646,15 +638,6 @@ static void rcu_preempt_check_callbacks(
+@@ -646,15 +638,6 @@ static void rcu_preempt_check_callbacks(void)
  		t->rcu_read_unlock_special.b.need_qs = true;
  }
  
@@ -290,7 +291,7 @@ Index: linux-cip-rt/kernel/rcu/tree_plugin.h
  #ifdef CONFIG_RCU_BOOST
  
  #include "../locking/rtmutex_common.h"
-@@ -962,16 +958,6 @@ static void rcu_initiate_boost_trace(str
+@@ -962,16 +958,6 @@ static void rcu_initiate_boost_trace(struct rcu_node *rnp)
  
  #endif /* #else #ifdef CONFIG_RCU_TRACE */
  
@@ -307,7 +308,7 @@ Index: linux-cip-rt/kernel/rcu/tree_plugin.h
  /*
   * Carry out RCU priority boosting on the task indicated by ->exp_tasks
   * or ->boost_tasks, advancing the pointer to the next task in the
-@@ -1116,23 +1102,6 @@ static void rcu_initiate_boost(struct rc
+@@ -1116,23 +1102,6 @@ static void rcu_initiate_boost(struct rcu_node *rnp, unsigned long flags)
  }
  
  /*
@@ -331,7 +332,7 @@ Index: linux-cip-rt/kernel/rcu/tree_plugin.h
   * Is the current CPU running the RCU-callbacks kthread?
   * Caller must have preemption disabled.
   */
-@@ -1187,67 +1156,6 @@ static int rcu_spawn_one_boost_kthread(s
+@@ -1187,67 +1156,6 @@ static int rcu_spawn_one_boost_kthread(struct rcu_state *rsp,
  	return 0;
  }
  
@@ -399,7 +400,7 @@ Index: linux-cip-rt/kernel/rcu/tree_plugin.h
  /*
   * Set the per-rcu_node kthread's affinity to cover all CPUs that are
   * served by the rcu_node in question.  The CPU hotplug lock is still
-@@ -1277,26 +1185,12 @@ static void rcu_boost_kthread_setaffinit
+@@ -1277,26 +1185,12 @@ static void rcu_boost_kthread_setaffinity(struct rcu_node *rnp, int outgoingcpu)
  	free_cpumask_var(cm);
  }
  
@@ -426,7 +427,7 @@ Index: linux-cip-rt/kernel/rcu/tree_plugin.h
  	rcu_for_each_leaf_node(rcu_state_p, rnp)
  		(void)rcu_spawn_one_boost_kthread(rcu_state_p, rnp);
  }
-@@ -1319,11 +1213,6 @@ static void rcu_initiate_boost(struct rc
+@@ -1319,11 +1213,6 @@ static void rcu_initiate_boost(struct rcu_node *rnp, unsigned long flags)
  	raw_spin_unlock_irqrestore(&rnp->lock, flags);
  }
  
@@ -438,3 +439,6 @@ Index: linux-cip-rt/kernel/rcu/tree_plugin.h
  static bool rcu_is_callbacks_kthread(void)
  {
  	return false;
+-- 
+2.9.5
+

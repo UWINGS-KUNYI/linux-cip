@@ -1,4 +1,4 @@
-From b6915c39555ab72067e387e654a1728fb23d3027 Mon Sep 17 00:00:00 2001
+From 941fa2a7731cc1757b60d444cd8509f0c6d75de4 Mon Sep 17 00:00:00 2001
 From: Alexandre Belloni <alexandre.belloni@free-electrons.com>
 Date: Wed, 30 Sep 2015 01:31:34 +0200
 Subject: [PATCH 314/376] ARM: at91: pm: find and remap the pmc
@@ -13,10 +13,10 @@ Signed-off-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
  arch/arm/mach-at91/pm.c | 33 +++++++++++++++++++++++++++------
  1 file changed, 27 insertions(+), 6 deletions(-)
 
-Index: linux-cip-rt/arch/arm/mach-at91/pm.c
-===================================================================
---- linux-cip-rt.orig/arch/arm/mach-at91/pm.c
-+++ linux-cip-rt/arch/arm/mach-at91/pm.c
+diff --git a/arch/arm/mach-at91/pm.c b/arch/arm/mach-at91/pm.c
+index b4dc2e9cc739..9ca99c1cda20 100644
+--- a/arch/arm/mach-at91/pm.c
++++ b/arch/arm/mach-at91/pm.c
 @@ -35,6 +35,8 @@
  #include "generic.h"
  #include "pm.h"
@@ -45,7 +45,7 @@ Index: linux-cip-rt/arch/arm/mach-at91/pm.c
  		if (css != AT91_PMC_CSS_SLOW) {
  			pr_err("AT91: PM - Suspend-to-RAM with PCK%d src %d\n", i, css);
  			return 0;
-@@ -145,8 +146,8 @@ static void at91_pm_suspend(suspend_stat
+@@ -145,8 +146,8 @@ static void at91_pm_suspend(suspend_state_t state)
  	flush_cache_all();
  	outer_disable();
  
@@ -56,7 +56,7 @@ Index: linux-cip-rt/arch/arm/mach-at91/pm.c
  
  	outer_resume();
  }
-@@ -415,13 +416,33 @@ static void __init at91_pm_sram_init(voi
+@@ -415,13 +416,33 @@ static void __init at91_pm_sram_init(void)
  			&at91_pm_suspend_in_sram, at91_pm_suspend_in_sram_sz);
  }
  
@@ -91,3 +91,6 @@ Index: linux-cip-rt/arch/arm/mach-at91/pm.c
  	if (at91_suspend_sram_fn)
  		suspend_set_ops(&at91_pm_ops);
  	else
+-- 
+2.9.5
+

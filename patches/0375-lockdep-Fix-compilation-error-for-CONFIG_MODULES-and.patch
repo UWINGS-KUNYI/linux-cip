@@ -1,4 +1,4 @@
-From 37f03419564aee7177f8d763c70def54f08b16ef Mon Sep 17 00:00:00 2001
+From 2dd008bfb251b1ddc1260501d1665bf64c2f9d9d Mon Sep 17 00:00:00 2001
 From: Dan Murphy <dmurphy@ti.com>
 Date: Fri, 24 Feb 2017 08:41:49 -0600
 Subject: [PATCH 375/376] lockdep: Fix compilation error for !CONFIG_MODULES
@@ -27,11 +27,11 @@ Signed-off-by: Steven Rostedt (VMware) <rostedt@goodmis.org>
  kernel/module.c        | 5 +++++
  2 files changed, 10 insertions(+)
 
-Index: linux-cip-rt/include/linux/module.h
-===================================================================
---- linux-cip-rt.orig/include/linux/module.h
-+++ linux-cip-rt/include/linux/module.h
-@@ -666,6 +666,11 @@ static inline bool is_module_percpu_addr
+diff --git a/include/linux/module.h b/include/linux/module.h
+index 52538d6b624c..5fea847cf95c 100644
+--- a/include/linux/module.h
++++ b/include/linux/module.h
+@@ -666,6 +666,11 @@ static inline bool is_module_percpu_address(unsigned long addr)
  	return false;
  }
  
@@ -43,11 +43,11 @@ Index: linux-cip-rt/include/linux/module.h
  static inline bool is_module_text_address(unsigned long addr)
  {
  	return false;
-Index: linux-cip-rt/kernel/module.c
-===================================================================
---- linux-cip-rt.orig/kernel/module.c
-+++ linux-cip-rt/kernel/module.c
-@@ -756,6 +756,11 @@ bool is_module_percpu_address(unsigned l
+diff --git a/kernel/module.c b/kernel/module.c
+index 31a41894f28f..be3f497a089d 100644
+--- a/kernel/module.c
++++ b/kernel/module.c
+@@ -756,6 +756,11 @@ bool is_module_percpu_address(unsigned long addr)
  	return false;
  }
  
@@ -59,3 +59,6 @@ Index: linux-cip-rt/kernel/module.c
  #endif /* CONFIG_SMP */
  
  #define MODINFO_ATTR(field)	\
+-- 
+2.9.5
+

@@ -1,4 +1,4 @@
-From ad1d17b3ab57a90180f88a44cab591dc94a1d2e9 Mon Sep 17 00:00:00 2001
+From 06ce095671e368824f9fc30eb35878f1ada3cdf9 Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Sun, 19 Jul 2009 08:44:27 -0500
 Subject: [PATCH 145/376] fs: namespace preemption fix
@@ -13,10 +13,10 @@ Signed-off-by: Thomas Gleixner <tglx@linutronix.de>
  fs/namespace.c | 5 ++++-
  1 file changed, 4 insertions(+), 1 deletion(-)
 
-Index: linux-cip-rt/fs/namespace.c
-===================================================================
---- linux-cip-rt.orig/fs/namespace.c
-+++ linux-cip-rt/fs/namespace.c
+diff --git a/fs/namespace.c b/fs/namespace.c
+index f26d18d69712..1908155baada 100644
+--- a/fs/namespace.c
++++ b/fs/namespace.c
 @@ -356,8 +356,11 @@ int __mnt_want_write(struct vfsmount *m)
  	 * incremented count after it has set MNT_WRITE_HOLD.
  	 */
@@ -30,3 +30,6 @@ Index: linux-cip-rt/fs/namespace.c
  	/*
  	 * After the slowpath clears MNT_WRITE_HOLD, mnt_is_readonly will
  	 * be set to match its requirements. So we must not load that until
+-- 
+2.9.5
+

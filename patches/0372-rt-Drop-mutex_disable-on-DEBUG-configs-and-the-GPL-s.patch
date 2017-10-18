@@ -1,4 +1,4 @@
-From f5139cd872a6f692a7a61d3152238671e55840a7 Mon Sep 17 00:00:00 2001
+From f347fab4025080aec88484193b7686c5cc7b92bd Mon Sep 17 00:00:00 2001
 From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 Date: Fri, 10 Feb 2017 18:21:04 +0100
 Subject: [PATCH 372/376] rt: Drop mutex_disable() on !DEBUG configs and the
@@ -22,11 +22,11 @@ Signed-off-by: Steven Rostedt (VMware) <rostedt@goodmis.org>
  kernel/locking/rtmutex.c | 3 +--
  2 files changed, 6 insertions(+), 2 deletions(-)
 
-Index: linux-cip-rt/include/linux/mutex_rt.h
-===================================================================
---- linux-cip-rt.orig/include/linux/mutex_rt.h
-+++ linux-cip-rt/include/linux/mutex_rt.h
-@@ -43,7 +43,12 @@ extern void __lockfunc _mutex_unlock(str
+diff --git a/include/linux/mutex_rt.h b/include/linux/mutex_rt.h
+index c38a44b14da5..e0284edec655 100644
+--- a/include/linux/mutex_rt.h
++++ b/include/linux/mutex_rt.h
+@@ -43,7 +43,12 @@ extern void __lockfunc _mutex_unlock(struct mutex *lock);
  #define mutex_lock_killable(l)		_mutex_lock_killable(l)
  #define mutex_trylock(l)		_mutex_trylock(l)
  #define mutex_unlock(l)			_mutex_unlock(l)
@@ -39,11 +39,11 @@ Index: linux-cip-rt/include/linux/mutex_rt.h
  
  #ifdef CONFIG_DEBUG_LOCK_ALLOC
  # define mutex_lock_nested(l, s)	_mutex_lock_nested(l, s)
-Index: linux-cip-rt/kernel/locking/rtmutex.c
-===================================================================
---- linux-cip-rt.orig/kernel/locking/rtmutex.c
-+++ linux-cip-rt/kernel/locking/rtmutex.c
-@@ -2216,8 +2216,7 @@ void rt_mutex_destroy(struct rt_mutex *l
+diff --git a/kernel/locking/rtmutex.c b/kernel/locking/rtmutex.c
+index 0e9a6260441d..56f5f1a9baf8 100644
+--- a/kernel/locking/rtmutex.c
++++ b/kernel/locking/rtmutex.c
+@@ -2216,8 +2216,7 @@ void rt_mutex_destroy(struct rt_mutex *lock)
  	lock->magic = NULL;
  #endif
  }
@@ -53,3 +53,6 @@ Index: linux-cip-rt/kernel/locking/rtmutex.c
  
  /**
   * __rt_mutex_init - initialize the rt lock
+-- 
+2.9.5
+

@@ -1,4 +1,4 @@
-From 1723be98bbd3f1390c29db834c34186d2385231c Mon Sep 17 00:00:00 2001
+From 905529ee69688029ac348c42b7c8ab3e6538a11b Mon Sep 17 00:00:00 2001
 From: John Ogness <john.ogness@linutronix.de>
 Date: Mon, 30 Jan 2017 09:41:21 +0100
 Subject: [PATCH 371/376] x86/mm/cpa: avoid wbinvd() for PREEMPT
@@ -20,11 +20,11 @@ Signed-off-by: Steven Rostedt (VMware) <rostedt@goodmis.org>
  arch/x86/mm/pageattr.c | 8 ++++++++
  1 file changed, 8 insertions(+)
 
-Index: linux-cip-rt/arch/x86/mm/pageattr.c
-===================================================================
---- linux-cip-rt.orig/arch/x86/mm/pageattr.c
-+++ linux-cip-rt/arch/x86/mm/pageattr.c
-@@ -208,7 +208,15 @@ static void cpa_flush_array(unsigned lon
+diff --git a/arch/x86/mm/pageattr.c b/arch/x86/mm/pageattr.c
+index b599a780a5a9..2e85c4117daf 100644
+--- a/arch/x86/mm/pageattr.c
++++ b/arch/x86/mm/pageattr.c
+@@ -208,7 +208,15 @@ static void cpa_flush_array(unsigned long *start, int numpages, int cache,
  			    int in_flags, struct page **pages)
  {
  	unsigned int i, level;
@@ -40,3 +40,6 @@ Index: linux-cip-rt/arch/x86/mm/pageattr.c
  
  	BUG_ON(irqs_disabled());
  
+-- 
+2.9.5
+

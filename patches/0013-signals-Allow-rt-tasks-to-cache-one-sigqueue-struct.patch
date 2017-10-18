@@ -1,4 +1,4 @@
-From c0e898347a05a239de6b82f6f5c08ace86002a5b Mon Sep 17 00:00:00 2001
+From 681850e869b1770da0e95c8e79c4ce6894cc7ffa Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Fri, 3 Jul 2009 08:44:56 -0500
 Subject: [PATCH 013/376] signals: Allow rt tasks to cache one sigqueue struct
@@ -15,10 +15,10 @@ Signed-off-by: Thomas Gleixner <tglx@linutronix.de>
  kernel/signal.c        | 69 +++++++++++++++++++++++++++++++++++++++++++++++---
  5 files changed, 69 insertions(+), 5 deletions(-)
 
-Index: linux-cip-rt/include/linux/sched.h
-===================================================================
---- linux-cip-rt.orig/include/linux/sched.h
-+++ linux-cip-rt/include/linux/sched.h
+diff --git a/include/linux/sched.h b/include/linux/sched.h
+index 868496b6b654..5c9a2116e23a 100644
+--- a/include/linux/sched.h
++++ b/include/linux/sched.h
 @@ -1574,6 +1574,7 @@ struct task_struct {
  /* signal handlers */
  	struct signal_struct *signal;
@@ -27,11 +27,11 @@ Index: linux-cip-rt/include/linux/sched.h
  
  	sigset_t blocked, real_blocked;
  	sigset_t saved_sigmask;	/* restored if set_restore_sigmask() was used */
-Index: linux-cip-rt/include/linux/signal.h
-===================================================================
---- linux-cip-rt.orig/include/linux/signal.h
-+++ linux-cip-rt/include/linux/signal.h
-@@ -233,6 +233,7 @@ static inline void init_sigpending(struc
+diff --git a/include/linux/signal.h b/include/linux/signal.h
+index d822bd15dddc..df44738fe834 100644
+--- a/include/linux/signal.h
++++ b/include/linux/signal.h
+@@ -233,6 +233,7 @@ static inline void init_sigpending(struct sigpending *sig)
  }
  
  extern void flush_sigqueue(struct sigpending *queue);
@@ -39,11 +39,11 @@ Index: linux-cip-rt/include/linux/signal.h
  
  /* Test if 'sig' is valid signal. Use this instead of testing _NSIG directly */
  static inline int valid_signal(unsigned long sig)
-Index: linux-cip-rt/kernel/exit.c
-===================================================================
---- linux-cip-rt.orig/kernel/exit.c
-+++ linux-cip-rt/kernel/exit.c
-@@ -144,7 +144,7 @@ static void __exit_signal(struct task_st
+diff --git a/kernel/exit.c b/kernel/exit.c
+index ffba5df4abd5..e199407f8831 100644
+--- a/kernel/exit.c
++++ b/kernel/exit.c
+@@ -144,7 +144,7 @@ static void __exit_signal(struct task_struct *tsk)
  	 * Do this under ->siglock, we can race with another thread
  	 * doing sigqueue_free() if we have SIGQUEUE_PREALLOC signals.
  	 */
@@ -52,11 +52,11 @@ Index: linux-cip-rt/kernel/exit.c
  	tsk->sighand = NULL;
  	spin_unlock(&sighand->siglock);
  
-Index: linux-cip-rt/kernel/fork.c
-===================================================================
---- linux-cip-rt.orig/kernel/fork.c
-+++ linux-cip-rt/kernel/fork.c
-@@ -1369,6 +1369,7 @@ static struct task_struct *copy_process(
+diff --git a/kernel/fork.c b/kernel/fork.c
+index 450fc3a692ac..402953f4ca4f 100644
+--- a/kernel/fork.c
++++ b/kernel/fork.c
+@@ -1369,6 +1369,7 @@ static struct task_struct *copy_process(unsigned long clone_flags,
  	spin_lock_init(&p->alloc_lock);
  
  	init_sigpending(&p->pending);
@@ -64,10 +64,10 @@ Index: linux-cip-rt/kernel/fork.c
  
  	p->utime = p->stime = p->gtime = 0;
  	p->utimescaled = p->stimescaled = 0;
-Index: linux-cip-rt/kernel/signal.c
-===================================================================
---- linux-cip-rt.orig/kernel/signal.c
-+++ linux-cip-rt/kernel/signal.c
+diff --git a/kernel/signal.c b/kernel/signal.c
+index 0fa9e9741d01..6828eb61f292 100644
+--- a/kernel/signal.c
++++ b/kernel/signal.c
 @@ -14,6 +14,7 @@
  #include <linux/export.h>
  #include <linux/init.h>
@@ -76,7 +76,7 @@ Index: linux-cip-rt/kernel/signal.c
  #include <linux/fs.h>
  #include <linux/tty.h>
  #include <linux/binfmts.h>
-@@ -352,13 +353,30 @@ static bool task_participate_group_stop(
+@@ -352,13 +353,30 @@ static bool task_participate_group_stop(struct task_struct *task)
  	return false;
  }
  
@@ -108,7 +108,7 @@ Index: linux-cip-rt/kernel/signal.c
  {
  	struct sigqueue *q = NULL;
  	struct user_struct *user;
-@@ -375,7 +393,10 @@ __sigqueue_alloc(int sig, struct task_st
+@@ -375,7 +393,10 @@ __sigqueue_alloc(int sig, struct task_struct *t, gfp_t flags, int override_rlimi
  	if (override_rlimit ||
  	    atomic_read(&user->sigpending) <=
  			task_rlimit(t, RLIMIT_SIGPENDING)) {
@@ -120,7 +120,7 @@ Index: linux-cip-rt/kernel/signal.c
  	} else {
  		print_dropped_signal(sig);
  	}
-@@ -392,6 +413,13 @@ __sigqueue_alloc(int sig, struct task_st
+@@ -392,6 +413,13 @@ __sigqueue_alloc(int sig, struct task_struct *t, gfp_t flags, int override_rlimi
  	return q;
  }
  
@@ -134,7 +134,7 @@ Index: linux-cip-rt/kernel/signal.c
  static void __sigqueue_free(struct sigqueue *q)
  {
  	if (q->flags & SIGQUEUE_PREALLOC)
-@@ -401,6 +429,21 @@ static void __sigqueue_free(struct sigqu
+@@ -401,6 +429,21 @@ static void __sigqueue_free(struct sigqueue *q)
  	kmem_cache_free(sigqueue_cachep, q);
  }
  
@@ -156,7 +156,7 @@ Index: linux-cip-rt/kernel/signal.c
  void flush_sigqueue(struct sigpending *queue)
  {
  	struct sigqueue *q;
-@@ -414,6 +457,21 @@ void flush_sigqueue(struct sigpending *q
+@@ -414,6 +457,21 @@ void flush_sigqueue(struct sigpending *queue)
  }
  
  /*
@@ -178,7 +178,7 @@ Index: linux-cip-rt/kernel/signal.c
   * Flush all pending signals for this kthread.
   */
  void flush_signals(struct task_struct *t)
-@@ -532,7 +590,7 @@ still_pending:
+@@ -532,7 +590,7 @@ static void collect_signal(int sig, struct sigpending *list, siginfo_t *info,
  			(info->si_code == SI_TIMER) &&
  			(info->si_sys_private);
  
@@ -187,7 +187,7 @@ Index: linux-cip-rt/kernel/signal.c
  	} else {
  		/*
  		 * Ok, it wasn't in the queue.  This must be
-@@ -568,6 +626,8 @@ int dequeue_signal(struct task_struct *t
+@@ -568,6 +626,8 @@ int dequeue_signal(struct task_struct *tsk, sigset_t *mask, siginfo_t *info)
  	bool resched_timer = false;
  	int signr;
  
@@ -206,3 +206,6 @@ Index: linux-cip-rt/kernel/signal.c
  
  	if (q)
  		q->flags |= SIGQUEUE_PREALLOC;
+-- 
+2.9.5
+

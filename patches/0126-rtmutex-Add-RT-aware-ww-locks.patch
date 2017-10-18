@@ -1,4 +1,4 @@
-From c58f3ab27b6ab23da2ed198b1c9724fffb9ac52d Mon Sep 17 00:00:00 2001
+From 96fc2cfad22fc7d73e544d359a60f4fafd22a983 Mon Sep 17 00:00:00 2001
 From: Sebastian Andrzej Siewior <sebastian@breakpoint.cc>
 Date: Mon, 28 Oct 2013 09:36:37 +0100
 Subject: [PATCH 126/376] rtmutex: Add RT aware ww locks
@@ -26,10 +26,10 @@ Signed-off-by: Sebastian Andrzej Siewior <sebastian@breakpoint.cc>
  kernel/locking/rtmutex.c | 251 ++++++++++++++++++++++++++++++++++++++++++-----
  1 file changed, 226 insertions(+), 25 deletions(-)
 
-Index: linux-cip-rt/kernel/locking/rtmutex.c
-===================================================================
---- linux-cip-rt.orig/kernel/locking/rtmutex.c
-+++ linux-cip-rt/kernel/locking/rtmutex.c
+diff --git a/kernel/locking/rtmutex.c b/kernel/locking/rtmutex.c
+index 1a0752403aa9..45f919c33bc9 100644
+--- a/kernel/locking/rtmutex.c
++++ b/kernel/locking/rtmutex.c
 @@ -21,6 +21,7 @@
  #include <linux/sched/rt.h>
  #include <linux/sched/deadline.h>
@@ -79,7 +79,7 @@ Index: linux-cip-rt/kernel/locking/rtmutex.c
  static inline int
  try_to_take_rt_mutex(struct rt_mutex *lock, struct task_struct *task,
  		     struct rt_mutex_waiter *waiter)
-@@ -1542,7 +1577,8 @@ void rt_mutex_adjust_pi(struct task_stru
+@@ -1542,7 +1577,8 @@ void rt_mutex_adjust_pi(struct task_struct *task)
  static int __sched
  __rt_mutex_slowlock(struct rt_mutex *lock, int state,
  		    struct hrtimer_sleeper *timeout,
@@ -89,7 +89,7 @@ Index: linux-cip-rt/kernel/locking/rtmutex.c
  {
  	int ret = 0;
  
-@@ -1565,6 +1601,12 @@ __rt_mutex_slowlock(struct rt_mutex *loc
+@@ -1565,6 +1601,12 @@ __rt_mutex_slowlock(struct rt_mutex *lock, int state,
  				break;
  		}
  
@@ -102,7 +102,7 @@ Index: linux-cip-rt/kernel/locking/rtmutex.c
  		raw_spin_unlock(&lock->wait_lock);
  
  		debug_rt_mutex_print_deadlock(waiter);
-@@ -1599,13 +1641,90 @@ static void rt_mutex_handle_deadlock(int
+@@ -1599,13 +1641,90 @@ static void rt_mutex_handle_deadlock(int res, int detect_deadlock,
  	}
  }
  
@@ -194,7 +194,7 @@ Index: linux-cip-rt/kernel/locking/rtmutex.c
  {
  	struct rt_mutex_waiter waiter;
  	int ret = 0;
-@@ -1616,6 +1735,8 @@ rt_mutex_slowlock(struct rt_mutex *lock,
+@@ -1616,6 +1735,8 @@ rt_mutex_slowlock(struct rt_mutex *lock, int state,
  
  	/* Try to acquire the lock again: */
  	if (try_to_take_rt_mutex(lock, current, NULL)) {
@@ -203,7 +203,7 @@ Index: linux-cip-rt/kernel/locking/rtmutex.c
  		raw_spin_unlock(&lock->wait_lock);
  		return 0;
  	}
-@@ -1630,13 +1751,23 @@ rt_mutex_slowlock(struct rt_mutex *lock,
+@@ -1630,13 +1751,23 @@ rt_mutex_slowlock(struct rt_mutex *lock, int state,
  
  	if (likely(!ret))
  		/* sleep on the mutex */
@@ -229,7 +229,7 @@ Index: linux-cip-rt/kernel/locking/rtmutex.c
  	}
  
  	/*
-@@ -1765,31 +1896,36 @@ static bool __sched rt_mutex_slowunlock(
+@@ -1765,31 +1896,36 @@ static bool __sched rt_mutex_slowunlock(struct rt_mutex *lock,
   */
  static inline int
  rt_mutex_fastlock(struct rt_mutex *lock, int state,
@@ -270,7 +270,7 @@ Index: linux-cip-rt/kernel/locking/rtmutex.c
  }
  
  static inline int
-@@ -1836,7 +1972,7 @@ void __sched rt_mutex_lock(struct rt_mut
+@@ -1836,7 +1972,7 @@ void __sched rt_mutex_lock(struct rt_mutex *lock)
  {
  	might_sleep();
  
@@ -279,7 +279,7 @@ Index: linux-cip-rt/kernel/locking/rtmutex.c
  }
  EXPORT_SYMBOL_GPL(rt_mutex_lock);
  
-@@ -1853,7 +1989,7 @@ int __sched rt_mutex_lock_interruptible(
+@@ -1853,7 +1989,7 @@ int __sched rt_mutex_lock_interruptible(struct rt_mutex *lock)
  {
  	might_sleep();
  
@@ -288,7 +288,7 @@ Index: linux-cip-rt/kernel/locking/rtmutex.c
  }
  EXPORT_SYMBOL_GPL(rt_mutex_lock_interruptible);
  
-@@ -1866,7 +2002,7 @@ int rt_mutex_timed_futex_lock(struct rt_
+@@ -1866,7 +2002,7 @@ int rt_mutex_timed_futex_lock(struct rt_mutex *lock,
  	might_sleep();
  
  	return rt_mutex_timed_fastlock(lock, TASK_INTERRUPTIBLE, timeout,
@@ -297,7 +297,7 @@ Index: linux-cip-rt/kernel/locking/rtmutex.c
  				       rt_mutex_slowlock);
  }
  
-@@ -1885,7 +2021,7 @@ int __sched rt_mutex_lock_killable(struc
+@@ -1885,7 +2021,7 @@ int __sched rt_mutex_lock_killable(struct rt_mutex *lock)
  {
  	might_sleep();
  
@@ -306,7 +306,7 @@ Index: linux-cip-rt/kernel/locking/rtmutex.c
  }
  EXPORT_SYMBOL_GPL(rt_mutex_lock_killable);
  
-@@ -1909,6 +2045,7 @@ rt_mutex_timed_lock(struct rt_mutex *loc
+@@ -1909,6 +2045,7 @@ rt_mutex_timed_lock(struct rt_mutex *lock, struct hrtimer_sleeper *timeout)
  
  	return rt_mutex_timed_fastlock(lock, TASK_INTERRUPTIBLE, timeout,
  				       RT_MUTEX_MIN_CHAINWALK,
@@ -314,7 +314,7 @@ Index: linux-cip-rt/kernel/locking/rtmutex.c
  				       rt_mutex_slowlock);
  }
  EXPORT_SYMBOL_GPL(rt_mutex_timed_lock);
-@@ -2163,7 +2300,7 @@ int rt_mutex_finish_proxy_lock(struct rt
+@@ -2163,7 +2300,7 @@ int rt_mutex_finish_proxy_lock(struct rt_mutex *lock,
  	set_current_state(TASK_INTERRUPTIBLE);
  
  	/* sleep on the mutex */
@@ -323,7 +323,7 @@ Index: linux-cip-rt/kernel/locking/rtmutex.c
  
  	if (unlikely(ret))
  		remove_waiter(lock, waiter);
-@@ -2179,24 +2316,88 @@ int rt_mutex_finish_proxy_lock(struct rt
+@@ -2179,24 +2316,88 @@ int rt_mutex_finish_proxy_lock(struct rt_mutex *lock,
  	return ret;
  }
  
@@ -424,3 +424,6 @@ Index: linux-cip-rt/kernel/locking/rtmutex.c
 -EXPORT_SYMBOL_GPL(ww_mutex_unlock);
 +EXPORT_SYMBOL(ww_mutex_unlock);
  #endif
+-- 
+2.9.5
+

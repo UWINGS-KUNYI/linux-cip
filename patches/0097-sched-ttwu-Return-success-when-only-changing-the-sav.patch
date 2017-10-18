@@ -1,4 +1,4 @@
-From 63e695ae40ac6dfc1edbd7cf103285cd64edd2c7 Mon Sep 17 00:00:00 2001
+From 752cc812949888a5b9021229177ac5655c4dd218 Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Tue, 13 Dec 2011 21:42:19 +0100
 Subject: [PATCH 097/376] sched: ttwu: Return success when only changing the
@@ -19,11 +19,11 @@ Signed-off-by: Thomas Gleixner <tglx@linutronix.de>
  kernel/sched/core.c | 4 +++-
  1 file changed, 3 insertions(+), 1 deletion(-)
 
-Index: linux-cip-rt/kernel/sched/core.c
-===================================================================
---- linux-cip-rt.orig/kernel/sched/core.c
-+++ linux-cip-rt/kernel/sched/core.c
-@@ -1968,8 +1968,10 @@ try_to_wake_up(struct task_struct *p, un
+diff --git a/kernel/sched/core.c b/kernel/sched/core.c
+index 3f6480f59ddc..d3d0a852e35c 100644
+--- a/kernel/sched/core.c
++++ b/kernel/sched/core.c
+@@ -1968,8 +1968,10 @@ try_to_wake_up(struct task_struct *p, unsigned int state, int wake_flags)
  		 * if the wakeup condition is true.
  		 */
  		if (!(wake_flags & WF_LOCK_SLEEPER)) {
@@ -35,3 +35,6 @@ Index: linux-cip-rt/kernel/sched/core.c
  		}
  		goto out;
  	}
+-- 
+2.9.5
+

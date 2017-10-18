@@ -1,4 +1,4 @@
-From 769462e78e185791c71f8f934d3ae0ad8abac9dd Mon Sep 17 00:00:00 2001
+From 4ce266e8cc21356cfca51bca879ad68d28b2f814 Mon Sep 17 00:00:00 2001
 From: Alexandre Belloni <alexandre.belloni@free-electrons.com>
 Date: Wed, 27 Jan 2016 15:17:37 +0100
 Subject: [PATCH 320/376] clk: at91: remove useless includes
@@ -20,10 +20,10 @@ Signed-off-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
  drivers/clk/at91/clk-usb.c          | 2 --
  8 files changed, 30 deletions(-)
 
-Index: linux-cip-rt/drivers/clk/at91/clk-generated.c
-===================================================================
---- linux-cip-rt.orig/drivers/clk/at91/clk-generated.c
-+++ linux-cip-rt/drivers/clk/at91/clk-generated.c
+diff --git a/drivers/clk/at91/clk-generated.c b/drivers/clk/at91/clk-generated.c
+index 5866684a6657..4ad3298eb372 100644
+--- a/drivers/clk/at91/clk-generated.c
++++ b/drivers/clk/at91/clk-generated.c
 @@ -15,8 +15,6 @@
  #include <linux/clkdev.h>
  #include <linux/clk/at91_pmc.h>
@@ -33,10 +33,10 @@ Index: linux-cip-rt/drivers/clk/at91/clk-generated.c
  #include <linux/mfd/syscon.h>
  #include <linux/regmap.h>
  
-Index: linux-cip-rt/drivers/clk/at91/clk-h32mx.c
-===================================================================
---- linux-cip-rt.orig/drivers/clk/at91/clk-h32mx.c
-+++ linux-cip-rt/drivers/clk/at91/clk-h32mx.c
+diff --git a/drivers/clk/at91/clk-h32mx.c b/drivers/clk/at91/clk-h32mx.c
+index e28984fdc859..8e20c8a76db7 100644
+--- a/drivers/clk/at91/clk-h32mx.c
++++ b/drivers/clk/at91/clk-h32mx.c
 @@ -15,15 +15,7 @@
  #include <linux/clk-provider.h>
  #include <linux/clkdev.h>
@@ -53,10 +53,10 @@ Index: linux-cip-rt/drivers/clk/at91/clk-h32mx.c
  #include <linux/regmap.h>
  #include <linux/mfd/syscon.h>
  
-Index: linux-cip-rt/drivers/clk/at91/clk-peripheral.c
-===================================================================
---- linux-cip-rt.orig/drivers/clk/at91/clk-peripheral.c
-+++ linux-cip-rt/drivers/clk/at91/clk-peripheral.c
+diff --git a/drivers/clk/at91/clk-peripheral.c b/drivers/clk/at91/clk-peripheral.c
+index 814f6491b2ee..d69cd2a121b1 100644
+--- a/drivers/clk/at91/clk-peripheral.c
++++ b/drivers/clk/at91/clk-peripheral.c
 @@ -12,8 +12,6 @@
  #include <linux/clkdev.h>
  #include <linux/clk/at91_pmc.h>
@@ -66,10 +66,10 @@ Index: linux-cip-rt/drivers/clk/at91/clk-peripheral.c
  #include <linux/mfd/syscon.h>
  #include <linux/regmap.h>
  
-Index: linux-cip-rt/drivers/clk/at91/clk-plldiv.c
-===================================================================
---- linux-cip-rt.orig/drivers/clk/at91/clk-plldiv.c
-+++ linux-cip-rt/drivers/clk/at91/clk-plldiv.c
+diff --git a/drivers/clk/at91/clk-plldiv.c b/drivers/clk/at91/clk-plldiv.c
+index f43e93738a99..2bed26481027 100644
+--- a/drivers/clk/at91/clk-plldiv.c
++++ b/drivers/clk/at91/clk-plldiv.c
 @@ -12,8 +12,6 @@
  #include <linux/clkdev.h>
  #include <linux/clk/at91_pmc.h>
@@ -79,10 +79,10 @@ Index: linux-cip-rt/drivers/clk/at91/clk-plldiv.c
  #include <linux/mfd/syscon.h>
  #include <linux/regmap.h>
  
-Index: linux-cip-rt/drivers/clk/at91/clk-programmable.c
-===================================================================
---- linux-cip-rt.orig/drivers/clk/at91/clk-programmable.c
-+++ linux-cip-rt/drivers/clk/at91/clk-programmable.c
+diff --git a/drivers/clk/at91/clk-programmable.c b/drivers/clk/at91/clk-programmable.c
+index 78814ba448c4..bc0be629671b 100644
+--- a/drivers/clk/at91/clk-programmable.c
++++ b/drivers/clk/at91/clk-programmable.c
 @@ -12,10 +12,6 @@
  #include <linux/clkdev.h>
  #include <linux/clk/at91_pmc.h>
@@ -94,10 +94,10 @@ Index: linux-cip-rt/drivers/clk/at91/clk-programmable.c
  #include <linux/mfd/syscon.h>
  #include <linux/regmap.h>
  
-Index: linux-cip-rt/drivers/clk/at91/clk-slow.c
-===================================================================
---- linux-cip-rt.orig/drivers/clk/at91/clk-slow.c
-+++ linux-cip-rt/drivers/clk/at91/clk-slow.c
+diff --git a/drivers/clk/at91/clk-slow.c b/drivers/clk/at91/clk-slow.c
+index dd52c7ab798f..221c09684ba3 100644
+--- a/drivers/clk/at91/clk-slow.c
++++ b/drivers/clk/at91/clk-slow.c
 @@ -13,19 +13,11 @@
  #include <linux/clk.h>
  #include <linux/clk-provider.h>
@@ -118,10 +118,10 @@ Index: linux-cip-rt/drivers/clk/at91/clk-slow.c
  
  #include "pmc.h"
  #include "sckc.h"
-Index: linux-cip-rt/drivers/clk/at91/clk-smd.c
-===================================================================
---- linux-cip-rt.orig/drivers/clk/at91/clk-smd.c
-+++ linux-cip-rt/drivers/clk/at91/clk-smd.c
+diff --git a/drivers/clk/at91/clk-smd.c b/drivers/clk/at91/clk-smd.c
+index 0f6e8d67e630..e6948a52005a 100644
+--- a/drivers/clk/at91/clk-smd.c
++++ b/drivers/clk/at91/clk-smd.c
 @@ -12,8 +12,6 @@
  #include <linux/clkdev.h>
  #include <linux/clk/at91_pmc.h>
@@ -131,10 +131,10 @@ Index: linux-cip-rt/drivers/clk/at91/clk-smd.c
  #include <linux/mfd/syscon.h>
  #include <linux/regmap.h>
  
-Index: linux-cip-rt/drivers/clk/at91/clk-usb.c
-===================================================================
---- linux-cip-rt.orig/drivers/clk/at91/clk-usb.c
-+++ linux-cip-rt/drivers/clk/at91/clk-usb.c
+diff --git a/drivers/clk/at91/clk-usb.c b/drivers/clk/at91/clk-usb.c
+index 617e24f6ef76..650ca45892c0 100644
+--- a/drivers/clk/at91/clk-usb.c
++++ b/drivers/clk/at91/clk-usb.c
 @@ -12,8 +12,6 @@
  #include <linux/clkdev.h>
  #include <linux/clk/at91_pmc.h>
@@ -144,3 +144,6 @@ Index: linux-cip-rt/drivers/clk/at91/clk-usb.c
  #include <linux/mfd/syscon.h>
  #include <linux/regmap.h>
  
+-- 
+2.9.5
+

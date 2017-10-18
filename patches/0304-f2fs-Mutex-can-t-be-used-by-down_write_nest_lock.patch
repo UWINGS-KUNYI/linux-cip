@@ -1,4 +1,4 @@
-From 06e230bf0a0fe806d1a907fb31942a8fc101c60c Mon Sep 17 00:00:00 2001
+From 9b7bcfeb0ad30d918de13a36b9591089da0cd1b4 Mon Sep 17 00:00:00 2001
 From: Yang Shi <yang.shi@linaro.org>
 Date: Fri, 26 Feb 2016 16:25:25 -0800
 Subject: [PATCH 304/376] f2fs: Mutex can't be used by down_write_nest_lock()
@@ -38,10 +38,10 @@ Signed-off-by: Thomas Gleixner <tglx@linutronix.de>
  fs/f2fs/f2fs.h | 4 +---
  1 file changed, 1 insertion(+), 3 deletions(-)
 
-Index: linux-cip-rt/fs/f2fs/f2fs.h
-===================================================================
---- linux-cip-rt.orig/fs/f2fs/f2fs.h
-+++ linux-cip-rt/fs/f2fs/f2fs.h
+diff --git a/fs/f2fs/f2fs.h b/fs/f2fs/f2fs.h
+index 2871576fbca4..d1137790ea58 100644
+--- a/fs/f2fs/f2fs.h
++++ b/fs/f2fs/f2fs.h
 @@ -24,7 +24,6 @@
  
  #ifdef CONFIG_F2FS_CHECK_FS
@@ -58,7 +58,7 @@ Index: linux-cip-rt/fs/f2fs/f2fs.h
  #endif
  
  /*
-@@ -959,7 +957,7 @@ static inline void f2fs_unlock_op(struct
+@@ -959,7 +957,7 @@ static inline void f2fs_unlock_op(struct f2fs_sb_info *sbi)
  
  static inline void f2fs_lock_all(struct f2fs_sb_info *sbi)
  {
@@ -67,3 +67,6 @@ Index: linux-cip-rt/fs/f2fs/f2fs.h
  }
  
  static inline void f2fs_unlock_all(struct f2fs_sb_info *sbi)
+-- 
+2.9.5
+

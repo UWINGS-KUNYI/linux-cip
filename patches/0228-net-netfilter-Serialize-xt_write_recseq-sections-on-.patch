@@ -1,4 +1,4 @@
-From 9426c0a292db9d41fcc75252a1e1658359da83ab Mon Sep 17 00:00:00 2001
+From 07231195ce952a31ef39a81b508d08a32fcfb339 Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Sun, 28 Oct 2012 11:18:08 +0100
 Subject: [PATCH 228/376] net: netfilter: Serialize xt_write_recseq sections on
@@ -15,10 +15,10 @@ Signed-off-by: Thomas Gleixner <tglx@linutronix.de>
  net/netfilter/core.c               | 6 ++++++
  2 files changed, 13 insertions(+)
 
-Index: linux-cip-rt/include/linux/netfilter/x_tables.h
-===================================================================
---- linux-cip-rt.orig/include/linux/netfilter/x_tables.h
-+++ linux-cip-rt/include/linux/netfilter/x_tables.h
+diff --git a/include/linux/netfilter/x_tables.h b/include/linux/netfilter/x_tables.h
+index 04078e8a4803..a61c9609e32f 100644
+--- a/include/linux/netfilter/x_tables.h
++++ b/include/linux/netfilter/x_tables.h
 @@ -4,6 +4,7 @@
  
  #include <linux/netdevice.h>
@@ -27,7 +27,7 @@ Index: linux-cip-rt/include/linux/netfilter/x_tables.h
  #include <uapi/linux/netfilter/x_tables.h>
  
  /**
-@@ -289,6 +290,8 @@ void xt_free_table_info(struct xt_table_
+@@ -289,6 +290,8 @@ void xt_free_table_info(struct xt_table_info *info);
   */
  DECLARE_PER_CPU(seqcount_t, xt_recseq);
  
@@ -36,7 +36,7 @@ Index: linux-cip-rt/include/linux/netfilter/x_tables.h
  /* xt_tee_enabled - true if x_tables needs to handle reentrancy
   *
   * Enabled if current ip(6)tables ruleset has at least one -j TEE rule.
-@@ -309,6 +312,9 @@ static inline unsigned int xt_write_recs
+@@ -309,6 +312,9 @@ static inline unsigned int xt_write_recseq_begin(void)
  {
  	unsigned int addend;
  
@@ -46,7 +46,7 @@ Index: linux-cip-rt/include/linux/netfilter/x_tables.h
  	/*
  	 * Low order bit of sequence is set if we already
  	 * called xt_write_recseq_begin().
-@@ -339,6 +345,7 @@ static inline void xt_write_recseq_end(u
+@@ -339,6 +345,7 @@ static inline void xt_write_recseq_end(unsigned int addend)
  	/* this is kind of a write_seqcount_end(), but addend is 0 or 1 */
  	smp_wmb();
  	__this_cpu_add(xt_recseq.sequence, addend);
@@ -54,10 +54,10 @@ Index: linux-cip-rt/include/linux/netfilter/x_tables.h
  }
  
  /*
-Index: linux-cip-rt/net/netfilter/core.c
-===================================================================
---- linux-cip-rt.orig/net/netfilter/core.c
-+++ linux-cip-rt/net/netfilter/core.c
+diff --git a/net/netfilter/core.c b/net/netfilter/core.c
+index f39276d1c2d7..10880c89d62f 100644
+--- a/net/netfilter/core.c
++++ b/net/netfilter/core.c
 @@ -22,11 +22,17 @@
  #include <linux/proc_fs.h>
  #include <linux/mutex.h>
@@ -76,3 +76,6 @@ Index: linux-cip-rt/net/netfilter/core.c
  static DEFINE_MUTEX(afinfo_mutex);
  
  const struct nf_afinfo __rcu *nf_afinfo[NFPROTO_NUMPROTO] __read_mostly;
+-- 
+2.9.5
+

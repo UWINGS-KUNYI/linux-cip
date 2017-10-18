@@ -1,4 +1,4 @@
-From 1f7e85afecd661939280b38e94c847c8371643d5 Mon Sep 17 00:00:00 2001
+From 3ab92504f8b6787cae47eec693d1066e9dfc98f6 Mon Sep 17 00:00:00 2001
 From: Julia Cartwright <julia@ni.com>
 Date: Fri, 20 Jan 2017 10:13:47 -0600
 Subject: [PATCH 370/376] pinctrl: qcom: Use raw spinlock variants
@@ -45,10 +45,10 @@ Signed-off-by: Steven Rostedt (VMware) <rostedt@goodmis.org>
  drivers/pinctrl/qcom/pinctrl-msm.c | 48 +++++++++++++++++++-------------------
  1 file changed, 24 insertions(+), 24 deletions(-)
 
-Index: linux-cip-rt/drivers/pinctrl/qcom/pinctrl-msm.c
-===================================================================
---- linux-cip-rt.orig/drivers/pinctrl/qcom/pinctrl-msm.c
-+++ linux-cip-rt/drivers/pinctrl/qcom/pinctrl-msm.c
+diff --git a/drivers/pinctrl/qcom/pinctrl-msm.c b/drivers/pinctrl/qcom/pinctrl-msm.c
+index 9736f9be5447..5fe9b173dcb3 100644
+--- a/drivers/pinctrl/qcom/pinctrl-msm.c
++++ b/drivers/pinctrl/qcom/pinctrl-msm.c
 @@ -60,7 +60,7 @@ struct msm_pinctrl {
  	struct notifier_block restart_nb;
  	int irq;
@@ -58,7 +58,7 @@ Index: linux-cip-rt/drivers/pinctrl/qcom/pinctrl-msm.c
  
  	DECLARE_BITMAP(dual_edge_irqs, MAX_NR_GPIO);
  	DECLARE_BITMAP(enabled_irqs, MAX_NR_GPIO);
-@@ -156,14 +156,14 @@ static int msm_pinmux_set_mux(struct pin
+@@ -156,14 +156,14 @@ static int msm_pinmux_set_mux(struct pinctrl_dev *pctldev,
  	if (WARN_ON(i == g->nfuncs))
  		return -EINVAL;
  
@@ -75,7 +75,7 @@ Index: linux-cip-rt/drivers/pinctrl/qcom/pinctrl-msm.c
  
  	return 0;
  }
-@@ -326,14 +326,14 @@ static int msm_config_group_set(struct p
+@@ -326,14 +326,14 @@ static int msm_config_group_set(struct pinctrl_dev *pctldev,
  			break;
  		case PIN_CONFIG_OUTPUT:
  			/* set output value */
@@ -92,7 +92,7 @@ Index: linux-cip-rt/drivers/pinctrl/qcom/pinctrl-msm.c
  
  			/* enable output */
  			arg = 1;
-@@ -354,12 +354,12 @@ static int msm_config_group_set(struct p
+@@ -354,12 +354,12 @@ static int msm_config_group_set(struct pinctrl_dev *pctldev,
  			return -EINVAL;
  		}
  
@@ -107,7 +107,7 @@ Index: linux-cip-rt/drivers/pinctrl/qcom/pinctrl-msm.c
  	}
  
  	return 0;
-@@ -387,13 +387,13 @@ static int msm_gpio_direction_input(stru
+@@ -387,13 +387,13 @@ static int msm_gpio_direction_input(struct gpio_chip *chip, unsigned offset)
  
  	g = &pctrl->soc->groups[offset];
  
@@ -123,7 +123,7 @@ Index: linux-cip-rt/drivers/pinctrl/qcom/pinctrl-msm.c
  
  	return 0;
  }
-@@ -407,7 +407,7 @@ static int msm_gpio_direction_output(str
+@@ -407,7 +407,7 @@ static int msm_gpio_direction_output(struct gpio_chip *chip, unsigned offset, in
  
  	g = &pctrl->soc->groups[offset];
  
@@ -132,7 +132,7 @@ Index: linux-cip-rt/drivers/pinctrl/qcom/pinctrl-msm.c
  
  	val = readl(pctrl->regs + g->io_reg);
  	if (value)
-@@ -420,7 +420,7 @@ static int msm_gpio_direction_output(str
+@@ -420,7 +420,7 @@ static int msm_gpio_direction_output(struct gpio_chip *chip, unsigned offset, in
  	val |= BIT(g->oe_bit);
  	writel(val, pctrl->regs + g->ctl_reg);
  
@@ -141,7 +141,7 @@ Index: linux-cip-rt/drivers/pinctrl/qcom/pinctrl-msm.c
  
  	return 0;
  }
-@@ -446,7 +446,7 @@ static void msm_gpio_set(struct gpio_chi
+@@ -446,7 +446,7 @@ static void msm_gpio_set(struct gpio_chip *chip, unsigned offset, int value)
  
  	g = &pctrl->soc->groups[offset];
  
@@ -150,7 +150,7 @@ Index: linux-cip-rt/drivers/pinctrl/qcom/pinctrl-msm.c
  
  	val = readl(pctrl->regs + g->io_reg);
  	if (value)
-@@ -455,7 +455,7 @@ static void msm_gpio_set(struct gpio_chi
+@@ -455,7 +455,7 @@ static void msm_gpio_set(struct gpio_chip *chip, unsigned offset, int value)
  		val &= ~BIT(g->out_bit);
  	writel(val, pctrl->regs + g->io_reg);
  
@@ -159,7 +159,7 @@ Index: linux-cip-rt/drivers/pinctrl/qcom/pinctrl-msm.c
  }
  
  #ifdef CONFIG_DEBUG_FS
-@@ -574,7 +574,7 @@ static void msm_gpio_irq_mask(struct irq
+@@ -574,7 +574,7 @@ static void msm_gpio_irq_mask(struct irq_data *d)
  
  	g = &pctrl->soc->groups[d->hwirq];
  
@@ -168,7 +168,7 @@ Index: linux-cip-rt/drivers/pinctrl/qcom/pinctrl-msm.c
  
  	val = readl(pctrl->regs + g->intr_cfg_reg);
  	val &= ~BIT(g->intr_enable_bit);
-@@ -582,7 +582,7 @@ static void msm_gpio_irq_mask(struct irq
+@@ -582,7 +582,7 @@ static void msm_gpio_irq_mask(struct irq_data *d)
  
  	clear_bit(d->hwirq, pctrl->enabled_irqs);
  
@@ -177,7 +177,7 @@ Index: linux-cip-rt/drivers/pinctrl/qcom/pinctrl-msm.c
  }
  
  static void msm_gpio_irq_unmask(struct irq_data *d)
-@@ -595,7 +595,7 @@ static void msm_gpio_irq_unmask(struct i
+@@ -595,7 +595,7 @@ static void msm_gpio_irq_unmask(struct irq_data *d)
  
  	g = &pctrl->soc->groups[d->hwirq];
  
@@ -186,7 +186,7 @@ Index: linux-cip-rt/drivers/pinctrl/qcom/pinctrl-msm.c
  
  	val = readl(pctrl->regs + g->intr_cfg_reg);
  	val |= BIT(g->intr_enable_bit);
-@@ -603,7 +603,7 @@ static void msm_gpio_irq_unmask(struct i
+@@ -603,7 +603,7 @@ static void msm_gpio_irq_unmask(struct irq_data *d)
  
  	set_bit(d->hwirq, pctrl->enabled_irqs);
  
@@ -195,7 +195,7 @@ Index: linux-cip-rt/drivers/pinctrl/qcom/pinctrl-msm.c
  }
  
  static void msm_gpio_irq_ack(struct irq_data *d)
-@@ -616,7 +616,7 @@ static void msm_gpio_irq_ack(struct irq_
+@@ -616,7 +616,7 @@ static void msm_gpio_irq_ack(struct irq_data *d)
  
  	g = &pctrl->soc->groups[d->hwirq];
  
@@ -204,7 +204,7 @@ Index: linux-cip-rt/drivers/pinctrl/qcom/pinctrl-msm.c
  
  	val = readl(pctrl->regs + g->intr_status_reg);
  	if (g->intr_ack_high)
-@@ -628,7 +628,7 @@ static void msm_gpio_irq_ack(struct irq_
+@@ -628,7 +628,7 @@ static void msm_gpio_irq_ack(struct irq_data *d)
  	if (test_bit(d->hwirq, pctrl->dual_edge_irqs))
  		msm_gpio_update_dual_edge_pos(pctrl, g, d);
  
@@ -213,7 +213,7 @@ Index: linux-cip-rt/drivers/pinctrl/qcom/pinctrl-msm.c
  }
  
  static int msm_gpio_irq_set_type(struct irq_data *d, unsigned int type)
-@@ -641,7 +641,7 @@ static int msm_gpio_irq_set_type(struct
+@@ -641,7 +641,7 @@ static int msm_gpio_irq_set_type(struct irq_data *d, unsigned int type)
  
  	g = &pctrl->soc->groups[d->hwirq];
  
@@ -222,7 +222,7 @@ Index: linux-cip-rt/drivers/pinctrl/qcom/pinctrl-msm.c
  
  	/*
  	 * For hw without possibility of detecting both edges
-@@ -715,7 +715,7 @@ static int msm_gpio_irq_set_type(struct
+@@ -715,7 +715,7 @@ static int msm_gpio_irq_set_type(struct irq_data *d, unsigned int type)
  	if (test_bit(d->hwirq, pctrl->dual_edge_irqs))
  		msm_gpio_update_dual_edge_pos(pctrl, g, d);
  
@@ -231,7 +231,7 @@ Index: linux-cip-rt/drivers/pinctrl/qcom/pinctrl-msm.c
  
  	if (type & (IRQ_TYPE_LEVEL_LOW | IRQ_TYPE_LEVEL_HIGH))
  		irq_set_handler_locked(d, handle_level_irq);
-@@ -731,11 +731,11 @@ static int msm_gpio_irq_set_wake(struct
+@@ -731,11 +731,11 @@ static int msm_gpio_irq_set_wake(struct irq_data *d, unsigned int on)
  	struct msm_pinctrl *pctrl = to_msm_pinctrl(gc);
  	unsigned long flags;
  
@@ -245,7 +245,7 @@ Index: linux-cip-rt/drivers/pinctrl/qcom/pinctrl-msm.c
  
  	return 0;
  }
-@@ -881,7 +881,7 @@ int msm_pinctrl_probe(struct platform_de
+@@ -881,7 +881,7 @@ int msm_pinctrl_probe(struct platform_device *pdev,
  	pctrl->soc = soc_data;
  	pctrl->chip = msm_gpio_template;
  
@@ -254,3 +254,6 @@ Index: linux-cip-rt/drivers/pinctrl/qcom/pinctrl-msm.c
  
  	res = platform_get_resource(pdev, IORESOURCE_MEM, 0);
  	pctrl->regs = devm_ioremap_resource(&pdev->dev, res);
+-- 
+2.9.5
+

@@ -1,4 +1,4 @@
-From f13e2a2ee6f7a01f972f8c68c77bdafdd96a0984 Mon Sep 17 00:00:00 2001
+From 06b06e90063f8abff8300262b89fbb4b9d373285 Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Wed, 31 Jul 2013 19:00:35 +0200
 Subject: [PATCH 142/376] rcu: use simple waitqueues
@@ -22,11 +22,11 @@ Signed-off-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
  kernel/rcu/tree_plugin.h | 18 +++++++++---------
  3 files changed, 22 insertions(+), 21 deletions(-)
 
-Index: linux-cip-rt/kernel/rcu/tree.c
-===================================================================
---- linux-cip-rt.orig/kernel/rcu/tree.c
-+++ linux-cip-rt/kernel/rcu/tree.c
-@@ -1633,7 +1633,7 @@ static void rcu_gp_kthread_wake(struct r
+diff --git a/kernel/rcu/tree.c b/kernel/rcu/tree.c
+index 136eb9533148..a0b2db46d900 100644
+--- a/kernel/rcu/tree.c
++++ b/kernel/rcu/tree.c
+@@ -1633,7 +1633,7 @@ static void rcu_gp_kthread_wake(struct rcu_state *rsp)
  	    !READ_ONCE(rsp->gp_flags) ||
  	    !rsp->gp_kthread)
  		return;
@@ -35,7 +35,7 @@ Index: linux-cip-rt/kernel/rcu/tree.c
  }
  
  /*
-@@ -2098,7 +2098,7 @@ static int __noreturn rcu_gp_kthread(voi
+@@ -2098,7 +2098,7 @@ static int __noreturn rcu_gp_kthread(void *arg)
  					       READ_ONCE(rsp->gpnum),
  					       TPS("reqwait"));
  			rsp->gp_state = RCU_GP_WAIT_GPS;
@@ -44,7 +44,7 @@ Index: linux-cip-rt/kernel/rcu/tree.c
  						 READ_ONCE(rsp->gp_flags) &
  						 RCU_GP_FLAG_INIT);
  			rsp->gp_state = RCU_GP_DONE_GPS;
-@@ -2128,7 +2128,7 @@ static int __noreturn rcu_gp_kthread(voi
+@@ -2128,7 +2128,7 @@ static int __noreturn rcu_gp_kthread(void *arg)
  					       READ_ONCE(rsp->gpnum),
  					       TPS("fqswait"));
  			rsp->gp_state = RCU_GP_WAIT_FQS;
@@ -53,7 +53,7 @@ Index: linux-cip-rt/kernel/rcu/tree.c
  					rcu_gp_fqs_check_wake(rsp, &gf), j);
  			rsp->gp_state = RCU_GP_DOING_FQS;
  			/* Locking provides needed memory barriers. */
-@@ -3550,7 +3550,7 @@ static void __rcu_report_exp_rnp(struct
+@@ -3550,7 +3550,7 @@ static void __rcu_report_exp_rnp(struct rcu_state *rsp, struct rcu_node *rnp,
  			raw_spin_unlock_irqrestore(&rnp->lock, flags);
  			if (wake) {
  				smp_mb(); /* EGP done before wake_up(). */
@@ -62,7 +62,7 @@ Index: linux-cip-rt/kernel/rcu/tree.c
  			}
  			break;
  		}
-@@ -3807,7 +3807,7 @@ static void synchronize_sched_expedited_
+@@ -3807,7 +3807,7 @@ static void synchronize_sched_expedited_wait(struct rcu_state *rsp)
  	jiffies_start = jiffies;
  
  	for (;;) {
@@ -71,7 +71,7 @@ Index: linux-cip-rt/kernel/rcu/tree.c
  				rsp->expedited_wq,
  				sync_rcu_preempt_exp_done(rnp_root),
  				jiffies_stall);
-@@ -3815,7 +3815,7 @@ static void synchronize_sched_expedited_
+@@ -3815,7 +3815,7 @@ static void synchronize_sched_expedited_wait(struct rcu_state *rsp)
  			return;
  		if (ret < 0) {
  			/* Hit a signal, disable CPU stall warnings. */
@@ -80,7 +80,7 @@ Index: linux-cip-rt/kernel/rcu/tree.c
  				   sync_rcu_preempt_exp_done(rnp_root));
  			return;
  		}
-@@ -4483,8 +4483,8 @@ static void __init rcu_init_one(struct r
+@@ -4483,8 +4483,8 @@ static void __init rcu_init_one(struct rcu_state *rsp,
  		}
  	}
  
@@ -91,10 +91,10 @@ Index: linux-cip-rt/kernel/rcu/tree.c
  	rnp = rsp->level[rcu_num_lvls - 1];
  	for_each_possible_cpu(i) {
  		while (i > rnp->grphi)
-Index: linux-cip-rt/kernel/rcu/tree.h
-===================================================================
---- linux-cip-rt.orig/kernel/rcu/tree.h
-+++ linux-cip-rt/kernel/rcu/tree.h
+diff --git a/kernel/rcu/tree.h b/kernel/rcu/tree.h
+index 9fb4e238d4dc..e7e0939d12cf 100644
+--- a/kernel/rcu/tree.h
++++ b/kernel/rcu/tree.h
 @@ -28,6 +28,7 @@
  #include <linux/cpumask.h>
  #include <linux/seqlock.h>
@@ -139,11 +139,11 @@ Index: linux-cip-rt/kernel/rcu/tree.h
  	int ncpus_snap;				/* # CPUs seen last time. */
  
  	unsigned long jiffies_force_qs;		/* Time at which to invoke */
-Index: linux-cip-rt/kernel/rcu/tree_plugin.h
-===================================================================
---- linux-cip-rt.orig/kernel/rcu/tree_plugin.h
-+++ linux-cip-rt/kernel/rcu/tree_plugin.h
-@@ -1830,7 +1830,7 @@ early_param("rcu_nocb_poll", parse_rcu_n
+diff --git a/kernel/rcu/tree_plugin.h b/kernel/rcu/tree_plugin.h
+index 019a1eb5e83a..86af12335cd2 100644
+--- a/kernel/rcu/tree_plugin.h
++++ b/kernel/rcu/tree_plugin.h
+@@ -1830,7 +1830,7 @@ early_param("rcu_nocb_poll", parse_rcu_nocb_poll);
   */
  static void rcu_nocb_gp_cleanup(struct rcu_state *rsp, struct rcu_node *rnp)
  {
@@ -152,7 +152,7 @@ Index: linux-cip-rt/kernel/rcu/tree_plugin.h
  }
  
  /*
-@@ -1848,8 +1848,8 @@ static void rcu_nocb_gp_set(struct rcu_n
+@@ -1848,8 +1848,8 @@ static void rcu_nocb_gp_set(struct rcu_node *rnp, int nrq)
  
  static void rcu_init_one_nocb(struct rcu_node *rnp)
  {
@@ -163,7 +163,7 @@ Index: linux-cip-rt/kernel/rcu/tree_plugin.h
  }
  
  #ifndef CONFIG_RCU_NOCB_CPU_ALL
-@@ -1874,7 +1874,7 @@ static void wake_nocb_leader(struct rcu_
+@@ -1874,7 +1874,7 @@ static void wake_nocb_leader(struct rcu_data *rdp, bool force)
  	if (READ_ONCE(rdp_leader->nocb_leader_sleep) || force) {
  		/* Prior smp_mb__after_atomic() orders against prior enqueue. */
  		WRITE_ONCE(rdp_leader->nocb_leader_sleep, false);
@@ -172,7 +172,7 @@ Index: linux-cip-rt/kernel/rcu/tree_plugin.h
  	}
  }
  
-@@ -2087,7 +2087,7 @@ static void rcu_nocb_wait_gp(struct rcu_
+@@ -2087,7 +2087,7 @@ static void rcu_nocb_wait_gp(struct rcu_data *rdp)
  	 */
  	trace_rcu_future_gp(rnp, rdp, c, TPS("StartWait"));
  	for (;;) {
@@ -181,7 +181,7 @@ Index: linux-cip-rt/kernel/rcu/tree_plugin.h
  			rnp->nocb_gp_wq[c & 0x1],
  			(d = ULONG_CMP_GE(READ_ONCE(rnp->completed), c)));
  		if (likely(d))
-@@ -2115,7 +2115,7 @@ wait_again:
+@@ -2115,7 +2115,7 @@ static void nocb_leader_wait(struct rcu_data *my_rdp)
  	/* Wait for callbacks to appear. */
  	if (!rcu_nocb_poll) {
  		trace_rcu_nocb_wake(my_rdp->rsp->name, my_rdp->cpu, "Sleep");
@@ -190,7 +190,7 @@ Index: linux-cip-rt/kernel/rcu/tree_plugin.h
  				!READ_ONCE(my_rdp->nocb_leader_sleep));
  		/* Memory barrier handled by smp_mb() calls below and repoll. */
  	} else if (firsttime) {
-@@ -2190,7 +2190,7 @@ wait_again:
+@@ -2190,7 +2190,7 @@ static void nocb_leader_wait(struct rcu_data *my_rdp)
  			 * List was empty, wake up the follower.
  			 * Memory barriers supplied by atomic_long_add().
  			 */
@@ -199,7 +199,7 @@ Index: linux-cip-rt/kernel/rcu/tree_plugin.h
  		}
  	}
  
-@@ -2211,7 +2211,7 @@ static void nocb_follower_wait(struct rc
+@@ -2211,7 +2211,7 @@ static void nocb_follower_wait(struct rcu_data *rdp)
  		if (!rcu_nocb_poll) {
  			trace_rcu_nocb_wake(rdp->rsp->name, rdp->cpu,
  					    "FollowerSleep");
@@ -217,3 +217,6 @@ Index: linux-cip-rt/kernel/rcu/tree_plugin.h
  	rdp->nocb_follower_tail = &rdp->nocb_follower_head;
  }
  
+-- 
+2.9.5
+

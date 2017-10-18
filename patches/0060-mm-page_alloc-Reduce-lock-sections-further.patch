@@ -1,4 +1,4 @@
-From 2627c091ac4c9de49ebabe47ec20b3c006df0520 Mon Sep 17 00:00:00 2001
+From 0701bc71c3007274221035b05e7c2aebbde15453 Mon Sep 17 00:00:00 2001
 From: Peter Zijlstra <peterz@infradead.org>
 Date: Fri, 3 Jul 2009 08:44:37 -0500
 Subject: [PATCH 060/376] mm: page_alloc: Reduce lock sections further
@@ -12,11 +12,11 @@ Signed-off-by: Thomas Gleixner <tglx@linutronix.de>
  mm/page_alloc.c | 89 ++++++++++++++++++++++++++++++++++++++++-----------------
  1 file changed, 63 insertions(+), 26 deletions(-)
 
-Index: linux-cip-rt/mm/page_alloc.c
-===================================================================
---- linux-cip-rt.orig/mm/page_alloc.c
-+++ linux-cip-rt/mm/page_alloc.c
-@@ -818,7 +818,7 @@ static inline int free_pages_check(struc
+diff --git a/mm/page_alloc.c b/mm/page_alloc.c
+index d7950c19477a..526b91c2164e 100644
+--- a/mm/page_alloc.c
++++ b/mm/page_alloc.c
+@@ -818,7 +818,7 @@ static inline int free_pages_check(struct page *page)
  }
  
  /*
@@ -25,7 +25,7 @@ Index: linux-cip-rt/mm/page_alloc.c
   * Assumes all pages on list are in same zone, and of same order.
   * count is the number of pages to free.
   *
-@@ -829,18 +829,53 @@ static inline int free_pages_check(struc
+@@ -829,18 +829,53 @@ static inline int free_pages_check(struct page *page)
   * pinned" detection logic.
   */
  static void free_pcppages_bulk(struct zone *zone, int count,
@@ -83,7 +83,7 @@ Index: linux-cip-rt/mm/page_alloc.c
  	while (to_free) {
  		struct page *page;
  		struct list_head *list;
-@@ -856,7 +891,7 @@ static void free_pcppages_bulk(struct zo
+@@ -856,7 +891,7 @@ static void free_pcppages_bulk(struct zone *zone, int count,
  			batch_free++;
  			if (++migratetype == MIGRATE_PCPTYPES)
  				migratetype = 0;
@@ -92,7 +92,7 @@ Index: linux-cip-rt/mm/page_alloc.c
  		} while (list_empty(list));
  
  		/* This is the only non-empty list. Free them all. */
-@@ -864,24 +899,12 @@ static void free_pcppages_bulk(struct zo
+@@ -864,24 +899,12 @@ static void free_pcppages_bulk(struct zone *zone, int count,
  			batch_free = to_free;
  
  		do {
@@ -119,7 +119,7 @@ Index: linux-cip-rt/mm/page_alloc.c
  }
  
  static void free_one_page(struct zone *zone,
-@@ -890,7 +913,9 @@ static void free_one_page(struct zone *z
+@@ -890,7 +913,9 @@ static void free_one_page(struct zone *zone,
  				int migratetype)
  {
  	unsigned long nr_scanned;
@@ -130,7 +130,7 @@ Index: linux-cip-rt/mm/page_alloc.c
  	nr_scanned = zone_page_state(zone, NR_PAGES_SCANNED);
  	if (nr_scanned)
  		__mod_zone_page_state(zone, NR_PAGES_SCANNED, -nr_scanned);
-@@ -900,7 +925,7 @@ static void free_one_page(struct zone *z
+@@ -900,7 +925,7 @@ static void free_one_page(struct zone *zone,
  		migratetype = get_pfnblock_migratetype(page, pfn);
  	}
  	__free_one_page(page, pfn, zone, order, migratetype);
@@ -139,7 +139,7 @@ Index: linux-cip-rt/mm/page_alloc.c
  }
  
  static int free_tail_pages_check(struct page *head_page, struct page *page)
-@@ -1922,16 +1947,18 @@ static int rmqueue_bulk(struct zone *zon
+@@ -1922,16 +1947,18 @@ static int rmqueue_bulk(struct zone *zone, unsigned int order,
  void drain_zone_pages(struct zone *zone, struct per_cpu_pages *pcp)
  {
  	unsigned long flags;
@@ -159,7 +159,7 @@ Index: linux-cip-rt/mm/page_alloc.c
  }
  #endif
  
-@@ -1947,16 +1974,21 @@ static void drain_pages_zone(unsigned in
+@@ -1947,16 +1974,21 @@ static void drain_pages_zone(unsigned int cpu, struct zone *zone)
  	unsigned long flags;
  	struct per_cpu_pageset *pset;
  	struct per_cpu_pages *pcp;
@@ -183,7 +183,7 @@ Index: linux-cip-rt/mm/page_alloc.c
  }
  
  /*
-@@ -2134,8 +2166,13 @@ void free_hot_cold_page(struct page *pag
+@@ -2134,8 +2166,13 @@ void free_hot_cold_page(struct page *page, bool cold)
  	pcp->count++;
  	if (pcp->count >= pcp->high) {
  		unsigned long batch = READ_ONCE(pcp->batch);
@@ -198,3 +198,6 @@ Index: linux-cip-rt/mm/page_alloc.c
  	}
  
  out:
+-- 
+2.9.5
+

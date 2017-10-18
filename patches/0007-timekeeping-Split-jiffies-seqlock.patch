@@ -1,4 +1,4 @@
-From 6125112961f575976596ed1311b384d7eb719a4f Mon Sep 17 00:00:00 2001
+From 5561bcc0873b5166a31832d3c92177263788e096 Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Thu, 14 Feb 2013 22:36:59 +0100
 Subject: [PATCH 007/376] timekeeping: Split jiffies seqlock
@@ -15,11 +15,11 @@ Signed-off-by: Thomas Gleixner <tglx@linutronix.de>
  kernel/time/timekeeping.h |  3 ++-
  5 files changed, 28 insertions(+), 17 deletions(-)
 
-Index: linux-cip-rt/kernel/time/jiffies.c
-===================================================================
---- linux-cip-rt.orig/kernel/time/jiffies.c
-+++ linux-cip-rt/kernel/time/jiffies.c
-@@ -74,7 +74,8 @@ static struct clocksource clocksource_ji
+diff --git a/kernel/time/jiffies.c b/kernel/time/jiffies.c
+index 347fecf86a3f..2ede47408a3e 100644
+--- a/kernel/time/jiffies.c
++++ b/kernel/time/jiffies.c
+@@ -74,7 +74,8 @@ static struct clocksource clocksource_jiffies = {
  	.max_cycles	= 10,
  };
  
@@ -41,10 +41,10 @@ Index: linux-cip-rt/kernel/time/jiffies.c
  	return ret;
  }
  EXPORT_SYMBOL(get_jiffies_64);
-Index: linux-cip-rt/kernel/time/tick-common.c
-===================================================================
---- linux-cip-rt.orig/kernel/time/tick-common.c
-+++ linux-cip-rt/kernel/time/tick-common.c
+diff --git a/kernel/time/tick-common.c b/kernel/time/tick-common.c
+index 4fcd99e12aa0..5a47f2e98faf 100644
+--- a/kernel/time/tick-common.c
++++ b/kernel/time/tick-common.c
 @@ -79,13 +79,15 @@ int tick_is_oneshot_available(void)
  static void tick_periodic(int cpu)
  {
@@ -63,7 +63,7 @@ Index: linux-cip-rt/kernel/time/tick-common.c
  		update_wall_time();
  	}
  
-@@ -157,9 +159,9 @@ void tick_setup_periodic(struct clock_ev
+@@ -157,9 +159,9 @@ void tick_setup_periodic(struct clock_event_device *dev, int broadcast)
  		ktime_t next;
  
  		do {
@@ -75,11 +75,11 @@ Index: linux-cip-rt/kernel/time/tick-common.c
  
  		clockevents_switch_state(dev, CLOCK_EVT_STATE_ONESHOT);
  
-Index: linux-cip-rt/kernel/time/tick-sched.c
-===================================================================
---- linux-cip-rt.orig/kernel/time/tick-sched.c
-+++ linux-cip-rt/kernel/time/tick-sched.c
-@@ -62,7 +62,8 @@ static void tick_do_update_jiffies64(kti
+diff --git a/kernel/time/tick-sched.c b/kernel/time/tick-sched.c
+index 22c57e191a23..9579f7985093 100644
+--- a/kernel/time/tick-sched.c
++++ b/kernel/time/tick-sched.c
+@@ -62,7 +62,8 @@ static void tick_do_update_jiffies64(ktime_t now)
  		return;
  
  	/* Reevalute with jiffies_lock held */
@@ -89,7 +89,7 @@ Index: linux-cip-rt/kernel/time/tick-sched.c
  
  	delta = ktime_sub(now, last_jiffies_update);
  	if (delta.tv64 >= tick_period.tv64) {
-@@ -85,10 +86,12 @@ static void tick_do_update_jiffies64(kti
+@@ -85,10 +86,12 @@ static void tick_do_update_jiffies64(ktime_t now)
  		/* Keep the tick_next_period variable up to date */
  		tick_next_period = ktime_add(last_jiffies_update, tick_period);
  	} else {
@@ -104,7 +104,7 @@ Index: linux-cip-rt/kernel/time/tick-sched.c
  	update_wall_time();
  }
  
-@@ -99,12 +102,14 @@ static ktime_t tick_init_jiffy_update(vo
+@@ -99,12 +102,14 @@ static ktime_t tick_init_jiffy_update(void)
  {
  	ktime_t period;
  
@@ -121,7 +121,7 @@ Index: linux-cip-rt/kernel/time/tick-sched.c
  	return period;
  }
  
-@@ -578,10 +583,10 @@ static ktime_t tick_nohz_stop_sched_tick
+@@ -578,10 +583,10 @@ static ktime_t tick_nohz_stop_sched_tick(struct tick_sched *ts,
  
  	/* Read jiffies and the time when jiffies were updated last */
  	do {
@@ -134,10 +134,10 @@ Index: linux-cip-rt/kernel/time/tick-sched.c
  	ts->last_jiffies = basejiff;
  
  	if (rcu_needs_cpu(basemono, &next_rcu) ||
-Index: linux-cip-rt/kernel/time/timekeeping.c
-===================================================================
---- linux-cip-rt.orig/kernel/time/timekeeping.c
-+++ linux-cip-rt/kernel/time/timekeeping.c
+diff --git a/kernel/time/timekeeping.c b/kernel/time/timekeeping.c
+index 6e4866834d26..6c3e5323d06b 100644
+--- a/kernel/time/timekeeping.c
++++ b/kernel/time/timekeeping.c
 @@ -2091,8 +2091,10 @@ EXPORT_SYMBOL(hardpps);
   */
  void xtime_update(unsigned long ticks)
@@ -151,10 +151,10 @@ Index: linux-cip-rt/kernel/time/timekeeping.c
 +	raw_spin_unlock(&jiffies_lock);
  	update_wall_time();
  }
-Index: linux-cip-rt/kernel/time/timekeeping.h
-===================================================================
---- linux-cip-rt.orig/kernel/time/timekeeping.h
-+++ linux-cip-rt/kernel/time/timekeeping.h
+diff --git a/kernel/time/timekeeping.h b/kernel/time/timekeeping.h
+index 704f595ce83f..763a3e5121ff 100644
+--- a/kernel/time/timekeeping.h
++++ b/kernel/time/timekeeping.h
 @@ -19,7 +19,8 @@ extern void timekeeping_resume(void);
  extern void do_timer(unsigned long ticks);
  extern void update_wall_time(void);
@@ -165,3 +165,6 @@ Index: linux-cip-rt/kernel/time/timekeeping.h
  
  #define CS_NAME_LEN	32
  
+-- 
+2.9.5
+

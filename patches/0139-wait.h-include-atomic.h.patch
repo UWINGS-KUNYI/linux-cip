@@ -1,4 +1,4 @@
-From cbb42fe03977da2402fb5e8cc767907dc628539b Mon Sep 17 00:00:00 2001
+From a922f81ef1c870a72620feb4f0c93fdd48cc4a46 Mon Sep 17 00:00:00 2001
 From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 Date: Mon, 28 Oct 2013 12:19:57 +0100
 Subject: [PATCH 139/376] wait.h: include atomic.h
@@ -24,10 +24,10 @@ Signed-off-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
  include/linux/wait.h | 1 +
  1 file changed, 1 insertion(+)
 
-Index: linux-cip-rt/include/linux/wait.h
-===================================================================
---- linux-cip-rt.orig/include/linux/wait.h
-+++ linux-cip-rt/include/linux/wait.h
+diff --git a/include/linux/wait.h b/include/linux/wait.h
+index 513b36f04dfd..981c8a840f96 100644
+--- a/include/linux/wait.h
++++ b/include/linux/wait.h
 @@ -8,6 +8,7 @@
  #include <linux/spinlock.h>
  #include <asm/current.h>
@@ -36,3 +36,6 @@ Index: linux-cip-rt/include/linux/wait.h
  
  typedef struct __wait_queue wait_queue_t;
  typedef int (*wait_queue_func_t)(wait_queue_t *wait, unsigned mode, int flags, void *key);
+-- 
+2.9.5
+

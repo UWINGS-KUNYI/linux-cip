@@ -1,4 +1,4 @@
-From 76c80f485086a43d0a4d485e524f47e8b39045a3 Mon Sep 17 00:00:00 2001
+From b520709b1c64d8dc5d5163a9f4d248a945b9d0e1 Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Fri, 3 Jul 2009 08:44:34 -0500
 Subject: [PATCH 045/376] mm/scatterlist: Do not disable irqs on RT
@@ -13,11 +13,11 @@ Signed-off-by: Thomas Gleixner <tglx@linutronix.de>
  lib/scatterlist.c | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-Index: linux-cip-rt/lib/scatterlist.c
-===================================================================
---- linux-cip-rt.orig/lib/scatterlist.c
-+++ linux-cip-rt/lib/scatterlist.c
-@@ -620,7 +620,7 @@ void sg_miter_stop(struct sg_mapping_ite
+diff --git a/lib/scatterlist.c b/lib/scatterlist.c
+index bafa9933fa76..ebe3b7edd086 100644
+--- a/lib/scatterlist.c
++++ b/lib/scatterlist.c
+@@ -620,7 +620,7 @@ void sg_miter_stop(struct sg_mapping_iter *miter)
  			flush_kernel_dcache_page(miter->page);
  
  		if (miter->__flags & SG_MITER_ATOMIC) {
@@ -26,7 +26,7 @@ Index: linux-cip-rt/lib/scatterlist.c
  			kunmap_atomic(miter->addr);
  		} else
  			kunmap(miter->page);
-@@ -664,7 +664,7 @@ size_t sg_copy_buffer(struct scatterlist
+@@ -664,7 +664,7 @@ size_t sg_copy_buffer(struct scatterlist *sgl, unsigned int nents, void *buf,
  	if (!sg_miter_skip(&miter, skip))
  		return false;
  
@@ -35,7 +35,7 @@ Index: linux-cip-rt/lib/scatterlist.c
  
  	while (sg_miter_next(&miter) && offset < buflen) {
  		unsigned int len;
-@@ -681,7 +681,7 @@ size_t sg_copy_buffer(struct scatterlist
+@@ -681,7 +681,7 @@ size_t sg_copy_buffer(struct scatterlist *sgl, unsigned int nents, void *buf,
  
  	sg_miter_stop(&miter);
  
@@ -44,3 +44,6 @@ Index: linux-cip-rt/lib/scatterlist.c
  	return offset;
  }
  EXPORT_SYMBOL(sg_copy_buffer);
+-- 
+2.9.5
+

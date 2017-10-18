@@ -1,4 +1,4 @@
-From ca456f31c9b9df59ab1bd99c6a799c40d5093057 Mon Sep 17 00:00:00 2001
+From b1b6a731c05db8dd75535142ce7a83407bf7ccb8 Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Sun, 13 Nov 2011 17:17:09 +0100
 Subject: [PATCH 109/376] softirq: Check preemption after reenabling interrupts
@@ -20,11 +20,11 @@ Signed-off-by: Thomas Gleixner <tglx@linutronix.de>
  net/core/dev.c          | 7 +++++++
  4 files changed, 16 insertions(+)
 
-Index: linux-cip-rt/block/blk-iopoll.c
-===================================================================
---- linux-cip-rt.orig/block/blk-iopoll.c
-+++ linux-cip-rt/block/blk-iopoll.c
-@@ -35,6 +35,7 @@ void blk_iopoll_sched(struct blk_iopoll
+diff --git a/block/blk-iopoll.c b/block/blk-iopoll.c
+index 0736729d6494..3e21e31d0d7e 100644
+--- a/block/blk-iopoll.c
++++ b/block/blk-iopoll.c
+@@ -35,6 +35,7 @@ void blk_iopoll_sched(struct blk_iopoll *iop)
  	list_add_tail(&iop->list, this_cpu_ptr(&blk_cpu_iopoll));
  	__raise_softirq_irqoff(BLOCK_IOPOLL_SOFTIRQ);
  	local_irq_restore(flags);
@@ -32,7 +32,7 @@ Index: linux-cip-rt/block/blk-iopoll.c
  }
  EXPORT_SYMBOL(blk_iopoll_sched);
  
-@@ -132,6 +133,7 @@ static void blk_iopoll_softirq(struct so
+@@ -132,6 +133,7 @@ static void blk_iopoll_softirq(struct softirq_action *h)
  		__raise_softirq_irqoff(BLOCK_IOPOLL_SOFTIRQ);
  
  	local_irq_enable();
@@ -40,7 +40,7 @@ Index: linux-cip-rt/block/blk-iopoll.c
  }
  
  /**
-@@ -201,6 +203,7 @@ static int blk_iopoll_cpu_notify(struct
+@@ -201,6 +203,7 @@ static int blk_iopoll_cpu_notify(struct notifier_block *self,
  				 this_cpu_ptr(&blk_cpu_iopoll));
  		__raise_softirq_irqoff(BLOCK_IOPOLL_SOFTIRQ);
  		local_irq_enable();
@@ -48,10 +48,10 @@ Index: linux-cip-rt/block/blk-iopoll.c
  	}
  
  	return NOTIFY_OK;
-Index: linux-cip-rt/block/blk-softirq.c
-===================================================================
---- linux-cip-rt.orig/block/blk-softirq.c
-+++ linux-cip-rt/block/blk-softirq.c
+diff --git a/block/blk-softirq.c b/block/blk-softirq.c
+index 53b1737e978d..81c3c0a62edf 100644
+--- a/block/blk-softirq.c
++++ b/block/blk-softirq.c
 @@ -51,6 +51,7 @@ static void trigger_softirq(void *data)
  		raise_softirq_irqoff(BLOCK_SOFTIRQ);
  
@@ -60,7 +60,7 @@ Index: linux-cip-rt/block/blk-softirq.c
  }
  
  /*
-@@ -93,6 +94,7 @@ static int blk_cpu_notify(struct notifie
+@@ -93,6 +94,7 @@ static int blk_cpu_notify(struct notifier_block *self, unsigned long action,
  				 this_cpu_ptr(&blk_cpu_done));
  		raise_softirq_irqoff(BLOCK_SOFTIRQ);
  		local_irq_enable();
@@ -68,7 +68,7 @@ Index: linux-cip-rt/block/blk-softirq.c
  	}
  
  	return NOTIFY_OK;
-@@ -150,6 +152,7 @@ do_local:
+@@ -150,6 +152,7 @@ void __blk_complete_request(struct request *req)
  		goto do_local;
  
  	local_irq_restore(flags);
@@ -76,10 +76,10 @@ Index: linux-cip-rt/block/blk-softirq.c
  }
  
  /**
-Index: linux-cip-rt/include/linux/preempt.h
-===================================================================
---- linux-cip-rt.orig/include/linux/preempt.h
-+++ linux-cip-rt/include/linux/preempt.h
+diff --git a/include/linux/preempt.h b/include/linux/preempt.h
+index 210bd26b1882..2b761d0c89d6 100644
+--- a/include/linux/preempt.h
++++ b/include/linux/preempt.h
 @@ -160,8 +160,10 @@ do { \
  
  #ifdef CONFIG_PREEMPT_RT_BASE
@@ -99,11 +99,11 @@ Index: linux-cip-rt/include/linux/preempt.h
  #define preemptible()				0
  
  #endif /* CONFIG_PREEMPT_COUNT */
-Index: linux-cip-rt/net/core/dev.c
-===================================================================
---- linux-cip-rt.orig/net/core/dev.c
-+++ linux-cip-rt/net/core/dev.c
-@@ -2268,6 +2268,7 @@ static inline void __netif_reschedule(st
+diff --git a/net/core/dev.c b/net/core/dev.c
+index 87b8754f34ac..db34fbb9e6bb 100644
+--- a/net/core/dev.c
++++ b/net/core/dev.c
+@@ -2268,6 +2268,7 @@ static inline void __netif_reschedule(struct Qdisc *q)
  	sd->output_queue_tailp = &q->next_sched;
  	raise_softirq_irqoff(NET_TX_SOFTIRQ);
  	local_irq_restore(flags);
@@ -111,7 +111,7 @@ Index: linux-cip-rt/net/core/dev.c
  }
  
  void __netif_schedule(struct Qdisc *q)
-@@ -2349,6 +2350,7 @@ void __dev_kfree_skb_irq(struct sk_buff
+@@ -2349,6 +2350,7 @@ void __dev_kfree_skb_irq(struct sk_buff *skb, enum skb_free_reason reason)
  	__this_cpu_write(softnet_data.completion_queue, skb);
  	raise_softirq_irqoff(NET_TX_SOFTIRQ);
  	local_irq_restore(flags);
@@ -119,7 +119,7 @@ Index: linux-cip-rt/net/core/dev.c
  }
  EXPORT_SYMBOL(__dev_kfree_skb_irq);
  
-@@ -3549,6 +3551,7 @@ drop:
+@@ -3549,6 +3551,7 @@ static int enqueue_to_backlog(struct sk_buff *skb, int cpu,
  	rps_unlock(sd);
  
  	local_irq_restore(flags);
@@ -127,7 +127,7 @@ Index: linux-cip-rt/net/core/dev.c
  
  	atomic_long_inc(&skb->dev->rx_dropped);
  	kfree_skb(skb);
-@@ -4559,6 +4562,7 @@ static void net_rps_action_and_irq_enabl
+@@ -4559,6 +4562,7 @@ static void net_rps_action_and_irq_enable(struct softnet_data *sd)
  		sd->rps_ipi_list = NULL;
  
  		local_irq_enable();
@@ -135,7 +135,7 @@ Index: linux-cip-rt/net/core/dev.c
  
  		/* Send pending IPI's to kick RPS processing on remote cpus. */
  		while (remsd) {
-@@ -4572,6 +4576,7 @@ static void net_rps_action_and_irq_enabl
+@@ -4572,6 +4576,7 @@ static void net_rps_action_and_irq_enable(struct softnet_data *sd)
  	} else
  #endif
  		local_irq_enable();
@@ -143,7 +143,7 @@ Index: linux-cip-rt/net/core/dev.c
  }
  
  static bool sd_has_rps_ipi_waiting(struct softnet_data *sd)
-@@ -4653,6 +4658,7 @@ void __napi_schedule(struct napi_struct
+@@ -4653,6 +4658,7 @@ void __napi_schedule(struct napi_struct *n)
  	local_irq_save(flags);
  	____napi_schedule(this_cpu_ptr(&softnet_data), n);
  	local_irq_restore(flags);
@@ -151,7 +151,7 @@ Index: linux-cip-rt/net/core/dev.c
  }
  EXPORT_SYMBOL(__napi_schedule);
  
-@@ -7506,6 +7512,7 @@ static int dev_cpu_callback(struct notif
+@@ -7506,6 +7512,7 @@ static int dev_cpu_callback(struct notifier_block *nfb,
  
  	raise_softirq_irqoff(NET_TX_SOFTIRQ);
  	local_irq_enable();
@@ -159,3 +159,6 @@ Index: linux-cip-rt/net/core/dev.c
  
  	/* Process offline CPU's input_pkt_queue */
  	while ((skb = __skb_dequeue(&oldsd->process_queue))) {
+-- 
+2.9.5
+

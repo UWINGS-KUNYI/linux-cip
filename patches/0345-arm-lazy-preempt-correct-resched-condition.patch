@@ -1,4 +1,4 @@
-From 5f6ae77fda81d3a2708683e0eb66cc3b441a8e13 Mon Sep 17 00:00:00 2001
+From 30a4008ca0369f408ae988de8a1f5dcde0311c9f Mon Sep 17 00:00:00 2001
 From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 Date: Tue, 24 May 2016 12:56:38 +0200
 Subject: [PATCH 345/376] arm: lazy preempt: correct resched condition
@@ -15,11 +15,11 @@ Signed-off-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
  arch/arm/kernel/entry-armv.S | 6 +++++-
  1 file changed, 5 insertions(+), 1 deletion(-)
 
-Index: linux-cip-rt/arch/arm/kernel/entry-armv.S
-===================================================================
---- linux-cip-rt.orig/arch/arm/kernel/entry-armv.S
-+++ linux-cip-rt/arch/arm/kernel/entry-armv.S
-@@ -244,7 +244,11 @@ svc_preempt:
+diff --git a/arch/arm/kernel/entry-armv.S b/arch/arm/kernel/entry-armv.S
+index d66b1aef2083..d044cea59f54 100644
+--- a/arch/arm/kernel/entry-armv.S
++++ b/arch/arm/kernel/entry-armv.S
+@@ -244,7 +244,11 @@ ENDPROC(__irq_svc)
  	bne	1b
  	tst	r0, #_TIF_NEED_RESCHED_LAZY
  	reteq	r8				@ go again
@@ -32,3 +32,6 @@ Index: linux-cip-rt/arch/arm/kernel/entry-armv.S
  #endif
  
  __und_fault:
+-- 
+2.9.5
+

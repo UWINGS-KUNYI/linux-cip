@@ -1,4 +1,4 @@
-From 4bb417ff690aff38e7c121208f7c03394f565c07 Mon Sep 17 00:00:00 2001
+From f91633b27a8894293667c254f7066a1ceeb0bfeb Mon Sep 17 00:00:00 2001
 From: Mike Galbraith <umgwanakikbuti@gmail.com>
 Date: Fri, 2 May 2014 13:13:34 +0200
 Subject: [PATCH 135/376] stomp-machine: use lg_global_trylock_relax() to dead
@@ -17,11 +17,11 @@ Signed-off-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
  kernel/stop_machine.c | 25 +++++++++++++++----------
  1 file changed, 15 insertions(+), 10 deletions(-)
 
-Index: linux-cip-rt/kernel/stop_machine.c
-===================================================================
---- linux-cip-rt.orig/kernel/stop_machine.c
-+++ linux-cip-rt/kernel/stop_machine.c
-@@ -276,7 +276,7 @@ int stop_two_cpus(unsigned int cpu1, uns
+diff --git a/kernel/stop_machine.c b/kernel/stop_machine.c
+index f33914197161..2c5acc882bad 100644
+--- a/kernel/stop_machine.c
++++ b/kernel/stop_machine.c
+@@ -276,7 +276,7 @@ int stop_two_cpus(unsigned int cpu1, unsigned int cpu2, cpu_stop_fn_t fn, void *
  	struct cpu_stop_work work1, work2;
  	struct multi_stop_data msdata;
  
@@ -30,7 +30,7 @@ Index: linux-cip-rt/kernel/stop_machine.c
  	msdata = (struct multi_stop_data){
  		.fn = fn,
  		.data = arg,
-@@ -296,11 +296,11 @@ int stop_two_cpus(unsigned int cpu1, uns
+@@ -296,11 +296,11 @@ int stop_two_cpus(unsigned int cpu1, unsigned int cpu2, cpu_stop_fn_t fn, void *
  	if (cpu1 > cpu2)
  		swap(cpu1, cpu2);
  	if (cpu_stop_queue_two_works(cpu1, &work1, cpu2, &work2)) {
@@ -70,7 +70,7 @@ Index: linux-cip-rt/kernel/stop_machine.c
  	for_each_cpu(cpu, cpumask) {
  		work = &per_cpu(cpu_stopper.stop_work, cpu);
  		work->fn = fn;
-@@ -360,7 +363,7 @@ static int __stop_cpus(const struct cpum
+@@ -360,7 +363,7 @@ static int __stop_cpus(const struct cpumask *cpumask,
  	struct cpu_stop_done done;
  
  	cpu_stop_init_done(&done, cpumask_weight(cpumask));
@@ -88,7 +88,7 @@ Index: linux-cip-rt/kernel/stop_machine.c
  	BUG_ON(smpboot_register_percpu_thread(&cpu_stop_threads));
  	stop_machine_unpark(raw_smp_processor_id());
  	stop_machine_initialized = true;
-@@ -654,7 +659,7 @@ int stop_machine_from_inactive_cpu(cpu_s
+@@ -654,7 +659,7 @@ int stop_machine_from_inactive_cpu(cpu_stop_fn_t fn, void *data,
  	set_state(&msdata, MULTI_STOP_PREPARE);
  	cpu_stop_init_done(&done, num_active_cpus());
  	queue_stop_cpus_work(cpu_active_mask, multi_cpu_stop, &msdata,
@@ -97,3 +97,6 @@ Index: linux-cip-rt/kernel/stop_machine.c
  	ret = multi_cpu_stop(&msdata);
  
  	/* Busy wait for completion. */
+-- 
+2.9.5
+

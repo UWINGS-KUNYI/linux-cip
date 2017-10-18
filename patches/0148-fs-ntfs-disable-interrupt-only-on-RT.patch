@@ -1,4 +1,4 @@
-From e9c908dc0a42d308f459c462f46c94295aafc917 Mon Sep 17 00:00:00 2001
+From 2a2fdf51da2fb699afdafb39658ec8b6b8ea6804 Mon Sep 17 00:00:00 2001
 From: Mike Galbraith <efault@gmx.de>
 Date: Fri, 3 Jul 2009 08:44:12 -0500
 Subject: [PATCH 148/376] fs: ntfs: disable interrupt only on !RT
@@ -39,11 +39,11 @@ Signed-off-by: Thomas Gleixner <tglx@linutronix.de>
  fs/ntfs/aops.c | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-Index: linux-cip-rt/fs/ntfs/aops.c
-===================================================================
---- linux-cip-rt.orig/fs/ntfs/aops.c
-+++ linux-cip-rt/fs/ntfs/aops.c
-@@ -143,13 +143,13 @@ static void ntfs_end_buffer_async_read(s
+diff --git a/fs/ntfs/aops.c b/fs/ntfs/aops.c
+index 39b08f5b8c76..f0de4b6b8bf3 100644
+--- a/fs/ntfs/aops.c
++++ b/fs/ntfs/aops.c
+@@ -143,13 +143,13 @@ static void ntfs_end_buffer_async_read(struct buffer_head *bh, int uptodate)
  		recs = PAGE_CACHE_SIZE / rec_size;
  		/* Should have been verified before we got here... */
  		BUG_ON(!recs);
@@ -59,3 +59,6 @@ Index: linux-cip-rt/fs/ntfs/aops.c
  		flush_dcache_page(page);
  		if (likely(page_uptodate && !PageError(page)))
  			SetPageUptodate(page);
+-- 
+2.9.5
+

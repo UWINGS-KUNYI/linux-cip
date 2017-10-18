@@ -1,4 +1,4 @@
-From 8109ca5b674a721351e77e1457c51dcc31968d11 Mon Sep 17 00:00:00 2001
+From 87cc60caadecfa7acd093a5091a3cd3d169041ee Mon Sep 17 00:00:00 2001
 From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 Date: Sat, 3 May 2014 11:00:29 +0200
 Subject: [PATCH 164/376] blk-mq: revert raw locks, post pone notifier to
@@ -19,10 +19,10 @@ Signed-off-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
  block/blk-mq.c     |  2 +-
  2 files changed, 11 insertions(+), 8 deletions(-)
 
-Index: linux-cip-rt/block/blk-mq-cpu.c
-===================================================================
---- linux-cip-rt.orig/block/blk-mq-cpu.c
-+++ linux-cip-rt/block/blk-mq-cpu.c
+diff --git a/block/blk-mq-cpu.c b/block/blk-mq-cpu.c
+index bb3ed488f7b5..628c6c13c482 100644
+--- a/block/blk-mq-cpu.c
++++ b/block/blk-mq-cpu.c
 @@ -16,7 +16,7 @@
  #include "blk-mq.h"
  
@@ -32,7 +32,7 @@ Index: linux-cip-rt/block/blk-mq-cpu.c
  
  static int blk_mq_main_cpu_notify(struct notifier_block *self,
  				  unsigned long action, void *hcpu)
-@@ -25,7 +25,10 @@ static int blk_mq_main_cpu_notify(struct
+@@ -25,7 +25,10 @@ static int blk_mq_main_cpu_notify(struct notifier_block *self,
  	struct blk_mq_cpu_notifier *notify;
  	int ret = NOTIFY_OK;
  
@@ -44,7 +44,7 @@ Index: linux-cip-rt/block/blk-mq-cpu.c
  
  	list_for_each_entry(notify, &blk_mq_cpu_notify_list, list) {
  		ret = notify->notify(notify->data, action, cpu);
-@@ -33,7 +36,7 @@ static int blk_mq_main_cpu_notify(struct
+@@ -33,7 +36,7 @@ static int blk_mq_main_cpu_notify(struct notifier_block *self,
  			break;
  	}
  
@@ -53,7 +53,7 @@ Index: linux-cip-rt/block/blk-mq-cpu.c
  	return ret;
  }
  
-@@ -41,16 +44,16 @@ void blk_mq_register_cpu_notifier(struct
+@@ -41,16 +44,16 @@ void blk_mq_register_cpu_notifier(struct blk_mq_cpu_notifier *notifier)
  {
  	BUG_ON(!notifier->notify);
  
@@ -74,11 +74,11 @@ Index: linux-cip-rt/block/blk-mq-cpu.c
  }
  
  void blk_mq_init_cpu_notifier(struct blk_mq_cpu_notifier *notifier,
-Index: linux-cip-rt/block/blk-mq.c
-===================================================================
---- linux-cip-rt.orig/block/blk-mq.c
-+++ linux-cip-rt/block/blk-mq.c
-@@ -1639,7 +1639,7 @@ static int blk_mq_hctx_notify(void *data
+diff --git a/block/blk-mq.c b/block/blk-mq.c
+index 1fc2c28e5edc..9695e86019c9 100644
+--- a/block/blk-mq.c
++++ b/block/blk-mq.c
+@@ -1639,7 +1639,7 @@ static int blk_mq_hctx_notify(void *data, unsigned long action,
  {
  	struct blk_mq_hw_ctx *hctx = data;
  
@@ -87,3 +87,6 @@ Index: linux-cip-rt/block/blk-mq.c
  		return blk_mq_hctx_cpu_offline(hctx, cpu);
  
  	/*
+-- 
+2.9.5
+

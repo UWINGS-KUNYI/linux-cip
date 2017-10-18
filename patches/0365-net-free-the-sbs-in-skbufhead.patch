@@ -1,4 +1,4 @@
-From f5fb1d126cdc99a924133f87f0fbb192f5b5db5e Mon Sep 17 00:00:00 2001
+From 00191a4e77444aebf9be77fb523e0a4d3d53a837 Mon Sep 17 00:00:00 2001
 From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 Date: Mon, 5 Dec 2016 18:09:34 +0100
 Subject: [PATCH 365/376] net: free the sbs in skbufhead
@@ -13,11 +13,11 @@ Signed-off-by: Steven Rostedt (VMware) <rostedt@goodmis.org>
  net/core/dev.c | 8 ++++++++
  1 file changed, 8 insertions(+)
 
-Index: linux-cip-rt/net/core/dev.c
-===================================================================
---- linux-cip-rt.orig/net/core/dev.c
-+++ linux-cip-rt/net/core/dev.c
-@@ -4972,13 +4972,21 @@ static void net_rx_action(struct softirq
+diff --git a/net/core/dev.c b/net/core/dev.c
+index 67775721cec7..91bec557d619 100644
+--- a/net/core/dev.c
++++ b/net/core/dev.c
+@@ -4972,13 +4972,21 @@ static void net_rx_action(struct softirq_action *h)
  	struct softnet_data *sd = this_cpu_ptr(&softnet_data);
  	unsigned long time_limit = jiffies + 2;
  	int budget = netdev_budget;
@@ -39,3 +39,6 @@ Index: linux-cip-rt/net/core/dev.c
  	for (;;) {
  		struct napi_struct *n;
  
+-- 
+2.9.5
+

@@ -1,4 +1,4 @@
-From 54c99e14be334ee7cf8b405dc0ce29029b66c6d8 Mon Sep 17 00:00:00 2001
+From 5919baaa1b0a720a95ecca35ab406cce9dd490ec Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Tue, 12 Jul 2011 11:39:36 +0200
 Subject: [PATCH 157/376] mm/vmalloc: Another preempt disable region which
@@ -12,11 +12,11 @@ Signed-off-by: Thomas Gleixner <tglx@linutronix.de>
  mm/vmalloc.c | 13 ++++++++-----
  1 file changed, 8 insertions(+), 5 deletions(-)
 
-Index: linux-cip-rt/mm/vmalloc.c
-===================================================================
---- linux-cip-rt.orig/mm/vmalloc.c
-+++ linux-cip-rt/mm/vmalloc.c
-@@ -821,7 +821,7 @@ static void *new_vmap_block(unsigned int
+diff --git a/mm/vmalloc.c b/mm/vmalloc.c
+index 8e3c9c5a3042..68740314ad54 100644
+--- a/mm/vmalloc.c
++++ b/mm/vmalloc.c
+@@ -821,7 +821,7 @@ static void *new_vmap_block(unsigned int order, gfp_t gfp_mask)
  	struct vmap_block *vb;
  	struct vmap_area *va;
  	unsigned long vb_idx;
@@ -25,7 +25,7 @@ Index: linux-cip-rt/mm/vmalloc.c
  	void *vaddr;
  
  	node = numa_node_id();
-@@ -864,11 +864,12 @@ static void *new_vmap_block(unsigned int
+@@ -864,11 +864,12 @@ static void *new_vmap_block(unsigned int order, gfp_t gfp_mask)
  	BUG_ON(err);
  	radix_tree_preload_end();
  
@@ -40,7 +40,7 @@ Index: linux-cip-rt/mm/vmalloc.c
  
  	return vaddr;
  }
-@@ -937,6 +938,7 @@ static void *vb_alloc(unsigned long size
+@@ -937,6 +938,7 @@ static void *vb_alloc(unsigned long size, gfp_t gfp_mask)
  	struct vmap_block *vb;
  	void *vaddr = NULL;
  	unsigned int order;
@@ -48,7 +48,7 @@ Index: linux-cip-rt/mm/vmalloc.c
  
  	BUG_ON(offset_in_page(size));
  	BUG_ON(size > PAGE_SIZE*VMAP_MAX_ALLOC);
-@@ -951,7 +953,8 @@ static void *vb_alloc(unsigned long size
+@@ -951,7 +953,8 @@ static void *vb_alloc(unsigned long size, gfp_t gfp_mask)
  	order = get_order(size);
  
  	rcu_read_lock();
@@ -58,7 +58,7 @@ Index: linux-cip-rt/mm/vmalloc.c
  	list_for_each_entry_rcu(vb, &vbq->free, free_list) {
  		unsigned long pages_off;
  
-@@ -974,7 +977,7 @@ static void *vb_alloc(unsigned long size
+@@ -974,7 +977,7 @@ static void *vb_alloc(unsigned long size, gfp_t gfp_mask)
  		break;
  	}
  
@@ -67,3 +67,6 @@ Index: linux-cip-rt/mm/vmalloc.c
  	rcu_read_unlock();
  
  	/* Allocate new block if nothing was found */
+-- 
+2.9.5
+

@@ -1,4 +1,4 @@
-From 8ea7bc6e6c3bcd4c281b351040d5cd563bc8415e Mon Sep 17 00:00:00 2001
+From 6aa09af215ee68656982678e0047964e91015698 Mon Sep 17 00:00:00 2001
 From: Clark Williams <williams@redhat.com>
 Date: Sat, 30 Jul 2011 21:55:53 -0500
 Subject: [PATCH 197/376] sysfs: Add /sys/kernel/realtime entry
@@ -18,10 +18,10 @@ Signed-off-by: Peter Zijlstra <a.p.zijlstra@chello.nl>
  kernel/ksysfs.c | 12 ++++++++++++
  1 file changed, 12 insertions(+)
 
-Index: linux-cip-rt/kernel/ksysfs.c
-===================================================================
---- linux-cip-rt.orig/kernel/ksysfs.c
-+++ linux-cip-rt/kernel/ksysfs.c
+diff --git a/kernel/ksysfs.c b/kernel/ksysfs.c
+index e83b26464061..c0e08d1cf33e 100644
+--- a/kernel/ksysfs.c
++++ b/kernel/ksysfs.c
 @@ -136,6 +136,15 @@ KERNEL_ATTR_RO(vmcoreinfo);
  
  #endif /* CONFIG_KEXEC_CORE */
@@ -38,7 +38,7 @@ Index: linux-cip-rt/kernel/ksysfs.c
  /* whether file capabilities are enabled */
  static ssize_t fscaps_show(struct kobject *kobj,
  				  struct kobj_attribute *attr, char *buf)
-@@ -203,6 +212,9 @@ static struct attribute * kernel_attrs[]
+@@ -203,6 +212,9 @@ static struct attribute * kernel_attrs[] = {
  	&vmcoreinfo_attr.attr,
  #endif
  	&rcu_expedited_attr.attr,
@@ -48,3 +48,6 @@ Index: linux-cip-rt/kernel/ksysfs.c
  	NULL
  };
  
+-- 
+2.9.5
+

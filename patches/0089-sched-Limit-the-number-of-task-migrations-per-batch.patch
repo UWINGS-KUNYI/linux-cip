@@ -1,4 +1,4 @@
-From dcc3c2d4e9602f1d8451c307746b4d3bcc93ffc1 Mon Sep 17 00:00:00 2001
+From 06cd3e023cf7a5bd296c7ce0782550f324125813 Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Mon, 6 Jun 2011 12:12:51 +0200
 Subject: [PATCH 089/376] sched: Limit the number of task migrations per batch
@@ -11,10 +11,10 @@ Signed-off-by: Thomas Gleixner <tglx@linutronix.de>
  kernel/sched/core.c | 4 ++++
  1 file changed, 4 insertions(+)
 
-Index: linux-cip-rt/kernel/sched/core.c
-===================================================================
---- linux-cip-rt.orig/kernel/sched/core.c
-+++ linux-cip-rt/kernel/sched/core.c
+diff --git a/kernel/sched/core.c b/kernel/sched/core.c
+index 41c4b968790a..ec3d684ad90a 100644
+--- a/kernel/sched/core.c
++++ b/kernel/sched/core.c
 @@ -260,7 +260,11 @@ late_initcall(sched_init_debug);
   * Number of tasks to iterate in a single balance run.
   * Limited because this is done with IRQs disabled.
@@ -27,3 +27,6 @@ Index: linux-cip-rt/kernel/sched/core.c
  
  /*
   * period over which we average the RT time consumption, measured
+-- 
+2.9.5
+

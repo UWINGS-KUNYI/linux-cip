@@ -1,4 +1,4 @@
-From f78f7fc7d270f38dc879cd9425958153e05c7011 Mon Sep 17 00:00:00 2001
+From 2302b6e66ad8da276ef57653de4041898b961b6d Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Wed, 8 Jul 2015 17:14:48 +0200
 Subject: [PATCH 177/376] jump-label: disable if stop_machine() is used
@@ -23,10 +23,10 @@ Signed-off-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
  arch/arm/Kconfig | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-Index: linux-cip-rt/arch/arm/Kconfig
-===================================================================
---- linux-cip-rt.orig/arch/arm/Kconfig
-+++ linux-cip-rt/arch/arm/Kconfig
+diff --git a/arch/arm/Kconfig b/arch/arm/Kconfig
+index a1b8ca129a8a..16e3f3843032 100644
+--- a/arch/arm/Kconfig
++++ b/arch/arm/Kconfig
 @@ -33,7 +33,7 @@ config ARM
  	select HARDIRQS_SW_RESEND
  	select HAVE_ARCH_AUDITSYSCALL if (AEABI && !OABI_COMPAT)
@@ -36,3 +36,6 @@ Index: linux-cip-rt/arch/arm/Kconfig
  	select HAVE_ARCH_KGDB if !CPU_ENDIAN_BE32
  	select HAVE_ARCH_MMAP_RND_BITS if MMU
  	select HAVE_ARCH_SECCOMP_FILTER if (AEABI && !OABI_COMPAT)
+-- 
+2.9.5
+

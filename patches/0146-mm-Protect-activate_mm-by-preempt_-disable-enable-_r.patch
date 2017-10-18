@@ -1,4 +1,4 @@
-From bee0ff51762f109d516bc4f9643789bec173b04e Mon Sep 17 00:00:00 2001
+From e44f0c44517f9ebe8f5ada16f2f3106830e9916f Mon Sep 17 00:00:00 2001
 From: Yong Zhang <yong.zhang0@gmail.com>
 Date: Tue, 15 May 2012 13:53:56 +0800
 Subject: [PATCH 146/376] mm: Protect activate_mm() by
@@ -36,11 +36,11 @@ Signed-off-by: Thomas Gleixner <tglx@linutronix.de>
  mm/mmu_context.c | 2 ++
  2 files changed, 4 insertions(+)
 
-Index: linux-cip-rt/fs/exec.c
-===================================================================
---- linux-cip-rt.orig/fs/exec.c
-+++ linux-cip-rt/fs/exec.c
-@@ -886,12 +886,14 @@ static int exec_mmap(struct mm_struct *m
+diff --git a/fs/exec.c b/fs/exec.c
+index 02153068a694..b44ffb8ef0f7 100644
+--- a/fs/exec.c
++++ b/fs/exec.c
+@@ -886,12 +886,14 @@ static int exec_mmap(struct mm_struct *mm)
  		}
  	}
  	task_lock(tsk);
@@ -55,10 +55,10 @@ Index: linux-cip-rt/fs/exec.c
  	task_unlock(tsk);
  	if (old_mm) {
  		up_read(&old_mm->mmap_sem);
-Index: linux-cip-rt/mm/mmu_context.c
-===================================================================
---- linux-cip-rt.orig/mm/mmu_context.c
-+++ linux-cip-rt/mm/mmu_context.c
+diff --git a/mm/mmu_context.c b/mm/mmu_context.c
+index f802c2d216a7..b1b6f238e42d 100644
+--- a/mm/mmu_context.c
++++ b/mm/mmu_context.c
 @@ -23,6 +23,7 @@ void use_mm(struct mm_struct *mm)
  	struct task_struct *tsk = current;
  
@@ -75,3 +75,6 @@ Index: linux-cip-rt/mm/mmu_context.c
  	task_unlock(tsk);
  #ifdef finish_arch_post_lock_switch
  	finish_arch_post_lock_switch();
+-- 
+2.9.5
+

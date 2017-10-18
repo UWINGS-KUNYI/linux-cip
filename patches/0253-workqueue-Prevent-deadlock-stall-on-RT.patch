@@ -1,4 +1,4 @@
-From 9a31bae66b549fbbe9476f99e74068f64b6980fc Mon Sep 17 00:00:00 2001
+From 2631c6444c3722bb9ef708a538a749bab56270d0 Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Fri, 27 Jun 2014 16:24:52 +0200
 Subject: [PATCH 253/376] workqueue: Prevent deadlock/stall on RT
@@ -41,11 +41,11 @@ Cc: Steven Rostedt <rostedt@goodmis.org>
  kernel/workqueue.c  | 61 +++++++++++++++++++++++++++++++++++++++++------------
  2 files changed, 53 insertions(+), 15 deletions(-)
 
-Index: linux-cip-rt/kernel/sched/core.c
-===================================================================
---- linux-cip-rt.orig/kernel/sched/core.c
-+++ linux-cip-rt/kernel/sched/core.c
-@@ -3465,9 +3465,8 @@ static void __sched notrace __schedule(b
+diff --git a/kernel/sched/core.c b/kernel/sched/core.c
+index b7d5f75f6fe1..811062593937 100644
+--- a/kernel/sched/core.c
++++ b/kernel/sched/core.c
+@@ -3465,9 +3465,8 @@ static void __sched notrace __schedule(bool preempt)
  
  static inline void sched_submit_work(struct task_struct *tsk)
  {
@@ -56,7 +56,7 @@ Index: linux-cip-rt/kernel/sched/core.c
  	/*
  	 * If a worker went to sleep, notify and ask workqueue whether
  	 * it wants to wake up a task to maintain concurrency.
-@@ -3475,6 +3474,10 @@ static inline void sched_submit_work(str
+@@ -3475,6 +3474,10 @@ static inline void sched_submit_work(struct task_struct *tsk)
  	if (tsk->flags & PF_WQ_WORKER)
  		wq_worker_sleeping(tsk);
  
@@ -67,10 +67,10 @@ Index: linux-cip-rt/kernel/sched/core.c
  	/*
  	 * If we are going to sleep and we have plugged IO queued,
  	 * make sure to submit it to avoid deadlocks.
-Index: linux-cip-rt/kernel/workqueue.c
-===================================================================
---- linux-cip-rt.orig/kernel/workqueue.c
-+++ linux-cip-rt/kernel/workqueue.c
+diff --git a/kernel/workqueue.c b/kernel/workqueue.c
+index a2c53a2fdeaf..965d5f65e847 100644
+--- a/kernel/workqueue.c
++++ b/kernel/workqueue.c
 @@ -123,6 +123,11 @@ enum {
   *    cpu or grabbing pool->lock is enough for read access.  If
   *    POOL_DISASSOCIATED is set, it's identical to L.
@@ -83,7 +83,7 @@ Index: linux-cip-rt/kernel/workqueue.c
   * A: pool->attach_mutex protected.
   *
   * PL: wq_pool_mutex protected.
-@@ -411,6 +416,31 @@ static void workqueue_sysfs_unregister(s
+@@ -411,6 +416,31 @@ static void workqueue_sysfs_unregister(struct workqueue_struct *wq);
  		if (({ assert_rcu_or_wq_mutex(wq); false; })) { }	\
  		else
  
@@ -115,7 +115,7 @@ Index: linux-cip-rt/kernel/workqueue.c
  #ifdef CONFIG_DEBUG_OBJECTS_WORK
  
  static struct debug_obj_descr work_debug_descr;
-@@ -843,10 +873,16 @@ static struct worker *first_idle_worker(
+@@ -843,10 +873,16 @@ static struct worker *first_idle_worker(struct worker_pool *pool)
   */
  static void wake_up_worker(struct worker_pool *pool)
  {
@@ -133,7 +133,7 @@ Index: linux-cip-rt/kernel/workqueue.c
  }
  
  /**
-@@ -874,7 +910,7 @@ void wq_worker_running(struct task_struc
+@@ -874,7 +910,7 @@ void wq_worker_running(struct task_struct *task)
   */
  void wq_worker_sleeping(struct task_struct *task)
  {
@@ -142,7 +142,7 @@ Index: linux-cip-rt/kernel/workqueue.c
  	struct worker_pool *pool;
  
  	/*
-@@ -891,25 +927,18 @@ void wq_worker_sleeping(struct task_stru
+@@ -891,25 +927,18 @@ void wq_worker_sleeping(struct task_struct *task)
  		return;
  
  	worker->sleeping = 1;
@@ -172,7 +172,7 @@ Index: linux-cip-rt/kernel/workqueue.c
  }
  
  /**
-@@ -1600,7 +1629,9 @@ static void worker_enter_idle(struct wor
+@@ -1600,7 +1629,9 @@ static void worker_enter_idle(struct worker *worker)
  	worker->last_active = jiffies;
  
  	/* idle_list is LIFO */
@@ -182,7 +182,7 @@ Index: linux-cip-rt/kernel/workqueue.c
  
  	if (too_many_workers(pool) && !timer_pending(&pool->idle_timer))
  		mod_timer(&pool->idle_timer, jiffies + IDLE_WORKER_TIMEOUT);
-@@ -1633,7 +1664,9 @@ static void worker_leave_idle(struct wor
+@@ -1633,7 +1664,9 @@ static void worker_leave_idle(struct worker *worker)
  		return;
  	worker_clr_flags(worker, WORKER_IDLE);
  	pool->nr_idle--;
@@ -192,7 +192,7 @@ Index: linux-cip-rt/kernel/workqueue.c
  }
  
  static struct worker *alloc_worker(int node)
-@@ -1799,7 +1832,9 @@ static void destroy_worker(struct worker
+@@ -1799,7 +1832,9 @@ static void destroy_worker(struct worker *worker)
  	pool->nr_workers--;
  	pool->nr_idle--;
  
@@ -202,3 +202,6 @@ Index: linux-cip-rt/kernel/workqueue.c
  	worker->flags |= WORKER_DIE;
  	wake_up_process(worker->task);
  }
+-- 
+2.9.5
+

@@ -1,4 +1,4 @@
-From 9bd07a819177033dd3524d2747674fd07cfa5837 Mon Sep 17 00:00:00 2001
+From 5135c2a6a58fa9797842dca836cb2b3d2a3b9fec Mon Sep 17 00:00:00 2001
 From: Mike Galbraith <umgwanakikbuti@gmail.com>
 Date: Thu, 31 Mar 2016 04:08:28 +0200
 Subject: [PATCH 330/376] drivers/block/zram: Replace bit spinlocks with
@@ -14,11 +14,11 @@ Signed-off-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
  drivers/block/zram/zram_drv.h | 41 +++++++++++++++++++++++++++++++++++++++++
  2 files changed, 57 insertions(+), 14 deletions(-)
 
-Index: linux-cip-rt/drivers/block/zram/zram_drv.c
-===================================================================
---- linux-cip-rt.orig/drivers/block/zram/zram_drv.c
-+++ linux-cip-rt/drivers/block/zram/zram_drv.c
-@@ -520,6 +520,8 @@ static struct zram_meta *zram_meta_alloc
+diff --git a/drivers/block/zram/zram_drv.c b/drivers/block/zram/zram_drv.c
+index 62a93b685c54..5ad3c4e652a8 100644
+--- a/drivers/block/zram/zram_drv.c
++++ b/drivers/block/zram/zram_drv.c
+@@ -520,6 +520,8 @@ static struct zram_meta *zram_meta_alloc(char *pool_name, u64 disksize)
  		goto out_error;
  	}
  
@@ -27,7 +27,7 @@ Index: linux-cip-rt/drivers/block/zram/zram_drv.c
  	return meta;
  
  out_error:
-@@ -568,12 +570,12 @@ static int zram_decompress_page(struct z
+@@ -568,12 +570,12 @@ static int zram_decompress_page(struct zram *zram, char *mem, u32 index)
  	unsigned long handle;
  	size_t size;
  
@@ -42,7 +42,7 @@ Index: linux-cip-rt/drivers/block/zram/zram_drv.c
  		memset(mem, 0, PAGE_SIZE);
  		return 0;
  	}
-@@ -584,7 +586,7 @@ static int zram_decompress_page(struct z
+@@ -584,7 +586,7 @@ static int zram_decompress_page(struct zram *zram, char *mem, u32 index)
  	else
  		ret = zcomp_decompress(zram->comp, cmem, size, mem);
  	zs_unmap_object(meta->mem_pool, handle);
@@ -51,7 +51,7 @@ Index: linux-cip-rt/drivers/block/zram/zram_drv.c
  
  	/* Should NEVER happen. Return bio error if it does. */
  	if (unlikely(ret)) {
-@@ -604,14 +606,14 @@ static int zram_bvec_read(struct zram *z
+@@ -604,14 +606,14 @@ static int zram_bvec_read(struct zram *zram, struct bio_vec *bvec,
  	struct zram_meta *meta = zram->meta;
  	page = bvec->bv_page;
  
@@ -69,7 +69,7 @@ Index: linux-cip-rt/drivers/block/zram/zram_drv.c
  
  	if (is_partial_io(bvec))
  		/* Use  a temporary buffer to decompress the page */
-@@ -689,10 +691,10 @@ static int zram_bvec_write(struct zram *
+@@ -689,10 +691,10 @@ static int zram_bvec_write(struct zram *zram, struct bio_vec *bvec, u32 index,
  		if (user_mem)
  			kunmap_atomic(user_mem);
  		/* Free memory associated with this sector now. */
@@ -82,7 +82,7 @@ Index: linux-cip-rt/drivers/block/zram/zram_drv.c
  
  		atomic64_inc(&zram->stats.zero_pages);
  		ret = 0;
-@@ -752,12 +754,12 @@ static int zram_bvec_write(struct zram *
+@@ -752,12 +754,12 @@ static int zram_bvec_write(struct zram *zram, struct bio_vec *bvec, u32 index,
  	 * Free memory associated with this sector
  	 * before overwriting unused sectors.
  	 */
@@ -97,7 +97,7 @@ Index: linux-cip-rt/drivers/block/zram/zram_drv.c
  
  	/* Update stats */
  	atomic64_add(clen, &zram->stats.compr_data_size);
-@@ -800,9 +802,9 @@ static void zram_bio_discard(struct zram
+@@ -800,9 +802,9 @@ static void zram_bio_discard(struct zram *zram, u32 index,
  	}
  
  	while (n >= PAGE_SIZE) {
@@ -109,7 +109,7 @@ Index: linux-cip-rt/drivers/block/zram/zram_drv.c
  		atomic64_inc(&zram->stats.notify_free);
  		index++;
  		n -= PAGE_SIZE;
-@@ -928,9 +930,9 @@ static void zram_slot_free_notify(struct
+@@ -928,9 +930,9 @@ static void zram_slot_free_notify(struct block_device *bdev,
  	zram = bdev->bd_disk->private_data;
  	meta = zram->meta;
  
@@ -121,10 +121,10 @@ Index: linux-cip-rt/drivers/block/zram/zram_drv.c
  	atomic64_inc(&zram->stats.notify_free);
  }
  
-Index: linux-cip-rt/drivers/block/zram/zram_drv.h
-===================================================================
---- linux-cip-rt.orig/drivers/block/zram/zram_drv.h
-+++ linux-cip-rt/drivers/block/zram/zram_drv.h
+diff --git a/drivers/block/zram/zram_drv.h b/drivers/block/zram/zram_drv.h
+index 8e92339686d7..1e4a3c685ec7 100644
+--- a/drivers/block/zram/zram_drv.h
++++ b/drivers/block/zram/zram_drv.h
 @@ -72,6 +72,9 @@ enum zram_pageflags {
  struct zram_table_entry {
  	unsigned long handle;
@@ -178,3 +178,6 @@ Index: linux-cip-rt/drivers/block/zram/zram_drv.h
 +#endif /* CONFIG_PREEMPT_RT_BASE */
 +
  #endif
+-- 
+2.9.5
+

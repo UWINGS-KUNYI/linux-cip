@@ -1,4 +1,4 @@
-From 49e8a6a801b0c692763906ab356c1da2fee1539d Mon Sep 17 00:00:00 2001
+From ff77b93919619fb9d9f75ff6adbce9ed3c7325d2 Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Tue, 14 Jun 2011 17:05:09 +0200
 Subject: [PATCH 147/376] block: Turn off warning which is bogus on RT
@@ -10,10 +10,10 @@ Signed-off-by: Thomas Gleixner <tglx@linutronix.de>
  block/blk-core.c | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-Index: linux-cip-rt/block/blk-core.c
-===================================================================
---- linux-cip-rt.orig/block/blk-core.c
-+++ linux-cip-rt/block/blk-core.c
+diff --git a/block/blk-core.c b/block/blk-core.c
+index 0260ed7c2f64..b042ecb00539 100644
+--- a/block/blk-core.c
++++ b/block/blk-core.c
 @@ -233,7 +233,7 @@ EXPORT_SYMBOL(blk_start_queue_async);
   **/
  void blk_start_queue(struct request_queue *q)
@@ -23,3 +23,6 @@ Index: linux-cip-rt/block/blk-core.c
  
  	queue_flag_clear(QUEUE_FLAG_STOPPED, q);
  	__blk_run_queue(q);
+-- 
+2.9.5
+

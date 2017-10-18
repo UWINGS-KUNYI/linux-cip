@@ -1,4 +1,4 @@
-From cfad6ab73d5716904ce4be25289887c343b080b7 Mon Sep 17 00:00:00 2001
+From b4ec30dbd55ff0fe89da9f09663c6dca79d714d8 Mon Sep 17 00:00:00 2001
 From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 Date: Wed, 25 May 2016 14:03:50 +0200
 Subject: [PATCH 348/376] trace: correct off by one while recording the
@@ -17,11 +17,11 @@ Signed-off-by: Steven Rostedt <rostedt@goodmis.org>
  kernel/trace/trace_events.c | 8 ++++++++
  1 file changed, 8 insertions(+)
 
-Index: linux-cip-rt/kernel/trace/trace_events.c
-===================================================================
---- linux-cip-rt.orig/kernel/trace/trace_events.c
-+++ linux-cip-rt/kernel/trace/trace_events.c
-@@ -246,6 +246,14 @@ void *trace_event_buffer_reserve(struct
+diff --git a/kernel/trace/trace_events.c b/kernel/trace/trace_events.c
+index 4a48f97a2256..5bd79b347398 100644
+--- a/kernel/trace/trace_events.c
++++ b/kernel/trace/trace_events.c
+@@ -246,6 +246,14 @@ void *trace_event_buffer_reserve(struct trace_event_buffer *fbuffer,
  
  	local_save_flags(fbuffer->flags);
  	fbuffer->pc = preempt_count();
@@ -36,3 +36,6 @@ Index: linux-cip-rt/kernel/trace/trace_events.c
  	fbuffer->trace_file = trace_file;
  
  	fbuffer->event =
+-- 
+2.9.5
+

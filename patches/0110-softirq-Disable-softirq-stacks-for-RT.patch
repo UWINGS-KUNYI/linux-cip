@@ -1,4 +1,4 @@
-From d56e5d2d9a75305ef7efcd7606a2b08a25b22c9e Mon Sep 17 00:00:00 2001
+From f57a2d1774a42427ad2a84e26839e7ecd5cb4871 Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Mon, 18 Jul 2011 13:59:17 +0200
 Subject: [PATCH 110/376] softirq: Disable softirq stacks for RT
@@ -18,10 +18,10 @@ Signed-off-by: Thomas Gleixner <tglx@linutronix.de>
  include/linux/interrupt.h     | 2 +-
  8 files changed, 15 insertions(+), 1 deletion(-)
 
-Index: linux-cip-rt/arch/powerpc/kernel/irq.c
-===================================================================
---- linux-cip-rt.orig/arch/powerpc/kernel/irq.c
-+++ linux-cip-rt/arch/powerpc/kernel/irq.c
+diff --git a/arch/powerpc/kernel/irq.c b/arch/powerpc/kernel/irq.c
+index 290559df1e8b..070afa6da35d 100644
+--- a/arch/powerpc/kernel/irq.c
++++ b/arch/powerpc/kernel/irq.c
 @@ -614,6 +614,7 @@ void irq_ctx_init(void)
  	}
  }
@@ -38,10 +38,10 @@ Index: linux-cip-rt/arch/powerpc/kernel/irq.c
  
  irq_hw_number_t virq_to_hw(unsigned int virq)
  {
-Index: linux-cip-rt/arch/powerpc/kernel/misc_32.S
-===================================================================
---- linux-cip-rt.orig/arch/powerpc/kernel/misc_32.S
-+++ linux-cip-rt/arch/powerpc/kernel/misc_32.S
+diff --git a/arch/powerpc/kernel/misc_32.S b/arch/powerpc/kernel/misc_32.S
+index df4efa304b2c..9cb0c2f6e7ac 100644
+--- a/arch/powerpc/kernel/misc_32.S
++++ b/arch/powerpc/kernel/misc_32.S
 @@ -40,6 +40,7 @@
   * We store the saved ksp_limit in the unused part
   * of the STACK_FRAME_OVERHEAD
@@ -58,10 +58,10 @@ Index: linux-cip-rt/arch/powerpc/kernel/misc_32.S
  
  /*
   * void call_do_irq(struct pt_regs *regs, struct thread_info *irqtp);
-Index: linux-cip-rt/arch/powerpc/kernel/misc_64.S
-===================================================================
---- linux-cip-rt.orig/arch/powerpc/kernel/misc_64.S
-+++ linux-cip-rt/arch/powerpc/kernel/misc_64.S
+diff --git a/arch/powerpc/kernel/misc_64.S b/arch/powerpc/kernel/misc_64.S
+index db475d41b57a..96b7ef80e05d 100644
+--- a/arch/powerpc/kernel/misc_64.S
++++ b/arch/powerpc/kernel/misc_64.S
 @@ -30,6 +30,7 @@
  
  	.text
@@ -78,10 +78,10 @@ Index: linux-cip-rt/arch/powerpc/kernel/misc_64.S
  
  _GLOBAL(call_do_irq)
  	mflr	r0
-Index: linux-cip-rt/arch/sh/kernel/irq.c
-===================================================================
---- linux-cip-rt.orig/arch/sh/kernel/irq.c
-+++ linux-cip-rt/arch/sh/kernel/irq.c
+diff --git a/arch/sh/kernel/irq.c b/arch/sh/kernel/irq.c
+index 6c0378c0b8b5..abd58b4dff97 100644
+--- a/arch/sh/kernel/irq.c
++++ b/arch/sh/kernel/irq.c
 @@ -147,6 +147,7 @@ void irq_ctx_exit(int cpu)
  	hardirq_ctx[cpu] = NULL;
  }
@@ -98,11 +98,11 @@ Index: linux-cip-rt/arch/sh/kernel/irq.c
  #else
  static inline void handle_one_irq(unsigned int irq)
  {
-Index: linux-cip-rt/arch/sparc/kernel/irq_64.c
-===================================================================
---- linux-cip-rt.orig/arch/sparc/kernel/irq_64.c
-+++ linux-cip-rt/arch/sparc/kernel/irq_64.c
-@@ -854,6 +854,7 @@ void __irq_entry handler_irq(int pil, st
+diff --git a/arch/sparc/kernel/irq_64.c b/arch/sparc/kernel/irq_64.c
+index bfbde8c4ffb2..62e7e06013c5 100644
+--- a/arch/sparc/kernel/irq_64.c
++++ b/arch/sparc/kernel/irq_64.c
+@@ -854,6 +854,7 @@ void __irq_entry handler_irq(int pil, struct pt_regs *regs)
  	set_irq_regs(old_regs);
  }
  
@@ -118,11 +118,11 @@ Index: linux-cip-rt/arch/sparc/kernel/irq_64.c
  
  #ifdef CONFIG_HOTPLUG_CPU
  void fixup_irqs(void)
-Index: linux-cip-rt/arch/x86/entry/entry_64.S
-===================================================================
---- linux-cip-rt.orig/arch/x86/entry/entry_64.S
-+++ linux-cip-rt/arch/x86/entry/entry_64.S
-@@ -867,6 +867,7 @@ bad_gs:
+diff --git a/arch/x86/entry/entry_64.S b/arch/x86/entry/entry_64.S
+index a55697d19824..5783f8f5ef2c 100644
+--- a/arch/x86/entry/entry_64.S
++++ b/arch/x86/entry/entry_64.S
+@@ -867,6 +867,7 @@ END(native_load_gs_index)
  	jmp	2b
  	.previous
  
@@ -138,10 +138,10 @@ Index: linux-cip-rt/arch/x86/entry/entry_64.S
  
  #ifdef CONFIG_XEN
  idtentry xen_hypervisor_callback xen_do_hypervisor_callback has_error_code=0
-Index: linux-cip-rt/arch/x86/kernel/irq_32.c
-===================================================================
---- linux-cip-rt.orig/arch/x86/kernel/irq_32.c
-+++ linux-cip-rt/arch/x86/kernel/irq_32.c
+diff --git a/arch/x86/kernel/irq_32.c b/arch/x86/kernel/irq_32.c
+index 38da8f29a9c8..ce71f7098f15 100644
+--- a/arch/x86/kernel/irq_32.c
++++ b/arch/x86/kernel/irq_32.c
 @@ -128,6 +128,7 @@ void irq_ctx_init(int cpu)
  	       cpu, per_cpu(hardirq_stack, cpu),  per_cpu(softirq_stack, cpu));
  }
@@ -158,10 +158,10 @@ Index: linux-cip-rt/arch/x86/kernel/irq_32.c
  
  bool handle_irq(struct irq_desc *desc, struct pt_regs *regs)
  {
-Index: linux-cip-rt/include/linux/interrupt.h
-===================================================================
---- linux-cip-rt.orig/include/linux/interrupt.h
-+++ linux-cip-rt/include/linux/interrupt.h
+diff --git a/include/linux/interrupt.h b/include/linux/interrupt.h
+index 8564dba5fd44..44f401a09a14 100644
+--- a/include/linux/interrupt.h
++++ b/include/linux/interrupt.h
 @@ -446,7 +446,7 @@ struct softirq_action
  asmlinkage void do_softirq(void);
  asmlinkage void __do_softirq(void);
@@ -171,3 +171,6 @@ Index: linux-cip-rt/include/linux/interrupt.h
  void do_softirq_own_stack(void);
  #else
  static inline void do_softirq_own_stack(void)
+-- 
+2.9.5
+

@@ -1,4 +1,4 @@
-From bcddb74eda2eb52d9a4582e5ce29474b87a72bad Mon Sep 17 00:00:00 2001
+From ca721a9a3cbfd760cc9e94b59f22c8f1d5f8ff46 Mon Sep 17 00:00:00 2001
 From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 Date: Mon, 16 Feb 2015 18:49:10 +0100
 Subject: [PATCH 144/376] fs/aio: simple simple work
@@ -28,10 +28,10 @@ Signed-off-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
  fs/aio.c | 24 +++++++++++++++++-------
  1 file changed, 17 insertions(+), 7 deletions(-)
 
-Index: linux-cip-rt/fs/aio.c
-===================================================================
---- linux-cip-rt.orig/fs/aio.c
-+++ linux-cip-rt/fs/aio.c
+diff --git a/fs/aio.c b/fs/aio.c
+index fe4f49212b99..a879f87aadd2 100644
+--- a/fs/aio.c
++++ b/fs/aio.c
 @@ -40,6 +40,7 @@
  #include <linux/ramfs.h>
  #include <linux/percpu-refcount.h>
@@ -57,7 +57,7 @@ Index: linux-cip-rt/fs/aio.c
  	aio_mnt = kern_mount(&aio_fs);
  	if (IS_ERR(aio_mnt))
  		panic("Failed to create aio fs mount.");
-@@ -573,9 +575,9 @@ static int kiocb_cancel(struct aio_kiocb
+@@ -573,9 +575,9 @@ static int kiocb_cancel(struct aio_kiocb *kiocb)
  	return cancel(&kiocb->common);
  }
  
@@ -69,7 +69,7 @@ Index: linux-cip-rt/fs/aio.c
  
  	pr_debug("freeing %p\n", ctx);
  
-@@ -594,8 +596,8 @@ static void free_ioctx_reqs(struct percp
+@@ -594,8 +596,8 @@ static void free_ioctx_reqs(struct percpu_ref *ref)
  	if (ctx->rq_wait && atomic_dec_and_test(&ctx->rq_wait->count))
  		complete(&ctx->rq_wait->comp);
  
@@ -80,7 +80,7 @@ Index: linux-cip-rt/fs/aio.c
  }
  
  /*
-@@ -603,9 +605,9 @@ static void free_ioctx_reqs(struct percp
+@@ -603,9 +605,9 @@ static void free_ioctx_reqs(struct percpu_ref *ref)
   * and ctx->users has dropped to 0, so we know no more kiocbs can be submitted -
   * now it's safe to cancel any that need to be.
   */
@@ -92,7 +92,7 @@ Index: linux-cip-rt/fs/aio.c
  	struct aio_kiocb *req;
  
  	spin_lock_irq(&ctx->ctx_lock);
-@@ -624,6 +626,14 @@ static void free_ioctx_users(struct perc
+@@ -624,6 +626,14 @@ static void free_ioctx_users(struct percpu_ref *ref)
  	percpu_ref_put(&ctx->reqs);
  }
  
@@ -107,3 +107,6 @@ Index: linux-cip-rt/fs/aio.c
  static int ioctx_add_table(struct kioctx *ctx, struct mm_struct *mm)
  {
  	unsigned i, new_nr;
+-- 
+2.9.5
+

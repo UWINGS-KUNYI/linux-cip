@@ -1,4 +1,4 @@
-From a3839f9e60ec4200da03dca23ad478a7fad12f45 Mon Sep 17 00:00:00 2001
+From 1664c0476fd5aad4340c158c1a1ac5d3693156d9 Mon Sep 17 00:00:00 2001
 From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 Date: Wed, 14 Sep 2016 19:18:47 +0200
 Subject: [PATCH 358/376] x86/preempt-lazy: fixup should_resched()
@@ -16,11 +16,11 @@ Signed-off-by: Steven Rostedt <rostedt@goodmis.org>
  arch/x86/include/asm/preempt.h | 17 +++++++++++++++--
  1 file changed, 15 insertions(+), 2 deletions(-)
 
-Index: linux-cip-rt/arch/x86/include/asm/preempt.h
-===================================================================
---- linux-cip-rt.orig/arch/x86/include/asm/preempt.h
-+++ linux-cip-rt/arch/x86/include/asm/preempt.h
-@@ -89,6 +89,8 @@ static __always_inline bool __preempt_co
+diff --git a/arch/x86/include/asm/preempt.h b/arch/x86/include/asm/preempt.h
+index 5dbd2d0f91e0..6f432adc55cd 100644
+--- a/arch/x86/include/asm/preempt.h
++++ b/arch/x86/include/asm/preempt.h
+@@ -89,6 +89,8 @@ static __always_inline bool __preempt_count_dec_and_test(void)
  	if (____preempt_count_dec_and_test())
  		return true;
  #ifdef CONFIG_PREEMPT_LAZY
@@ -29,7 +29,7 @@ Index: linux-cip-rt/arch/x86/include/asm/preempt.h
  	return test_thread_flag(TIF_NEED_RESCHED_LAZY);
  #else
  	return false;
-@@ -101,8 +103,19 @@ static __always_inline bool __preempt_co
+@@ -101,8 +103,19 @@ static __always_inline bool __preempt_count_dec_and_test(void)
  static __always_inline bool should_resched(int preempt_offset)
  {
  #ifdef CONFIG_PREEMPT_LAZY
@@ -51,3 +51,6 @@ Index: linux-cip-rt/arch/x86/include/asm/preempt.h
  #else
  	return unlikely(raw_cpu_read_4(__preempt_count) == preempt_offset);
  #endif
+-- 
+2.9.5
+

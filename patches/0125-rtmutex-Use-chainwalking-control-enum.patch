@@ -1,4 +1,4 @@
-From 0ac144188e25bd803669570e05c7fdb9bcdd4b6b Mon Sep 17 00:00:00 2001
+From 74d65ef3369b91a778d3630dedeec9ead039f240 Mon Sep 17 00:00:00 2001
 From: "bmouring@ni.com" <bmouring@ni.com>
 Date: Tue, 15 Dec 2015 17:07:30 -0600
 Subject: [PATCH 125/376] rtmutex: Use chainwalking control enum
@@ -15,11 +15,11 @@ Signed-off-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
  kernel/locking/rtmutex.c | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-Index: linux-cip-rt/kernel/locking/rtmutex.c
-===================================================================
---- linux-cip-rt.orig/kernel/locking/rtmutex.c
-+++ linux-cip-rt/kernel/locking/rtmutex.c
-@@ -1084,7 +1084,7 @@ static void  noinline __sched rt_spin_lo
+diff --git a/kernel/locking/rtmutex.c b/kernel/locking/rtmutex.c
+index cfd4ec1247f7..1a0752403aa9 100644
+--- a/kernel/locking/rtmutex.c
++++ b/kernel/locking/rtmutex.c
+@@ -1084,7 +1084,7 @@ static void  noinline __sched rt_spin_lock_slowlock(struct rt_mutex *lock)
  	__set_current_state_no_track(TASK_UNINTERRUPTIBLE);
  	pi_unlock(&self->pi_lock);
  
@@ -28,3 +28,6 @@ Index: linux-cip-rt/kernel/locking/rtmutex.c
  	BUG_ON(ret);
  
  	for (;;) {
+-- 
+2.9.5
+

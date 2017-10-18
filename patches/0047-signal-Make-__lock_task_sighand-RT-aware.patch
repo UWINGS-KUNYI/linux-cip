@@ -1,4 +1,4 @@
-From 9a9691756635abd50b5e069e22f1459d6b16b661 Mon Sep 17 00:00:00 2001
+From 159c501c17d97d13ed4f02905c2fe9015a14af41 Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Fri, 22 Jul 2011 08:07:08 +0200
 Subject: [PATCH 047/376] signal: Make __lock_task_sighand() RT aware
@@ -11,11 +11,11 @@ Signed-off-by: Thomas Gleixner <tglx@linutronix.de>
  kernel/signal.c | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-Index: linux-cip-rt/kernel/signal.c
-===================================================================
---- linux-cip-rt.orig/kernel/signal.c
-+++ linux-cip-rt/kernel/signal.c
-@@ -1284,12 +1284,12 @@ struct sighand_struct *__lock_task_sigha
+diff --git a/kernel/signal.c b/kernel/signal.c
+index 6828eb61f292..5bf1e445a874 100644
+--- a/kernel/signal.c
++++ b/kernel/signal.c
+@@ -1284,12 +1284,12 @@ struct sighand_struct *__lock_task_sighand(struct task_struct *tsk,
  		 * Disable interrupts early to avoid deadlocks.
  		 * See rcu_read_unlock() comment header for details.
  		 */
@@ -30,7 +30,7 @@ Index: linux-cip-rt/kernel/signal.c
  			break;
  		}
  		/*
-@@ -1310,7 +1310,7 @@ struct sighand_struct *__lock_task_sigha
+@@ -1310,7 +1310,7 @@ struct sighand_struct *__lock_task_sighand(struct task_struct *tsk,
  		}
  		spin_unlock(&sighand->siglock);
  		rcu_read_unlock();
@@ -39,3 +39,6 @@ Index: linux-cip-rt/kernel/signal.c
  	}
  
  	return sighand;
+-- 
+2.9.5
+

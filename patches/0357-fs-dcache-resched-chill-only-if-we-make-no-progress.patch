@@ -1,4 +1,4 @@
-From ca032471a495532aeb13b305d8e7e51da6e9e8f7 Mon Sep 17 00:00:00 2001
+From 8f2f02d64874c1ebf26f0439a9bf4907ab5fe837 Mon Sep 17 00:00:00 2001
 From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 Date: Thu, 8 Sep 2016 18:33:52 +0200
 Subject: [PATCH 357/376] fs/dcache: resched/chill only if we make no progress
@@ -28,10 +28,10 @@ Signed-off-by: Steven Rostedt <rostedt@goodmis.org>
  fs/dcache.c | 19 +++++++++++++------
  1 file changed, 13 insertions(+), 6 deletions(-)
 
-Index: linux-cip-rt/fs/dcache.c
-===================================================================
---- linux-cip-rt.orig/fs/dcache.c
-+++ linux-cip-rt/fs/dcache.c
+diff --git a/fs/dcache.c b/fs/dcache.c
+index 7d015db86fe8..b683ef3813a3 100644
+--- a/fs/dcache.c
++++ b/fs/dcache.c
 @@ -40,6 +40,8 @@
  #include <linux/ratelimit.h>
  #include <linux/list_lru.h>
@@ -41,7 +41,7 @@ Index: linux-cip-rt/fs/dcache.c
  
  #include "internal.h"
  #include "mount.h"
-@@ -748,6 +750,8 @@ static inline bool fast_dput(struct dent
+@@ -748,6 +750,8 @@ static inline bool fast_dput(struct dentry *dentry)
   */
  void dput(struct dentry *dentry)
  {
@@ -50,7 +50,7 @@ Index: linux-cip-rt/fs/dcache.c
  	if (unlikely(!dentry))
  		return;
  
-@@ -784,14 +788,17 @@ repeat:
+@@ -784,14 +788,17 @@ void dput(struct dentry *dentry)
  	return;
  
  kill_it:
@@ -74,3 +74,6 @@ Index: linux-cip-rt/fs/dcache.c
  		goto repeat;
  	}
  }
+-- 
+2.9.5
+

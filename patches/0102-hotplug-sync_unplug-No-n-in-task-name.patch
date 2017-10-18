@@ -1,4 +1,4 @@
-From a182c104c7ccf162a755783c586520a9c1ae2f07 Mon Sep 17 00:00:00 2001
+From 78794106629379cad7cf9181368dff3242947f44 Mon Sep 17 00:00:00 2001
 From: Yong Zhang <yong.zhang0@gmail.com>
 Date: Sun, 16 Oct 2011 18:56:43 +0800
 Subject: [PATCH 102/376] hotplug: sync_unplug: No "\n" in task name
@@ -12,11 +12,11 @@ Signed-off-by: Thomas Gleixner <tglx@linutronix.de>
  kernel/cpu.c | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-Index: linux-cip-rt/kernel/cpu.c
-===================================================================
---- linux-cip-rt.orig/kernel/cpu.c
-+++ linux-cip-rt/kernel/cpu.c
-@@ -168,7 +168,7 @@ static int cpu_unplug_begin(unsigned int
+diff --git a/kernel/cpu.c b/kernel/cpu.c
+index cbc70b472665..9897d70cb531 100644
+--- a/kernel/cpu.c
++++ b/kernel/cpu.c
+@@ -168,7 +168,7 @@ static int cpu_unplug_begin(unsigned int cpu)
  	struct task_struct *tsk;
  
  	init_completion(&hp->synced);
@@ -25,3 +25,6 @@ Index: linux-cip-rt/kernel/cpu.c
  	if (IS_ERR(tsk))
  		return (PTR_ERR(tsk));
  	kthread_bind(tsk, cpu);
+-- 
+2.9.5
+

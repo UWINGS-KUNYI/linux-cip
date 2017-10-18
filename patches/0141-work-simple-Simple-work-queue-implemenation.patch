@@ -1,4 +1,4 @@
-From fdc456b89f89edf5b2577f6ec08d0f2e9a3f4b61 Mon Sep 17 00:00:00 2001
+From 9123aadfd92a8a524e7e68d6d9db14534cd61d7e Mon Sep 17 00:00:00 2001
 From: Daniel Wagner <daniel.wagner@bmw-carit.de>
 Date: Fri, 11 Jul 2014 15:26:11 +0200
 Subject: [PATCH 141/376] work-simple: Simple work queue implemenation
@@ -18,10 +18,11 @@ Cc: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
  create mode 100644 include/linux/work-simple.h
  create mode 100644 kernel/sched/work-simple.c
 
-Index: linux-cip-rt/include/linux/work-simple.h
-===================================================================
+diff --git a/include/linux/work-simple.h b/include/linux/work-simple.h
+new file mode 100644
+index 000000000000..f175fa9a6016
 --- /dev/null
-+++ linux-cip-rt/include/linux/work-simple.h
++++ b/include/linux/work-simple.h
 @@ -0,0 +1,24 @@
 +#ifndef _LINUX_SWORK_H
 +#define _LINUX_SWORK_H
@@ -47,10 +48,10 @@ Index: linux-cip-rt/include/linux/work-simple.h
 +void swork_put(void);
 +
 +#endif /* _LINUX_SWORK_H */
-Index: linux-cip-rt/kernel/sched/Makefile
-===================================================================
---- linux-cip-rt.orig/kernel/sched/Makefile
-+++ linux-cip-rt/kernel/sched/Makefile
+diff --git a/kernel/sched/Makefile b/kernel/sched/Makefile
+index 1c70089a6a67..a22fdb617462 100644
+--- a/kernel/sched/Makefile
++++ b/kernel/sched/Makefile
 @@ -13,7 +13,7 @@ endif
  
  obj-y += core.o loadavg.o clock.o cputime.o
@@ -60,10 +61,11 @@ Index: linux-cip-rt/kernel/sched/Makefile
  obj-$(CONFIG_SMP) += cpupri.o cpudeadline.o
  obj-$(CONFIG_SCHED_AUTOGROUP) += auto_group.o
  obj-$(CONFIG_SCHEDSTATS) += stats.o
-Index: linux-cip-rt/kernel/sched/work-simple.c
-===================================================================
+diff --git a/kernel/sched/work-simple.c b/kernel/sched/work-simple.c
+new file mode 100644
+index 000000000000..e57a0522573f
 --- /dev/null
-+++ linux-cip-rt/kernel/sched/work-simple.c
++++ b/kernel/sched/work-simple.c
 @@ -0,0 +1,173 @@
 +/*
 + * Copyright (C) 2014 BMW Car IT GmbH, Daniel Wagner daniel.wagner@bmw-carit.de
@@ -238,3 +240,6 @@ Index: linux-cip-rt/kernel/sched/work-simple.c
 +	mutex_unlock(&worker_mutex);
 +}
 +EXPORT_SYMBOL_GPL(swork_put);
+-- 
+2.9.5
+

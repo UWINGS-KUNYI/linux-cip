@@ -1,4 +1,4 @@
-From 366ccf2a89d381b53e99c4788da18e9b3a0acca8 Mon Sep 17 00:00:00 2001
+From ffe1b10f59d32dd6d95bc5474a7d4f5579bb0fcb Mon Sep 17 00:00:00 2001
 From: Steven Rostedt <rostedt@goodmis.org>
 Date: Mon, 19 Aug 2013 17:33:25 -0400
 Subject: [PATCH 025/376] hwlat-detector: Update hwlat_detector to add outer
@@ -46,10 +46,10 @@ Signed-off-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
  drivers/misc/hwlat_detector.c | 32 ++++++++++++++++++++++++++------
  1 file changed, 26 insertions(+), 6 deletions(-)
 
-Index: linux-cip-rt/drivers/misc/hwlat_detector.c
-===================================================================
---- linux-cip-rt.orig/drivers/misc/hwlat_detector.c
-+++ linux-cip-rt/drivers/misc/hwlat_detector.c
+diff --git a/drivers/misc/hwlat_detector.c b/drivers/misc/hwlat_detector.c
+index 6864f3c24c8b..c07e85932cbf 100644
+--- a/drivers/misc/hwlat_detector.c
++++ b/drivers/misc/hwlat_detector.c
 @@ -143,6 +143,7 @@ static void detector_exit(void);
  struct sample {
  	u64		seqnum;		/* unique sequence */
@@ -58,7 +58,7 @@ Index: linux-cip-rt/drivers/misc/hwlat_detector.c
  	struct timespec	timestamp;	/* wall time */
  	unsigned long   lost;
  };
-@@ -219,11 +220,13 @@ static struct sample *buffer_get_sample(
+@@ -219,11 +220,13 @@ static struct sample *buffer_get_sample(struct sample *sample)
   */
  static int get_sample(void *unused)
  {
@@ -111,7 +111,7 @@ Index: linux-cip-rt/drivers/misc/hwlat_detector.c
  		s.timestamp = CURRENT_TIME;
  		__buffer_add_sample(&s);
  
-@@ -738,10 +757,11 @@ static ssize_t debug_sample_fread(struct
+@@ -738,10 +757,11 @@ static ssize_t debug_sample_fread(struct file *filp, char __user *ubuf,
  		}
  	}
  
@@ -127,3 +127,6 @@ Index: linux-cip-rt/drivers/misc/hwlat_detector.c
  
  
  	/* handling partial reads is more trouble than it's worth */
+-- 
+2.9.5
+

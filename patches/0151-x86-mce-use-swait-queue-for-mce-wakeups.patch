@@ -1,4 +1,4 @@
-From 11d44ce422a6e79f7d5c585f39aa4363a0a272bd Mon Sep 17 00:00:00 2001
+From 9e4ed7ab20e839b9a300c1e1f2fa16786ec882c7 Mon Sep 17 00:00:00 2001
 From: Steven Rostedt <rostedt@goodmis.org>
 Date: Fri, 27 Feb 2015 15:20:37 +0100
 Subject: [PATCH 151/376] x86/mce: use swait queue for mce wakeups
@@ -59,10 +59,10 @@ Signed-off-by: Daniel Wagner <daniel.wagner@bmw-carit.de>
  arch/x86/kernel/cpu/mcheck/mce.c | 68 +++++++++++++++++++++++++++++++++-------
  1 file changed, 56 insertions(+), 12 deletions(-)
 
-Index: linux-cip-rt/arch/x86/kernel/cpu/mcheck/mce.c
-===================================================================
---- linux-cip-rt.orig/arch/x86/kernel/cpu/mcheck/mce.c
-+++ linux-cip-rt/arch/x86/kernel/cpu/mcheck/mce.c
+diff --git a/arch/x86/kernel/cpu/mcheck/mce.c b/arch/x86/kernel/cpu/mcheck/mce.c
+index 6e7eee8c3d5c..a080b4939019 100644
+--- a/arch/x86/kernel/cpu/mcheck/mce.c
++++ b/arch/x86/kernel/cpu/mcheck/mce.c
 @@ -42,6 +42,7 @@
  #include <linux/irq_work.h>
  #include <linux/export.h>
@@ -71,7 +71,7 @@ Index: linux-cip-rt/arch/x86/kernel/cpu/mcheck/mce.c
  
  #include <asm/processor.h>
  #include <asm/traps.h>
-@@ -1313,6 +1314,56 @@ static void mce_do_trigger(struct work_s
+@@ -1313,6 +1314,56 @@ static void mce_do_trigger(struct work_struct *work)
  
  static DECLARE_WORK(mce_trigger_work, mce_do_trigger);
  
@@ -128,7 +128,7 @@ Index: linux-cip-rt/arch/x86/kernel/cpu/mcheck/mce.c
  /*
   * Notify the user(s) about new machine check events.
   * Can be called from interrupt context, but not from machine check/NMI
-@@ -1320,19 +1371,8 @@ static DECLARE_WORK(mce_trigger_work, mc
+@@ -1320,19 +1371,8 @@ static DECLARE_WORK(mce_trigger_work, mce_do_trigger);
   */
  int mce_notify_irq(void)
  {
@@ -149,7 +149,7 @@ Index: linux-cip-rt/arch/x86/kernel/cpu/mcheck/mce.c
  		return 1;
  	}
  	return 0;
-@@ -2456,6 +2496,10 @@ static __init int mcheck_init_device(voi
+@@ -2456,6 +2496,10 @@ static __init int mcheck_init_device(void)
  		goto err_out;
  	}
  
@@ -160,3 +160,6 @@ Index: linux-cip-rt/arch/x86/kernel/cpu/mcheck/mce.c
  	if (!zalloc_cpumask_var(&mce_device_initialized, GFP_KERNEL)) {
  		err = -ENOMEM;
  		goto err_out;
+-- 
+2.9.5
+

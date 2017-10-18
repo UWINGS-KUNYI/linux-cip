@@ -1,4 +1,4 @@
-From c1c29d380cf712d4bccdcb34c3e3c9662e9e29ed Mon Sep 17 00:00:00 2001
+From 69bb2b27a989b982e791ab92a4ece4e5098cfa1f Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Wed, 7 Mar 2012 21:00:34 +0100
 Subject: [PATCH 168/376] fs: dcache: Use cpu_chill() in trylock loops
@@ -15,10 +15,10 @@ Signed-off-by: Thomas Gleixner <tglx@linutronix.de>
  fs/namespace.c        |  3 ++-
  4 files changed, 12 insertions(+), 4 deletions(-)
 
-Index: linux-cip-rt/fs/autofs4/autofs_i.h
-===================================================================
---- linux-cip-rt.orig/fs/autofs4/autofs_i.h
-+++ linux-cip-rt/fs/autofs4/autofs_i.h
+diff --git a/fs/autofs4/autofs_i.h b/fs/autofs4/autofs_i.h
+index 502d3892d8a4..05af8d3e6e88 100644
+--- a/fs/autofs4/autofs_i.h
++++ b/fs/autofs4/autofs_i.h
 @@ -34,6 +34,7 @@
  #include <linux/sched.h>
  #include <linux/mount.h>
@@ -27,11 +27,11 @@ Index: linux-cip-rt/fs/autofs4/autofs_i.h
  #include <asm/current.h>
  #include <asm/uaccess.h>
  
-Index: linux-cip-rt/fs/autofs4/expire.c
-===================================================================
---- linux-cip-rt.orig/fs/autofs4/expire.c
-+++ linux-cip-rt/fs/autofs4/expire.c
-@@ -150,7 +150,7 @@ again:
+diff --git a/fs/autofs4/expire.c b/fs/autofs4/expire.c
+index 7a5a598a2d94..d08bcdc30566 100644
+--- a/fs/autofs4/expire.c
++++ b/fs/autofs4/expire.c
+@@ -150,7 +150,7 @@ static struct dentry *get_next_positive_dentry(struct dentry *prev,
  			parent = p->d_parent;
  			if (!spin_trylock(&parent->d_lock)) {
  				spin_unlock(&p->d_lock);
@@ -40,10 +40,10 @@ Index: linux-cip-rt/fs/autofs4/expire.c
  				goto relock;
  			}
  			spin_unlock(&p->d_lock);
-Index: linux-cip-rt/fs/dcache.c
-===================================================================
---- linux-cip-rt.orig/fs/dcache.c
-+++ linux-cip-rt/fs/dcache.c
+diff --git a/fs/dcache.c b/fs/dcache.c
+index 849c1c1e787b..7d015db86fe8 100644
+--- a/fs/dcache.c
++++ b/fs/dcache.c
 @@ -19,6 +19,7 @@
  #include <linux/mm.h>
  #include <linux/fs.h>
@@ -52,7 +52,7 @@ Index: linux-cip-rt/fs/dcache.c
  #include <linux/slab.h>
  #include <linux/init.h>
  #include <linux/hash.h>
-@@ -785,7 +786,12 @@ repeat:
+@@ -785,7 +786,12 @@ void dput(struct dentry *dentry)
  kill_it:
  	dentry = dentry_kill(dentry);
  	if (dentry) {
@@ -66,7 +66,7 @@ Index: linux-cip-rt/fs/dcache.c
  		goto repeat;
  	}
  }
-@@ -2397,7 +2403,7 @@ again:
+@@ -2397,7 +2403,7 @@ void d_delete(struct dentry * dentry)
  	if (dentry->d_lockref.count == 1) {
  		if (!spin_trylock(&inode->i_lock)) {
  			spin_unlock(&dentry->d_lock);
@@ -75,10 +75,10 @@ Index: linux-cip-rt/fs/dcache.c
  			goto again;
  		}
  		dentry->d_flags &= ~DCACHE_CANT_MOUNT;
-Index: linux-cip-rt/fs/namespace.c
-===================================================================
---- linux-cip-rt.orig/fs/namespace.c
-+++ linux-cip-rt/fs/namespace.c
+diff --git a/fs/namespace.c b/fs/namespace.c
+index 1908155baada..6e0e024715e8 100644
+--- a/fs/namespace.c
++++ b/fs/namespace.c
 @@ -14,6 +14,7 @@
  #include <linux/mnt_namespace.h>
  #include <linux/user_namespace.h>
@@ -96,3 +96,6 @@ Index: linux-cip-rt/fs/namespace.c
  		preempt_disable();
  	}
  	/*
+-- 
+2.9.5
+

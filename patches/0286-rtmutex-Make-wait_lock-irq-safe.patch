@@ -1,4 +1,4 @@
-From 8ee3bddc0007d7a49459d879fbf6cbcecf7190e3 Mon Sep 17 00:00:00 2001
+From 321ee0532f7a9ab8697ca6ee70c8c74eb697afc8 Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Wed, 13 Jan 2016 11:25:38 +0100
 Subject: [PATCH 286/376] rtmutex: Make wait_lock irq safe
@@ -41,11 +41,11 @@ Signed-off-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
  kernel/locking/rtmutex.c | 178 +++++++++++++++++++++++++----------------------
  2 files changed, 102 insertions(+), 94 deletions(-)
 
-Index: linux-cip-rt/kernel/futex.c
-===================================================================
---- linux-cip-rt.orig/kernel/futex.c
-+++ linux-cip-rt/kernel/futex.c
-@@ -1226,7 +1226,7 @@ static int wake_futex_pi(u32 __user *uad
+diff --git a/kernel/futex.c b/kernel/futex.c
+index c615d3a2631c..32fe21f5db46 100644
+--- a/kernel/futex.c
++++ b/kernel/futex.c
+@@ -1226,7 +1226,7 @@ static int wake_futex_pi(u32 __user *uaddr, u32 uval, struct futex_q *this,
  	if (pi_state->owner != current)
  		return -EINVAL;
  
@@ -54,7 +54,7 @@ Index: linux-cip-rt/kernel/futex.c
  	new_owner = rt_mutex_next_owner(&pi_state->pi_mutex);
  
  	/*
-@@ -1262,22 +1262,22 @@ static int wake_futex_pi(u32 __user *uad
+@@ -1262,22 +1262,22 @@ static int wake_futex_pi(u32 __user *uaddr, u32 uval, struct futex_q *this,
  			ret = -EINVAL;
  	}
  	if (ret) {
@@ -83,7 +83,7 @@ Index: linux-cip-rt/kernel/futex.c
  
  	deboost = rt_mutex_futex_unlock(&pi_state->pi_mutex, &wake_q,
  					&wake_sleeper_q);
-@@ -2154,11 +2154,11 @@ static int fixup_owner(u32 __user *uaddr
+@@ -2154,11 +2154,11 @@ static int fixup_owner(u32 __user *uaddr, struct futex_q *q, int locked)
  		 * we returned due to timeout or signal without taking the
  		 * rt_mutex. Too late.
  		 */
@@ -97,11 +97,11 @@ Index: linux-cip-rt/kernel/futex.c
  		ret = fixup_pi_state_owner(uaddr, q, owner);
  		goto out;
  	}
-Index: linux-cip-rt/kernel/locking/rtmutex.c
-===================================================================
---- linux-cip-rt.orig/kernel/locking/rtmutex.c
-+++ linux-cip-rt/kernel/locking/rtmutex.c
-@@ -175,13 +175,14 @@ static inline void mark_rt_mutex_waiters
+diff --git a/kernel/locking/rtmutex.c b/kernel/locking/rtmutex.c
+index 27a1e584f9f9..502fcf151831 100644
+--- a/kernel/locking/rtmutex.c
++++ b/kernel/locking/rtmutex.c
+@@ -175,13 +175,14 @@ static inline void mark_rt_mutex_waiters(struct rt_mutex *lock)
   * 2) Drop lock->wait_lock
   * 3) Try to unlock the lock with cmpxchg
   */
@@ -118,7 +118,7 @@ Index: linux-cip-rt/kernel/locking/rtmutex.c
  	/*
  	 * If a new waiter comes in between the unlock and the cmpxchg
  	 * we have two situations:
-@@ -223,11 +224,12 @@ static inline void mark_rt_mutex_waiters
+@@ -223,11 +224,12 @@ static inline void mark_rt_mutex_waiters(struct rt_mutex *lock)
  /*
   * Simple slow path only version: lock->owner is protected by lock->wait_lock.
   */
@@ -133,7 +133,7 @@ Index: linux-cip-rt/kernel/locking/rtmutex.c
  	return true;
  }
  #endif
-@@ -518,7 +520,6 @@ static int rt_mutex_adjust_prio_chain(st
+@@ -518,7 +520,6 @@ static int rt_mutex_adjust_prio_chain(struct task_struct *task,
  	int ret = 0, depth = 0;
  	struct rt_mutex *lock;
  	bool detect_deadlock;
@@ -141,7 +141,7 @@ Index: linux-cip-rt/kernel/locking/rtmutex.c
  	bool requeue = true;
  
  	detect_deadlock = rt_mutex_cond_detect_deadlock(orig_waiter, chwalk);
-@@ -561,7 +562,7 @@ static int rt_mutex_adjust_prio_chain(st
+@@ -561,7 +562,7 @@ static int rt_mutex_adjust_prio_chain(struct task_struct *task,
  	/*
  	 * [1] Task cannot go away as we did a get_task() before !
  	 */
@@ -150,7 +150,7 @@ Index: linux-cip-rt/kernel/locking/rtmutex.c
  
  	/*
  	 * [2] Get the waiter on which @task is blocked on.
-@@ -645,7 +646,7 @@ static int rt_mutex_adjust_prio_chain(st
+@@ -645,7 +646,7 @@ static int rt_mutex_adjust_prio_chain(struct task_struct *task,
  	 * operations.
  	 */
  	if (!raw_spin_trylock(&lock->wait_lock)) {
@@ -159,7 +159,7 @@ Index: linux-cip-rt/kernel/locking/rtmutex.c
  		cpu_relax();
  		goto retry;
  	}
-@@ -676,7 +677,7 @@ static int rt_mutex_adjust_prio_chain(st
+@@ -676,7 +677,7 @@ static int rt_mutex_adjust_prio_chain(struct task_struct *task,
  		/*
  		 * No requeue[7] here. Just release @task [8]
  		 */
@@ -168,7 +168,7 @@ Index: linux-cip-rt/kernel/locking/rtmutex.c
  		put_task_struct(task);
  
  		/*
-@@ -684,14 +685,14 @@ static int rt_mutex_adjust_prio_chain(st
+@@ -684,14 +685,14 @@ static int rt_mutex_adjust_prio_chain(struct task_struct *task,
  		 * If there is no owner of the lock, end of chain.
  		 */
  		if (!rt_mutex_owner(lock)) {
@@ -185,7 +185,7 @@ Index: linux-cip-rt/kernel/locking/rtmutex.c
  
  		/*
  		 * No requeue [11] here. We just do deadlock detection.
-@@ -706,8 +707,8 @@ static int rt_mutex_adjust_prio_chain(st
+@@ -706,8 +707,8 @@ static int rt_mutex_adjust_prio_chain(struct task_struct *task,
  		top_waiter = rt_mutex_top_waiter(lock);
  
  		/* [13] Drop locks */
@@ -196,7 +196,7 @@ Index: linux-cip-rt/kernel/locking/rtmutex.c
  
  		/* If owner is not blocked, end of chain. */
  		if (!next_lock)
-@@ -728,7 +729,7 @@ static int rt_mutex_adjust_prio_chain(st
+@@ -728,7 +729,7 @@ static int rt_mutex_adjust_prio_chain(struct task_struct *task,
  	rt_mutex_enqueue(lock, waiter);
  
  	/* [8] Release the task */
@@ -205,7 +205,7 @@ Index: linux-cip-rt/kernel/locking/rtmutex.c
  	put_task_struct(task);
  
  	/*
-@@ -749,14 +750,14 @@ static int rt_mutex_adjust_prio_chain(st
+@@ -749,14 +750,14 @@ static int rt_mutex_adjust_prio_chain(struct task_struct *task,
  		lock_top_waiter = rt_mutex_top_waiter(lock);
  		if (prerequeue_top_waiter != lock_top_waiter)
  			rt_mutex_wake_waiter(lock_top_waiter);
@@ -222,7 +222,7 @@ Index: linux-cip-rt/kernel/locking/rtmutex.c
  
  	/* [11] requeue the pi waiters if necessary */
  	if (waiter == rt_mutex_top_waiter(lock)) {
-@@ -810,8 +811,8 @@ static int rt_mutex_adjust_prio_chain(st
+@@ -810,8 +811,8 @@ static int rt_mutex_adjust_prio_chain(struct task_struct *task,
  	top_waiter = rt_mutex_top_waiter(lock);
  
  	/* [13] Drop the locks */
@@ -233,7 +233,7 @@ Index: linux-cip-rt/kernel/locking/rtmutex.c
  
  	/*
  	 * Make the actual exit decisions [12], based on the stored
-@@ -834,7 +835,7 @@ static int rt_mutex_adjust_prio_chain(st
+@@ -834,7 +835,7 @@ static int rt_mutex_adjust_prio_chain(struct task_struct *task,
  	goto again;
  
   out_unlock_pi:
@@ -242,7 +242,7 @@ Index: linux-cip-rt/kernel/locking/rtmutex.c
   out_put_task:
  	put_task_struct(task);
  
-@@ -863,7 +864,7 @@ static inline int lock_is_stealable(stru
+@@ -863,7 +864,7 @@ static inline int lock_is_stealable(struct task_struct *task,
  /*
   * Try to take an rt-mutex
   *
@@ -251,7 +251,7 @@ Index: linux-cip-rt/kernel/locking/rtmutex.c
   *
   * @lock:   The lock to be acquired.
   * @task:   The task which wants to acquire the lock
-@@ -874,8 +875,6 @@ static int __try_to_take_rt_mutex(struct
+@@ -874,8 +875,6 @@ static int __try_to_take_rt_mutex(struct rt_mutex *lock,
  				  struct task_struct *task,
  				  struct rt_mutex_waiter *waiter, int mode)
  {
@@ -260,7 +260,7 @@ Index: linux-cip-rt/kernel/locking/rtmutex.c
  	/*
  	 * Before testing whether we can acquire @lock, we set the
  	 * RT_MUTEX_HAS_WAITERS bit in @lock->owner. This forces all
-@@ -958,7 +957,7 @@ static int __try_to_take_rt_mutex(struct
+@@ -958,7 +957,7 @@ static int __try_to_take_rt_mutex(struct rt_mutex *lock,
  	 * case, but conditionals are more expensive than a redundant
  	 * store.
  	 */
@@ -269,7 +269,7 @@ Index: linux-cip-rt/kernel/locking/rtmutex.c
  	task->pi_blocked_on = NULL;
  	/*
  	 * Finish the lock acquisition. @task is the new owner. If
-@@ -967,7 +966,7 @@ static int __try_to_take_rt_mutex(struct
+@@ -967,7 +966,7 @@ static int __try_to_take_rt_mutex(struct rt_mutex *lock,
  	 */
  	if (rt_mutex_has_waiters(lock))
  		rt_mutex_enqueue_pi(task, rt_mutex_top_waiter(lock));
@@ -278,7 +278,7 @@ Index: linux-cip-rt/kernel/locking/rtmutex.c
  
  takeit:
  	/* We got the lock. */
-@@ -1043,9 +1042,6 @@ static int adaptive_wait(struct rt_mutex
+@@ -1043,9 +1042,6 @@ static int adaptive_wait(struct rt_mutex *lock,
  }
  #endif
  
@@ -288,7 +288,7 @@ Index: linux-cip-rt/kernel/locking/rtmutex.c
  static int task_blocks_on_rt_mutex(struct rt_mutex *lock,
  				   struct rt_mutex_waiter *waiter,
  				   struct task_struct *task,
-@@ -1061,14 +1057,15 @@ static void  noinline __sched rt_spin_lo
+@@ -1061,14 +1057,15 @@ static void  noinline __sched rt_spin_lock_slowlock(struct rt_mutex *lock)
  {
  	struct task_struct *lock_owner, *self = current;
  	struct rt_mutex_waiter waiter, *top_waiter;
@@ -306,7 +306,7 @@ Index: linux-cip-rt/kernel/locking/rtmutex.c
  		return;
  	}
  
-@@ -1080,10 +1077,10 @@ static void  noinline __sched rt_spin_lo
+@@ -1080,10 +1077,10 @@ static void  noinline __sched rt_spin_lock_slowlock(struct rt_mutex *lock)
  	 * as well. We are serialized via pi_lock against wakeups. See
  	 * try_to_wake_up().
  	 */
@@ -319,7 +319,7 @@ Index: linux-cip-rt/kernel/locking/rtmutex.c
  
  	ret = task_blocks_on_rt_mutex(lock, &waiter, self, RT_MUTEX_MIN_CHAINWALK);
  	BUG_ON(ret);
-@@ -1096,18 +1093,18 @@ static void  noinline __sched rt_spin_lo
+@@ -1096,18 +1093,18 @@ static void  noinline __sched rt_spin_lock_slowlock(struct rt_mutex *lock)
  		top_waiter = rt_mutex_top_waiter(lock);
  		lock_owner = rt_mutex_owner(lock);
  
@@ -342,7 +342,7 @@ Index: linux-cip-rt/kernel/locking/rtmutex.c
  	}
  
  	/*
-@@ -1117,10 +1114,10 @@ static void  noinline __sched rt_spin_lo
+@@ -1117,10 +1114,10 @@ static void  noinline __sched rt_spin_lock_slowlock(struct rt_mutex *lock)
  	 * happened while we were blocked. Clear saved_state so
  	 * try_to_wakeup() does not get confused.
  	 */
@@ -355,7 +355,7 @@ Index: linux-cip-rt/kernel/locking/rtmutex.c
  
  	/*
  	 * try_to_take_rt_mutex() sets the waiter bit
-@@ -1131,7 +1128,7 @@ static void  noinline __sched rt_spin_lo
+@@ -1131,7 +1128,7 @@ static void  noinline __sched rt_spin_lock_slowlock(struct rt_mutex *lock)
  	BUG_ON(rt_mutex_has_waiters(lock) && &waiter == rt_mutex_top_waiter(lock));
  	BUG_ON(!RB_EMPTY_NODE(&waiter.tree_entry));
  
@@ -364,7 +364,7 @@ Index: linux-cip-rt/kernel/locking/rtmutex.c
  
  	debug_rt_mutex_free_waiter(&waiter);
  }
-@@ -1144,10 +1141,11 @@ static void mark_wakeup_next_waiter(stru
+@@ -1144,10 +1141,11 @@ static void mark_wakeup_next_waiter(struct wake_q_head *wake_q,
   */
  static void  noinline __sched rt_spin_lock_slowunlock(struct rt_mutex *lock)
  {
@@ -377,7 +377,7 @@ Index: linux-cip-rt/kernel/locking/rtmutex.c
  
  	debug_rt_mutex_unlock(lock);
  
-@@ -1155,13 +1153,13 @@ static void  noinline __sched rt_spin_lo
+@@ -1155,13 +1153,13 @@ static void  noinline __sched rt_spin_lock_slowunlock(struct rt_mutex *lock)
  
  	if (!rt_mutex_has_waiters(lock)) {
  		lock->owner = NULL;
@@ -393,7 +393,7 @@ Index: linux-cip-rt/kernel/locking/rtmutex.c
  	wake_up_q(&wake_q);
  	wake_up_q_sleeper(&wake_sleeper_q);
  
-@@ -1337,7 +1335,7 @@ try_to_take_rt_mutex(struct rt_mutex *lo
+@@ -1337,7 +1335,7 @@ try_to_take_rt_mutex(struct rt_mutex *lock, struct task_struct *task,
   *
   * Prepare waiter and propagate pi chain
   *
@@ -402,7 +402,7 @@ Index: linux-cip-rt/kernel/locking/rtmutex.c
   */
  static int task_blocks_on_rt_mutex(struct rt_mutex *lock,
  				   struct rt_mutex_waiter *waiter,
-@@ -1348,7 +1346,6 @@ static int task_blocks_on_rt_mutex(struc
+@@ -1348,7 +1346,6 @@ static int task_blocks_on_rt_mutex(struct rt_mutex *lock,
  	struct rt_mutex_waiter *top_waiter = waiter;
  	struct rt_mutex *next_lock;
  	int chain_walk = 0, res;
@@ -410,7 +410,7 @@ Index: linux-cip-rt/kernel/locking/rtmutex.c
  
  	/*
  	 * Early deadlock detection. We really don't want the task to
-@@ -1362,7 +1359,7 @@ static int task_blocks_on_rt_mutex(struc
+@@ -1362,7 +1359,7 @@ static int task_blocks_on_rt_mutex(struct rt_mutex *lock,
  	if (owner == task)
  		return -EDEADLK;
  
@@ -419,7 +419,7 @@ Index: linux-cip-rt/kernel/locking/rtmutex.c
  
  	/*
  	 * In the case of futex requeue PI, this will be a proxy
-@@ -1374,7 +1371,7 @@ static int task_blocks_on_rt_mutex(struc
+@@ -1374,7 +1371,7 @@ static int task_blocks_on_rt_mutex(struct rt_mutex *lock,
  	 * the task if PI_WAKEUP_INPROGRESS is set.
  	 */
  	if (task != current && task->pi_blocked_on == PI_WAKEUP_INPROGRESS) {
@@ -428,7 +428,7 @@ Index: linux-cip-rt/kernel/locking/rtmutex.c
  		return -EAGAIN;
  	}
  
-@@ -1392,12 +1389,12 @@ static int task_blocks_on_rt_mutex(struc
+@@ -1392,12 +1389,12 @@ static int task_blocks_on_rt_mutex(struct rt_mutex *lock,
  
  	task->pi_blocked_on = waiter;
  
@@ -443,7 +443,7 @@ Index: linux-cip-rt/kernel/locking/rtmutex.c
  	if (waiter == rt_mutex_top_waiter(lock)) {
  		rt_mutex_dequeue_pi(owner, top_waiter);
  		rt_mutex_enqueue_pi(owner, waiter);
-@@ -1412,7 +1409,7 @@ static int task_blocks_on_rt_mutex(struc
+@@ -1412,7 +1409,7 @@ static int task_blocks_on_rt_mutex(struct rt_mutex *lock,
  	/* Store the lock on which owner is blocked or NULL */
  	next_lock = task_blocked_on_lock(owner);
  
@@ -452,7 +452,7 @@ Index: linux-cip-rt/kernel/locking/rtmutex.c
  	/*
  	 * Even if full deadlock detection is on, if the owner is not
  	 * blocked itself, we can avoid finding this out in the chain
-@@ -1428,12 +1425,12 @@ static int task_blocks_on_rt_mutex(struc
+@@ -1428,12 +1425,12 @@ static int task_blocks_on_rt_mutex(struct rt_mutex *lock,
  	 */
  	get_task_struct(owner);
  
@@ -467,7 +467,7 @@ Index: linux-cip-rt/kernel/locking/rtmutex.c
  
  	return res;
  }
-@@ -1442,16 +1439,15 @@ static int task_blocks_on_rt_mutex(struc
+@@ -1442,16 +1439,15 @@ static int task_blocks_on_rt_mutex(struct rt_mutex *lock,
   * Remove the top waiter from the current tasks pi waiter tree and
   * queue it up.
   *
@@ -486,7 +486,7 @@ Index: linux-cip-rt/kernel/locking/rtmutex.c
  
  	waiter = rt_mutex_top_waiter(lock);
  
-@@ -1473,7 +1469,7 @@ static void mark_wakeup_next_waiter(stru
+@@ -1473,7 +1469,7 @@ static void mark_wakeup_next_waiter(struct wake_q_head *wake_q,
  	 */
  	lock->owner = (void *) RT_MUTEX_HAS_WAITERS;
  
@@ -495,7 +495,7 @@ Index: linux-cip-rt/kernel/locking/rtmutex.c
  
  	if (waiter->savestate)
  		wake_q_add(wake_sleeper_q, waiter->task);
-@@ -1484,7 +1480,7 @@ static void mark_wakeup_next_waiter(stru
+@@ -1484,7 +1480,7 @@ static void mark_wakeup_next_waiter(struct wake_q_head *wake_q,
  /*
   * Remove a waiter from a lock and give up
   *
@@ -504,7 +504,7 @@ Index: linux-cip-rt/kernel/locking/rtmutex.c
   * have just failed to try_to_take_rt_mutex().
   */
  static void remove_waiter(struct rt_mutex *lock,
-@@ -1493,12 +1489,11 @@ static void remove_waiter(struct rt_mute
+@@ -1493,12 +1489,11 @@ static void remove_waiter(struct rt_mutex *lock,
  	bool is_top_waiter = (waiter == rt_mutex_top_waiter(lock));
  	struct task_struct *owner = rt_mutex_owner(lock);
  	struct rt_mutex *next_lock = NULL;
@@ -519,7 +519,7 @@ Index: linux-cip-rt/kernel/locking/rtmutex.c
  
  	/*
  	 * Only update priority if the waiter was the highest priority
-@@ -1507,7 +1502,7 @@ static void remove_waiter(struct rt_mute
+@@ -1507,7 +1502,7 @@ static void remove_waiter(struct rt_mutex *lock,
  	if (!owner || !is_top_waiter)
  		return;
  
@@ -528,7 +528,7 @@ Index: linux-cip-rt/kernel/locking/rtmutex.c
  
  	rt_mutex_dequeue_pi(owner, waiter);
  
-@@ -1520,7 +1515,7 @@ static void remove_waiter(struct rt_mute
+@@ -1520,7 +1515,7 @@ static void remove_waiter(struct rt_mutex *lock,
  	if (rt_mutex_real_waiter(owner->pi_blocked_on))
  		next_lock = task_blocked_on_lock(owner);
  
@@ -537,7 +537,7 @@ Index: linux-cip-rt/kernel/locking/rtmutex.c
  
  	/*
  	 * Don't walk the chain, if the owner task is not blocked
-@@ -1532,12 +1527,12 @@ static void remove_waiter(struct rt_mute
+@@ -1532,12 +1527,12 @@ static void remove_waiter(struct rt_mutex *lock,
  	/* gets dropped in rt_mutex_adjust_prio_chain()! */
  	get_task_struct(owner);
  
@@ -552,7 +552,7 @@ Index: linux-cip-rt/kernel/locking/rtmutex.c
  }
  
  /*
-@@ -1573,11 +1568,11 @@ void rt_mutex_adjust_pi(struct task_stru
+@@ -1573,11 +1568,11 @@ void rt_mutex_adjust_pi(struct task_struct *task)
   * __rt_mutex_slowlock() - Perform the wait-wake-try-to-take loop
   * @lock:		 the rt_mutex to take
   * @state:		 the state the task should block in (TASK_INTERRUPTIBLE
@@ -566,7 +566,7 @@ Index: linux-cip-rt/kernel/locking/rtmutex.c
   */
  static int __sched
  __rt_mutex_slowlock(struct rt_mutex *lock, int state,
-@@ -1612,13 +1607,13 @@ __rt_mutex_slowlock(struct rt_mutex *loc
+@@ -1612,13 +1607,13 @@ __rt_mutex_slowlock(struct rt_mutex *lock, int state,
  				break;
  		}
  
@@ -582,7 +582,7 @@ Index: linux-cip-rt/kernel/locking/rtmutex.c
  		set_current_state(state);
  	}
  
-@@ -1732,17 +1727,26 @@ rt_mutex_slowlock(struct rt_mutex *lock,
+@@ -1732,17 +1727,26 @@ rt_mutex_slowlock(struct rt_mutex *lock, int state,
  		  struct ww_acquire_ctx *ww_ctx)
  {
  	struct rt_mutex_waiter waiter;
@@ -611,7 +611,7 @@ Index: linux-cip-rt/kernel/locking/rtmutex.c
  		return 0;
  	}
  
-@@ -1781,7 +1785,7 @@ rt_mutex_slowlock(struct rt_mutex *lock,
+@@ -1781,7 +1785,7 @@ rt_mutex_slowlock(struct rt_mutex *lock, int state,
  	 */
  	fixup_rt_mutex_waiters(lock);
  
@@ -620,7 +620,7 @@ Index: linux-cip-rt/kernel/locking/rtmutex.c
  
  	/* Remove pending timer: */
  	if (unlikely(timeout))
-@@ -1797,6 +1801,7 @@ rt_mutex_slowlock(struct rt_mutex *lock,
+@@ -1797,6 +1801,7 @@ rt_mutex_slowlock(struct rt_mutex *lock, int state,
   */
  static inline int rt_mutex_slowtrylock(struct rt_mutex *lock)
  {
@@ -628,7 +628,7 @@ Index: linux-cip-rt/kernel/locking/rtmutex.c
  	int ret;
  
  	/*
-@@ -1808,10 +1813,10 @@ static inline int rt_mutex_slowtrylock(s
+@@ -1808,10 +1813,10 @@ static inline int rt_mutex_slowtrylock(struct rt_mutex *lock)
  		return 0;
  
  	/*
@@ -642,7 +642,7 @@ Index: linux-cip-rt/kernel/locking/rtmutex.c
  
  	ret = try_to_take_rt_mutex(lock, current, NULL);
  
-@@ -1821,7 +1826,7 @@ static inline int rt_mutex_slowtrylock(s
+@@ -1821,7 +1826,7 @@ static inline int rt_mutex_slowtrylock(struct rt_mutex *lock)
  	 */
  	fixup_rt_mutex_waiters(lock);
  
@@ -651,7 +651,7 @@ Index: linux-cip-rt/kernel/locking/rtmutex.c
  
  	return ret;
  }
-@@ -1834,7 +1839,10 @@ static bool __sched rt_mutex_slowunlock(
+@@ -1834,7 +1839,10 @@ static bool __sched rt_mutex_slowunlock(struct rt_mutex *lock,
  					struct wake_q_head *wake_q,
  					struct wake_q_head *wake_sleeper_q)
  {
@@ -663,7 +663,7 @@ Index: linux-cip-rt/kernel/locking/rtmutex.c
  
  	debug_rt_mutex_unlock(lock);
  
-@@ -1873,10 +1881,10 @@ static bool __sched rt_mutex_slowunlock(
+@@ -1873,10 +1881,10 @@ static bool __sched rt_mutex_slowunlock(struct rt_mutex *lock,
  	 */
  	while (!rt_mutex_has_waiters(lock)) {
  		/* Drops lock->wait_lock ! */
@@ -676,7 +676,7 @@ Index: linux-cip-rt/kernel/locking/rtmutex.c
  	}
  
  	/*
-@@ -1887,7 +1895,7 @@ static bool __sched rt_mutex_slowunlock(
+@@ -1887,7 +1895,7 @@ static bool __sched rt_mutex_slowunlock(struct rt_mutex *lock,
  	 */
  	mark_wakeup_next_waiter(wake_q, wake_sleeper_q, lock);
  
@@ -685,7 +685,7 @@ Index: linux-cip-rt/kernel/locking/rtmutex.c
  
  	/* check PI boosting */
  	return true;
-@@ -2199,10 +2207,10 @@ int rt_mutex_start_proxy_lock(struct rt_
+@@ -2199,10 +2207,10 @@ int rt_mutex_start_proxy_lock(struct rt_mutex *lock,
  {
  	int ret;
  
@@ -698,7 +698,7 @@ Index: linux-cip-rt/kernel/locking/rtmutex.c
  		return 1;
  	}
  
-@@ -2225,14 +2233,14 @@ int rt_mutex_start_proxy_lock(struct rt_
+@@ -2225,14 +2233,14 @@ int rt_mutex_start_proxy_lock(struct rt_mutex *lock,
  	 * PI_REQUEUE_INPROGRESS, so that if the task is waking up
  	 * it will know that we are in the process of requeuing it.
  	 */
@@ -717,7 +717,7 @@ Index: linux-cip-rt/kernel/locking/rtmutex.c
  #endif
  
  	/* We enforce deadlock detection for futexes */
-@@ -2252,7 +2260,7 @@ int rt_mutex_start_proxy_lock(struct rt_
+@@ -2252,7 +2260,7 @@ int rt_mutex_start_proxy_lock(struct rt_mutex *lock,
  	if (ret && rt_mutex_has_waiters(lock))
  		remove_waiter(lock, waiter);
  
@@ -726,7 +726,7 @@ Index: linux-cip-rt/kernel/locking/rtmutex.c
  
  	debug_rt_mutex_print_deadlock(waiter);
  
-@@ -2300,7 +2308,7 @@ int rt_mutex_finish_proxy_lock(struct rt
+@@ -2300,7 +2308,7 @@ int rt_mutex_finish_proxy_lock(struct rt_mutex *lock,
  {
  	int ret;
  
@@ -735,7 +735,7 @@ Index: linux-cip-rt/kernel/locking/rtmutex.c
  
  	set_current_state(TASK_INTERRUPTIBLE);
  
-@@ -2316,7 +2324,7 @@ int rt_mutex_finish_proxy_lock(struct rt
+@@ -2316,7 +2324,7 @@ int rt_mutex_finish_proxy_lock(struct rt_mutex *lock,
  	 */
  	fixup_rt_mutex_waiters(lock);
  
@@ -744,3 +744,6 @@ Index: linux-cip-rt/kernel/locking/rtmutex.c
  
  	return ret;
  }
+-- 
+2.9.5
+

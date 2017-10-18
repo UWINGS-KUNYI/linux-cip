@@ -1,4 +1,4 @@
-From 25f440c2a81ec7e48a80c6b5ff5fa0db66a13f39 Mon Sep 17 00:00:00 2001
+From f41a844bc79e793547005c83a0fe2dba30a6b336 Mon Sep 17 00:00:00 2001
 From: Anders Roxell <anders.roxell@linaro.org>
 Date: Thu, 14 May 2015 17:52:17 +0200
 Subject: [PATCH 241/376] arch/arm64: Add lazy preempt support
@@ -18,10 +18,10 @@ Signed-off-by: Anders Roxell <anders.roxell@linaro.org>
  arch/arm64/kernel/entry.S            | 13 ++++++++++---
  4 files changed, 15 insertions(+), 3 deletions(-)
 
-Index: linux-cip-rt/arch/arm64/Kconfig
-===================================================================
---- linux-cip-rt.orig/arch/arm64/Kconfig
-+++ linux-cip-rt/arch/arm64/Kconfig
+diff --git a/arch/arm64/Kconfig b/arch/arm64/Kconfig
+index 7bb9aa64acd1..cf19bf66ea96 100644
+--- a/arch/arm64/Kconfig
++++ b/arch/arm64/Kconfig
 @@ -78,6 +78,7 @@ config ARM64
  	select HAVE_PERF_REGS
  	select HAVE_PERF_USER_STACK_DUMP
@@ -30,10 +30,10 @@ Index: linux-cip-rt/arch/arm64/Kconfig
  	select HAVE_SYSCALL_TRACEPOINTS
  	select IOMMU_DMA if IOMMU_SUPPORT
  	select IRQ_DOMAIN
-Index: linux-cip-rt/arch/arm64/include/asm/thread_info.h
-===================================================================
---- linux-cip-rt.orig/arch/arm64/include/asm/thread_info.h
-+++ linux-cip-rt/arch/arm64/include/asm/thread_info.h
+diff --git a/arch/arm64/include/asm/thread_info.h b/arch/arm64/include/asm/thread_info.h
+index 90c7ff233735..b229ef49a643 100644
+--- a/arch/arm64/include/asm/thread_info.h
++++ b/arch/arm64/include/asm/thread_info.h
 @@ -49,6 +49,7 @@ struct thread_info {
  	mm_segment_t		addr_limit;	/* address limit */
  	struct task_struct	*task;		/* main task structure */
@@ -42,7 +42,7 @@ Index: linux-cip-rt/arch/arm64/include/asm/thread_info.h
  	int			cpu;		/* cpu */
  };
  
-@@ -103,6 +104,7 @@ static inline struct thread_info *curren
+@@ -103,6 +104,7 @@ static inline struct thread_info *current_thread_info(void)
  #define TIF_NEED_RESCHED	1
  #define TIF_NOTIFY_RESUME	2	/* callback before returning to user */
  #define TIF_FOREIGN_FPSTATE	3	/* CPU's FP state is not current's */
@@ -50,7 +50,7 @@ Index: linux-cip-rt/arch/arm64/include/asm/thread_info.h
  #define TIF_NOHZ		7
  #define TIF_SYSCALL_TRACE	8
  #define TIF_SYSCALL_AUDIT	9
-@@ -118,6 +120,7 @@ static inline struct thread_info *curren
+@@ -118,6 +120,7 @@ static inline struct thread_info *current_thread_info(void)
  #define _TIF_NEED_RESCHED	(1 << TIF_NEED_RESCHED)
  #define _TIF_NOTIFY_RESUME	(1 << TIF_NOTIFY_RESUME)
  #define _TIF_FOREIGN_FPSTATE	(1 << TIF_FOREIGN_FPSTATE)
@@ -58,10 +58,10 @@ Index: linux-cip-rt/arch/arm64/include/asm/thread_info.h
  #define _TIF_NOHZ		(1 << TIF_NOHZ)
  #define _TIF_SYSCALL_TRACE	(1 << TIF_SYSCALL_TRACE)
  #define _TIF_SYSCALL_AUDIT	(1 << TIF_SYSCALL_AUDIT)
-Index: linux-cip-rt/arch/arm64/kernel/asm-offsets.c
-===================================================================
---- linux-cip-rt.orig/arch/arm64/kernel/asm-offsets.c
-+++ linux-cip-rt/arch/arm64/kernel/asm-offsets.c
+diff --git a/arch/arm64/kernel/asm-offsets.c b/arch/arm64/kernel/asm-offsets.c
+index 087cf9a65359..d74475928399 100644
+--- a/arch/arm64/kernel/asm-offsets.c
++++ b/arch/arm64/kernel/asm-offsets.c
 @@ -35,6 +35,7 @@ int main(void)
    BLANK();
    DEFINE(TI_FLAGS,		offsetof(struct thread_info, flags));
@@ -70,11 +70,11 @@ Index: linux-cip-rt/arch/arm64/kernel/asm-offsets.c
    DEFINE(TI_ADDR_LIMIT,		offsetof(struct thread_info, addr_limit));
    DEFINE(TI_TASK,		offsetof(struct thread_info, task));
    DEFINE(TI_CPU,		offsetof(struct thread_info, cpu));
-Index: linux-cip-rt/arch/arm64/kernel/entry.S
-===================================================================
---- linux-cip-rt.orig/arch/arm64/kernel/entry.S
-+++ linux-cip-rt/arch/arm64/kernel/entry.S
-@@ -378,11 +378,16 @@ el1_irq:
+diff --git a/arch/arm64/kernel/entry.S b/arch/arm64/kernel/entry.S
+index dccd0c2e9023..a8d4d065fd81 100644
+--- a/arch/arm64/kernel/entry.S
++++ b/arch/arm64/kernel/entry.S
+@@ -378,11 +378,16 @@ ENDPROC(el1_sync)
  #ifdef CONFIG_PREEMPT
  	get_thread_info tsk
  	ldr	w24, [tsk, #TI_PREEMPT]		// get preempt count
@@ -94,7 +94,7 @@ Index: linux-cip-rt/arch/arm64/kernel/entry.S
  #endif
  #ifdef CONFIG_TRACE_IRQFLAGS
  	bl	trace_hardirqs_on
-@@ -396,6 +401,7 @@ el1_preempt:
+@@ -396,6 +401,7 @@ ENDPROC(el1_irq)
  1:	bl	preempt_schedule_irq		// irq en/disable is done inside
  	ldr	x0, [tsk, #TI_FLAGS]		// get new tasks TI_FLAGS
  	tbnz	x0, #TIF_NEED_RESCHED, 1b	// needs rescheduling?
@@ -102,7 +102,7 @@ Index: linux-cip-rt/arch/arm64/kernel/entry.S
  	ret	x24
  #endif
  
-@@ -640,6 +646,7 @@ ret_fast_syscall_trace:
+@@ -640,6 +646,7 @@ ENDPROC(cpu_switch_to)
   */
  work_pending:
  	tbnz	x1, #TIF_NEED_RESCHED, work_resched
@@ -110,3 +110,6 @@ Index: linux-cip-rt/arch/arm64/kernel/entry.S
  	/* TIF_SIGPENDING, TIF_NOTIFY_RESUME or TIF_FOREIGN_FPSTATE case */
  	ldr	x2, [sp, #S_PSTATE]
  	mov	x0, sp				// 'regs'
+-- 
+2.9.5
+

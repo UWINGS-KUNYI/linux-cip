@@ -1,4 +1,4 @@
-From 7aa0cb5d9d70062cd35bcfb5d133ea3aabef7e7d Mon Sep 17 00:00:00 2001
+From 68d7706039d12a3a899b5fc456544623f5320447 Mon Sep 17 00:00:00 2001
 From: Yang Shi <yang.shi@windriver.com>
 Date: Mon, 16 Sep 2013 14:09:19 -0700
 Subject: [PATCH 086/376] hrtimer: Move schedule_work call to helper thread
@@ -53,10 +53,10 @@ Signed-off-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
  kernel/time/hrtimer.c | 40 ++++++++++++++++++++++++++++++++++++++++
  1 file changed, 40 insertions(+)
 
-Index: linux-cip-rt/kernel/time/hrtimer.c
-===================================================================
---- linux-cip-rt.orig/kernel/time/hrtimer.c
-+++ linux-cip-rt/kernel/time/hrtimer.c
+diff --git a/kernel/time/hrtimer.c b/kernel/time/hrtimer.c
+index f17a1b6c0b5e..a6295ae8d16c 100644
+--- a/kernel/time/hrtimer.c
++++ b/kernel/time/hrtimer.c
 @@ -48,6 +48,7 @@
  #include <linux/sched/rt.h>
  #include <linux/sched/deadline.h>
@@ -65,7 +65,7 @@ Index: linux-cip-rt/kernel/time/hrtimer.c
  #include <linux/freezer.h>
  
  #include <asm/uaccess.h>
-@@ -718,6 +719,44 @@ static void clock_was_set_work(struct wo
+@@ -718,6 +719,44 @@ static void clock_was_set_work(struct work_struct *work)
  
  static DECLARE_WORK(hrtimer_work, clock_was_set_work);
  
@@ -118,3 +118,6 @@ Index: linux-cip-rt/kernel/time/hrtimer.c
  
  #else
  
+-- 
+2.9.5
+

@@ -1,4 +1,4 @@
-From 8108fc9521413db30a217bcbe5b8f90bea7c1319 Mon Sep 17 00:00:00 2001
+From 382c3caa069751fa375e0b2110be19f3d1dc7249 Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Fri, 11 Jan 2013 11:23:51 +0100
 Subject: [PATCH 143/376] completion: Use simple wait queues
@@ -18,11 +18,11 @@ Signed-off-by: Thomas Gleixner <tglx@linutronix.de>
  kernel/sched/core.c                        | 10 ++++++++--
  7 files changed, 33 insertions(+), 27 deletions(-)
 
-Index: linux-cip-rt/drivers/net/wireless/orinoco/orinoco_usb.c
-===================================================================
---- linux-cip-rt.orig/drivers/net/wireless/orinoco/orinoco_usb.c
-+++ linux-cip-rt/drivers/net/wireless/orinoco/orinoco_usb.c
-@@ -697,7 +697,7 @@ static void ezusb_req_ctx_wait(struct ez
+diff --git a/drivers/net/wireless/orinoco/orinoco_usb.c b/drivers/net/wireless/orinoco/orinoco_usb.c
+index f2cd513d54b2..6c0f4c9638a2 100644
+--- a/drivers/net/wireless/orinoco/orinoco_usb.c
++++ b/drivers/net/wireless/orinoco/orinoco_usb.c
+@@ -697,7 +697,7 @@ static void ezusb_req_ctx_wait(struct ezusb_priv *upriv,
  			while (!ctx->done.done && msecs--)
  				udelay(1000);
  		} else {
@@ -31,11 +31,11 @@ Index: linux-cip-rt/drivers/net/wireless/orinoco/orinoco_usb.c
  						 ctx->done.done);
  		}
  		break;
-Index: linux-cip-rt/drivers/usb/gadget/function/f_fs.c
-===================================================================
---- linux-cip-rt.orig/drivers/usb/gadget/function/f_fs.c
-+++ linux-cip-rt/drivers/usb/gadget/function/f_fs.c
-@@ -1404,7 +1404,7 @@ static void ffs_data_put(struct ffs_data
+diff --git a/drivers/usb/gadget/function/f_fs.c b/drivers/usb/gadget/function/f_fs.c
+index 6d8f865a2fb7..1ae437a1cd4e 100644
+--- a/drivers/usb/gadget/function/f_fs.c
++++ b/drivers/usb/gadget/function/f_fs.c
+@@ -1404,7 +1404,7 @@ static void ffs_data_put(struct ffs_data *ffs)
  		pr_info("%s(): freeing\n", __func__);
  		ffs_data_clear(ffs);
  		BUG_ON(waitqueue_active(&ffs->ev.waitq) ||
@@ -44,11 +44,11 @@ Index: linux-cip-rt/drivers/usb/gadget/function/f_fs.c
  		kfree(ffs->dev_name);
  		kfree(ffs);
  	}
-Index: linux-cip-rt/drivers/usb/gadget/legacy/inode.c
-===================================================================
---- linux-cip-rt.orig/drivers/usb/gadget/legacy/inode.c
-+++ linux-cip-rt/drivers/usb/gadget/legacy/inode.c
-@@ -345,7 +345,7 @@ ep_io (struct ep_data *epdata, void *buf
+diff --git a/drivers/usb/gadget/legacy/inode.c b/drivers/usb/gadget/legacy/inode.c
+index 43ce2cfcdb4d..24bead7044f6 100644
+--- a/drivers/usb/gadget/legacy/inode.c
++++ b/drivers/usb/gadget/legacy/inode.c
+@@ -345,7 +345,7 @@ ep_io (struct ep_data *epdata, void *buf, unsigned len)
  	spin_unlock_irq (&epdata->dev->lock);
  
  	if (likely (value == 0)) {
@@ -57,7 +57,7 @@ Index: linux-cip-rt/drivers/usb/gadget/legacy/inode.c
  		if (value != 0) {
  			spin_lock_irq (&epdata->dev->lock);
  			if (likely (epdata->ep != NULL)) {
-@@ -354,7 +354,7 @@ ep_io (struct ep_data *epdata, void *buf
+@@ -354,7 +354,7 @@ ep_io (struct ep_data *epdata, void *buf, unsigned len)
  				usb_ep_dequeue (epdata->ep, epdata->req);
  				spin_unlock_irq (&epdata->dev->lock);
  
@@ -66,10 +66,10 @@ Index: linux-cip-rt/drivers/usb/gadget/legacy/inode.c
  				if (epdata->status == -ECONNRESET)
  					epdata->status = -EINTR;
  			} else {
-Index: linux-cip-rt/include/linux/completion.h
-===================================================================
---- linux-cip-rt.orig/include/linux/completion.h
-+++ linux-cip-rt/include/linux/completion.h
+diff --git a/include/linux/completion.h b/include/linux/completion.h
+index 5d5aaae3af43..3fe8d14c98c0 100644
+--- a/include/linux/completion.h
++++ b/include/linux/completion.h
 @@ -7,8 +7,7 @@
   * Atomic wait-for-completion handler data structures.
   * See kernel/sched/completion.c for details.
@@ -103,10 +103,10 @@ Index: linux-cip-rt/include/linux/completion.h
  }
  
  /**
-Index: linux-cip-rt/include/linux/uprobes.h
-===================================================================
---- linux-cip-rt.orig/include/linux/uprobes.h
-+++ linux-cip-rt/include/linux/uprobes.h
+diff --git a/include/linux/uprobes.h b/include/linux/uprobes.h
+index 4a29c75b146e..0a294e950df8 100644
+--- a/include/linux/uprobes.h
++++ b/include/linux/uprobes.h
 @@ -27,6 +27,7 @@
  #include <linux/errno.h>
  #include <linux/rbtree.h>
@@ -115,10 +115,10 @@ Index: linux-cip-rt/include/linux/uprobes.h
  
  struct vm_area_struct;
  struct mm_struct;
-Index: linux-cip-rt/kernel/sched/completion.c
-===================================================================
---- linux-cip-rt.orig/kernel/sched/completion.c
-+++ linux-cip-rt/kernel/sched/completion.c
+diff --git a/kernel/sched/completion.c b/kernel/sched/completion.c
+index 8d0f35debf35..45ebcffd9feb 100644
+--- a/kernel/sched/completion.c
++++ b/kernel/sched/completion.c
 @@ -30,10 +30,10 @@ void complete(struct completion *x)
  {
  	unsigned long flags;
@@ -185,7 +185,7 @@ Index: linux-cip-rt/kernel/sched/completion.c
  	return timeout;
  }
  
-@@ -277,12 +277,12 @@ bool try_wait_for_completion(struct comp
+@@ -277,12 +277,12 @@ bool try_wait_for_completion(struct completion *x)
  	if (!READ_ONCE(x->done))
  		return 0;
  
@@ -200,7 +200,7 @@ Index: linux-cip-rt/kernel/sched/completion.c
  	return ret;
  }
  EXPORT_SYMBOL(try_wait_for_completion);
-@@ -311,7 +311,7 @@ bool completion_done(struct completion *
+@@ -311,7 +311,7 @@ bool completion_done(struct completion *x)
  	 * after it's acquired the lock.
  	 */
  	smp_rmb();
@@ -209,10 +209,10 @@ Index: linux-cip-rt/kernel/sched/completion.c
  	return true;
  }
  EXPORT_SYMBOL(completion_done);
-Index: linux-cip-rt/kernel/sched/core.c
-===================================================================
---- linux-cip-rt.orig/kernel/sched/core.c
-+++ linux-cip-rt/kernel/sched/core.c
+diff --git a/kernel/sched/core.c b/kernel/sched/core.c
+index fcabe97e3519..45e7a848d246 100644
+--- a/kernel/sched/core.c
++++ b/kernel/sched/core.c
 @@ -3169,7 +3169,10 @@ void migrate_disable(void)
  	}
  
@@ -237,3 +237,6 @@ Index: linux-cip-rt/kernel/sched/core.c
  #endif
  	WARN_ON_ONCE(p->migrate_disable <= 0);
  
+-- 
+2.9.5
+

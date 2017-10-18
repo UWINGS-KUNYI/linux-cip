@@ -1,4 +1,4 @@
-From 968930497e5f8879588ffbdc9c254335ff3a558b Mon Sep 17 00:00:00 2001
+From 9fedae2cc60863f8714d8ab91e85167b33d2a402 Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Mon, 14 Nov 2011 23:06:09 +0100
 Subject: [PATCH 213/376] dm: Make rt aware
@@ -14,11 +14,11 @@ Signed-off-by: Thomas Gleixner <tglx@linutronix.de>
  drivers/md/dm.c | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-Index: linux-cip-rt/drivers/md/dm.c
-===================================================================
---- linux-cip-rt.orig/drivers/md/dm.c
-+++ linux-cip-rt/drivers/md/dm.c
-@@ -2185,7 +2185,7 @@ static void dm_request_fn(struct request
+diff --git a/drivers/md/dm.c b/drivers/md/dm.c
+index 320eb3c4bb6b..aba2d71149e3 100644
+--- a/drivers/md/dm.c
++++ b/drivers/md/dm.c
+@@ -2185,7 +2185,7 @@ static void dm_request_fn(struct request_queue *q)
  		/* Establish tio->ti before queuing work (map_tio_request) */
  		tio->ti = ti;
  		queue_kthread_work(&md->kworker, &tio->work);
@@ -27,3 +27,6 @@ Index: linux-cip-rt/drivers/md/dm.c
  	}
  
  	goto out;
+-- 
+2.9.5
+

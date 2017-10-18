@@ -1,4 +1,4 @@
-From 5fdbac2ec94aafff3385a68bc7eaab013d52a11e Mon Sep 17 00:00:00 2001
+From f5b005353f2875f7ee35969ee80f983a3ca21e60 Mon Sep 17 00:00:00 2001
 From: Bogdan Purcareata <bogdan.purcareata@freescale.com>
 Date: Fri, 24 Apr 2015 15:53:13 +0000
 Subject: [PATCH 188/376] powerpc/kvm: Disable in-kernel MPIC emulation for
@@ -27,10 +27,10 @@ Signed-off-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
  arch/powerpc/kvm/Kconfig | 1 +
  1 file changed, 1 insertion(+)
 
-Index: linux-cip-rt/arch/powerpc/kvm/Kconfig
-===================================================================
---- linux-cip-rt.orig/arch/powerpc/kvm/Kconfig
-+++ linux-cip-rt/arch/powerpc/kvm/Kconfig
+diff --git a/arch/powerpc/kvm/Kconfig b/arch/powerpc/kvm/Kconfig
+index c2024ac9d4e8..2303788da7e1 100644
+--- a/arch/powerpc/kvm/Kconfig
++++ b/arch/powerpc/kvm/Kconfig
 @@ -172,6 +172,7 @@ config KVM_E500MC
  config KVM_MPIC
  	bool "KVM in-kernel MPIC emulation"
@@ -39,3 +39,6 @@ Index: linux-cip-rt/arch/powerpc/kvm/Kconfig
  	select HAVE_KVM_IRQCHIP
  	select HAVE_KVM_IRQFD
  	select HAVE_KVM_IRQ_ROUTING
+-- 
+2.9.5
+

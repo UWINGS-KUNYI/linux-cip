@@ -1,4 +1,4 @@
-From f0b259d37f059db22042396d542cde1f1d702a54 Mon Sep 17 00:00:00 2001
+From a6d58945f180d96722608ebcc1e4d73833fcc72b Mon Sep 17 00:00:00 2001
 From: Mike Galbraith <umgwanakikbuti@gmail.com>
 Date: Sun, 16 Oct 2016 05:08:30 +0200
 Subject: [PATCH 361/376] ftrace: Fix trace header alignment
@@ -14,11 +14,11 @@ Signed-off-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
  kernel/trace/trace.c | 32 ++++++++++++++++----------------
  1 file changed, 16 insertions(+), 16 deletions(-)
 
-Index: linux-cip-rt/kernel/trace/trace.c
-===================================================================
---- linux-cip-rt.orig/kernel/trace/trace.c
-+++ linux-cip-rt/kernel/trace/trace.c
-@@ -2559,17 +2559,17 @@ get_total_entries(struct trace_buffer *b
+diff --git a/kernel/trace/trace.c b/kernel/trace/trace.c
+index 0fb8bc9b56ca..d0e52efed27a 100644
+--- a/kernel/trace/trace.c
++++ b/kernel/trace/trace.c
+@@ -2559,17 +2559,17 @@ get_total_entries(struct trace_buffer *buf,
  
  static void print_lat_help_header(struct seq_file *m)
  {
@@ -47,7 +47,7 @@ Index: linux-cip-rt/kernel/trace/trace.c
  }
  
  static void print_event_info(struct trace_buffer *buf, struct seq_file *m)
-@@ -2598,11 +2598,11 @@ static void print_func_help_header_irq(s
+@@ -2598,11 +2598,11 @@ static void print_func_help_header_irq(struct trace_buffer *buf, struct seq_file
  		    "#                            |/  _-----=> need-resched_lazy\n"
  		    "#                            || / _---=> hardirq/softirq\n"
  		    "#                            ||| / _--=> preempt-depth\n"
@@ -64,3 +64,6 @@ Index: linux-cip-rt/kernel/trace/trace.c
  }
  
  void
+-- 
+2.9.5
+

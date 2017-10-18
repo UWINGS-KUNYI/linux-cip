@@ -1,4 +1,4 @@
-From 7948076266f27120ce46e5b0533dc40d3ff82192 Mon Sep 17 00:00:00 2001
+From 064358a21616163a3102acf7d01b3be60af9c62d Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Mon, 8 Feb 2016 16:15:28 +0100
 Subject: [PATCH 291/376] rt/locking: Reenable migration accross schedule
@@ -17,11 +17,11 @@ Signed-off-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
  kernel/locking/rtmutex.c | 32 ++++++++++++++++++++------------
  1 file changed, 20 insertions(+), 12 deletions(-)
 
-Index: linux-cip-rt/kernel/locking/rtmutex.c
-===================================================================
---- linux-cip-rt.orig/kernel/locking/rtmutex.c
-+++ linux-cip-rt/kernel/locking/rtmutex.c
-@@ -988,14 +988,19 @@ takeit:
+diff --git a/kernel/locking/rtmutex.c b/kernel/locking/rtmutex.c
+index 1f96fe60eca1..7a312baaf420 100644
+--- a/kernel/locking/rtmutex.c
++++ b/kernel/locking/rtmutex.c
+@@ -988,14 +988,19 @@ static int __try_to_take_rt_mutex(struct rt_mutex *lock,
   * preemptible spin_lock functions:
   */
  static inline void rt_spin_lock_fastlock(struct rt_mutex *lock,
@@ -43,7 +43,7 @@ Index: linux-cip-rt/kernel/locking/rtmutex.c
  }
  
  static inline void rt_spin_lock_fastunlock(struct rt_mutex *lock,
-@@ -1053,7 +1058,8 @@ static int task_blocks_on_rt_mutex(struc
+@@ -1053,7 +1058,8 @@ static int task_blocks_on_rt_mutex(struct rt_mutex *lock,
   * We store the current state under p->pi_lock in p->saved_state and
   * the try_to_wake_up() code handles this accordingly.
   */
@@ -53,7 +53,7 @@ Index: linux-cip-rt/kernel/locking/rtmutex.c
  {
  	struct task_struct *lock_owner, *self = current;
  	struct rt_mutex_waiter waiter, *top_waiter;
-@@ -1097,8 +1103,13 @@ static void  noinline __sched rt_spin_lo
+@@ -1097,8 +1103,13 @@ static void  noinline __sched rt_spin_lock_slowlock(struct rt_mutex *lock)
  
  		debug_rt_mutex_print_deadlock(&waiter);
  
@@ -68,7 +68,7 @@ Index: linux-cip-rt/kernel/locking/rtmutex.c
  
  		raw_spin_lock_irqsave(&lock->wait_lock, flags);
  
-@@ -1169,38 +1180,35 @@ static void  noinline __sched rt_spin_lo
+@@ -1169,38 +1180,35 @@ static void  noinline __sched rt_spin_lock_slowunlock(struct rt_mutex *lock)
  
  void __lockfunc rt_spin_lock__no_mg(spinlock_t *lock)
  {
@@ -112,3 +112,6 @@ Index: linux-cip-rt/kernel/locking/rtmutex.c
  }
  EXPORT_SYMBOL(rt_spin_lock_nested);
  #endif
+-- 
+2.9.5
+

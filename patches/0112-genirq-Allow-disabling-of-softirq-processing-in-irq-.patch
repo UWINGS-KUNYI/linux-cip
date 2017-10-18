@@ -1,4 +1,4 @@
-From b3866527bf8d219792b319c5d9f8a50fc119e133 Mon Sep 17 00:00:00 2001
+From 012907e9027f3427524c8621c1f596629251c95b Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Tue, 31 Jan 2012 13:01:27 +0100
 Subject: [PATCH 112/376] genirq: Allow disabling of softirq processing in irq
@@ -19,10 +19,10 @@ Signed-off-by: Thomas Gleixner <tglx@linutronix.de>
  kernel/softirq.c          |  9 +++++++++
  5 files changed, 38 insertions(+), 2 deletions(-)
 
-Index: linux-cip-rt/include/linux/interrupt.h
-===================================================================
---- linux-cip-rt.orig/include/linux/interrupt.h
-+++ linux-cip-rt/include/linux/interrupt.h
+diff --git a/include/linux/interrupt.h b/include/linux/interrupt.h
+index 7033381d81ee..47d38a0e4a81 100644
+--- a/include/linux/interrupt.h
++++ b/include/linux/interrupt.h
 @@ -61,6 +61,7 @@
   *                interrupt handler after suspending interrupts. For system
   *                wakeup devices users need to implement wakeup detection in
@@ -39,10 +39,10 @@ Index: linux-cip-rt/include/linux/interrupt.h
  
  #define IRQF_TIMER		(__IRQF_TIMER | IRQF_NO_SUSPEND | IRQF_NO_THREAD)
  
-Index: linux-cip-rt/include/linux/irq.h
-===================================================================
---- linux-cip-rt.orig/include/linux/irq.h
-+++ linux-cip-rt/include/linux/irq.h
+diff --git a/include/linux/irq.h b/include/linux/irq.h
+index f7cade00c525..dac9e11ba037 100644
+--- a/include/linux/irq.h
++++ b/include/linux/irq.h
 @@ -72,6 +72,7 @@ enum irqchip_irq_state;
   * IRQ_IS_POLLED		- Always polled by another interrupt. Exclude
   *				  it from the spurious interrupt detection
@@ -67,11 +67,11 @@ Index: linux-cip-rt/include/linux/irq.h
  
  #define IRQ_NO_BALANCING_MASK	(IRQ_PER_CPU | IRQ_NO_BALANCING)
  
-Index: linux-cip-rt/kernel/irq/manage.c
-===================================================================
---- linux-cip-rt.orig/kernel/irq/manage.c
-+++ linux-cip-rt/kernel/irq/manage.c
-@@ -940,7 +940,15 @@ irq_forced_thread_fn(struct irq_desc *de
+diff --git a/kernel/irq/manage.c b/kernel/irq/manage.c
+index 2984ebaf0414..2a5e45974e04 100644
+--- a/kernel/irq/manage.c
++++ b/kernel/irq/manage.c
+@@ -940,7 +940,15 @@ irq_forced_thread_fn(struct irq_desc *desc, struct irqaction *action)
  	local_bh_disable();
  	ret = action->thread_fn(action->irq, action->dev_id);
  	irq_finalize_oneshot(desc, action);
@@ -88,7 +88,7 @@ Index: linux-cip-rt/kernel/irq/manage.c
  	return ret;
  }
  
-@@ -1392,6 +1400,9 @@ __setup_irq(unsigned int irq, struct irq
+@@ -1392,6 +1400,9 @@ __setup_irq(unsigned int irq, struct irq_desc *desc, struct irqaction *new)
  			irqd_set(&desc->irq_data, IRQD_NO_BALANCING);
  		}
  
@@ -98,10 +98,10 @@ Index: linux-cip-rt/kernel/irq/manage.c
  		/* Set default affinity mask once everything is setup */
  		setup_affinity(desc, mask);
  
-Index: linux-cip-rt/kernel/irq/settings.h
-===================================================================
---- linux-cip-rt.orig/kernel/irq/settings.h
-+++ linux-cip-rt/kernel/irq/settings.h
+diff --git a/kernel/irq/settings.h b/kernel/irq/settings.h
+index 320579d89091..2df2d4445b1e 100644
+--- a/kernel/irq/settings.h
++++ b/kernel/irq/settings.h
 @@ -16,6 +16,7 @@ enum {
  	_IRQ_PER_CPU_DEVID	= IRQ_PER_CPU_DEVID,
  	_IRQ_IS_POLLED		= IRQ_IS_POLLED,
@@ -118,7 +118,7 @@ Index: linux-cip-rt/kernel/irq/settings.h
  #undef IRQF_MODIFY_MASK
  #define IRQF_MODIFY_MASK	GOT_YOU_MORON
  
-@@ -40,6 +42,16 @@ irq_settings_clr_and_set(struct irq_desc
+@@ -40,6 +42,16 @@ irq_settings_clr_and_set(struct irq_desc *desc, u32 clr, u32 set)
  	desc->status_use_accessors |= (set & _IRQF_MODIFY_MASK);
  }
  
@@ -135,10 +135,10 @@ Index: linux-cip-rt/kernel/irq/settings.h
  static inline bool irq_settings_is_per_cpu(struct irq_desc *desc)
  {
  	return desc->status_use_accessors & _IRQ_PER_CPU;
-Index: linux-cip-rt/kernel/softirq.c
-===================================================================
---- linux-cip-rt.orig/kernel/softirq.c
-+++ linux-cip-rt/kernel/softirq.c
+diff --git a/kernel/softirq.c b/kernel/softirq.c
+index 61de6e9d1e68..0fd93311536f 100644
+--- a/kernel/softirq.c
++++ b/kernel/softirq.c
 @@ -576,6 +576,15 @@ void __local_bh_enable(void)
  }
  EXPORT_SYMBOL(__local_bh_enable);
@@ -155,3 +155,6 @@ Index: linux-cip-rt/kernel/softirq.c
  int in_serving_softirq(void)
  {
  	return current->flags & PF_IN_SOFTIRQ;
+-- 
+2.9.5
+

@@ -1,4 +1,4 @@
-From fb3247c00cd7757265cc7d29df00696932a53b9b Mon Sep 17 00:00:00 2001
+From f3dc083ece4476fba0239e9d115c074dc976d075 Mon Sep 17 00:00:00 2001
 From: Paul Gortmaker <paul.gortmaker@windriver.com>
 Date: Fri, 21 Jun 2013 15:07:25 -0400
 Subject: [PATCH 053/376] list_bl: Make list head locking RT safe
@@ -51,10 +51,10 @@ Signed-off-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
  include/linux/list_bl.h | 28 ++++++++++++++++++++++++++--
  1 file changed, 26 insertions(+), 2 deletions(-)
 
-Index: linux-cip-rt/include/linux/list_bl.h
-===================================================================
---- linux-cip-rt.orig/include/linux/list_bl.h
-+++ linux-cip-rt/include/linux/list_bl.h
+diff --git a/include/linux/list_bl.h b/include/linux/list_bl.h
+index 8132214e8efd..44f0b5560473 100644
+--- a/include/linux/list_bl.h
++++ b/include/linux/list_bl.h
 @@ -2,6 +2,7 @@
  #define _LINUX_LIST_BL_H
  
@@ -88,7 +88,7 @@ Index: linux-cip-rt/include/linux/list_bl.h
  
  static inline void INIT_HLIST_BL_NODE(struct hlist_bl_node *h)
  {
-@@ -118,12 +128,26 @@ static inline void hlist_bl_del_init(str
+@@ -118,12 +128,26 @@ static inline void hlist_bl_del_init(struct hlist_bl_node *n)
  
  static inline void hlist_bl_lock(struct hlist_bl_head *b)
  {
@@ -115,3 +115,6 @@ Index: linux-cip-rt/include/linux/list_bl.h
  }
  
  static inline bool hlist_bl_is_locked(struct hlist_bl_head *b)
+-- 
+2.9.5
+

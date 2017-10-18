@@ -1,4 +1,4 @@
-From 7420d36accae49c3af15b2358abc9e44f1c0d717 Mon Sep 17 00:00:00 2001
+From e7c28cd0fc8e51e4028c5e0d0fac995c1c38f000 Mon Sep 17 00:00:00 2001
 From: Steven Rostedt <rostedt@goodmis.org>
 Date: Thu, 29 Sep 2011 12:24:30 -0500
 Subject: [PATCH 009/376] tracing: Account for preempt off in
@@ -27,11 +27,11 @@ Signed-off-by: Thomas Gleixner <tglx@linutronix.de>
  kernel/sched/core.c | 9 +++++++++
  1 file changed, 9 insertions(+)
 
-Index: linux-cip-rt/kernel/sched/core.c
-===================================================================
---- linux-cip-rt.orig/kernel/sched/core.c
-+++ linux-cip-rt/kernel/sched/core.c
-@@ -3332,7 +3332,16 @@ asmlinkage __visible void __sched notrac
+diff --git a/kernel/sched/core.c b/kernel/sched/core.c
+index 20253dbc8610..ec70b4414899 100644
+--- a/kernel/sched/core.c
++++ b/kernel/sched/core.c
+@@ -3332,7 +3332,16 @@ asmlinkage __visible void __sched notrace preempt_schedule_notrace(void)
  		 * an infinite recursion.
  		 */
  		prev_ctx = exception_enter();
@@ -48,3 +48,6 @@ Index: linux-cip-rt/kernel/sched/core.c
  		exception_exit(prev_ctx);
  
  		preempt_enable_no_resched_notrace();
+-- 
+2.9.5
+

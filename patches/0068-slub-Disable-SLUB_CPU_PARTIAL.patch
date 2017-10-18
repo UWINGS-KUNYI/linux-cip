@@ -1,4 +1,4 @@
-From 65128c6d4d524ee82b6b5301141fcb7458e31eaf Mon Sep 17 00:00:00 2001
+From bbae7c486736790b175964386259d222f7fd1595 Mon Sep 17 00:00:00 2001
 From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 Date: Wed, 15 Apr 2015 19:00:47 +0200
 Subject: [PATCH 068/376] slub: Disable SLUB_CPU_PARTIAL
@@ -35,10 +35,10 @@ Signed-off-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
  init/Kconfig | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-Index: linux-cip-rt/init/Kconfig
-===================================================================
---- linux-cip-rt.orig/init/Kconfig
-+++ linux-cip-rt/init/Kconfig
+diff --git a/init/Kconfig b/init/Kconfig
+index 0e0759f484f8..45ccf1b0f8ac 100644
+--- a/init/Kconfig
++++ b/init/Kconfig
 @@ -1748,7 +1748,7 @@ endchoice
  
  config SLUB_CPU_PARTIAL
@@ -48,3 +48,6 @@ Index: linux-cip-rt/init/Kconfig
  	bool "SLUB per cpu partial cache"
  	help
  	  Per cpu partial caches accellerate objects allocation and freeing
+-- 
+2.9.5
+

@@ -1,4 +1,4 @@
-From 2421e7193e0c35652f83602a814c79662d0d462f Mon Sep 17 00:00:00 2001
+From f99f6503d7a0de618b607a8bd88eb3ec89fe2bbc Mon Sep 17 00:00:00 2001
 From: Rik van Riel <riel@redhat.com>
 Date: Mon, 21 Mar 2016 15:13:27 +0100
 Subject: [PATCH 326/376] kvm, rt: change async pagefault code locking for
@@ -16,10 +16,10 @@ Signed-off-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
  arch/x86/kernel/kvm.c | 37 +++++++++++++++++++------------------
  1 file changed, 19 insertions(+), 18 deletions(-)
 
-Index: linux-cip-rt/arch/x86/kernel/kvm.c
-===================================================================
---- linux-cip-rt.orig/arch/x86/kernel/kvm.c
-+++ linux-cip-rt/arch/x86/kernel/kvm.c
+diff --git a/arch/x86/kernel/kvm.c b/arch/x86/kernel/kvm.c
+index cec49ecf5f31..429d74c5816f 100644
+--- a/arch/x86/kernel/kvm.c
++++ b/arch/x86/kernel/kvm.c
 @@ -36,6 +36,7 @@
  #include <linux/kprobes.h>
  #include <linux/debugfs.h>
@@ -92,7 +92,7 @@ Index: linux-cip-rt/arch/x86/kernel/kvm.c
  
  	rcu_irq_exit();
  	return;
-@@ -178,8 +179,8 @@ static void apf_task_wake_one(struct kvm
+@@ -178,8 +179,8 @@ static void apf_task_wake_one(struct kvm_task_sleep_node *n)
  	hlist_del_init(&n->link);
  	if (n->halted)
  		smp_send_reschedule(n->cpu);
@@ -129,7 +129,7 @@ Index: linux-cip-rt/arch/x86/kernel/kvm.c
  	n = _find_apf_task(b, token);
  	if (!n) {
  		/*
-@@ -225,17 +226,17 @@ again:
+@@ -225,17 +226,17 @@ void kvm_async_pf_task_wake(u32 token)
  			 * Allocation failed! Busy wait while other cpu
  			 * handles async PF.
  			 */
@@ -159,3 +159,6 @@ Index: linux-cip-rt/arch/x86/kernel/kvm.c
  	if (kvm_para_has_feature(KVM_FEATURE_ASYNC_PF))
  		x86_init.irqs.trap_init = kvm_apf_trap_init;
  
+-- 
+2.9.5
+

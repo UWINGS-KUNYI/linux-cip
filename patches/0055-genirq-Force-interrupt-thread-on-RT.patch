@@ -1,4 +1,4 @@
-From c0c1fd159b7cd93ee93303455192601ec4e0c28f Mon Sep 17 00:00:00 2001
+From feb2dca23ff97b34f35892db7c4ed5fd48606496 Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Sun, 3 Apr 2011 11:57:29 +0200
 Subject: [PATCH 055/376] genirq: Force interrupt thread on RT
@@ -12,11 +12,11 @@ Signed-off-by: Thomas Gleixner <tglx@linutronix.de>
  kernel/irq/manage.c       | 2 ++
  2 files changed, 7 insertions(+), 1 deletion(-)
 
-Index: linux-cip-rt/include/linux/interrupt.h
-===================================================================
---- linux-cip-rt.orig/include/linux/interrupt.h
-+++ linux-cip-rt/include/linux/interrupt.h
-@@ -379,9 +379,13 @@ extern int irq_set_irqchip_state(unsigne
+diff --git a/include/linux/interrupt.h b/include/linux/interrupt.h
+index e35b1bc13342..48407e6d3441 100644
+--- a/include/linux/interrupt.h
++++ b/include/linux/interrupt.h
+@@ -379,9 +379,13 @@ extern int irq_set_irqchip_state(unsigned int irq, enum irqchip_irq_state which,
  				 bool state);
  
  #ifdef CONFIG_IRQ_FORCED_THREADING
@@ -31,10 +31,10 @@ Index: linux-cip-rt/include/linux/interrupt.h
  #endif
  
  #ifndef __ARCH_SET_SOFTIRQ_PENDING
-Index: linux-cip-rt/kernel/irq/manage.c
-===================================================================
---- linux-cip-rt.orig/kernel/irq/manage.c
-+++ linux-cip-rt/kernel/irq/manage.c
+diff --git a/kernel/irq/manage.c b/kernel/irq/manage.c
+index a079ed14f230..eb7cc2c15629 100644
+--- a/kernel/irq/manage.c
++++ b/kernel/irq/manage.c
 @@ -22,6 +22,7 @@
  #include "internals.h"
  
@@ -43,7 +43,7 @@ Index: linux-cip-rt/kernel/irq/manage.c
  __read_mostly bool force_irqthreads;
  
  static int __init setup_forced_irqthreads(char *arg)
-@@ -30,6 +31,7 @@ static int __init setup_forced_irqthread
+@@ -30,6 +31,7 @@ static int __init setup_forced_irqthreads(char *arg)
  	return 0;
  }
  early_param("threadirqs", setup_forced_irqthreads);
@@ -51,3 +51,6 @@ Index: linux-cip-rt/kernel/irq/manage.c
  #endif
  
  static void __synchronize_hardirq(struct irq_desc *desc)
+-- 
+2.9.5
+

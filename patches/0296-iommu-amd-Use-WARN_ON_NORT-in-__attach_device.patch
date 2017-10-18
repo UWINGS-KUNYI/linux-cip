@@ -1,4 +1,4 @@
-From 72e41df33e1321f87e1ea17cf535ff0290e8703f Mon Sep 17 00:00:00 2001
+From e98af0bec18bfad1201ab536f534e7c63f5d6744 Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Sat, 27 Feb 2016 10:22:23 +0100
 Subject: [PATCH 296/376] iommu/amd: Use WARN_ON_NORT in __attach_device()
@@ -15,11 +15,11 @@ Signed-off-by: Thomas Gleixner <tglx@linutronix.de>
  drivers/iommu/amd_iommu.c | 12 ++++++------
  1 file changed, 6 insertions(+), 6 deletions(-)
 
-Index: linux-cip-rt/drivers/iommu/amd_iommu.c
-===================================================================
---- linux-cip-rt.orig/drivers/iommu/amd_iommu.c
-+++ linux-cip-rt/drivers/iommu/amd_iommu.c
-@@ -2022,10 +2022,10 @@ static int __attach_device(struct iommu_
+diff --git a/drivers/iommu/amd_iommu.c b/drivers/iommu/amd_iommu.c
+index a0ef57483ebb..b08732bae11a 100644
+--- a/drivers/iommu/amd_iommu.c
++++ b/drivers/iommu/amd_iommu.c
+@@ -2022,10 +2022,10 @@ static int __attach_device(struct iommu_dev_data *dev_data,
  	int ret;
  
  	/*
@@ -33,7 +33,7 @@ Index: linux-cip-rt/drivers/iommu/amd_iommu.c
  
  	/* lock domain */
  	spin_lock(&domain->lock);
-@@ -2188,10 +2188,10 @@ static void __detach_device(struct iommu
+@@ -2188,10 +2188,10 @@ static void __detach_device(struct iommu_dev_data *dev_data)
  	struct protection_domain *domain;
  
  	/*
@@ -47,3 +47,6 @@ Index: linux-cip-rt/drivers/iommu/amd_iommu.c
  
  	if (WARN_ON(!dev_data->domain))
  		return;
+-- 
+2.9.5
+

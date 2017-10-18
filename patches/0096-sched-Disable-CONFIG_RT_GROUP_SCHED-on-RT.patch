@@ -1,4 +1,4 @@
-From 42d5d66e8f38ca747b719178b4fd99c0d345d348 Mon Sep 17 00:00:00 2001
+From 7d0c8a1d1bb835e896fc6b252614307e6e62401d Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Mon, 18 Jul 2011 17:03:52 +0200
 Subject: [PATCH 096/376] sched: Disable CONFIG_RT_GROUP_SCHED on RT
@@ -17,10 +17,10 @@ Signed-off-by: Thomas Gleixner <tglx@linutronix.de>
  init/Kconfig | 1 +
  1 file changed, 1 insertion(+)
 
-Index: linux-cip-rt/init/Kconfig
-===================================================================
---- linux-cip-rt.orig/init/Kconfig
-+++ linux-cip-rt/init/Kconfig
+diff --git a/init/Kconfig b/init/Kconfig
+index 45ccf1b0f8ac..557b8534a625 100644
+--- a/init/Kconfig
++++ b/init/Kconfig
 @@ -1106,6 +1106,7 @@ config CFS_BANDWIDTH
  config RT_GROUP_SCHED
  	bool "Group scheduling for SCHED_RR/FIFO"
@@ -29,3 +29,6 @@ Index: linux-cip-rt/init/Kconfig
  	default n
  	help
  	  This feature lets you explicitly allocate real CPU bandwidth
+-- 
+2.9.5
+

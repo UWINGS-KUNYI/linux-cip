@@ -1,4 +1,4 @@
-From 48ced92f425d23b779eb95526b68c375767f5076 Mon Sep 17 00:00:00 2001
+From 9227fcda5bfa3c5b2156abcc46c359d3fa132738 Mon Sep 17 00:00:00 2001
 From: Hidehiro Kawai <hidehiro.kawai.ez@hitachi.com>
 Date: Tue, 22 Mar 2016 14:27:17 -0700
 Subject: [PATCH 336/376] panic: change nmi_panic from macro to function
@@ -44,10 +44,10 @@ Signed-off-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
  kernel/panic.c         | 20 ++++++++++++++++++++
  2 files changed, 21 insertions(+), 20 deletions(-)
 
-Index: linux-cip-rt/include/linux/kernel.h
-===================================================================
---- linux-cip-rt.orig/include/linux/kernel.h
-+++ linux-cip-rt/include/linux/kernel.h
+diff --git a/include/linux/kernel.h b/include/linux/kernel.h
+index 743884d600e8..d68f639f7330 100644
+--- a/include/linux/kernel.h
++++ b/include/linux/kernel.h
 @@ -259,7 +259,7 @@ extern long (*panic_blink)(int state);
  __printf(1, 2)
  void panic(const char *fmt, ...)
@@ -83,11 +83,11 @@ Index: linux-cip-rt/include/linux/kernel.h
   * Only to be used by arch init code. If the user over-wrote the default
   * CONFIG_PANIC_TIMEOUT, honor it.
   */
-Index: linux-cip-rt/kernel/panic.c
-===================================================================
---- linux-cip-rt.orig/kernel/panic.c
-+++ linux-cip-rt/kernel/panic.c
-@@ -72,6 +72,26 @@ void __weak nmi_panic_self_stop(struct p
+diff --git a/kernel/panic.c b/kernel/panic.c
+index f169e17d0fa1..3535f802953a 100644
+--- a/kernel/panic.c
++++ b/kernel/panic.c
+@@ -72,6 +72,26 @@ void __weak nmi_panic_self_stop(struct pt_regs *regs)
  
  atomic_t panic_cpu = ATOMIC_INIT(PANIC_CPU_INVALID);
  
@@ -114,3 +114,6 @@ Index: linux-cip-rt/kernel/panic.c
  /**
   *	panic - halt the system
   *	@fmt: The text string to print
+-- 
+2.9.5
+

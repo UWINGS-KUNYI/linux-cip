@@ -1,4 +1,4 @@
-From b31f303fd7641f315116c9324f8af89f4f6157f5 Mon Sep 17 00:00:00 2001
+From 26c458f309e753439f9d3c969f99550339ffec53 Mon Sep 17 00:00:00 2001
 From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 Date: Fri, 21 Mar 2014 20:19:05 +0100
 Subject: [PATCH 236/376] rcu: make RCU_BOOST default on RT
@@ -14,10 +14,10 @@ Signed-off-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
  init/Kconfig | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-Index: linux-cip-rt/init/Kconfig
-===================================================================
---- linux-cip-rt.orig/init/Kconfig
-+++ linux-cip-rt/init/Kconfig
+diff --git a/init/Kconfig b/init/Kconfig
+index 3185a732113d..6f4408adf62d 100644
+--- a/init/Kconfig
++++ b/init/Kconfig
 @@ -641,7 +641,7 @@ config TREE_RCU_TRACE
  config RCU_BOOST
  	bool "Enable RCU priority boosting"
@@ -27,3 +27,6 @@ Index: linux-cip-rt/init/Kconfig
  	help
  	  This option boosts the priority of preempted RCU readers that
  	  block the current preemptible RCU grace period for too long.
+-- 
+2.9.5
+

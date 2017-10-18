@@ -1,4 +1,4 @@
-From da00cc3373b6f9e4598b1ccfab4bc6227aba235a Mon Sep 17 00:00:00 2001
+From 01dedf71e510e05497943c266b7862c656a73670 Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Tue, 21 Jul 2009 23:06:05 +0200
 Subject: [PATCH 043/376] core: Do not disable interrupts on RT in
@@ -12,10 +12,10 @@ Signed-off-by: Thomas Gleixner <tglx@linutronix.de>
  kernel/user.c | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-Index: linux-cip-rt/kernel/user.c
-===================================================================
---- linux-cip-rt.orig/kernel/user.c
-+++ linux-cip-rt/kernel/user.c
+diff --git a/kernel/user.c b/kernel/user.c
+index b069ccbfb0b0..1a2e88e98b5e 100644
+--- a/kernel/user.c
++++ b/kernel/user.c
 @@ -161,11 +161,11 @@ void free_uid(struct user_struct *up)
  	if (!up)
  		return;
@@ -30,3 +30,6 @@ Index: linux-cip-rt/kernel/user.c
  }
  
  struct user_struct *alloc_uid(kuid_t uid)
+-- 
+2.9.5
+

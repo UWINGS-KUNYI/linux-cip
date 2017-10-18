@@ -1,4 +1,4 @@
-From 29f5b6474d114240e28a68d13c7f334f922928d4 Mon Sep 17 00:00:00 2001
+From c798a2a9655db671af44a6b06671e0ff40edf11d Mon Sep 17 00:00:00 2001
 From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 Date: Thu, 29 Jan 2015 17:19:44 +0100
 Subject: [PATCH 046/376] mm/workingset: Do not protect workingset_shadow_nodes
@@ -17,10 +17,10 @@ Signed-off-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
  mm/workingset.c      | 23 ++++++++++++-----------
  4 files changed, 28 insertions(+), 17 deletions(-)
 
-Index: linux-cip-rt/include/linux/swap.h
-===================================================================
---- linux-cip-rt.orig/include/linux/swap.h
-+++ linux-cip-rt/include/linux/swap.h
+diff --git a/include/linux/swap.h b/include/linux/swap.h
+index d8ca2eaa3a8b..973b384995fd 100644
+--- a/include/linux/swap.h
++++ b/include/linux/swap.h
 @@ -11,6 +11,7 @@
  #include <linux/fs.h>
  #include <linux/atomic.h>
@@ -39,11 +39,11 @@ Index: linux-cip-rt/include/linux/swap.h
  
  static inline unsigned int workingset_node_pages(struct radix_tree_node *node)
  {
-Index: linux-cip-rt/mm/filemap.c
-===================================================================
---- linux-cip-rt.orig/mm/filemap.c
-+++ linux-cip-rt/mm/filemap.c
-@@ -144,9 +144,12 @@ static int page_cache_tree_insert(struct
+diff --git a/mm/filemap.c b/mm/filemap.c
+index f6d108b3df6d..070553b31c99 100644
+--- a/mm/filemap.c
++++ b/mm/filemap.c
+@@ -144,9 +144,12 @@ static int page_cache_tree_insert(struct address_space *mapping,
  		 * node->private_list is protected by
  		 * mapping->tree_lock.
  		 */
@@ -58,7 +58,7 @@ Index: linux-cip-rt/mm/filemap.c
  	}
  	return 0;
  }
-@@ -218,7 +221,9 @@ static void page_cache_tree_delete(struc
+@@ -218,7 +221,9 @@ static void page_cache_tree_delete(struct address_space *mapping,
  	if (!workingset_node_pages(node) &&
  	    list_empty(&node->private_list)) {
  		node->private_data = mapping;
@@ -69,11 +69,11 @@ Index: linux-cip-rt/mm/filemap.c
  	}
  }
  
-Index: linux-cip-rt/mm/truncate.c
-===================================================================
---- linux-cip-rt.orig/mm/truncate.c
-+++ linux-cip-rt/mm/truncate.c
-@@ -56,8 +56,11 @@ static void clear_exceptional_entry(stru
+diff --git a/mm/truncate.c b/mm/truncate.c
+index f4c8270f7b84..ff2d614eb91d 100644
+--- a/mm/truncate.c
++++ b/mm/truncate.c
+@@ -56,8 +56,11 @@ static void clear_exceptional_entry(struct address_space *mapping,
  	 * protected by mapping->tree_lock.
  	 */
  	if (!workingset_node_shadows(node) &&
@@ -87,11 +87,11 @@ Index: linux-cip-rt/mm/truncate.c
  	__radix_tree_delete_node(&mapping->page_tree, node);
  unlock:
  	spin_unlock_irq(&mapping->tree_lock);
-Index: linux-cip-rt/mm/workingset.c
-===================================================================
---- linux-cip-rt.orig/mm/workingset.c
-+++ linux-cip-rt/mm/workingset.c
-@@ -264,7 +264,8 @@ void workingset_activation(struct page *
+diff --git a/mm/workingset.c b/mm/workingset.c
+index df66f426fdcf..6db7b243fa0d 100644
+--- a/mm/workingset.c
++++ b/mm/workingset.c
+@@ -264,7 +264,8 @@ void workingset_activation(struct page *page)
   * point where they would still be useful.
   */
  
@@ -101,7 +101,7 @@ Index: linux-cip-rt/mm/workingset.c
  
  static unsigned long count_shadow_nodes(struct shrinker *shrinker,
  					struct shrink_control *sc)
-@@ -274,9 +275,9 @@ static unsigned long count_shadow_nodes(
+@@ -274,9 +275,9 @@ static unsigned long count_shadow_nodes(struct shrinker *shrinker,
  	unsigned long pages;
  
  	/* list_lru lock nests inside IRQ-safe mapping->tree_lock */
@@ -114,7 +114,7 @@ Index: linux-cip-rt/mm/workingset.c
  
  	pages = node_present_pages(sc->nid);
  	/*
-@@ -361,9 +362,9 @@ static enum lru_status shadow_lru_isolat
+@@ -361,9 +362,9 @@ static enum lru_status shadow_lru_isolate(struct list_head *item,
  	spin_unlock(&mapping->tree_lock);
  	ret = LRU_REMOVED_RETRY;
  out:
@@ -126,7 +126,7 @@ Index: linux-cip-rt/mm/workingset.c
  	spin_lock(lru_lock);
  	return ret;
  }
-@@ -374,10 +375,10 @@ static unsigned long scan_shadow_nodes(s
+@@ -374,10 +375,10 @@ static unsigned long scan_shadow_nodes(struct shrinker *shrinker,
  	unsigned long ret;
  
  	/* list_lru lock nests inside IRQ-safe mapping->tree_lock */
@@ -158,3 +158,6 @@ Index: linux-cip-rt/mm/workingset.c
  err:
  	return ret;
  }
+-- 
+2.9.5
+

@@ -1,4 +1,4 @@
-From 4bef62481c406c9062704c90415fb9132303274a Mon Sep 17 00:00:00 2001
+From d6915ececa84c4ef35962cb12ba1e6ad90021329 Mon Sep 17 00:00:00 2001
 From: Steven Rostedt <rostedt@goodmis.org>
 Date: Mon, 18 Mar 2013 15:12:49 -0400
 Subject: [PATCH 098/376] sched/workqueue: Only wake up idle workers if not
@@ -23,11 +23,11 @@ Signed-off-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
  kernel/sched/core.c | 4 +++-
  1 file changed, 3 insertions(+), 1 deletion(-)
 
-Index: linux-cip-rt/kernel/sched/core.c
-===================================================================
---- linux-cip-rt.orig/kernel/sched/core.c
-+++ linux-cip-rt/kernel/sched/core.c
-@@ -3352,8 +3352,10 @@ static void __sched notrace __schedule(b
+diff --git a/kernel/sched/core.c b/kernel/sched/core.c
+index d3d0a852e35c..6640e1b694d2 100644
+--- a/kernel/sched/core.c
++++ b/kernel/sched/core.c
+@@ -3352,8 +3352,10 @@ static void __sched notrace __schedule(bool preempt)
  			 * If a worker went to sleep, notify and ask workqueue
  			 * whether it wants to wake up a task to maintain
  			 * concurrency.
@@ -39,3 +39,6 @@ Index: linux-cip-rt/kernel/sched/core.c
  				struct task_struct *to_wakeup;
  
  				to_wakeup = wq_worker_sleeping(prev, cpu);
+-- 
+2.9.5
+

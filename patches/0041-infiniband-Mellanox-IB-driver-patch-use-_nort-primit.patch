@@ -1,4 +1,4 @@
-From 06639b17078e0ad5c23a08012b5363b2533c5413 Mon Sep 17 00:00:00 2001
+From c7889dd3a070ffba463d07670d0d457cb33c5a54 Mon Sep 17 00:00:00 2001
 From: Sven-Thorsten Dietrich <sdietrich@novell.com>
 Date: Fri, 3 Jul 2009 08:30:35 -0500
 Subject: [PATCH 041/376] infiniband: Mellanox IB driver patch use _nort()
@@ -19,11 +19,11 @@ Signed-off-by: Thomas Gleixner <tglx@linutronix.de>
  drivers/infiniband/ulp/ipoib/ipoib_multicast.c | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-Index: linux-cip-rt/drivers/infiniband/ulp/ipoib/ipoib_multicast.c
-===================================================================
---- linux-cip-rt.orig/drivers/infiniband/ulp/ipoib/ipoib_multicast.c
-+++ linux-cip-rt/drivers/infiniband/ulp/ipoib/ipoib_multicast.c
-@@ -862,7 +862,7 @@ void ipoib_mcast_restart_task(struct wor
+diff --git a/drivers/infiniband/ulp/ipoib/ipoib_multicast.c b/drivers/infiniband/ulp/ipoib/ipoib_multicast.c
+index 5580ab0b5781..a123d0439c4c 100644
+--- a/drivers/infiniband/ulp/ipoib/ipoib_multicast.c
++++ b/drivers/infiniband/ulp/ipoib/ipoib_multicast.c
+@@ -862,7 +862,7 @@ void ipoib_mcast_restart_task(struct work_struct *work)
  
  	ipoib_dbg_mcast(priv, "restarting multicast task\n");
  
@@ -32,7 +32,7 @@ Index: linux-cip-rt/drivers/infiniband/ulp/ipoib/ipoib_multicast.c
  	netif_addr_lock(dev);
  	spin_lock(&priv->lock);
  
-@@ -944,7 +944,7 @@ void ipoib_mcast_restart_task(struct wor
+@@ -944,7 +944,7 @@ void ipoib_mcast_restart_task(struct work_struct *work)
  
  	spin_unlock(&priv->lock);
  	netif_addr_unlock(dev);
@@ -41,3 +41,6 @@ Index: linux-cip-rt/drivers/infiniband/ulp/ipoib/ipoib_multicast.c
  
  	/*
  	 * make sure the in-flight joins have finished before we attempt
+-- 
+2.9.5
+

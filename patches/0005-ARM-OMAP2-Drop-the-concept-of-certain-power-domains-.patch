@@ -1,4 +1,4 @@
-From 298b2009e95a836be9b7d0f06d6350c022fd92a9 Mon Sep 17 00:00:00 2001
+From ade47f220030da3edd1ad002c2d85f834d5d62b4 Mon Sep 17 00:00:00 2001
 From: Russ Dill <Russ.Dill@ti.com>
 Date: Wed, 5 Aug 2015 15:30:44 +0530
 Subject: [PATCH 005/376] ARM: OMAP2: Drop the concept of certain power domains
@@ -17,11 +17,11 @@ Signed-off-by: Keerthy <j-keerthy@ti.com>
  include/linux/platform_data/gpio-omap.h |  1 -
  5 files changed, 14 insertions(+), 65 deletions(-)
 
-Index: linux-cip-rt/arch/arm/mach-omap2/gpio.c
-===================================================================
---- linux-cip-rt.orig/arch/arm/mach-omap2/gpio.c
-+++ linux-cip-rt/arch/arm/mach-omap2/gpio.c
-@@ -130,7 +130,6 @@ static int __init omap2_gpio_dev_init(st
+diff --git a/arch/arm/mach-omap2/gpio.c b/arch/arm/mach-omap2/gpio.c
+index 7a577145b68b..689a1af47c80 100644
+--- a/arch/arm/mach-omap2/gpio.c
++++ b/arch/arm/mach-omap2/gpio.c
+@@ -130,7 +130,6 @@ static int __init omap2_gpio_dev_init(struct omap_hwmod *oh, void *unused)
  	}
  
  	pwrdm = omap_hwmod_get_pwrdm(oh);
@@ -29,11 +29,11 @@ Index: linux-cip-rt/arch/arm/mach-omap2/gpio.c
  
  	pdev = omap_device_build(name, id - 1, oh, pdata, sizeof(*pdata));
  	kfree(pdata);
-Index: linux-cip-rt/arch/arm/mach-omap2/powerdomain.c
-===================================================================
---- linux-cip-rt.orig/arch/arm/mach-omap2/powerdomain.c
-+++ linux-cip-rt/arch/arm/mach-omap2/powerdomain.c
-@@ -1166,43 +1166,3 @@ int pwrdm_get_context_loss_count(struct
+diff --git a/arch/arm/mach-omap2/powerdomain.c b/arch/arm/mach-omap2/powerdomain.c
+index 78af6d8cf2e2..ef4227ffa3b6 100644
+--- a/arch/arm/mach-omap2/powerdomain.c
++++ b/arch/arm/mach-omap2/powerdomain.c
+@@ -1166,43 +1166,3 @@ int pwrdm_get_context_loss_count(struct powerdomain *pwrdm)
  	return count;
  }
  
@@ -77,11 +77,11 @@ Index: linux-cip-rt/arch/arm/mach-omap2/powerdomain.c
 -
 -	return 0;
 -}
-Index: linux-cip-rt/arch/arm/mach-omap2/powerdomain.h
-===================================================================
---- linux-cip-rt.orig/arch/arm/mach-omap2/powerdomain.h
-+++ linux-cip-rt/arch/arm/mach-omap2/powerdomain.h
-@@ -244,7 +244,6 @@ int pwrdm_state_switch(struct powerdomai
+diff --git a/arch/arm/mach-omap2/powerdomain.h b/arch/arm/mach-omap2/powerdomain.h
+index 28a796ce07d7..5e0c033a21db 100644
+--- a/arch/arm/mach-omap2/powerdomain.h
++++ b/arch/arm/mach-omap2/powerdomain.h
+@@ -244,7 +244,6 @@ int pwrdm_state_switch(struct powerdomain *pwrdm);
  int pwrdm_pre_transition(struct powerdomain *pwrdm);
  int pwrdm_post_transition(struct powerdomain *pwrdm);
  int pwrdm_get_context_loss_count(struct powerdomain *pwrdm);
@@ -89,10 +89,10 @@ Index: linux-cip-rt/arch/arm/mach-omap2/powerdomain.h
  
  extern int omap_set_pwrdm_state(struct powerdomain *pwrdm, u8 state);
  
-Index: linux-cip-rt/drivers/gpio/gpio-omap.c
-===================================================================
---- linux-cip-rt.orig/drivers/gpio/gpio-omap.c
-+++ linux-cip-rt/drivers/gpio/gpio-omap.c
+diff --git a/drivers/gpio/gpio-omap.c b/drivers/gpio/gpio-omap.c
+index f7fbb46d5d79..004888bf794e 100644
+--- a/drivers/gpio/gpio-omap.c
++++ b/drivers/gpio/gpio-omap.c
 @@ -69,7 +69,7 @@ struct gpio_bank {
  	struct device *dev;
  	bool is_mpuio;
@@ -102,7 +102,7 @@ Index: linux-cip-rt/drivers/gpio/gpio-omap.c
  	bool context_valid;
  	int stride;
  	u32 width;
-@@ -1208,15 +1208,9 @@ static int omap_gpio_probe(struct platfo
+@@ -1208,15 +1208,9 @@ static int omap_gpio_probe(struct platform_device *pdev)
  #ifdef CONFIG_OF_GPIO
  	bank->chip.of_node = of_node_get(node);
  #endif
@@ -121,7 +121,7 @@ Index: linux-cip-rt/drivers/gpio/gpio-omap.c
  	}
  
  	if (bank->regs->set_dataout && bank->regs->clr_dataout)
-@@ -1373,7 +1367,7 @@ static int omap_gpio_runtime_resume(stru
+@@ -1373,7 +1367,7 @@ static int omap_gpio_runtime_resume(struct device *dev)
  	 * been initialised and so initialise it now. Also initialise
  	 * the context loss count.
  	 */
@@ -130,7 +130,7 @@ Index: linux-cip-rt/drivers/gpio/gpio-omap.c
  		omap_gpio_init_context(bank);
  
  		if (bank->get_context_loss_count)
-@@ -1394,17 +1388,15 @@ static int omap_gpio_runtime_resume(stru
+@@ -1394,17 +1388,15 @@ static int omap_gpio_runtime_resume(struct device *dev)
  	writel_relaxed(bank->context.risingdetect,
  		     bank->base + bank->regs->risingdetect);
  
@@ -155,7 +155,7 @@ Index: linux-cip-rt/drivers/gpio/gpio-omap.c
  		}
  	}
  
-@@ -1476,7 +1468,7 @@ void omap2_gpio_prepare_for_idle(int pwr
+@@ -1476,7 +1468,7 @@ void omap2_gpio_prepare_for_idle(int pwr_mode)
  	struct gpio_bank *bank;
  
  	list_for_each_entry(bank, &omap_gpio_list, node) {
@@ -173,10 +173,10 @@ Index: linux-cip-rt/drivers/gpio/gpio-omap.c
  			continue;
  
  		pm_runtime_get_sync(bank->dev);
-Index: linux-cip-rt/include/linux/platform_data/gpio-omap.h
-===================================================================
---- linux-cip-rt.orig/include/linux/platform_data/gpio-omap.h
-+++ linux-cip-rt/include/linux/platform_data/gpio-omap.h
+diff --git a/include/linux/platform_data/gpio-omap.h b/include/linux/platform_data/gpio-omap.h
+index cb2618147c34..ff43e01b8ca9 100644
+--- a/include/linux/platform_data/gpio-omap.h
++++ b/include/linux/platform_data/gpio-omap.h
 @@ -198,7 +198,6 @@ struct omap_gpio_platform_data {
  	int bank_width;		/* GPIO bank width */
  	int bank_stride;	/* Only needed for omap1 MPUIO */
@@ -185,3 +185,6 @@ Index: linux-cip-rt/include/linux/platform_data/gpio-omap.h
  	bool is_mpuio;		/* whether the bank is of type MPUIO */
  	u32 non_wakeup_gpios;
  
+-- 
+2.9.5
+

@@ -1,4 +1,4 @@
-From b9f5d7744b9281f8daab286d7519b912450313d3 Mon Sep 17 00:00:00 2001
+From 31315425ec71d4f0dd98de8e9cbb8553aba6b7be Mon Sep 17 00:00:00 2001
 From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 Date: Tue, 14 Jul 2015 14:26:34 +0200
 Subject: [PATCH 159/376] block/mq: do not invoke preempt_disable()
@@ -12,11 +12,11 @@ Signed-off-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
  block/blk-mq.c | 10 +++++-----
  1 file changed, 5 insertions(+), 5 deletions(-)
 
-Index: linux-cip-rt/block/blk-mq.c
-===================================================================
---- linux-cip-rt.orig/block/blk-mq.c
-+++ linux-cip-rt/block/blk-mq.c
-@@ -343,7 +343,7 @@ static void blk_mq_ipi_complete_request(
+diff --git a/block/blk-mq.c b/block/blk-mq.c
+index 3a7cab650805..a85baf7083df 100644
+--- a/block/blk-mq.c
++++ b/block/blk-mq.c
+@@ -343,7 +343,7 @@ static void blk_mq_ipi_complete_request(struct request *rq)
  		return;
  	}
  
@@ -25,7 +25,7 @@ Index: linux-cip-rt/block/blk-mq.c
  	if (!test_bit(QUEUE_FLAG_SAME_FORCE, &rq->q->queue_flags))
  		shared = cpus_share_cache(cpu, ctx->cpu);
  
-@@ -355,7 +355,7 @@ static void blk_mq_ipi_complete_request(
+@@ -355,7 +355,7 @@ static void blk_mq_ipi_complete_request(struct request *rq)
  	} else {
  		rq->q->softirq_done_fn(rq);
  	}
@@ -34,7 +34,7 @@ Index: linux-cip-rt/block/blk-mq.c
  }
  
  static void __blk_mq_complete_request(struct request *rq)
-@@ -862,14 +862,14 @@ void blk_mq_run_hw_queue(struct blk_mq_h
+@@ -862,14 +862,14 @@ void blk_mq_run_hw_queue(struct blk_mq_hw_ctx *hctx, bool async)
  		return;
  
  	if (!async) {
@@ -52,3 +52,6 @@ Index: linux-cip-rt/block/blk-mq.c
  	}
  
  	kblockd_schedule_delayed_work_on(blk_mq_hctx_next_cpu(hctx),
+-- 
+2.9.5
+

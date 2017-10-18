@@ -1,4 +1,4 @@
-From 0e5714022012f304fae3f1431544e6075314a0ec Mon Sep 17 00:00:00 2001
+From 19152ebe1be5daa2be85534df2e3d3e822fbc388 Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Fri, 17 Feb 2017 19:44:39 +0100
 Subject: [PATCH 373/376] lockdep: Handle statically initialized PER_CPU locks
@@ -45,11 +45,11 @@ Signed-off-by: Steven Rostedt (VMware) <rostedt@goodmis.org>
  mm/percpu.c              | 37 +++++++++++++++++++++++--------------
  5 files changed, 67 insertions(+), 36 deletions(-)
 
-Index: linux-cip-rt/include/linux/module.h
-===================================================================
---- linux-cip-rt.orig/include/linux/module.h
-+++ linux-cip-rt/include/linux/module.h
-@@ -500,6 +500,7 @@ static inline int module_is_live(struct
+diff --git a/include/linux/module.h b/include/linux/module.h
+index b229a9961d02..52538d6b624c 100644
+--- a/include/linux/module.h
++++ b/include/linux/module.h
+@@ -500,6 +500,7 @@ static inline int module_is_live(struct module *mod)
  struct module *__module_text_address(unsigned long addr);
  struct module *__module_address(unsigned long addr);
  bool is_module_address(unsigned long addr);
@@ -57,11 +57,11 @@ Index: linux-cip-rt/include/linux/module.h
  bool is_module_percpu_address(unsigned long addr);
  bool is_module_text_address(unsigned long addr);
  
-Index: linux-cip-rt/include/linux/percpu.h
-===================================================================
---- linux-cip-rt.orig/include/linux/percpu.h
-+++ linux-cip-rt/include/linux/percpu.h
-@@ -145,6 +145,7 @@ extern int __init pcpu_page_first_chunk(
+diff --git a/include/linux/percpu.h b/include/linux/percpu.h
+index 53a60a51c758..4ecc057b6e27 100644
+--- a/include/linux/percpu.h
++++ b/include/linux/percpu.h
+@@ -145,6 +145,7 @@ extern int __init pcpu_page_first_chunk(size_t reserved_size,
  #endif
  
  extern void __percpu *__alloc_reserved_percpu(size_t size, size_t align);
@@ -69,11 +69,11 @@ Index: linux-cip-rt/include/linux/percpu.h
  extern bool is_kernel_percpu_address(unsigned long addr);
  
  #if !defined(CONFIG_SMP) || !defined(CONFIG_HAVE_SETUP_PER_CPU_AREA)
-Index: linux-cip-rt/kernel/locking/lockdep.c
-===================================================================
---- linux-cip-rt.orig/kernel/locking/lockdep.c
-+++ linux-cip-rt/kernel/locking/lockdep.c
-@@ -668,6 +668,7 @@ look_up_lock_class(struct lockdep_map *l
+diff --git a/kernel/locking/lockdep.c b/kernel/locking/lockdep.c
+index e98ee958a353..fd54dbf686cc 100644
+--- a/kernel/locking/lockdep.c
++++ b/kernel/locking/lockdep.c
+@@ -668,6 +668,7 @@ look_up_lock_class(struct lockdep_map *lock, unsigned int subclass)
  	struct lockdep_subclass_key *key;
  	struct list_head *hash_head;
  	struct lock_class *class;
@@ -81,18 +81,17 @@ Index: linux-cip-rt/kernel/locking/lockdep.c
  
  #ifdef CONFIG_DEBUG_LOCKDEP
  	/*
-@@ -695,10 +696,23 @@ look_up_lock_class(struct lockdep_map *l
+@@ -695,10 +696,23 @@ look_up_lock_class(struct lockdep_map *lock, unsigned int subclass)
  
  	/*
  	 * Static locks do not have their class-keys yet - for them the key
 -	 * is the lock object itself:
--	 */
--	if (unlikely(!lock->key))
--		lock->key = (void *)lock;
 +	 * is the lock object itself. If the lock is in the per cpu area,
 +	 * the canonical address of the lock (per cpu offset removed) is
 +	 * used.
-+	 */
+ 	 */
+-	if (unlikely(!lock->key))
+-		lock->key = (void *)lock;
 +	if (unlikely(!lock->key)) {
 +		unsigned long can_addr, addr = (unsigned long)lock;
 +
@@ -109,7 +108,7 @@ Index: linux-cip-rt/kernel/locking/lockdep.c
  
  	/*
  	 * NOTE: the class-key must be unique. For dynamic locks, a static
-@@ -730,7 +744,7 @@ look_up_lock_class(struct lockdep_map *l
+@@ -730,7 +744,7 @@ look_up_lock_class(struct lockdep_map *lock, unsigned int subclass)
  		}
  	}
  
@@ -118,7 +117,7 @@ Index: linux-cip-rt/kernel/locking/lockdep.c
  }
  
  /*
-@@ -748,19 +762,18 @@ register_lock_class(struct lockdep_map *
+@@ -748,19 +762,18 @@ register_lock_class(struct lockdep_map *lock, unsigned int subclass, int force)
  	DEBUG_LOCKS_WARN_ON(!irqs_disabled());
  
  	class = look_up_lock_class(lock, subclass);
@@ -141,7 +140,7 @@ Index: linux-cip-rt/kernel/locking/lockdep.c
  		return NULL;
  	}
  
-@@ -3278,7 +3291,7 @@ static int match_held_lock(struct held_l
+@@ -3278,7 +3291,7 @@ static int match_held_lock(struct held_lock *hlock, struct lockdep_map *lock)
  		 * Clearly if the lock hasn't been acquired _ever_, we're not
  		 * holding it either, so report failure.
  		 */
@@ -150,7 +149,7 @@ Index: linux-cip-rt/kernel/locking/lockdep.c
  			return 0;
  
  		/*
-@@ -3979,7 +3992,7 @@ void lockdep_reset_lock(struct lockdep_m
+@@ -3979,7 +3992,7 @@ void lockdep_reset_lock(struct lockdep_map *lock)
  		 * If the class exists we look it up and zap it:
  		 */
  		class = look_up_lock_class(lock, j);
@@ -159,11 +158,11 @@ Index: linux-cip-rt/kernel/locking/lockdep.c
  			zap_class(class);
  	}
  	/*
-Index: linux-cip-rt/kernel/module.c
-===================================================================
---- linux-cip-rt.orig/kernel/module.c
-+++ linux-cip-rt/kernel/module.c
-@@ -682,16 +682,7 @@ static void percpu_modcopy(struct module
+diff --git a/kernel/module.c b/kernel/module.c
+index b14a4f31221f..31a41894f28f 100644
+--- a/kernel/module.c
++++ b/kernel/module.c
+@@ -682,16 +682,7 @@ static void percpu_modcopy(struct module *mod,
  		memcpy(per_cpu_ptr(mod->percpu, cpu), from, size);
  }
  
@@ -181,7 +180,7 @@ Index: linux-cip-rt/kernel/module.c
  {
  	struct module *mod;
  	unsigned int cpu;
-@@ -705,9 +696,11 @@ bool is_module_percpu_address(unsigned l
+@@ -705,9 +696,11 @@ bool is_module_percpu_address(unsigned long addr)
  			continue;
  		for_each_possible_cpu(cpu) {
  			void *start = per_cpu_ptr(mod->percpu, cpu);
@@ -195,7 +194,7 @@ Index: linux-cip-rt/kernel/module.c
  				preempt_enable();
  				return true;
  			}
-@@ -718,6 +711,20 @@ bool is_module_percpu_address(unsigned l
+@@ -718,6 +711,20 @@ bool is_module_percpu_address(unsigned long addr)
  	return false;
  }
  
@@ -216,10 +215,10 @@ Index: linux-cip-rt/kernel/module.c
  #else /* ... !CONFIG_SMP */
  
  static inline void __percpu *mod_percpu(struct module *mod)
-Index: linux-cip-rt/mm/percpu.c
-===================================================================
---- linux-cip-rt.orig/mm/percpu.c
-+++ linux-cip-rt/mm/percpu.c
+diff --git a/mm/percpu.c b/mm/percpu.c
+index ef6353f0adbd..33ccbac7cdb8 100644
+--- a/mm/percpu.c
++++ b/mm/percpu.c
 @@ -1285,18 +1285,7 @@ void free_percpu(void __percpu *ptr)
  }
  EXPORT_SYMBOL_GPL(free_percpu);
@@ -240,7 +239,7 @@ Index: linux-cip-rt/mm/percpu.c
  {
  #ifdef CONFIG_SMP
  	const size_t static_size = __per_cpu_end - __per_cpu_start;
-@@ -1305,16 +1294,36 @@ bool is_kernel_percpu_address(unsigned l
+@@ -1305,16 +1294,36 @@ bool is_kernel_percpu_address(unsigned long addr)
  
  	for_each_possible_cpu(cpu) {
  		void *start = per_cpu_ptr(base, cpu);
@@ -279,3 +278,6 @@ Index: linux-cip-rt/mm/percpu.c
   * per_cpu_ptr_to_phys - convert translated percpu address to physical address
   * @addr: the address to be converted to physical address
   *
+-- 
+2.9.5
+

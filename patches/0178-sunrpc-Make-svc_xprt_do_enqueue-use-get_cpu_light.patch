@@ -1,4 +1,4 @@
-From 379420199c1380a276be2bfabac741a78e4e4925 Mon Sep 17 00:00:00 2001
+From 03ae917a22f277800e8b20ca073d19eb2d93899d Mon Sep 17 00:00:00 2001
 From: Mike Galbraith <umgwanakikbuti@gmail.com>
 Date: Wed, 18 Feb 2015 16:05:28 +0100
 Subject: [PATCH 178/376] sunrpc: Make svc_xprt_do_enqueue() use
@@ -33,11 +33,11 @@ Signed-off-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
  net/sunrpc/svc_xprt.c | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-Index: linux-cip-rt/net/sunrpc/svc_xprt.c
-===================================================================
---- linux-cip-rt.orig/net/sunrpc/svc_xprt.c
-+++ linux-cip-rt/net/sunrpc/svc_xprt.c
-@@ -340,7 +340,7 @@ void svc_xprt_do_enqueue(struct svc_xprt
+diff --git a/net/sunrpc/svc_xprt.c b/net/sunrpc/svc_xprt.c
+index a6cbb2104667..5b69bb580617 100644
+--- a/net/sunrpc/svc_xprt.c
++++ b/net/sunrpc/svc_xprt.c
+@@ -340,7 +340,7 @@ void svc_xprt_do_enqueue(struct svc_xprt *xprt)
  		goto out;
  	}
  
@@ -46,7 +46,7 @@ Index: linux-cip-rt/net/sunrpc/svc_xprt.c
  	pool = svc_pool_for_cpu(xprt->xpt_server, cpu);
  
  	atomic_long_inc(&pool->sp_stats.packets);
-@@ -376,7 +376,7 @@ redo_search:
+@@ -376,7 +376,7 @@ void svc_xprt_do_enqueue(struct svc_xprt *xprt)
  
  		atomic_long_inc(&pool->sp_stats.threads_woken);
  		wake_up_process(rqstp->rq_task);
@@ -55,7 +55,7 @@ Index: linux-cip-rt/net/sunrpc/svc_xprt.c
  		goto out;
  	}
  	rcu_read_unlock();
-@@ -397,7 +397,7 @@ redo_search:
+@@ -397,7 +397,7 @@ void svc_xprt_do_enqueue(struct svc_xprt *xprt)
  		goto redo_search;
  	}
  	rqstp = NULL;
@@ -64,3 +64,6 @@ Index: linux-cip-rt/net/sunrpc/svc_xprt.c
  out:
  	trace_svc_xprt_do_enqueue(xprt, rqstp);
  }
+-- 
+2.9.5
+

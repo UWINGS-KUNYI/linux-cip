@@ -1,4 +1,4 @@
-From f3cfda07eed5b8b90a5fcfb78ccf71a1297dd4d5 Mon Sep 17 00:00:00 2001
+From af9256a5d7640576eecf7eff6ed7382cda880476 Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Thu, 27 Sep 2012 11:11:46 +0200
 Subject: [PATCH 069/376] mm: page_alloc: Use local_lock_on() instead of plain
@@ -12,10 +12,10 @@ Signed-off-by: Thomas Gleixner <tglx@linutronix.de>
  mm/page_alloc.c | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-Index: linux-cip-rt/mm/page_alloc.c
-===================================================================
---- linux-cip-rt.orig/mm/page_alloc.c
-+++ linux-cip-rt/mm/page_alloc.c
+diff --git a/mm/page_alloc.c b/mm/page_alloc.c
+index 526b91c2164e..ec2649ece92a 100644
+--- a/mm/page_alloc.c
++++ b/mm/page_alloc.c
 @@ -269,9 +269,9 @@ static DEFINE_LOCAL_IRQ_LOCK(pa_lock);
  
  #ifdef CONFIG_PREEMPT_RT_BASE
@@ -28,3 +28,6 @@ Index: linux-cip-rt/mm/page_alloc.c
  #else
  # define cpu_lock_irqsave(cpu, flags)		local_irq_save(flags)
  # define cpu_unlock_irqrestore(cpu, flags)	local_irq_restore(flags)
+-- 
+2.9.5
+

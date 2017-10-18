@@ -1,4 +1,4 @@
-From 4cf0c1ab30133d8885c116c558273cb5151277ed Mon Sep 17 00:00:00 2001
+From f226dff888a1fb19eddf130d2e02373f29072889 Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Wed, 14 Dec 2011 01:03:49 +0100
 Subject: [PATCH 215/376] cpumask: Disable CONFIG_CPUMASK_OFFSTACK for RT
@@ -12,10 +12,10 @@ Signed-off-by: Thomas Gleixner <tglx@linutronix.de>
  lib/Kconfig      | 1 +
  2 files changed, 2 insertions(+), 1 deletion(-)
 
-Index: linux-cip-rt/arch/x86/Kconfig
-===================================================================
---- linux-cip-rt.orig/arch/x86/Kconfig
-+++ linux-cip-rt/arch/x86/Kconfig
+diff --git a/arch/x86/Kconfig b/arch/x86/Kconfig
+index 5f3f35decb5e..51aefcc31ff9 100644
+--- a/arch/x86/Kconfig
++++ b/arch/x86/Kconfig
 @@ -868,7 +868,7 @@ config IOMMU_HELPER
  config MAXSMP
  	bool "Enable Maximum number of SMP Processors and NUMA Nodes"
@@ -25,10 +25,10 @@ Index: linux-cip-rt/arch/x86/Kconfig
  	---help---
  	  Enable maximum number of CPUS and NUMA Nodes for this architecture.
  	  If unsure, say N.
-Index: linux-cip-rt/lib/Kconfig
-===================================================================
---- linux-cip-rt.orig/lib/Kconfig
-+++ linux-cip-rt/lib/Kconfig
+diff --git a/lib/Kconfig b/lib/Kconfig
+index 1a48744253d7..f75de578cca8 100644
+--- a/lib/Kconfig
++++ b/lib/Kconfig
 @@ -397,6 +397,7 @@ config CHECK_SIGNATURE
  
  config CPUMASK_OFFSTACK
@@ -37,3 +37,6 @@ Index: linux-cip-rt/lib/Kconfig
  	help
  	  Use dynamic allocation for cpumask_var_t, instead of putting
  	  them on the stack.  This is a bit more expensive, but avoids
+-- 
+2.9.5
+

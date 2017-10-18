@@ -1,4 +1,4 @@
-From 9a3dc450344800aedfcf43e89e74fb3397f802c9 Mon Sep 17 00:00:00 2001
+From 416d94cc713c5cea722024743e81ad0968bcb5f6 Mon Sep 17 00:00:00 2001
 From: Ingo Molnar <mingo@elte.hu>
 Date: Fri, 3 Jul 2009 08:29:24 -0500
 Subject: [PATCH 017/376] drivers/net: Use disable_irq_nosync() in 8139too
@@ -12,11 +12,11 @@ Signed-off-by: Thomas Gleixner <tglx@linutronix.de>
  drivers/net/ethernet/realtek/8139too.c | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-Index: linux-cip-rt/drivers/net/ethernet/realtek/8139too.c
-===================================================================
---- linux-cip-rt.orig/drivers/net/ethernet/realtek/8139too.c
-+++ linux-cip-rt/drivers/net/ethernet/realtek/8139too.c
-@@ -2229,7 +2229,7 @@ static void rtl8139_poll_controller(stru
+diff --git a/drivers/net/ethernet/realtek/8139too.c b/drivers/net/ethernet/realtek/8139too.c
+index ef668d300800..d987d571fdd6 100644
+--- a/drivers/net/ethernet/realtek/8139too.c
++++ b/drivers/net/ethernet/realtek/8139too.c
+@@ -2229,7 +2229,7 @@ static void rtl8139_poll_controller(struct net_device *dev)
  	struct rtl8139_private *tp = netdev_priv(dev);
  	const int irq = tp->pci_dev->irq;
  
@@ -25,3 +25,6 @@ Index: linux-cip-rt/drivers/net/ethernet/realtek/8139too.c
  	rtl8139_interrupt(irq, dev);
  	enable_irq(irq);
  }
+-- 
+2.9.5
+

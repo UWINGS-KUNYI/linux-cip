@@ -1,4 +1,4 @@
-From 63a0c230717184adfc0745fa891436781719cdcb Mon Sep 17 00:00:00 2001
+From ada9bdc9dfa2716823c68c0285cbadb8e2eb7bc2 Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Thu, 21 Jul 2011 15:23:39 +0200
 Subject: [PATCH 080/376] timers: Avoid the switch timers base set to NULL
@@ -12,11 +12,11 @@ Signed-off-by: Thomas Gleixner <tglx@linutronix.de>
  kernel/time/timer.c | 45 +++++++++++++++++++++++++++++++++++----------
  1 file changed, 35 insertions(+), 10 deletions(-)
 
-Index: linux-cip-rt/kernel/time/timer.c
-===================================================================
---- linux-cip-rt.orig/kernel/time/timer.c
-+++ linux-cip-rt/kernel/time/timer.c
-@@ -780,6 +780,39 @@ static struct tvec_base *lock_timer_base
+diff --git a/kernel/time/timer.c b/kernel/time/timer.c
+index f1a3c4a095ef..161fd57c1426 100644
+--- a/kernel/time/timer.c
++++ b/kernel/time/timer.c
+@@ -780,6 +780,39 @@ static struct tvec_base *lock_timer_base(struct timer_list *timer,
  		cpu_relax();
  	}
  }
@@ -56,7 +56,7 @@ Index: linux-cip-rt/kernel/time/timer.c
  
  static inline int
  __mod_timer(struct timer_list *timer, unsigned long expires,
-@@ -810,16 +843,8 @@ __mod_timer(struct timer_list *timer, un
+@@ -810,16 +843,8 @@ __mod_timer(struct timer_list *timer, unsigned long expires,
  		 * handler yet has not finished. This also guarantees that
  		 * the timer is serialized wrt itself.
  		 */
@@ -75,3 +75,6 @@ Index: linux-cip-rt/kernel/time/timer.c
  	}
  
  	timer->expires = expires;
+-- 
+2.9.5
+

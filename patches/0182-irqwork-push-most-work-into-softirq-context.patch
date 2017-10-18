@@ -1,4 +1,4 @@
-From c7e63e6525cfb47a3b35eef948cd0b8510c291ab Mon Sep 17 00:00:00 2001
+From 2d131aa3cc22391cc1e1a62afa7e2daa11de561f Mon Sep 17 00:00:00 2001
 From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 Date: Tue, 23 Jun 2015 15:32:51 +0200
 Subject: [PATCH 182/376] irqwork: push most work into softirq context
@@ -27,10 +27,10 @@ Signed-off-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
  kernel/time/timer.c      |  6 +++++-
  5 files changed, 47 insertions(+), 14 deletions(-)
 
-Index: linux-cip-rt/include/linux/irq_work.h
-===================================================================
---- linux-cip-rt.orig/include/linux/irq_work.h
-+++ linux-cip-rt/include/linux/irq_work.h
+diff --git a/include/linux/irq_work.h b/include/linux/irq_work.h
+index 47b9ebd4a74f..0e427a9997f3 100644
+--- a/include/linux/irq_work.h
++++ b/include/linux/irq_work.h
 @@ -16,6 +16,7 @@
  #define IRQ_WORK_BUSY		2UL
  #define IRQ_WORK_FLAGS		3UL
@@ -39,10 +39,10 @@ Index: linux-cip-rt/include/linux/irq_work.h
  
  struct irq_work {
  	unsigned long flags;
-Index: linux-cip-rt/kernel/irq_work.c
-===================================================================
---- linux-cip-rt.orig/kernel/irq_work.c
-+++ linux-cip-rt/kernel/irq_work.c
+diff --git a/kernel/irq_work.c b/kernel/irq_work.c
+index bcf107ce0854..0ddaf1e66d8c 100644
+--- a/kernel/irq_work.c
++++ b/kernel/irq_work.c
 @@ -17,6 +17,7 @@
  #include <linux/cpu.h>
  #include <linux/notifier.h>
@@ -60,7 +60,7 @@ Index: linux-cip-rt/kernel/irq_work.c
  	/* All work should have been flushed before going offline */
  	WARN_ON_ONCE(cpu_is_offline(cpu));
  
-@@ -75,7 +78,12 @@ bool irq_work_queue_on(struct irq_work *
+@@ -75,7 +78,12 @@ bool irq_work_queue_on(struct irq_work *work, int cpu)
  	if (!irq_work_claim(work))
  		return false;
  
@@ -84,7 +84,7 @@ Index: linux-cip-rt/kernel/irq_work.c
  	/* Only queue if not already pending */
  	if (!irq_work_claim(work))
  		return false;
-@@ -93,13 +104,15 @@ bool irq_work_queue(struct irq_work *wor
+@@ -93,13 +104,15 @@ bool irq_work_queue(struct irq_work *work)
  	/* Queue the entry and raise the IPI if needed. */
  	preempt_disable();
  
@@ -119,7 +119,7 @@ Index: linux-cip-rt/kernel/irq_work.c
  
  	/* All work should have been flushed before going offline */
  	WARN_ON_ONCE(cpu_is_offline(smp_processor_id()));
-@@ -132,7 +144,7 @@ static void irq_work_run_list(struct lli
+@@ -132,7 +144,7 @@ static void irq_work_run_list(struct llist_head *list)
  	struct irq_work *work;
  	struct llist_node *llnode;
  
@@ -128,7 +128,7 @@ Index: linux-cip-rt/kernel/irq_work.c
  
  	if (llist_empty(list))
  		return;
-@@ -169,7 +181,16 @@ static void irq_work_run_list(struct lli
+@@ -169,7 +181,16 @@ static void irq_work_run_list(struct llist_head *list)
  void irq_work_run(void)
  {
  	irq_work_run_list(this_cpu_ptr(&raised_list));
@@ -146,10 +146,10 @@ Index: linux-cip-rt/kernel/irq_work.c
  }
  EXPORT_SYMBOL_GPL(irq_work_run);
  
-Index: linux-cip-rt/kernel/sched/rt.c
-===================================================================
---- linux-cip-rt.orig/kernel/sched/rt.c
-+++ linux-cip-rt/kernel/sched/rt.c
+diff --git a/kernel/sched/rt.c b/kernel/sched/rt.c
+index e1b61bf02c75..96cecc267432 100644
+--- a/kernel/sched/rt.c
++++ b/kernel/sched/rt.c
 @@ -94,6 +94,7 @@ void init_rt_rq(struct rt_rq *rt_rq)
  	rt_rq->push_cpu = nr_cpu_ids;
  	raw_spin_lock_init(&rt_rq->push_lock);
@@ -158,10 +158,10 @@ Index: linux-cip-rt/kernel/sched/rt.c
  #endif
  #endif /* CONFIG_SMP */
  	/* We start is dequeued state, because no RT tasks are queued */
-Index: linux-cip-rt/kernel/time/tick-sched.c
-===================================================================
---- linux-cip-rt.orig/kernel/time/tick-sched.c
-+++ linux-cip-rt/kernel/time/tick-sched.c
+diff --git a/kernel/time/tick-sched.c b/kernel/time/tick-sched.c
+index aa46c515931b..d536824cbd36 100644
+--- a/kernel/time/tick-sched.c
++++ b/kernel/time/tick-sched.c
 @@ -181,6 +181,11 @@ static bool can_stop_full_tick(void)
  		return false;
  	}
@@ -174,7 +174,7 @@ Index: linux-cip-rt/kernel/time/tick-sched.c
  	/* sched_clock_tick() needs us? */
  #ifdef CONFIG_HAVE_UNSTABLE_SCHED_CLOCK
  	/*
-@@ -209,6 +214,7 @@ static void nohz_full_kick_work_func(str
+@@ -209,6 +214,7 @@ static void nohz_full_kick_work_func(struct irq_work *work)
  
  static DEFINE_PER_CPU(struct irq_work, nohz_full_kick_work) = {
  	.func = nohz_full_kick_work_func,
@@ -182,10 +182,10 @@ Index: linux-cip-rt/kernel/time/tick-sched.c
  };
  
  /*
-Index: linux-cip-rt/kernel/time/timer.c
-===================================================================
---- linux-cip-rt.orig/kernel/time/timer.c
-+++ linux-cip-rt/kernel/time/timer.c
+diff --git a/kernel/time/timer.c b/kernel/time/timer.c
+index 161fd57c1426..acfd69bfa194 100644
+--- a/kernel/time/timer.c
++++ b/kernel/time/timer.c
 @@ -1484,7 +1484,7 @@ void update_process_times(int user_tick)
  	scheduler_tick();
  	run_local_timers();
@@ -195,7 +195,7 @@ Index: linux-cip-rt/kernel/time/timer.c
  	if (in_irq())
  		irq_work_tick();
  #endif
-@@ -1498,6 +1498,10 @@ static void run_timer_softirq(struct sof
+@@ -1498,6 +1498,10 @@ static void run_timer_softirq(struct softirq_action *h)
  {
  	struct tvec_base *base = this_cpu_ptr(&tvec_bases);
  
@@ -206,3 +206,6 @@ Index: linux-cip-rt/kernel/time/timer.c
  	if (time_after_eq(jiffies, base->timer_jiffies))
  		__run_timers(base);
  }
+-- 
+2.9.5
+

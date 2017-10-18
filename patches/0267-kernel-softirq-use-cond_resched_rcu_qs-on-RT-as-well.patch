@@ -1,4 +1,4 @@
-From 24299edfa89cf4bd319e68cea40a570f661c2a80 Mon Sep 17 00:00:00 2001
+From a99188077241d314f6f9b86c4ba70c157fa178d7 Mon Sep 17 00:00:00 2001
 From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 Date: Fri, 15 Jan 2016 18:05:16 +0100
 Subject: [PATCH 267/376] kernel/softirq: use cond_resched_rcu_qs() on -RT as
@@ -14,11 +14,11 @@ Signed-off-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
  kernel/softirq.c | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-Index: linux-cip-rt/kernel/softirq.c
-===================================================================
---- linux-cip-rt.orig/kernel/softirq.c
-+++ linux-cip-rt/kernel/softirq.c
-@@ -599,8 +599,8 @@ static void run_ksoftirqd(unsigned int c
+diff --git a/kernel/softirq.c b/kernel/softirq.c
+index 0fd93311536f..f4c2e679a7d7 100644
+--- a/kernel/softirq.c
++++ b/kernel/softirq.c
+@@ -599,8 +599,8 @@ static void run_ksoftirqd(unsigned int cpu)
  
  	do_current_softirqs();
  	current->softirq_nestcnt--;
@@ -28,3 +28,6 @@ Index: linux-cip-rt/kernel/softirq.c
  }
  
  /*
+-- 
+2.9.5
+

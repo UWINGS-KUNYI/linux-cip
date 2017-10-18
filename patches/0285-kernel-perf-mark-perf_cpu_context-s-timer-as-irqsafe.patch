@@ -1,4 +1,4 @@
-From 5b8575fba1b48eaac1ea975adbd8f0a11da5128c Mon Sep 17 00:00:00 2001
+From b287f223bb795e1d85e77fcde3d223e56379c204 Mon Sep 17 00:00:00 2001
 From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 Date: Thu, 4 Feb 2016 16:38:10 +0100
 Subject: [PATCH 285/376] kernel/perf: mark perf_cpu_context's timer as irqsafe
@@ -13,11 +13,11 @@ Signed-off-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
  kernel/events/core.c | 1 +
  1 file changed, 1 insertion(+)
 
-Index: linux-cip-rt/kernel/events/core.c
-===================================================================
---- linux-cip-rt.orig/kernel/events/core.c
-+++ linux-cip-rt/kernel/events/core.c
-@@ -802,6 +802,7 @@ static void __perf_mux_hrtimer_init(stru
+diff --git a/kernel/events/core.c b/kernel/events/core.c
+index 1e438af79f5b..ae0f8ebab3c4 100644
+--- a/kernel/events/core.c
++++ b/kernel/events/core.c
+@@ -802,6 +802,7 @@ static void __perf_mux_hrtimer_init(struct perf_cpu_context *cpuctx, int cpu)
  	raw_spin_lock_init(&cpuctx->hrtimer_lock);
  	hrtimer_init(timer, CLOCK_MONOTONIC, HRTIMER_MODE_ABS_PINNED);
  	timer->function = perf_mux_hrtimer_handler;
@@ -25,3 +25,6 @@ Index: linux-cip-rt/kernel/events/core.c
  }
  
  static int perf_mux_hrtimer_restart(struct perf_cpu_context *cpuctx)
+-- 
+2.9.5
+

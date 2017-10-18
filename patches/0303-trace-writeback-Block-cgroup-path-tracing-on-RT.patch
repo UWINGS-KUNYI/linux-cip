@@ -1,4 +1,4 @@
-From 07db94796d30ad3676195c561f51417355dac24f Mon Sep 17 00:00:00 2001
+From 639506163ee03b43eaddd99b724083b66e1003fd Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Sun, 28 Feb 2016 15:14:43 +0100
 Subject: [PATCH 303/376] trace/writeback: Block cgroup path tracing on RT
@@ -43,11 +43,11 @@ Signed-off-by: Thomas Gleixner <tglx@linutronix.de>
  include/trace/events/writeback.h | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-Index: linux-cip-rt/include/trace/events/writeback.h
-===================================================================
---- linux-cip-rt.orig/include/trace/events/writeback.h
-+++ linux-cip-rt/include/trace/events/writeback.h
-@@ -132,7 +132,7 @@ DEFINE_EVENT(writeback_dirty_inode_templ
+diff --git a/include/trace/events/writeback.h b/include/trace/events/writeback.h
+index fff846b512e6..253ef2833c46 100644
+--- a/include/trace/events/writeback.h
++++ b/include/trace/events/writeback.h
+@@ -132,7 +132,7 @@ DEFINE_EVENT(writeback_dirty_inode_template, writeback_dirty_inode,
  );
  
  #ifdef CREATE_TRACE_POINTS
@@ -56,3 +56,6 @@ Index: linux-cip-rt/include/trace/events/writeback.h
  
  static inline size_t __trace_wb_cgroup_size(struct bdi_writeback *wb)
  {
+-- 
+2.9.5
+

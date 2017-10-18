@@ -1,4 +1,4 @@
-From cb3e63e925b42ec438fba7e4309b722700320367 Mon Sep 17 00:00:00 2001
+From bec2feae87deda630f74a296be5aab3333bfe2c2 Mon Sep 17 00:00:00 2001
 From: Juerg Haefliger <juerg.haefliger@hpe.com>
 Date: Thu, 1 Sep 2016 10:57:14 +0200
 Subject: [PATCH 350/376] hyperv: Fix compilation issue with 4.4.19-rt27
@@ -24,10 +24,10 @@ Signed-off-by: Steven Rostedt <rostedt@goodmis.org>
  drivers/hv/vmbus_drv.c | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-Index: linux-cip-rt/drivers/hv/vmbus_drv.c
-===================================================================
---- linux-cip-rt.orig/drivers/hv/vmbus_drv.c
-+++ linux-cip-rt/drivers/hv/vmbus_drv.c
+diff --git a/drivers/hv/vmbus_drv.c b/drivers/hv/vmbus_drv.c
+index 802dcb409030..d6d9427860d8 100644
+--- a/drivers/hv/vmbus_drv.c
++++ b/drivers/hv/vmbus_drv.c
 @@ -820,7 +820,7 @@ static void vmbus_isr(void)
  			tasklet_schedule(&msg_dpc);
  	}
@@ -37,3 +37,6 @@ Index: linux-cip-rt/drivers/hv/vmbus_drv.c
  }
  
  
+-- 
+2.9.5
+

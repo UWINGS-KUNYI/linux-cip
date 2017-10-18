@@ -1,4 +1,4 @@
-From 429b4d005f8b7ab9dc8196a7c7def1322a64d706 Mon Sep 17 00:00:00 2001
+From f6bad150fcc615c04b3a5d42c0beac1af1348dd5 Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Wed, 29 Jun 2011 19:34:01 +0200
 Subject: [PATCH 121/376] spinlock: Split the lock types header
@@ -17,10 +17,10 @@ Signed-off-by: Thomas Gleixner <tglx@linutronix.de>
  create mode 100644 include/linux/spinlock_types_nort.h
  create mode 100644 include/linux/spinlock_types_raw.h
 
-Index: linux-cip-rt/include/linux/rwlock_types.h
-===================================================================
---- linux-cip-rt.orig/include/linux/rwlock_types.h
-+++ linux-cip-rt/include/linux/rwlock_types.h
+diff --git a/include/linux/rwlock_types.h b/include/linux/rwlock_types.h
+index cc0072e93e36..5317cd957292 100644
+--- a/include/linux/rwlock_types.h
++++ b/include/linux/rwlock_types.h
 @@ -1,6 +1,10 @@
  #ifndef __LINUX_RWLOCK_TYPES_H
  #define __LINUX_RWLOCK_TYPES_H
@@ -32,10 +32,10 @@ Index: linux-cip-rt/include/linux/rwlock_types.h
  /*
   * include/linux/rwlock_types.h - generic rwlock type definitions
   *				  and initializers
-Index: linux-cip-rt/include/linux/spinlock_types.h
-===================================================================
---- linux-cip-rt.orig/include/linux/spinlock_types.h
-+++ linux-cip-rt/include/linux/spinlock_types.h
+diff --git a/include/linux/spinlock_types.h b/include/linux/spinlock_types.h
+index 73548eb13a5d..5c8664d57fb8 100644
+--- a/include/linux/spinlock_types.h
++++ b/include/linux/spinlock_types.h
 @@ -9,79 +9,9 @@
   * Released under the General Public License (GPL).
   */
@@ -118,10 +118,11 @@ Index: linux-cip-rt/include/linux/spinlock_types.h
  
  #include <linux/rwlock_types.h>
  
-Index: linux-cip-rt/include/linux/spinlock_types_nort.h
-===================================================================
+diff --git a/include/linux/spinlock_types_nort.h b/include/linux/spinlock_types_nort.h
+new file mode 100644
+index 000000000000..f1dac1fb1d6a
 --- /dev/null
-+++ linux-cip-rt/include/linux/spinlock_types_nort.h
++++ b/include/linux/spinlock_types_nort.h
 @@ -0,0 +1,33 @@
 +#ifndef __LINUX_SPINLOCK_TYPES_NORT_H
 +#define __LINUX_SPINLOCK_TYPES_NORT_H
@@ -156,10 +157,11 @@ Index: linux-cip-rt/include/linux/spinlock_types_nort.h
 +#define DEFINE_SPINLOCK(x)	spinlock_t x = __SPIN_LOCK_UNLOCKED(x)
 +
 +#endif
-Index: linux-cip-rt/include/linux/spinlock_types_raw.h
-===================================================================
+diff --git a/include/linux/spinlock_types_raw.h b/include/linux/spinlock_types_raw.h
+new file mode 100644
+index 000000000000..edffc4d53fc9
 --- /dev/null
-+++ linux-cip-rt/include/linux/spinlock_types_raw.h
++++ b/include/linux/spinlock_types_raw.h
 @@ -0,0 +1,56 @@
 +#ifndef __LINUX_SPINLOCK_TYPES_RAW_H
 +#define __LINUX_SPINLOCK_TYPES_RAW_H
@@ -217,3 +219,6 @@ Index: linux-cip-rt/include/linux/spinlock_types_raw.h
 +#define DEFINE_RAW_SPINLOCK(x)	raw_spinlock_t x = __RAW_SPIN_LOCK_UNLOCKED(x)
 +
 +#endif
+-- 
+2.9.5
+

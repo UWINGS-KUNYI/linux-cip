@@ -1,4 +1,4 @@
-From 17f78455dfa3d31ca83957fd00eb51f6ce75971e Mon Sep 17 00:00:00 2001
+From 9953edc4a67c349a9ae264871e290c0eae53d0ca Mon Sep 17 00:00:00 2001
 From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 Date: Fri, 8 Apr 2016 16:18:24 +0200
 Subject: [PATCH 333/376] drivers/block/zram: fixup compile for !RT
@@ -8,11 +8,11 @@ Signed-off-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
  drivers/block/zram/zram_drv.h | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-Index: linux-cip-rt/drivers/block/zram/zram_drv.h
-===================================================================
---- linux-cip-rt.orig/drivers/block/zram/zram_drv.h
-+++ linux-cip-rt/drivers/block/zram/zram_drv.h
-@@ -134,7 +134,7 @@ static inline void zram_unlock_table(str
+diff --git a/drivers/block/zram/zram_drv.h b/drivers/block/zram/zram_drv.h
+index 1e4a3c685ec7..9e3e953d680e 100644
+--- a/drivers/block/zram/zram_drv.h
++++ b/drivers/block/zram/zram_drv.h
+@@ -134,7 +134,7 @@ static inline void zram_unlock_table(struct zram_table_entry *table)
  	bit_spin_unlock(ZRAM_ACCESS, &table->value);
  }
  
@@ -21,3 +21,6 @@ Index: linux-cip-rt/drivers/block/zram/zram_drv.h
  #else /* CONFIG_PREEMPT_RT_BASE */
  static inline void zram_lock_table(struct zram_table_entry *table)
  {
+-- 
+2.9.5
+

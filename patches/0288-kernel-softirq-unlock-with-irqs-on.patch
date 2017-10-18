@@ -1,4 +1,4 @@
-From 377e4619ed4356e3b6db0e21b4058437e53ae8d7 Mon Sep 17 00:00:00 2001
+From 45fe06dd999e5ce0952b82710a5fbff8a6b2aa88 Mon Sep 17 00:00:00 2001
 From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 Date: Tue, 9 Feb 2016 18:17:18 +0100
 Subject: [PATCH 288/376] kernel: softirq: unlock with irqs on
@@ -12,10 +12,10 @@ Signed-off-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
  kernel/softirq.c | 4 +++-
  1 file changed, 3 insertions(+), 1 deletion(-)
 
-Index: linux-cip-rt/kernel/softirq.c
-===================================================================
---- linux-cip-rt.orig/kernel/softirq.c
-+++ linux-cip-rt/kernel/softirq.c
+diff --git a/kernel/softirq.c b/kernel/softirq.c
+index d1e999e74d23..2ca63cc1469e 100644
+--- a/kernel/softirq.c
++++ b/kernel/softirq.c
 @@ -563,8 +563,10 @@ static void do_current_softirqs(void)
  			do_single_softirq(i);
  		}
@@ -28,3 +28,6 @@ Index: linux-cip-rt/kernel/softirq.c
  	}
  }
  
+-- 
+2.9.5
+

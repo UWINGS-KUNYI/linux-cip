@@ -1,4 +1,4 @@
-From 76d1b7c951cfa7e1393df4f0debb470e74b71b27 Mon Sep 17 00:00:00 2001
+From d5ffd15db87f84104dc3522e802ae0b8c4a50b43 Mon Sep 17 00:00:00 2001
 From: Alexandre Belloni <alexandre.belloni@free-electrons.com>
 Date: Wed, 30 Sep 2015 12:57:10 +0200
 Subject: [PATCH 317/376] usb: gadget: atmel: access the PMC using regmap
@@ -15,10 +15,10 @@ Signed-off-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
  drivers/usb/gadget/udc/atmel_usba_udc.h |  2 ++
  2 files changed, 12 insertions(+), 10 deletions(-)
 
-Index: linux-cip-rt/drivers/usb/gadget/udc/atmel_usba_udc.c
-===================================================================
---- linux-cip-rt.orig/drivers/usb/gadget/udc/atmel_usba_udc.c
-+++ linux-cip-rt/drivers/usb/gadget/udc/atmel_usba_udc.c
+diff --git a/drivers/usb/gadget/udc/atmel_usba_udc.c b/drivers/usb/gadget/udc/atmel_usba_udc.c
+index f92f5aff0dd5..f9bba26e3655 100644
+--- a/drivers/usb/gadget/udc/atmel_usba_udc.c
++++ b/drivers/usb/gadget/udc/atmel_usba_udc.c
 @@ -17,7 +17,9 @@
  #include <linux/device.h>
  #include <linux/dma-mapping.h>
@@ -29,7 +29,7 @@ Index: linux-cip-rt/drivers/usb/gadget/udc/atmel_usba_udc.c
  #include <linux/usb/ch9.h>
  #include <linux/usb/gadget.h>
  #include <linux/usb/atmel_usba_udc.h>
-@@ -1888,20 +1890,15 @@ static int atmel_usba_stop(struct usb_ga
+@@ -1888,20 +1890,15 @@ static int atmel_usba_stop(struct usb_gadget *gadget)
  #ifdef CONFIG_OF
  static void at91sam9rl_toggle_bias(struct usba_udc *udc, int is_on)
  {
@@ -55,7 +55,7 @@ Index: linux-cip-rt/drivers/usb/gadget/udc/atmel_usba_udc.c
  }
  
  static const struct usba_udc_errata at91sam9rl_errata = {
-@@ -1938,6 +1935,9 @@ static struct usba_ep * atmel_udc_of_ini
+@@ -1938,6 +1935,9 @@ static struct usba_ep * atmel_udc_of_init(struct platform_device *pdev,
  		return ERR_PTR(-EINVAL);
  
  	udc->errata = match->data;
@@ -65,10 +65,10 @@ Index: linux-cip-rt/drivers/usb/gadget/udc/atmel_usba_udc.c
  
  	udc->num_ep = 0;
  
-Index: linux-cip-rt/drivers/usb/gadget/udc/atmel_usba_udc.h
-===================================================================
---- linux-cip-rt.orig/drivers/usb/gadget/udc/atmel_usba_udc.h
-+++ linux-cip-rt/drivers/usb/gadget/udc/atmel_usba_udc.h
+diff --git a/drivers/usb/gadget/udc/atmel_usba_udc.h b/drivers/usb/gadget/udc/atmel_usba_udc.h
+index ea448a344767..3e1c9d589dfa 100644
+--- a/drivers/usb/gadget/udc/atmel_usba_udc.h
++++ b/drivers/usb/gadget/udc/atmel_usba_udc.h
 @@ -354,6 +354,8 @@ struct usba_udc {
  	struct dentry *debugfs_root;
  	struct dentry *debugfs_regs;
@@ -78,3 +78,6 @@ Index: linux-cip-rt/drivers/usb/gadget/udc/atmel_usba_udc.h
  };
  
  static inline struct usba_ep *to_usba_ep(struct usb_ep *ep)
+-- 
+2.9.5
+

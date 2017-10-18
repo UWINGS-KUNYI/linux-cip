@@ -1,4 +1,4 @@
-From d97821ad2f67b9bcec3f20dc9c43dda9f7184985 Mon Sep 17 00:00:00 2001
+From 4c8ffed6b8148c14001d1cc72cb9dde266398820 Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Fri, 3 Jul 2009 08:44:31 -0500
 Subject: [PATCH 083/376] hrtimer: Fixup hrtimer callback changes for
@@ -21,10 +21,10 @@ Signed-off-by: Ingo Molnar <mingo@elte.hu>
  kernel/watchdog.c        |   1 +
  6 files changed, 139 insertions(+), 11 deletions(-)
 
-Index: linux-cip-rt/include/linux/hrtimer.h
-===================================================================
---- linux-cip-rt.orig/include/linux/hrtimer.h
-+++ linux-cip-rt/include/linux/hrtimer.h
+diff --git a/include/linux/hrtimer.h b/include/linux/hrtimer.h
+index d5e22d72537b..6f78ca13ffdf 100644
+--- a/include/linux/hrtimer.h
++++ b/include/linux/hrtimer.h
 @@ -103,6 +103,8 @@ struct hrtimer {
  	enum hrtimer_restart		(*function)(struct hrtimer *);
  	struct hrtimer_clock_base	*base;
@@ -50,11 +50,11 @@ Index: linux-cip-rt/include/linux/hrtimer.h
  	unsigned int			cpu;
  	unsigned int			active_bases;
  	unsigned int			clock_was_set_seq;
-Index: linux-cip-rt/kernel/sched/core.c
-===================================================================
---- linux-cip-rt.orig/kernel/sched/core.c
-+++ linux-cip-rt/kernel/sched/core.c
-@@ -438,6 +438,7 @@ static void init_rq_hrtick(struct rq *rq
+diff --git a/kernel/sched/core.c b/kernel/sched/core.c
+index ced9cb9da556..41c4b968790a 100644
+--- a/kernel/sched/core.c
++++ b/kernel/sched/core.c
+@@ -438,6 +438,7 @@ static void init_rq_hrtick(struct rq *rq)
  
  	hrtimer_init(&rq->hrtick_timer, CLOCK_MONOTONIC, HRTIMER_MODE_REL);
  	rq->hrtick_timer.function = hrtick;
@@ -62,11 +62,11 @@ Index: linux-cip-rt/kernel/sched/core.c
  }
  #else	/* CONFIG_SCHED_HRTICK */
  static inline void hrtick_clear(struct rq *rq)
-Index: linux-cip-rt/kernel/sched/rt.c
-===================================================================
---- linux-cip-rt.orig/kernel/sched/rt.c
-+++ linux-cip-rt/kernel/sched/rt.c
-@@ -47,6 +47,7 @@ void init_rt_bandwidth(struct rt_bandwid
+diff --git a/kernel/sched/rt.c b/kernel/sched/rt.c
+index 78ae5c1d9412..e1b61bf02c75 100644
+--- a/kernel/sched/rt.c
++++ b/kernel/sched/rt.c
+@@ -47,6 +47,7 @@ void init_rt_bandwidth(struct rt_bandwidth *rt_b, u64 period, u64 runtime)
  
  	hrtimer_init(&rt_b->rt_period_timer,
  			CLOCK_MONOTONIC, HRTIMER_MODE_REL);
@@ -74,11 +74,11 @@ Index: linux-cip-rt/kernel/sched/rt.c
  	rt_b->rt_period_timer.function = sched_rt_period_timer;
  }
  
-Index: linux-cip-rt/kernel/time/hrtimer.c
-===================================================================
---- linux-cip-rt.orig/kernel/time/hrtimer.c
-+++ linux-cip-rt/kernel/time/hrtimer.c
-@@ -735,11 +735,8 @@ static inline int hrtimer_is_hres_enable
+diff --git a/kernel/time/hrtimer.c b/kernel/time/hrtimer.c
+index 08dcbf4e681e..f17a1b6c0b5e 100644
+--- a/kernel/time/hrtimer.c
++++ b/kernel/time/hrtimer.c
+@@ -735,11 +735,8 @@ static inline int hrtimer_is_hres_enabled(void) { return 0; }
  static inline void hrtimer_switch_to_hres(void) { }
  static inline void
  hrtimer_force_reprogram(struct hrtimer_cpu_base *base, int skip_equal) { }
@@ -92,7 +92,7 @@ Index: linux-cip-rt/kernel/time/hrtimer.c
  static inline void hrtimer_init_hres(struct hrtimer_cpu_base *base) { }
  static inline void retrigger_next_event(void *arg) { }
  
-@@ -888,7 +885,7 @@ void hrtimer_wait_for_timer(const struct
+@@ -888,7 +885,7 @@ void hrtimer_wait_for_timer(const struct hrtimer *timer)
  {
  	struct hrtimer_clock_base *base = timer->base;
  
@@ -101,7 +101,7 @@ Index: linux-cip-rt/kernel/time/hrtimer.c
  		wait_event(base->cpu_base->wait,
  				!(hrtimer_callback_running(timer)));
  }
-@@ -938,6 +935,11 @@ static void __remove_hrtimer(struct hrti
+@@ -938,6 +935,11 @@ static void __remove_hrtimer(struct hrtimer *timer,
  	if (!(state & HRTIMER_STATE_ENQUEUED))
  		return;
  
@@ -113,7 +113,7 @@ Index: linux-cip-rt/kernel/time/hrtimer.c
  	if (!timerqueue_del(&base->active, &timer->node))
  		cpu_base->active_bases &= ~(1 << base->index);
  
-@@ -1178,6 +1180,7 @@ static void __hrtimer_init(struct hrtime
+@@ -1178,6 +1180,7 @@ static void __hrtimer_init(struct hrtimer *timer, clockid_t clock_id,
  
  	base = hrtimer_clockid_to_base(clock_id);
  	timer->base = &cpu_base->clock_base[base];
@@ -121,7 +121,7 @@ Index: linux-cip-rt/kernel/time/hrtimer.c
  	timerqueue_init(&timer->node);
  
  #ifdef CONFIG_TIMER_STATS
-@@ -1218,6 +1221,7 @@ bool hrtimer_active(const struct hrtimer
+@@ -1218,6 +1221,7 @@ bool hrtimer_active(const struct hrtimer *timer)
  		seq = raw_read_seqcount_begin(&cpu_base->seq);
  
  		if (timer->state != HRTIMER_STATE_INACTIVE ||
@@ -129,7 +129,7 @@ Index: linux-cip-rt/kernel/time/hrtimer.c
  		    cpu_base->running == timer)
  			return true;
  
-@@ -1316,10 +1320,111 @@ static void __run_hrtimer(struct hrtimer
+@@ -1316,10 +1320,111 @@ static void __run_hrtimer(struct hrtimer_cpu_base *cpu_base,
  	cpu_base->running = NULL;
  }
  
@@ -241,7 +241,7 @@ Index: linux-cip-rt/kernel/time/hrtimer.c
  
  	for (; active; base++, active >>= 1) {
  		struct timerqueue_node *node;
-@@ -1359,15 +1464,20 @@ static void __hrtimer_run_queues(struct
+@@ -1359,15 +1464,20 @@ static void __hrtimer_run_queues(struct hrtimer_cpu_base *cpu_base, ktime_t now)
  			if (basenow.tv64 < hrtimer_get_softexpires_tv64(timer))
  				break;
  
@@ -274,7 +274,7 @@ Index: linux-cip-rt/kernel/time/hrtimer.c
  }
  
  /*
-@@ -1528,6 +1636,7 @@ static enum hrtimer_restart hrtimer_wake
+@@ -1528,6 +1636,7 @@ static enum hrtimer_restart hrtimer_wakeup(struct hrtimer *timer)
  void hrtimer_init_sleeper(struct hrtimer_sleeper *sl, struct task_struct *task)
  {
  	sl->timer.function = hrtimer_wakeup;
@@ -290,7 +290,7 @@ Index: linux-cip-rt/kernel/time/hrtimer.c
  	}
  
  	cpu_base->cpu = cpu;
-@@ -1766,11 +1876,21 @@ static struct notifier_block hrtimers_nb
+@@ -1766,11 +1876,21 @@ static struct notifier_block hrtimers_nb = {
  	.notifier_call = hrtimer_cpu_notify,
  };
  
@@ -312,10 +312,10 @@ Index: linux-cip-rt/kernel/time/hrtimer.c
  }
  
  /**
-Index: linux-cip-rt/kernel/time/tick-sched.c
-===================================================================
---- linux-cip-rt.orig/kernel/time/tick-sched.c
-+++ linux-cip-rt/kernel/time/tick-sched.c
+diff --git a/kernel/time/tick-sched.c b/kernel/time/tick-sched.c
+index 9579f7985093..f92ba9983ab9 100644
+--- a/kernel/time/tick-sched.c
++++ b/kernel/time/tick-sched.c
 @@ -1105,6 +1105,7 @@ void tick_setup_sched_timer(void)
  	 * Emulate tick processing via per-CPU hrtimers:
  	 */
@@ -324,11 +324,11 @@ Index: linux-cip-rt/kernel/time/tick-sched.c
  	ts->sched_timer.function = tick_sched_timer;
  
  	/* Get the next period (per cpu) */
-Index: linux-cip-rt/kernel/watchdog.c
-===================================================================
---- linux-cip-rt.orig/kernel/watchdog.c
-+++ linux-cip-rt/kernel/watchdog.c
-@@ -506,6 +506,7 @@ static void watchdog_enable(unsigned int
+diff --git a/kernel/watchdog.c b/kernel/watchdog.c
+index 4f107e320fe8..b690180506b3 100644
+--- a/kernel/watchdog.c
++++ b/kernel/watchdog.c
+@@ -506,6 +506,7 @@ static void watchdog_enable(unsigned int cpu)
  	/* kick off the timer for the hardlockup detector */
  	hrtimer_init(hrtimer, CLOCK_MONOTONIC, HRTIMER_MODE_REL);
  	hrtimer->function = watchdog_timer_fn;
@@ -336,3 +336,6 @@ Index: linux-cip-rt/kernel/watchdog.c
  
  	/* Enable the perf event */
  	watchdog_nmi_enable(cpu);
+-- 
+2.9.5
+

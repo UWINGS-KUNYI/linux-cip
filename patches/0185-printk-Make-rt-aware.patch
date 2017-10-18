@@ -1,4 +1,4 @@
-From bc967c281d61b58f19b364876bb58e09d9685b22 Mon Sep 17 00:00:00 2001
+From 941cf8ea75e7cb81dec17ff5573646afa308d973 Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Wed, 19 Sep 2012 14:50:37 +0200
 Subject: [PATCH 185/376] printk: Make rt aware
@@ -11,11 +11,11 @@ Signed-off-by: Thomas Gleixner <tglx@linutronix.de>
  kernel/printk/printk.c | 27 +++++++++++++++++++++++----
  1 file changed, 23 insertions(+), 4 deletions(-)
 
-Index: linux-cip-rt/kernel/printk/printk.c
-===================================================================
---- linux-cip-rt.orig/kernel/printk/printk.c
-+++ linux-cip-rt/kernel/printk/printk.c
-@@ -1443,6 +1443,7 @@ static void call_console_drivers(int lev
+diff --git a/kernel/printk/printk.c b/kernel/printk/printk.c
+index 4b7d42ffa01c..6acc38bf67b0 100644
+--- a/kernel/printk/printk.c
++++ b/kernel/printk/printk.c
+@@ -1443,6 +1443,7 @@ static void call_console_drivers(int level,
  	if (!console_drivers)
  		return;
  
@@ -23,7 +23,7 @@ Index: linux-cip-rt/kernel/printk/printk.c
  	for_each_console(con) {
  		if (exclusive_console && con != exclusive_console)
  			continue;
-@@ -1458,6 +1459,7 @@ static void call_console_drivers(int lev
+@@ -1458,6 +1459,7 @@ static void call_console_drivers(int level,
  		else
  			con->write(con, text, len);
  	}
@@ -31,7 +31,7 @@ Index: linux-cip-rt/kernel/printk/printk.c
  }
  
  /*
-@@ -1518,6 +1520,15 @@ static inline int can_use_console(unsign
+@@ -1518,6 +1520,15 @@ static inline int can_use_console(unsigned int cpu)
  static int console_trylock_for_printk(void)
  {
  	unsigned int cpu = smp_processor_id();
@@ -47,7 +47,7 @@ Index: linux-cip-rt/kernel/printk/printk.c
  
  	if (!console_trylock())
  		return 0;
-@@ -1876,8 +1887,7 @@ asmlinkage int vprintk_emit(int facility
+@@ -1876,8 +1887,7 @@ asmlinkage int vprintk_emit(int facility, int level,
  		 * console_sem which would prevent anyone from printing to
  		 * console
  		 */
@@ -57,7 +57,7 @@ Index: linux-cip-rt/kernel/printk/printk.c
  		/*
  		 * Try to acquire and then immediately release the console
  		 * semaphore.  The release will print out buffers and wake up
-@@ -1885,7 +1895,7 @@ asmlinkage int vprintk_emit(int facility
+@@ -1885,7 +1895,7 @@ asmlinkage int vprintk_emit(int facility, int level,
  		 */
  		if (console_trylock_for_printk())
  			console_unlock();
@@ -66,7 +66,7 @@ Index: linux-cip-rt/kernel/printk/printk.c
  		lockdep_on();
  	}
  
-@@ -2245,11 +2255,16 @@ static void console_cont_flush(char *tex
+@@ -2245,11 +2255,16 @@ static void console_cont_flush(char *text, size_t size)
  		goto out;
  
  	len = cont_print_text(text, size);
@@ -83,7 +83,7 @@ Index: linux-cip-rt/kernel/printk/printk.c
  	return;
  out:
  	raw_spin_unlock_irqrestore(&logbuf_lock, flags);
-@@ -2359,13 +2374,17 @@ skip:
+@@ -2359,13 +2374,17 @@ void console_unlock(void)
  		console_idx = log_next(console_idx);
  		console_seq++;
  		console_prev = msg->flags;
@@ -102,3 +102,6 @@ Index: linux-cip-rt/kernel/printk/printk.c
  		if (do_cond_resched)
  			cond_resched();
  	}
+-- 
+2.9.5
+

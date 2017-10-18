@@ -1,4 +1,4 @@
-From a51e51d5e10fac154824a3067d5f4fd7ca1a7b92 Mon Sep 17 00:00:00 2001
+From b776f4f83b4e162663975d5ec34abbbfdca0d518 Mon Sep 17 00:00:00 2001
 From: Frank Rowand <frank.rowand@am.sony.com>
 Date: Sat, 1 Oct 2011 18:58:13 -0700
 Subject: [PATCH 063/376] ARM: Initialize split page table locks for vector
@@ -35,11 +35,11 @@ Signed-off-by: Thomas Gleixner <tglx@linutronix.de>
  arch/arm/kernel/process.c | 24 ++++++++++++++++++++++++
  1 file changed, 24 insertions(+)
 
-Index: linux-cip-rt/arch/arm/kernel/process.c
-===================================================================
---- linux-cip-rt.orig/arch/arm/kernel/process.c
-+++ linux-cip-rt/arch/arm/kernel/process.c
-@@ -319,6 +319,30 @@ unsigned long arch_randomize_brk(struct
+diff --git a/arch/arm/kernel/process.c b/arch/arm/kernel/process.c
+index 4adfb46e3ee9..15f1d94b47c5 100644
+--- a/arch/arm/kernel/process.c
++++ b/arch/arm/kernel/process.c
+@@ -319,6 +319,30 @@ unsigned long arch_randomize_brk(struct mm_struct *mm)
  }
  
  #ifdef CONFIG_MMU
@@ -70,3 +70,6 @@ Index: linux-cip-rt/arch/arm/kernel/process.c
  #ifdef CONFIG_KUSER_HELPERS
  /*
   * The vectors page is always readable from user space for the
+-- 
+2.9.5
+

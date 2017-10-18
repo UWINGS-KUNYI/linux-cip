@@ -1,4 +1,4 @@
-From 56bb2464e6196a69824012b076e771b66d8f133b Mon Sep 17 00:00:00 2001
+From e69b873b5e94894677c4b465dd8c638f9b389db5 Mon Sep 17 00:00:00 2001
 From: Allen Pais <allen.pais@oracle.com>
 Date: Fri, 13 Dec 2013 09:44:41 +0530
 Subject: [PATCH 003/376] sparc64: use generic rwsem spinlocks rt
@@ -9,10 +9,10 @@ Signed-off-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
  arch/sparc/Kconfig | 6 ++----
  1 file changed, 2 insertions(+), 4 deletions(-)
 
-Index: linux-cip-rt/arch/sparc/Kconfig
-===================================================================
---- linux-cip-rt.orig/arch/sparc/Kconfig
-+++ linux-cip-rt/arch/sparc/Kconfig
+diff --git a/arch/sparc/Kconfig b/arch/sparc/Kconfig
+index eb9487470141..baa3c565b198 100644
+--- a/arch/sparc/Kconfig
++++ b/arch/sparc/Kconfig
 @@ -189,12 +189,10 @@ config NR_CPUS
  source kernel/Kconfig.hz
  
@@ -28,3 +28,6 @@ Index: linux-cip-rt/arch/sparc/Kconfig
  
  config GENERIC_HWEIGHT
  	bool
+-- 
+2.9.5
+

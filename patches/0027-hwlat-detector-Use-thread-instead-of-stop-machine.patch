@@ -1,4 +1,4 @@
-From 288002cc4c558fe992c63c0afb58b46d3051e64f Mon Sep 17 00:00:00 2001
+From e5ba85b89e2c2a5633e13d3dae32d5f8ee116410 Mon Sep 17 00:00:00 2001
 From: Steven Rostedt <rostedt@goodmis.org>
 Date: Mon, 19 Aug 2013 17:33:27 -0400
 Subject: [PATCH 027/376] hwlat-detector: Use thread instead of stop machine
@@ -17,10 +17,10 @@ Signed-off-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
  drivers/misc/hwlat_detector.c | 60 +++++++++++++++++++------------------------
  1 file changed, 26 insertions(+), 34 deletions(-)
 
-Index: linux-cip-rt/drivers/misc/hwlat_detector.c
-===================================================================
---- linux-cip-rt.orig/drivers/misc/hwlat_detector.c
-+++ linux-cip-rt/drivers/misc/hwlat_detector.c
+diff --git a/drivers/misc/hwlat_detector.c b/drivers/misc/hwlat_detector.c
+index 0fcc0e38df42..6e88113bc098 100644
+--- a/drivers/misc/hwlat_detector.c
++++ b/drivers/misc/hwlat_detector.c
 @@ -41,7 +41,6 @@
  #include <linux/module.h>
  #include <linux/init.h>
@@ -55,7 +55,7 @@ Index: linux-cip-rt/drivers/misc/hwlat_detector.c
   */
  static int __buffer_add_sample(struct sample *sample)
  {
-@@ -229,18 +227,18 @@ static struct sample *buffer_get_sample(
+@@ -229,18 +227,18 @@ static struct sample *buffer_get_sample(struct sample *sample)
  #endif
  /**
   * get_sample - sample the CPU TSC and look for likely hardware latencies
@@ -101,7 +101,7 @@ Index: linux-cip-rt/drivers/misc/hwlat_detector.c
  out:
  	return ret;
  }
-@@ -305,32 +306,30 @@ out:
+@@ -305,32 +306,30 @@ static int get_sample(void *unused)
   * @unused: A required part of the kthread API.
   *
   * Used to periodically sample the CPU TSC via a call to get_sample. We
@@ -164,7 +164,7 @@ Index: linux-cip-rt/drivers/misc/hwlat_detector.c
  }
  
  /**
-@@ -442,8 +436,7 @@ out:
+@@ -442,8 +436,7 @@ static int init_stats(void)
   * This function provides a generic read implementation for the global state
   * "data" structure debugfs filesystem entries. It would be nice to use
   * simple_attr_read directly, but we need to make sure that the data.lock
@@ -174,7 +174,7 @@ Index: linux-cip-rt/drivers/misc/hwlat_detector.c
   */
  static ssize_t simple_data_read(struct file *filp, char __user *ubuf,
  				size_t cnt, loff_t *ppos, const u64 *entry)
-@@ -478,8 +471,7 @@ static ssize_t simple_data_read(struct f
+@@ -478,8 +471,7 @@ static ssize_t simple_data_read(struct file *filp, char __user *ubuf,
   * This function provides a generic write implementation for the global state
   * "data" structure debugfs filesystem entries. It would be nice to use
   * simple_attr_write directly, but we need to make sure that the data.lock
@@ -184,3 +184,6 @@ Index: linux-cip-rt/drivers/misc/hwlat_detector.c
   */
  static ssize_t simple_data_write(struct file *filp, const char __user *ubuf,
  				 size_t cnt, loff_t *ppos, u64 *entry)
+-- 
+2.9.5
+

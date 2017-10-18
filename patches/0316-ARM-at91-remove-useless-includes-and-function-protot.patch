@@ -1,4 +1,4 @@
-From 9a245ff620635fa548732a230b97915d09cdfdfc Mon Sep 17 00:00:00 2001
+From 0dde8576f97b165bedbc6b4a1f6ce2d18ef16161 Mon Sep 17 00:00:00 2001
 From: Alexandre Belloni <alexandre.belloni@free-electrons.com>
 Date: Wed, 30 Sep 2015 02:01:20 +0200
 Subject: [PATCH 316/376] ARM: at91: remove useless includes and function
@@ -13,10 +13,10 @@ Signed-off-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
  arch/arm/mach-at91/generic.h | 7 -------
  1 file changed, 7 deletions(-)
 
-Index: linux-cip-rt/arch/arm/mach-at91/generic.h
-===================================================================
---- linux-cip-rt.orig/arch/arm/mach-at91/generic.h
-+++ linux-cip-rt/arch/arm/mach-at91/generic.h
+diff --git a/arch/arm/mach-at91/generic.h b/arch/arm/mach-at91/generic.h
+index d224e195706a..28ca57a2060f 100644
+--- a/arch/arm/mach-at91/generic.h
++++ b/arch/arm/mach-at91/generic.h
 @@ -11,13 +11,6 @@
  #ifndef _AT91_GENERIC_H
  #define _AT91_GENERIC_H
@@ -31,3 +31,6 @@ Index: linux-cip-rt/arch/arm/mach-at91/generic.h
  #ifdef CONFIG_PM
  extern void __init at91rm9200_pm_init(void);
  extern void __init at91sam9260_pm_init(void);
+-- 
+2.9.5
+

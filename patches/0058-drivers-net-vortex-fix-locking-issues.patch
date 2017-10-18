@@ -1,4 +1,4 @@
-From 41c991033b26a710af921d3ae44fe68c65e305d8 Mon Sep 17 00:00:00 2001
+From bcb022b81fe670f1aa7055658f3a5bdf3f2124d2 Mon Sep 17 00:00:00 2001
 From: Steven Rostedt <rostedt@goodmis.org>
 Date: Fri, 3 Jul 2009 08:30:00 -0500
 Subject: [PATCH 058/376] drivers/net: vortex fix locking issues
@@ -21,11 +21,11 @@ Signed-off-by: Ingo Molnar <mingo@elte.hu>
  drivers/net/ethernet/3com/3c59x.c | 8 ++++----
  1 file changed, 4 insertions(+), 4 deletions(-)
 
-Index: linux-cip-rt/drivers/net/ethernet/3com/3c59x.c
-===================================================================
---- linux-cip-rt.orig/drivers/net/ethernet/3com/3c59x.c
-+++ linux-cip-rt/drivers/net/ethernet/3com/3c59x.c
-@@ -842,9 +842,9 @@ static void poll_vortex(struct net_devic
+diff --git a/drivers/net/ethernet/3com/3c59x.c b/drivers/net/ethernet/3com/3c59x.c
+index 2839af00f20c..4348b9c850d3 100644
+--- a/drivers/net/ethernet/3com/3c59x.c
++++ b/drivers/net/ethernet/3com/3c59x.c
+@@ -842,9 +842,9 @@ static void poll_vortex(struct net_device *dev)
  {
  	struct vortex_private *vp = netdev_priv(dev);
  	unsigned long flags;
@@ -37,7 +37,7 @@ Index: linux-cip-rt/drivers/net/ethernet/3com/3c59x.c
  }
  #endif
  
-@@ -1916,12 +1916,12 @@ static void vortex_tx_timeout(struct net
+@@ -1916,12 +1916,12 @@ static void vortex_tx_timeout(struct net_device *dev)
  			 * Block interrupts because vortex_interrupt does a bare spin_lock()
  			 */
  			unsigned long flags;
@@ -52,3 +52,6 @@ Index: linux-cip-rt/drivers/net/ethernet/3com/3c59x.c
  		}
  	}
  
+-- 
+2.9.5
+

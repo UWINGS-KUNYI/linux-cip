@@ -1,4 +1,4 @@
-From efeae7ea6326e030cc65fb5ca9b2a83ee98e4aa3 Mon Sep 17 00:00:00 2001
+From b49c377a5e95feb6d27829b241808131a48c3eb1 Mon Sep 17 00:00:00 2001
 From: Clark Williams <williams@redhat.com>
 Date: Tue, 26 May 2015 10:43:43 -0500
 Subject: [PATCH 248/376] i915: bogus warning from i915 when running on
@@ -18,11 +18,11 @@ Signed-off-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
  drivers/gpu/drm/i915/intel_display.c | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-Index: linux-cip-rt/drivers/gpu/drm/i915/intel_display.c
-===================================================================
---- linux-cip-rt.orig/drivers/gpu/drm/i915/intel_display.c
-+++ linux-cip-rt/drivers/gpu/drm/i915/intel_display.c
-@@ -11400,7 +11400,7 @@ void intel_check_page_flip(struct drm_de
+diff --git a/drivers/gpu/drm/i915/intel_display.c b/drivers/gpu/drm/i915/intel_display.c
+index 4f5d07bb3511..8ecd5c016dba 100644
+--- a/drivers/gpu/drm/i915/intel_display.c
++++ b/drivers/gpu/drm/i915/intel_display.c
+@@ -11400,7 +11400,7 @@ void intel_check_page_flip(struct drm_device *dev, int pipe)
  	struct intel_crtc *intel_crtc = to_intel_crtc(crtc);
  	struct intel_unpin_work *work;
  
@@ -31,3 +31,6 @@ Index: linux-cip-rt/drivers/gpu/drm/i915/intel_display.c
  
  	if (crtc == NULL)
  		return;
+-- 
+2.9.5
+

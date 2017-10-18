@@ -1,4 +1,4 @@
-From c6d3875b11d47fa6e58a70ffb88972b7ff9ebd83 Mon Sep 17 00:00:00 2001
+From 7bad1c5861c2f785b44c914cac6c56f41b5a02d7 Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Thu, 15 Jul 2010 10:29:00 +0200
 Subject: [PATCH 018/376] suspend: Prevent might sleep splats
@@ -23,10 +23,10 @@ Signed-off-by: Thomas Gleixner <tglx@linutronix.de>
  kernel/power/suspend.c   | 4 ++++
  3 files changed, 12 insertions(+)
 
-Index: linux-cip-rt/include/linux/kernel.h
-===================================================================
---- linux-cip-rt.orig/include/linux/kernel.h
-+++ linux-cip-rt/include/linux/kernel.h
+diff --git a/include/linux/kernel.h b/include/linux/kernel.h
+index 50220cab738c..ce50a6c22963 100644
+--- a/include/linux/kernel.h
++++ b/include/linux/kernel.h
 @@ -475,6 +475,7 @@ extern enum system_states {
  	SYSTEM_HALT,
  	SYSTEM_POWER_OFF,
@@ -35,11 +35,11 @@ Index: linux-cip-rt/include/linux/kernel.h
  } system_state;
  
  #define TAINT_PROPRIETARY_MODULE	0
-Index: linux-cip-rt/kernel/power/hibernate.c
-===================================================================
---- linux-cip-rt.orig/kernel/power/hibernate.c
-+++ linux-cip-rt/kernel/power/hibernate.c
-@@ -285,6 +285,8 @@ static int create_image(int platform_mod
+diff --git a/kernel/power/hibernate.c b/kernel/power/hibernate.c
+index 2fc1177383a0..facb957b54c3 100644
+--- a/kernel/power/hibernate.c
++++ b/kernel/power/hibernate.c
+@@ -285,6 +285,8 @@ static int create_image(int platform_mode)
  
  	local_irq_disable();
  
@@ -48,7 +48,7 @@ Index: linux-cip-rt/kernel/power/hibernate.c
  	error = syscore_suspend();
  	if (error) {
  		printk(KERN_ERR "PM: Some system devices failed to power down, "
-@@ -314,6 +316,7 @@ static int create_image(int platform_mod
+@@ -314,6 +316,7 @@ static int create_image(int platform_mode)
  	syscore_resume();
  
   Enable_irqs:
@@ -56,7 +56,7 @@ Index: linux-cip-rt/kernel/power/hibernate.c
  	local_irq_enable();
  
   Enable_cpus:
-@@ -438,6 +441,7 @@ static int resume_target_kernel(bool pla
+@@ -438,6 +441,7 @@ static int resume_target_kernel(bool platform_mode)
  		goto Enable_cpus;
  
  	local_irq_disable();
@@ -64,7 +64,7 @@ Index: linux-cip-rt/kernel/power/hibernate.c
  
  	error = syscore_suspend();
  	if (error)
-@@ -471,6 +475,7 @@ static int resume_target_kernel(bool pla
+@@ -471,6 +475,7 @@ static int resume_target_kernel(bool platform_mode)
  	syscore_resume();
  
   Enable_irqs:
@@ -88,11 +88,11 @@ Index: linux-cip-rt/kernel/power/hibernate.c
  	local_irq_enable();
  
   Enable_cpus:
-Index: linux-cip-rt/kernel/power/suspend.c
-===================================================================
---- linux-cip-rt.orig/kernel/power/suspend.c
-+++ linux-cip-rt/kernel/power/suspend.c
-@@ -359,6 +359,8 @@ static int suspend_enter(suspend_state_t
+diff --git a/kernel/power/suspend.c b/kernel/power/suspend.c
+index f9fe133c13e2..80ebc0726290 100644
+--- a/kernel/power/suspend.c
++++ b/kernel/power/suspend.c
+@@ -359,6 +359,8 @@ static int suspend_enter(suspend_state_t state, bool *wakeup)
  	arch_suspend_disable_irqs();
  	BUG_ON(!irqs_disabled());
  
@@ -101,7 +101,7 @@ Index: linux-cip-rt/kernel/power/suspend.c
  	error = syscore_suspend();
  	if (!error) {
  		*wakeup = pm_wakeup_pending();
-@@ -375,6 +377,8 @@ static int suspend_enter(suspend_state_t
+@@ -375,6 +377,8 @@ static int suspend_enter(suspend_state_t state, bool *wakeup)
  		syscore_resume();
  	}
  
@@ -110,3 +110,6 @@ Index: linux-cip-rt/kernel/power/suspend.c
  	arch_suspend_enable_irqs();
  	BUG_ON(irqs_disabled());
  
+-- 
+2.9.5
+

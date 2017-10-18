@@ -1,4 +1,4 @@
-From aec0990696de032468ca66b391badc6fca194cdf Mon Sep 17 00:00:00 2001
+From 8e85cd6ab681c4043875bf08537999ae655282a8 Mon Sep 17 00:00:00 2001
 From: Josh Cartwright <joshc@ni.com>
 Date: Tue, 27 Oct 2015 07:31:53 -0500
 Subject: [PATCH 179/376] net: Make synchronize_rcu_expedited() conditional on
@@ -24,10 +24,10 @@ Signed-off-by: Thomas Gleixner <tglx@linutronix.de>
  net/core/dev.c | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-Index: linux-cip-rt/net/core/dev.c
-===================================================================
---- linux-cip-rt.orig/net/core/dev.c
-+++ linux-cip-rt/net/core/dev.c
+diff --git a/net/core/dev.c b/net/core/dev.c
+index defa17315fea..8b8152c523db 100644
+--- a/net/core/dev.c
++++ b/net/core/dev.c
 @@ -7269,7 +7269,7 @@ EXPORT_SYMBOL(free_netdev);
  void synchronize_net(void)
  {
@@ -37,3 +37,6 @@ Index: linux-cip-rt/net/core/dev.c
  		synchronize_rcu_expedited();
  	else
  		synchronize_rcu();
+-- 
+2.9.5
+

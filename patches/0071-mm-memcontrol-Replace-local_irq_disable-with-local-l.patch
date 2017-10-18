@@ -1,4 +1,4 @@
-From 5392cd3c6ac13651122bafe32cbd70f5c26603c8 Mon Sep 17 00:00:00 2001
+From 125eb17c3ce5f2a74962b9d99df5869fd7f705dc Mon Sep 17 00:00:00 2001
 From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 Date: Wed, 28 Jan 2015 17:14:16 +0100
 Subject: [PATCH 071/376] mm/memcontrol: Replace local_irq_disable with local
@@ -15,11 +15,11 @@ Signed-off-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
  mm/swap.c            |  2 +-
  4 files changed, 20 insertions(+), 9 deletions(-)
 
-Index: linux-cip-rt/include/linux/swap.h
-===================================================================
---- linux-cip-rt.orig/include/linux/swap.h
-+++ linux-cip-rt/include/linux/swap.h
-@@ -300,6 +300,7 @@ extern unsigned long nr_free_pagecache_p
+diff --git a/include/linux/swap.h b/include/linux/swap.h
+index 973b384995fd..19e038054914 100644
+--- a/include/linux/swap.h
++++ b/include/linux/swap.h
+@@ -300,6 +300,7 @@ extern unsigned long nr_free_pagecache_pages(void);
  
  
  /* linux/mm/swap.c */
@@ -27,11 +27,11 @@ Index: linux-cip-rt/include/linux/swap.h
  extern void lru_cache_add(struct page *);
  extern void lru_cache_add_anon(struct page *page);
  extern void lru_cache_add_file(struct page *page);
-Index: linux-cip-rt/mm/compaction.c
-===================================================================
---- linux-cip-rt.orig/mm/compaction.c
-+++ linux-cip-rt/mm/compaction.c
-@@ -1430,10 +1430,12 @@ check_drain:
+diff --git a/mm/compaction.c b/mm/compaction.c
+index dba02dec7195..51963f58a29b 100644
+--- a/mm/compaction.c
++++ b/mm/compaction.c
+@@ -1430,10 +1430,12 @@ static int compact_zone(struct zone *zone, struct compact_control *cc)
  				cc->migrate_pfn & ~((1UL << cc->order) - 1);
  
  			if (cc->last_migrated_pfn < current_block_start) {
@@ -46,10 +46,10 @@ Index: linux-cip-rt/mm/compaction.c
  				/* No more flushing until we migrate again */
  				cc->last_migrated_pfn = 0;
  			}
-Index: linux-cip-rt/mm/memcontrol.c
-===================================================================
---- linux-cip-rt.orig/mm/memcontrol.c
-+++ linux-cip-rt/mm/memcontrol.c
+diff --git a/mm/memcontrol.c b/mm/memcontrol.c
+index 5578c65aa2be..e4a020497561 100644
+--- a/mm/memcontrol.c
++++ b/mm/memcontrol.c
 @@ -67,6 +67,8 @@
  #include <net/sock.h>
  #include <net/ip.h>
@@ -67,7 +67,7 @@ Index: linux-cip-rt/mm/memcontrol.c
  static const char * const mem_cgroup_stat_names[] = {
  	"cache",
  	"rss",
-@@ -4691,12 +4694,12 @@ static int mem_cgroup_move_account(struc
+@@ -4691,12 +4694,12 @@ static int mem_cgroup_move_account(struct page *page,
  
  	ret = 0;
  
@@ -82,7 +82,7 @@ Index: linux-cip-rt/mm/memcontrol.c
  out_unlock:
  	unlock_page(page);
  out:
-@@ -5486,10 +5489,10 @@ void mem_cgroup_commit_charge(struct pag
+@@ -5486,10 +5489,10 @@ void mem_cgroup_commit_charge(struct page *page, struct mem_cgroup *memcg,
  		VM_BUG_ON_PAGE(!PageTransHuge(page), page);
  	}
  
@@ -95,7 +95,7 @@ Index: linux-cip-rt/mm/memcontrol.c
  
  	if (do_swap_account && PageSwapCache(page)) {
  		swp_entry_t entry = { .val = page_private(page) };
-@@ -5545,14 +5548,14 @@ static void uncharge_batch(struct mem_cg
+@@ -5545,14 +5548,14 @@ static void uncharge_batch(struct mem_cgroup *memcg, unsigned long pgpgout,
  		memcg_oom_recover(memcg);
  	}
  
@@ -112,7 +112,7 @@ Index: linux-cip-rt/mm/memcontrol.c
  
  	if (!mem_cgroup_is_root(memcg))
  		css_put_many(&memcg->css, nr_pages);
-@@ -5762,6 +5765,7 @@ void mem_cgroup_swapout(struct page *pag
+@@ -5762,6 +5765,7 @@ void mem_cgroup_swapout(struct page *page, swp_entry_t entry)
  {
  	struct mem_cgroup *memcg, *swap_memcg;
  	unsigned short oldid;
@@ -120,7 +120,7 @@ Index: linux-cip-rt/mm/memcontrol.c
  
  	VM_BUG_ON_PAGE(PageLRU(page), page);
  	VM_BUG_ON_PAGE(page_count(page), page);
-@@ -5802,12 +5806,16 @@ void mem_cgroup_swapout(struct page *pag
+@@ -5802,12 +5806,16 @@ void mem_cgroup_swapout(struct page *page, swp_entry_t entry)
  	 * important here to have the interrupts disabled because it is the
  	 * only synchronisation we have for udpating the per-CPU variables.
  	 */
@@ -137,11 +137,11 @@ Index: linux-cip-rt/mm/memcontrol.c
  }
  
  /**
-Index: linux-cip-rt/mm/swap.c
-===================================================================
---- linux-cip-rt.orig/mm/swap.c
-+++ linux-cip-rt/mm/swap.c
-@@ -48,7 +48,7 @@ static DEFINE_PER_CPU(struct pagevec, lr
+diff --git a/mm/swap.c b/mm/swap.c
+index 93657a697ad7..ca194aeb45d0 100644
+--- a/mm/swap.c
++++ b/mm/swap.c
+@@ -48,7 +48,7 @@ static DEFINE_PER_CPU(struct pagevec, lru_rotate_pvecs);
  static DEFINE_PER_CPU(struct pagevec, lru_deactivate_file_pvecs);
  
  static DEFINE_LOCAL_IRQ_LOCK(rotate_lock);
@@ -150,3 +150,6 @@ Index: linux-cip-rt/mm/swap.c
  
  /*
   * This path almost never happens for VM activity - pages are normally
+-- 
+2.9.5
+

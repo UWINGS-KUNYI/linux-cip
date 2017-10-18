@@ -1,4 +1,4 @@
-From a035bcb0372daff2fc4537658d626c7277d34c8d Mon Sep 17 00:00:00 2001
+From 6fa14029860f3b8fbb8b321e4b00ceaa46e4bdd8 Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Thu, 20 Dec 2012 18:28:26 +0100
 Subject: [PATCH 167/376] block: Use cpu_chill() for retry loops
@@ -15,10 +15,10 @@ Signed-off-by: Thomas Gleixner <tglx@linutronix.de>
  block/blk-ioc.c | 5 +++--
  1 file changed, 3 insertions(+), 2 deletions(-)
 
-Index: linux-cip-rt/block/blk-ioc.c
-===================================================================
---- linux-cip-rt.orig/block/blk-ioc.c
-+++ linux-cip-rt/block/blk-ioc.c
+diff --git a/block/blk-ioc.c b/block/blk-ioc.c
+index 381cb50a673c..dc8785233d94 100644
+--- a/block/blk-ioc.c
++++ b/block/blk-ioc.c
 @@ -7,6 +7,7 @@
  #include <linux/bio.h>
  #include <linux/blkdev.h>
@@ -27,7 +27,7 @@ Index: linux-cip-rt/block/blk-ioc.c
  
  #include "blk.h"
  
-@@ -109,7 +110,7 @@ static void ioc_release_fn(struct work_s
+@@ -109,7 +110,7 @@ static void ioc_release_fn(struct work_struct *work)
  			spin_unlock(q->queue_lock);
  		} else {
  			spin_unlock_irqrestore(&ioc->lock, flags);
@@ -36,7 +36,7 @@ Index: linux-cip-rt/block/blk-ioc.c
  			spin_lock_irqsave_nested(&ioc->lock, flags, 1);
  		}
  	}
-@@ -187,7 +188,7 @@ retry:
+@@ -187,7 +188,7 @@ void put_io_context_active(struct io_context *ioc)
  			spin_unlock(icq->q->queue_lock);
  		} else {
  			spin_unlock_irqrestore(&ioc->lock, flags);
@@ -45,3 +45,6 @@ Index: linux-cip-rt/block/blk-ioc.c
  			goto retry;
  		}
  	}
+-- 
+2.9.5
+

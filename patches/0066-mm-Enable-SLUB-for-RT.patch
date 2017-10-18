@@ -1,4 +1,4 @@
-From a574b1534b93f10425bfbc8feed8d5eb59a26ea8 Mon Sep 17 00:00:00 2001
+From 06b44389d66f14c5b6618562d508f7971d2e517a Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Thu, 25 Oct 2012 10:32:35 +0100
 Subject: [PATCH 066/376] mm: Enable SLUB for RT
@@ -12,11 +12,11 @@ Signed-off-by: Thomas Gleixner <tglx@linutronix.de>
  mm/slub.c | 125 ++++++++++++++++++++++++++++++++++++++++++++++++--------------
  2 files changed, 102 insertions(+), 27 deletions(-)
 
-Index: linux-cip-rt/mm/slab.h
-===================================================================
---- linux-cip-rt.orig/mm/slab.h
-+++ linux-cip-rt/mm/slab.h
-@@ -324,7 +324,11 @@ static inline struct kmem_cache *cache_f
+diff --git a/mm/slab.h b/mm/slab.h
+index 7b6087197997..afdc57941179 100644
+--- a/mm/slab.h
++++ b/mm/slab.h
+@@ -324,7 +324,11 @@ static inline struct kmem_cache *cache_from_obj(struct kmem_cache *s, void *x)
   * The slab lists for all objects.
   */
  struct kmem_cache_node {
@@ -28,11 +28,11 @@ Index: linux-cip-rt/mm/slab.h
  
  #ifdef CONFIG_SLAB
  	struct list_head slabs_partial;	/* partial list first, better asm code */
-Index: linux-cip-rt/mm/slub.c
-===================================================================
---- linux-cip-rt.orig/mm/slub.c
-+++ linux-cip-rt/mm/slub.c
-@@ -1075,7 +1075,7 @@ static noinline struct kmem_cache_node *
+diff --git a/mm/slub.c b/mm/slub.c
+index 4cf3a9c768b1..bb984a88f032 100644
+--- a/mm/slub.c
++++ b/mm/slub.c
+@@ -1075,7 +1075,7 @@ static noinline struct kmem_cache_node *free_debug_processing(
  	void *object = head;
  	int cnt = 0;
  
@@ -41,7 +41,7 @@ Index: linux-cip-rt/mm/slub.c
  	slab_lock(page);
  
  	if (!check_slab(s, page))
-@@ -1136,7 +1136,7 @@ out:
+@@ -1136,7 +1136,7 @@ static noinline struct kmem_cache_node *free_debug_processing(
  
  fail:
  	slab_unlock(page);
@@ -50,7 +50,7 @@ Index: linux-cip-rt/mm/slub.c
  	slab_fix(s, "Object at 0x%p not freed", object);
  	return NULL;
  }
-@@ -1263,6 +1263,12 @@ static inline void dec_slabs_node(struct
+@@ -1263,6 +1263,12 @@ static inline void dec_slabs_node(struct kmem_cache *s, int node,
  
  #endif /* CONFIG_SLUB_DEBUG */
  
@@ -63,7 +63,7 @@ Index: linux-cip-rt/mm/slub.c
  /*
   * Hooks for other subsystems that check memory allocations. In a typical
   * production configuration these hooks all should produce no code at all.
-@@ -1402,7 +1408,11 @@ static struct page *allocate_slab(struct
+@@ -1402,7 +1408,11 @@ static struct page *allocate_slab(struct kmem_cache *s, gfp_t flags, int node)
  
  	flags &= gfp_allowed_mask;
  
@@ -75,7 +75,7 @@ Index: linux-cip-rt/mm/slub.c
  		local_irq_enable();
  
  	flags |= s->allocflags;
-@@ -1473,7 +1483,11 @@ static struct page *allocate_slab(struct
+@@ -1473,7 +1483,11 @@ static struct page *allocate_slab(struct kmem_cache *s, gfp_t flags, int node)
  	page->frozen = 1;
  
  out:
@@ -87,7 +87,7 @@ Index: linux-cip-rt/mm/slub.c
  		local_irq_disable();
  	if (!page)
  		return NULL;
-@@ -1529,6 +1543,16 @@ static void __free_slab(struct kmem_cach
+@@ -1529,6 +1543,16 @@ static void __free_slab(struct kmem_cache *s, struct page *page)
  	__free_kmem_pages(page, order);
  }
  
@@ -104,7 +104,7 @@ Index: linux-cip-rt/mm/slub.c
  #define need_reserve_slab_rcu						\
  	(sizeof(((struct page *)NULL)->lru) < sizeof(struct rcu_head))
  
-@@ -1560,6 +1584,12 @@ static void free_slab(struct kmem_cache
+@@ -1560,6 +1584,12 @@ static void free_slab(struct kmem_cache *s, struct page *page)
  		}
  
  		call_rcu(head, rcu_free_slab);
@@ -117,7 +117,7 @@ Index: linux-cip-rt/mm/slub.c
  	} else
  		__free_slab(s, page);
  }
-@@ -1673,7 +1703,7 @@ static void *get_partial_node(struct kme
+@@ -1673,7 +1703,7 @@ static void *get_partial_node(struct kmem_cache *s, struct kmem_cache_node *n,
  	if (!n || !n->nr_partial)
  		return NULL;
  
@@ -126,7 +126,7 @@ Index: linux-cip-rt/mm/slub.c
  	list_for_each_entry_safe(page, page2, &n->partial, lru) {
  		void *t;
  
-@@ -1698,7 +1728,7 @@ static void *get_partial_node(struct kme
+@@ -1698,7 +1728,7 @@ static void *get_partial_node(struct kmem_cache *s, struct kmem_cache_node *n,
  			break;
  
  	}
@@ -135,7 +135,7 @@ Index: linux-cip-rt/mm/slub.c
  	return object;
  }
  
-@@ -1944,7 +1974,7 @@ redo:
+@@ -1944,7 +1974,7 @@ static void deactivate_slab(struct kmem_cache *s, struct page *page,
  			 * that acquire_slab() will see a slab page that
  			 * is frozen
  			 */
@@ -144,7 +144,7 @@ Index: linux-cip-rt/mm/slub.c
  		}
  	} else {
  		m = M_FULL;
-@@ -1955,7 +1985,7 @@ redo:
+@@ -1955,7 +1985,7 @@ static void deactivate_slab(struct kmem_cache *s, struct page *page,
  			 * slabs from diagnostic functions will not see
  			 * any frozen slabs.
  			 */
@@ -153,7 +153,7 @@ Index: linux-cip-rt/mm/slub.c
  		}
  	}
  
-@@ -1990,7 +2020,7 @@ redo:
+@@ -1990,7 +2020,7 @@ static void deactivate_slab(struct kmem_cache *s, struct page *page,
  		goto redo;
  
  	if (lock)
@@ -162,7 +162,7 @@ Index: linux-cip-rt/mm/slub.c
  
  	if (m == M_FREE) {
  		stat(s, DEACTIVATE_EMPTY);
-@@ -2022,10 +2052,10 @@ static void unfreeze_partials(struct kme
+@@ -2022,10 +2052,10 @@ static void unfreeze_partials(struct kmem_cache *s,
  		n2 = get_node(s, page_to_nid(page));
  		if (n != n2) {
  			if (n)
@@ -175,7 +175,7 @@ Index: linux-cip-rt/mm/slub.c
  		}
  
  		do {
-@@ -2054,7 +2084,7 @@ static void unfreeze_partials(struct kme
+@@ -2054,7 +2084,7 @@ static void unfreeze_partials(struct kmem_cache *s,
  	}
  
  	if (n)
@@ -184,7 +184,7 @@ Index: linux-cip-rt/mm/slub.c
  
  	while (discard_page) {
  		page = discard_page;
-@@ -2093,14 +2123,21 @@ static void put_cpu_partial(struct kmem_
+@@ -2093,14 +2123,21 @@ static void put_cpu_partial(struct kmem_cache *s, struct page *page, int drain)
  			pobjects = oldpage->pobjects;
  			pages = oldpage->pages;
  			if (drain && pobjects > s->cpu_partial) {
@@ -206,7 +206,7 @@ Index: linux-cip-rt/mm/slub.c
  				oldpage = NULL;
  				pobjects = 0;
  				pages = 0;
-@@ -2172,7 +2209,22 @@ static bool has_cpu_slab(int cpu, void *
+@@ -2172,7 +2209,22 @@ static bool has_cpu_slab(int cpu, void *info)
  
  static void flush_all(struct kmem_cache *s)
  {
@@ -229,7 +229,7 @@ Index: linux-cip-rt/mm/slub.c
  }
  
  /*
-@@ -2208,10 +2260,10 @@ static unsigned long count_partial(struc
+@@ -2208,10 +2260,10 @@ static unsigned long count_partial(struct kmem_cache_node *n,
  	unsigned long x = 0;
  	struct page *page;
  
@@ -242,7 +242,7 @@ Index: linux-cip-rt/mm/slub.c
  	return x;
  }
  #endif /* CONFIG_SLUB_DEBUG || CONFIG_SYSFS */
-@@ -2349,8 +2401,10 @@ static inline void *get_freelist(struct
+@@ -2349,8 +2401,10 @@ static inline void *get_freelist(struct kmem_cache *s, struct page *page)
   * already disabled (which is the case for bulk allocation).
   */
  static void *___slab_alloc(struct kmem_cache *s, gfp_t gfpflags, int node,
@@ -254,7 +254,7 @@ Index: linux-cip-rt/mm/slub.c
  	void *freelist;
  	struct page *page;
  
-@@ -2410,6 +2464,13 @@ load_freelist:
+@@ -2410,6 +2464,13 @@ static void *___slab_alloc(struct kmem_cache *s, gfp_t gfpflags, int node,
  	VM_BUG_ON(!c->page->frozen);
  	c->freelist = get_freepointer(s, freelist);
  	c->tid = next_tid(c->tid);
@@ -268,7 +268,7 @@ Index: linux-cip-rt/mm/slub.c
  	return freelist;
  
  new_slab:
-@@ -2441,7 +2502,7 @@ new_slab:
+@@ -2441,7 +2502,7 @@ static void *___slab_alloc(struct kmem_cache *s, gfp_t gfpflags, int node,
  	deactivate_slab(s, page, get_freepointer(s, freelist));
  	c->page = NULL;
  	c->freelist = NULL;
@@ -277,7 +277,7 @@ Index: linux-cip-rt/mm/slub.c
  }
  
  /*
-@@ -2453,6 +2514,7 @@ static void *__slab_alloc(struct kmem_ca
+@@ -2453,6 +2514,7 @@ static void *__slab_alloc(struct kmem_cache *s, gfp_t gfpflags, int node,
  {
  	void *p;
  	unsigned long flags;
@@ -285,7 +285,7 @@ Index: linux-cip-rt/mm/slub.c
  
  	local_irq_save(flags);
  #ifdef CONFIG_PREEMPT
-@@ -2464,8 +2526,9 @@ static void *__slab_alloc(struct kmem_ca
+@@ -2464,8 +2526,9 @@ static void *__slab_alloc(struct kmem_cache *s, gfp_t gfpflags, int node,
  	c = this_cpu_ptr(s->cpu_slab);
  #endif
  
@@ -296,7 +296,7 @@ Index: linux-cip-rt/mm/slub.c
  	return p;
  }
  
-@@ -2652,7 +2715,7 @@ static void __slab_free(struct kmem_cach
+@@ -2652,7 +2715,7 @@ static void __slab_free(struct kmem_cache *s, struct page *page,
  
  	do {
  		if (unlikely(n)) {
@@ -305,7 +305,7 @@ Index: linux-cip-rt/mm/slub.c
  			n = NULL;
  		}
  		prior = page->freelist;
-@@ -2684,7 +2747,7 @@ static void __slab_free(struct kmem_cach
+@@ -2684,7 +2747,7 @@ static void __slab_free(struct kmem_cache *s, struct page *page,
  				 * Otherwise the list_lock will synchronize with
  				 * other processors updating the list of slabs.
  				 */
@@ -314,7 +314,7 @@ Index: linux-cip-rt/mm/slub.c
  
  			}
  		}
-@@ -2726,7 +2789,7 @@ static void __slab_free(struct kmem_cach
+@@ -2726,7 +2789,7 @@ static void __slab_free(struct kmem_cache *s, struct page *page,
  		add_partial(n, page, DEACTIVATE_TO_TAIL);
  		stat(s, FREE_ADD_PARTIAL);
  	}
@@ -323,7 +323,7 @@ Index: linux-cip-rt/mm/slub.c
  	return;
  
  slab_empty:
-@@ -2741,7 +2804,7 @@ slab_empty:
+@@ -2741,7 +2804,7 @@ static void __slab_free(struct kmem_cache *s, struct page *page,
  		remove_full(s, n, page);
  	}
  
@@ -332,7 +332,7 @@ Index: linux-cip-rt/mm/slub.c
  	stat(s, FREE_SLAB);
  	discard_slab(s, page);
  }
-@@ -2913,6 +2976,7 @@ int kmem_cache_alloc_bulk(struct kmem_ca
+@@ -2913,6 +2976,7 @@ int kmem_cache_alloc_bulk(struct kmem_cache *s, gfp_t flags, size_t size,
  			  void **p)
  {
  	struct kmem_cache_cpu *c;
@@ -340,7 +340,7 @@ Index: linux-cip-rt/mm/slub.c
  	int i;
  
  	/* memcg and kmem_cache debug support */
-@@ -2936,7 +3000,7 @@ int kmem_cache_alloc_bulk(struct kmem_ca
+@@ -2936,7 +3000,7 @@ int kmem_cache_alloc_bulk(struct kmem_cache *s, gfp_t flags, size_t size,
  			 * of re-populating per CPU c->freelist
  			 */
  			p[i] = ___slab_alloc(s, flags, NUMA_NO_NODE,
@@ -349,7 +349,7 @@ Index: linux-cip-rt/mm/slub.c
  			if (unlikely(!p[i]))
  				goto error;
  
-@@ -2948,6 +3012,7 @@ int kmem_cache_alloc_bulk(struct kmem_ca
+@@ -2948,6 +3012,7 @@ int kmem_cache_alloc_bulk(struct kmem_cache *s, gfp_t flags, size_t size,
  	}
  	c->tid = next_tid(c->tid);
  	local_irq_enable();
@@ -366,7 +366,7 @@ Index: linux-cip-rt/mm/slub.c
  	INIT_LIST_HEAD(&n->partial);
  #ifdef CONFIG_SLUB_DEBUG
  	atomic_long_set(&n->nr_slabs, 0);
-@@ -3677,7 +3742,7 @@ int __kmem_cache_shrink(struct kmem_cach
+@@ -3677,7 +3742,7 @@ int __kmem_cache_shrink(struct kmem_cache *s, bool deactivate)
  		for (i = 0; i < SHRINK_PROMOTE_MAX; i++)
  			INIT_LIST_HEAD(promote + i);
  
@@ -375,7 +375,7 @@ Index: linux-cip-rt/mm/slub.c
  
  		/*
  		 * Build lists of slabs to discard or promote.
-@@ -3708,7 +3773,7 @@ int __kmem_cache_shrink(struct kmem_cach
+@@ -3708,7 +3773,7 @@ int __kmem_cache_shrink(struct kmem_cache *s, bool deactivate)
  		for (i = SHRINK_PROMOTE_MAX - 1; i >= 0; i--)
  			list_splice(promote + i, &n->partial);
  
@@ -397,7 +397,7 @@ Index: linux-cip-rt/mm/slub.c
  
  	if (debug_guardpage_minorder())
  		slub_max_order = 0;
-@@ -4127,7 +4198,7 @@ static int validate_slab_node(struct kme
+@@ -4127,7 +4198,7 @@ static int validate_slab_node(struct kmem_cache *s,
  	struct page *page;
  	unsigned long flags;
  
@@ -406,7 +406,7 @@ Index: linux-cip-rt/mm/slub.c
  
  	list_for_each_entry(page, &n->partial, lru) {
  		validate_slab_slab(s, page, map);
-@@ -4149,7 +4220,7 @@ static int validate_slab_node(struct kme
+@@ -4149,7 +4220,7 @@ static int validate_slab_node(struct kmem_cache *s,
  		       s->name, count, atomic_long_read(&n->nr_slabs));
  
  out:
@@ -415,7 +415,7 @@ Index: linux-cip-rt/mm/slub.c
  	return count;
  }
  
-@@ -4337,12 +4408,12 @@ static int list_locations(struct kmem_ca
+@@ -4337,12 +4408,12 @@ static int list_locations(struct kmem_cache *s, char *buf,
  		if (!atomic_long_read(&n->nr_slabs))
  			continue;
  
@@ -430,3 +430,6 @@ Index: linux-cip-rt/mm/slub.c
  	}
  
  	for (i = 0; i < t.count; i++) {
+-- 
+2.9.5
+

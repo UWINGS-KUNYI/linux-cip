@@ -1,4 +1,4 @@
-From 40b1908312b6180a5d06ff97fd75960cea60775a Mon Sep 17 00:00:00 2001
+From 16f0bc105c2101e739f1a84b7b869e9cc14a16b4 Mon Sep 17 00:00:00 2001
 From: Yang Shi <yang.shi@linaro.org>
 Date: Thu, 10 Dec 2015 10:58:51 -0800
 Subject: [PATCH 049/376] x86/signal: delay calling signals on 32bit
@@ -30,10 +30,10 @@ Signed-off-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
  arch/x86/include/asm/signal.h | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-Index: linux-cip-rt/arch/x86/include/asm/signal.h
-===================================================================
---- linux-cip-rt.orig/arch/x86/include/asm/signal.h
-+++ linux-cip-rt/arch/x86/include/asm/signal.h
+diff --git a/arch/x86/include/asm/signal.h b/arch/x86/include/asm/signal.h
+index a32fe27f27c3..3f5b4ee2e2c1 100644
+--- a/arch/x86/include/asm/signal.h
++++ b/arch/x86/include/asm/signal.h
 @@ -32,7 +32,7 @@ typedef struct {
   * TIF_NOTIFY_RESUME and set up the signal to be sent on exit of the
   * trap.
@@ -43,3 +43,6 @@ Index: linux-cip-rt/arch/x86/include/asm/signal.h
  #define ARCH_RT_DELAYS_SIGNAL_SEND
  #endif
  
+-- 
+2.9.5
+

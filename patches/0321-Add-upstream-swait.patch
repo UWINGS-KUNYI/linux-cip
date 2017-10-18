@@ -1,4 +1,4 @@
-From af623631413225e6f99200dacf677bc5693d71c7 Mon Sep 17 00:00:00 2001
+From 9295a38a563cc625c2faabf069f21ddd31cbf980 Mon Sep 17 00:00:00 2001
 From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 Date: Wed, 9 Mar 2016 11:24:03 +0100
 Subject: [PATCH 321/376] Add upstream swait
@@ -50,11 +50,11 @@ Signed-off-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
  create mode 100644 kernel/sched/swait.c
  delete mode 100644 kernel/sched/wait-simple.c
 
-Index: linux-cip-rt/Makefile
-===================================================================
---- linux-cip-rt.orig/Makefile
-+++ linux-cip-rt/Makefile
-@@ -785,6 +785,9 @@ KBUILD_CFLAGS   += $(call cc-option,-Wer
+diff --git a/Makefile b/Makefile
+index 7331d6b86046..562e3224b52a 100644
+--- a/Makefile
++++ b/Makefile
+@@ -785,6 +785,9 @@ KBUILD_CFLAGS   += $(call cc-option,-Werror=strict-prototypes)
  # Prohibit date/time macros, which would make the build non-deterministic
  KBUILD_CFLAGS   += $(call cc-option,-Werror=date-time)
  
@@ -64,11 +64,11 @@ Index: linux-cip-rt/Makefile
  # use the deterministic mode of AR if available
  KBUILD_ARFLAGS := $(call ar-option,D)
  
-Index: linux-cip-rt/arch/arm/kvm/arm.c
-===================================================================
---- linux-cip-rt.orig/arch/arm/kvm/arm.c
-+++ linux-cip-rt/arch/arm/kvm/arm.c
-@@ -496,16 +496,16 @@ static void kvm_arm_resume_guest(struct
+diff --git a/arch/arm/kvm/arm.c b/arch/arm/kvm/arm.c
+index 64037a646f3f..36a3e51492f7 100644
+--- a/arch/arm/kvm/arm.c
++++ b/arch/arm/kvm/arm.c
+@@ -496,16 +496,16 @@ static void kvm_arm_resume_guest(struct kvm *kvm)
  	struct kvm_vcpu *vcpu;
  
  	kvm_for_each_vcpu(i, vcpu, kvm) {
@@ -88,11 +88,11 @@ Index: linux-cip-rt/arch/arm/kvm/arm.c
  
  	swait_event_interruptible(*wq, ((!vcpu->arch.power_off) &&
  				       (!vcpu->arch.pause)));
-Index: linux-cip-rt/arch/arm/kvm/psci.c
-===================================================================
---- linux-cip-rt.orig/arch/arm/kvm/psci.c
-+++ linux-cip-rt/arch/arm/kvm/psci.c
-@@ -70,7 +70,7 @@ static unsigned long kvm_psci_vcpu_on(st
+diff --git a/arch/arm/kvm/psci.c b/arch/arm/kvm/psci.c
+index 43a1cb360e34..a08d7a93aebb 100644
+--- a/arch/arm/kvm/psci.c
++++ b/arch/arm/kvm/psci.c
+@@ -70,7 +70,7 @@ static unsigned long kvm_psci_vcpu_on(struct kvm_vcpu *source_vcpu)
  {
  	struct kvm *kvm = source_vcpu->kvm;
  	struct kvm_vcpu *vcpu = NULL;
@@ -101,7 +101,7 @@ Index: linux-cip-rt/arch/arm/kvm/psci.c
  	unsigned long cpu_id;
  	unsigned long context_id;
  	phys_addr_t target_pc;
-@@ -119,7 +119,7 @@ static unsigned long kvm_psci_vcpu_on(st
+@@ -119,7 +119,7 @@ static unsigned long kvm_psci_vcpu_on(struct kvm_vcpu *source_vcpu)
  	smp_mb();		/* Make sure the above is visible */
  
  	wq = kvm_arch_vcpu_wq(vcpu);
@@ -110,11 +110,11 @@ Index: linux-cip-rt/arch/arm/kvm/psci.c
  
  	return PSCI_RET_SUCCESS;
  }
-Index: linux-cip-rt/arch/mips/kvm/mips.c
-===================================================================
---- linux-cip-rt.orig/arch/mips/kvm/mips.c
-+++ linux-cip-rt/arch/mips/kvm/mips.c
-@@ -454,8 +454,8 @@ int kvm_vcpu_ioctl_interrupt(struct kvm_
+diff --git a/arch/mips/kvm/mips.c b/arch/mips/kvm/mips.c
+index a017b23ee4aa..8d4d9270140f 100644
+--- a/arch/mips/kvm/mips.c
++++ b/arch/mips/kvm/mips.c
+@@ -454,8 +454,8 @@ int kvm_vcpu_ioctl_interrupt(struct kvm_vcpu *vcpu,
  
  	dvcpu->arch.wait = 0;
  
@@ -125,7 +125,7 @@ Index: linux-cip-rt/arch/mips/kvm/mips.c
  
  	return 0;
  }
-@@ -1183,8 +1183,8 @@ static void kvm_mips_comparecount_func(u
+@@ -1183,8 +1183,8 @@ static void kvm_mips_comparecount_func(unsigned long data)
  	kvm_mips_callbacks->queue_timer_int(vcpu);
  
  	vcpu->arch.wait = 0;
@@ -136,10 +136,10 @@ Index: linux-cip-rt/arch/mips/kvm/mips.c
  }
  
  /* low level hrtimer wake routine */
-Index: linux-cip-rt/arch/powerpc/include/asm/kvm_host.h
-===================================================================
---- linux-cip-rt.orig/arch/powerpc/include/asm/kvm_host.h
-+++ linux-cip-rt/arch/powerpc/include/asm/kvm_host.h
+diff --git a/arch/powerpc/include/asm/kvm_host.h b/arch/powerpc/include/asm/kvm_host.h
+index b5766efb5848..20376580583f 100644
+--- a/arch/powerpc/include/asm/kvm_host.h
++++ b/arch/powerpc/include/asm/kvm_host.h
 @@ -286,7 +286,7 @@ struct kvmppc_vcore {
  	struct list_head runnable_threads;
  	struct list_head preempt_list;
@@ -158,10 +158,10 @@ Index: linux-cip-rt/arch/powerpc/include/asm/kvm_host.h
  	struct kvmppc_vcore *vcore;
  	int ret;
  	int trap;
-Index: linux-cip-rt/arch/powerpc/kvm/book3s_hv.c
-===================================================================
---- linux-cip-rt.orig/arch/powerpc/kvm/book3s_hv.c
-+++ linux-cip-rt/arch/powerpc/kvm/book3s_hv.c
+diff --git a/arch/powerpc/kvm/book3s_hv.c b/arch/powerpc/kvm/book3s_hv.c
+index b639d1fea6ac..b5f87b011baf 100644
+--- a/arch/powerpc/kvm/book3s_hv.c
++++ b/arch/powerpc/kvm/book3s_hv.c
 @@ -114,11 +114,11 @@ static bool kvmppc_ipi_thread(int cpu)
  static void kvmppc_fast_vcpu_kick_hv(struct kvm_vcpu *vcpu)
  {
@@ -177,7 +177,7 @@ Index: linux-cip-rt/arch/powerpc/kvm/book3s_hv.c
  		++vcpu->stat.halt_wakeup;
  	}
  
-@@ -707,8 +707,8 @@ int kvmppc_pseries_do_hcall(struct kvm_v
+@@ -707,8 +707,8 @@ int kvmppc_pseries_do_hcall(struct kvm_vcpu *vcpu)
  		tvcpu->arch.prodded = 1;
  		smp_mb();
  		if (vcpu->arch.ceded) {
@@ -188,7 +188,7 @@ Index: linux-cip-rt/arch/powerpc/kvm/book3s_hv.c
  				vcpu->stat.halt_wakeup++;
  			}
  		}
-@@ -1453,7 +1453,7 @@ static struct kvmppc_vcore *kvmppc_vcore
+@@ -1453,7 +1453,7 @@ static struct kvmppc_vcore *kvmppc_vcore_create(struct kvm *kvm, int core)
  	INIT_LIST_HEAD(&vcore->runnable_threads);
  	spin_lock_init(&vcore->lock);
  	spin_lock_init(&vcore->stoltb_lock);
@@ -197,7 +197,7 @@ Index: linux-cip-rt/arch/powerpc/kvm/book3s_hv.c
  	vcore->preempt_tb = TB_NIL;
  	vcore->lpcr = kvm->arch.lpcr;
  	vcore->first_vcpuid = core * threads_per_subcore;
-@@ -2525,9 +2525,9 @@ static void kvmppc_vcore_blocked(struct
+@@ -2525,9 +2525,9 @@ static void kvmppc_vcore_blocked(struct kvmppc_vcore *vc)
  {
  	struct kvm_vcpu *vcpu;
  	int do_sleep = 1;
@@ -209,7 +209,7 @@ Index: linux-cip-rt/arch/powerpc/kvm/book3s_hv.c
  
  	/*
  	 * Check one last time for pending exceptions and ceded state after
-@@ -2541,7 +2541,7 @@ static void kvmppc_vcore_blocked(struct
+@@ -2541,7 +2541,7 @@ static void kvmppc_vcore_blocked(struct kvmppc_vcore *vc)
  	}
  
  	if (!do_sleep) {
@@ -218,7 +218,7 @@ Index: linux-cip-rt/arch/powerpc/kvm/book3s_hv.c
  		return;
  	}
  
-@@ -2549,7 +2549,7 @@ static void kvmppc_vcore_blocked(struct
+@@ -2549,7 +2549,7 @@ static void kvmppc_vcore_blocked(struct kvmppc_vcore *vc)
  	trace_kvmppc_vcore_blocked(vc, 0);
  	spin_unlock(&vc->lock);
  	schedule();
@@ -227,7 +227,7 @@ Index: linux-cip-rt/arch/powerpc/kvm/book3s_hv.c
  	spin_lock(&vc->lock);
  	vc->vcore_state = VCORE_INACTIVE;
  	trace_kvmppc_vcore_blocked(vc, 1);
-@@ -2605,7 +2605,7 @@ static int kvmppc_run_vcpu(struct kvm_ru
+@@ -2605,7 +2605,7 @@ static int kvmppc_run_vcpu(struct kvm_run *kvm_run, struct kvm_vcpu *vcpu)
  			kvmppc_start_thread(vcpu, vc);
  			trace_kvm_guest_enter(vcpu);
  		} else if (vc->vcore_state == VCORE_SLEEPING) {
@@ -236,10 +236,10 @@ Index: linux-cip-rt/arch/powerpc/kvm/book3s_hv.c
  		}
  
  	}
-Index: linux-cip-rt/arch/s390/include/asm/kvm_host.h
-===================================================================
---- linux-cip-rt.orig/arch/s390/include/asm/kvm_host.h
-+++ linux-cip-rt/arch/s390/include/asm/kvm_host.h
+diff --git a/arch/s390/include/asm/kvm_host.h b/arch/s390/include/asm/kvm_host.h
+index 2a84c76265ec..bbdc539fb3c6 100644
+--- a/arch/s390/include/asm/kvm_host.h
++++ b/arch/s390/include/asm/kvm_host.h
 @@ -427,7 +427,7 @@ struct kvm_s390_irq_payload {
  struct kvm_s390_local_interrupt {
  	spinlock_t lock;
@@ -249,11 +249,11 @@ Index: linux-cip-rt/arch/s390/include/asm/kvm_host.h
  	atomic_t *cpuflags;
  	DECLARE_BITMAP(sigp_emerg_pending, KVM_MAX_VCPUS);
  	struct kvm_s390_irq_payload irq;
-Index: linux-cip-rt/arch/s390/kvm/interrupt.c
-===================================================================
---- linux-cip-rt.orig/arch/s390/kvm/interrupt.c
-+++ linux-cip-rt/arch/s390/kvm/interrupt.c
-@@ -868,13 +868,13 @@ no_timer:
+diff --git a/arch/s390/kvm/interrupt.c b/arch/s390/kvm/interrupt.c
+index 8b4516b99bcd..cc862c486002 100644
+--- a/arch/s390/kvm/interrupt.c
++++ b/arch/s390/kvm/interrupt.c
+@@ -868,13 +868,13 @@ int kvm_s390_handle_wait(struct kvm_vcpu *vcpu)
  
  void kvm_s390_vcpu_wakeup(struct kvm_vcpu *vcpu)
  {
@@ -269,11 +269,11 @@ Index: linux-cip-rt/arch/s390/kvm/interrupt.c
  		vcpu->stat.halt_wakeup++;
  	}
  }
-Index: linux-cip-rt/arch/x86/kvm/lapic.c
-===================================================================
---- linux-cip-rt.orig/arch/x86/kvm/lapic.c
-+++ linux-cip-rt/arch/x86/kvm/lapic.c
-@@ -1195,7 +1195,7 @@ static void apic_update_lvtt(struct kvm_
+diff --git a/arch/x86/kvm/lapic.c b/arch/x86/kvm/lapic.c
+index bdb69368cd8e..ffb6d9859122 100644
+--- a/arch/x86/kvm/lapic.c
++++ b/arch/x86/kvm/lapic.c
+@@ -1195,7 +1195,7 @@ static void apic_update_lvtt(struct kvm_lapic *apic)
  static void apic_timer_expired(struct kvm_lapic *apic)
  {
  	struct kvm_vcpu *vcpu = apic->vcpu;
@@ -282,7 +282,7 @@ Index: linux-cip-rt/arch/x86/kvm/lapic.c
  	struct kvm_timer *ktimer = &apic->lapic_timer;
  
  	if (atomic_read(&apic->lapic_timer.pending))
-@@ -1204,8 +1204,8 @@ static void apic_timer_expired(struct kv
+@@ -1204,8 +1204,8 @@ static void apic_timer_expired(struct kvm_lapic *apic)
  	atomic_inc(&apic->lapic_timer.pending);
  	kvm_set_pending_timer(vcpu);
  
@@ -293,11 +293,11 @@ Index: linux-cip-rt/arch/x86/kvm/lapic.c
  
  	if (apic_lvtt_tscdeadline(apic))
  		ktimer->expired_tscdeadline = ktimer->tscdeadline;
-Index: linux-cip-rt/block/blk-core.c
-===================================================================
---- linux-cip-rt.orig/block/blk-core.c
-+++ linux-cip-rt/block/blk-core.c
-@@ -682,7 +682,7 @@ static void blk_queue_usage_counter_rele
+diff --git a/block/blk-core.c b/block/blk-core.c
+index 62fb80b781c3..7a7926b1b4b5 100644
+--- a/block/blk-core.c
++++ b/block/blk-core.c
+@@ -682,7 +682,7 @@ static void blk_queue_usage_counter_release(struct percpu_ref *ref)
  	struct request_queue *q =
  		container_of(ref, struct request_queue, q_usage_counter);
  
@@ -306,7 +306,7 @@ Index: linux-cip-rt/block/blk-core.c
  }
  
  struct request_queue *blk_alloc_queue_node(gfp_t gfp_mask, int node_id)
-@@ -744,7 +744,7 @@ struct request_queue *blk_alloc_queue_no
+@@ -744,7 +744,7 @@ struct request_queue *blk_alloc_queue_node(gfp_t gfp_mask, int node_id)
  	q->bypass_depth = 1;
  	__set_bit(QUEUE_FLAG_BYPASS, &q->queue_flags);
  
@@ -315,11 +315,11 @@ Index: linux-cip-rt/block/blk-core.c
  
  	/*
  	 * Init percpu_ref in atomic mode so that it's faster to shutdown.
-Index: linux-cip-rt/block/blk-mq.c
-===================================================================
---- linux-cip-rt.orig/block/blk-mq.c
-+++ linux-cip-rt/block/blk-mq.c
-@@ -130,7 +130,7 @@ void blk_mq_unfreeze_queue(struct reques
+diff --git a/block/blk-mq.c b/block/blk-mq.c
+index 541f7248dd38..106fac4d59a1 100644
+--- a/block/blk-mq.c
++++ b/block/blk-mq.c
+@@ -130,7 +130,7 @@ void blk_mq_unfreeze_queue(struct request_queue *q)
  	WARN_ON_ONCE(freeze_depth < 0);
  	if (!freeze_depth) {
  		percpu_ref_reinit(&q->q_usage_counter);
@@ -328,7 +328,7 @@ Index: linux-cip-rt/block/blk-mq.c
  	}
  }
  EXPORT_SYMBOL_GPL(blk_mq_unfreeze_queue);
-@@ -149,7 +149,7 @@ void blk_mq_wake_waiters(struct request_
+@@ -149,7 +149,7 @@ void blk_mq_wake_waiters(struct request_queue *q)
  	 * dying, we need to ensure that processes currently waiting on
  	 * the queue are notified as well.
  	 */
@@ -337,11 +337,11 @@ Index: linux-cip-rt/block/blk-mq.c
  }
  
  bool blk_mq_can_queue(struct blk_mq_hw_ctx *hctx)
-Index: linux-cip-rt/drivers/usb/gadget/function/f_fs.c
-===================================================================
---- linux-cip-rt.orig/drivers/usb/gadget/function/f_fs.c
-+++ linux-cip-rt/drivers/usb/gadget/function/f_fs.c
-@@ -1404,7 +1404,7 @@ static void ffs_data_put(struct ffs_data
+diff --git a/drivers/usb/gadget/function/f_fs.c b/drivers/usb/gadget/function/f_fs.c
+index 1ae437a1cd4e..dd14a8e2f470 100644
+--- a/drivers/usb/gadget/function/f_fs.c
++++ b/drivers/usb/gadget/function/f_fs.c
+@@ -1404,7 +1404,7 @@ static void ffs_data_put(struct ffs_data *ffs)
  		pr_info("%s(): freeing\n", __func__);
  		ffs_data_clear(ffs);
  		BUG_ON(waitqueue_active(&ffs->ev.waitq) ||
@@ -350,10 +350,10 @@ Index: linux-cip-rt/drivers/usb/gadget/function/f_fs.c
  		kfree(ffs->dev_name);
  		kfree(ffs);
  	}
-Index: linux-cip-rt/include/linux/blkdev.h
-===================================================================
---- linux-cip-rt.orig/include/linux/blkdev.h
-+++ linux-cip-rt/include/linux/blkdev.h
+diff --git a/include/linux/blkdev.h b/include/linux/blkdev.h
+index 7102201e6e55..a82143ad6702 100644
+--- a/include/linux/blkdev.h
++++ b/include/linux/blkdev.h
 @@ -456,7 +456,7 @@ struct request_queue {
  	struct throtl_data *td;
  #endif
@@ -363,10 +363,10 @@ Index: linux-cip-rt/include/linux/blkdev.h
  	struct percpu_ref	q_usage_counter;
  	struct list_head	all_q_node;
  
-Index: linux-cip-rt/include/linux/completion.h
-===================================================================
---- linux-cip-rt.orig/include/linux/completion.h
-+++ linux-cip-rt/include/linux/completion.h
+diff --git a/include/linux/completion.h b/include/linux/completion.h
+index 3fe8d14c98c0..3bca1590e29f 100644
+--- a/include/linux/completion.h
++++ b/include/linux/completion.h
 @@ -7,7 +7,7 @@
   * Atomic wait-for-completion handler data structures.
   * See kernel/sched/completion.c for details.
@@ -399,10 +399,10 @@ Index: linux-cip-rt/include/linux/completion.h
  }
  
  /**
-Index: linux-cip-rt/include/linux/kvm_host.h
-===================================================================
---- linux-cip-rt.orig/include/linux/kvm_host.h
-+++ linux-cip-rt/include/linux/kvm_host.h
+diff --git a/include/linux/kvm_host.h b/include/linux/kvm_host.h
+index 2f94ffad9425..0b6d392b38e7 100644
+--- a/include/linux/kvm_host.h
++++ b/include/linux/kvm_host.h
 @@ -25,6 +25,7 @@
  #include <linux/irqflags.h>
  #include <linux/context_tracking.h>
@@ -420,7 +420,7 @@ Index: linux-cip-rt/include/linux/kvm_host.h
  	struct pid *pid;
  	int sigset_active;
  	sigset_t sigset;
-@@ -794,7 +795,7 @@ static inline bool kvm_arch_has_assigned
+@@ -794,7 +795,7 @@ static inline bool kvm_arch_has_assigned_device(struct kvm *kvm)
  }
  #endif
  
@@ -429,10 +429,11 @@ Index: linux-cip-rt/include/linux/kvm_host.h
  {
  #ifdef __KVM_HAVE_ARCH_WQP
  	return vcpu->arch.wqp;
-Index: linux-cip-rt/include/linux/swait.h
-===================================================================
+diff --git a/include/linux/swait.h b/include/linux/swait.h
+new file mode 100644
+index 000000000000..83f004a72320
 --- /dev/null
-+++ linux-cip-rt/include/linux/swait.h
++++ b/include/linux/swait.h
 @@ -0,0 +1,173 @@
 +#ifndef _LINUX_SWAIT_H
 +#define _LINUX_SWAIT_H
@@ -607,9 +608,10 @@ Index: linux-cip-rt/include/linux/swait.h
 +})
 +
 +#endif /* _LINUX_SWAIT_H */
-Index: linux-cip-rt/include/linux/wait-simple.h
-===================================================================
---- linux-cip-rt.orig/include/linux/wait-simple.h
+diff --git a/include/linux/wait-simple.h b/include/linux/wait-simple.h
+deleted file mode 100644
+index f86bca2c41d5..000000000000
+--- a/include/linux/wait-simple.h
 +++ /dev/null
 @@ -1,207 +0,0 @@
 -#ifndef _LINUX_WAIT_SIMPLE_H
@@ -819,11 +821,11 @@ Index: linux-cip-rt/include/linux/wait-simple.h
 -})
 -
 -#endif
-Index: linux-cip-rt/kernel/rcu/tree.c
-===================================================================
---- linux-cip-rt.orig/kernel/rcu/tree.c
-+++ linux-cip-rt/kernel/rcu/tree.c
-@@ -1621,7 +1621,6 @@ static int rcu_future_gp_cleanup(struct
+diff --git a/kernel/rcu/tree.c b/kernel/rcu/tree.c
+index 64098d35de19..d862a203fce0 100644
+--- a/kernel/rcu/tree.c
++++ b/kernel/rcu/tree.c
+@@ -1621,7 +1621,6 @@ static int rcu_future_gp_cleanup(struct rcu_state *rsp, struct rcu_node *rnp)
  	int needmore;
  	struct rcu_data *rdp = this_cpu_ptr(rsp->rda);
  
@@ -831,7 +833,7 @@ Index: linux-cip-rt/kernel/rcu/tree.c
  	rnp->need_future_gp[c & 0x1] = 0;
  	needmore = rnp->need_future_gp[(c + 1) & 0x1];
  	trace_rcu_future_gp(rnp, rdp, c,
-@@ -1642,7 +1641,7 @@ static void rcu_gp_kthread_wake(struct r
+@@ -1642,7 +1641,7 @@ static void rcu_gp_kthread_wake(struct rcu_state *rsp)
  	    !READ_ONCE(rsp->gp_flags) ||
  	    !rsp->gp_kthread)
  		return;
@@ -840,7 +842,7 @@ Index: linux-cip-rt/kernel/rcu/tree.c
  }
  
  /*
-@@ -2022,6 +2021,7 @@ static void rcu_gp_cleanup(struct rcu_st
+@@ -2022,6 +2021,7 @@ static void rcu_gp_cleanup(struct rcu_state *rsp)
  	int nocb = 0;
  	struct rcu_data *rdp;
  	struct rcu_node *rnp = rcu_get_root(rsp);
@@ -848,7 +850,7 @@ Index: linux-cip-rt/kernel/rcu/tree.c
  
  	WRITE_ONCE(rsp->gp_activity, jiffies);
  	raw_spin_lock_irq(&rnp->lock);
-@@ -2060,7 +2060,9 @@ static void rcu_gp_cleanup(struct rcu_st
+@@ -2060,7 +2060,9 @@ static void rcu_gp_cleanup(struct rcu_state *rsp)
  			needgp = __note_gp_changes(rsp, rnp, rdp) || needgp;
  		/* smp_mb() provided by prior unlock-lock pair. */
  		nocb += rcu_future_gp_cleanup(rsp, rnp);
@@ -858,7 +860,7 @@ Index: linux-cip-rt/kernel/rcu/tree.c
  		cond_resched_rcu_qs();
  		WRITE_ONCE(rsp->gp_activity, jiffies);
  		rcu_gp_slow(rsp, gp_cleanup_delay);
-@@ -2261,7 +2263,7 @@ static void rcu_report_qs_rsp(struct rcu
+@@ -2261,7 +2263,7 @@ static void rcu_report_qs_rsp(struct rcu_state *rsp, unsigned long flags)
  	WARN_ON_ONCE(!rcu_gp_in_progress(rsp));
  	WRITE_ONCE(rsp->gp_flags, READ_ONCE(rsp->gp_flags) | RCU_GP_FLAG_FQS);
  	raw_spin_unlock_irqrestore(&rcu_get_root(rsp)->lock, flags);
@@ -867,7 +869,7 @@ Index: linux-cip-rt/kernel/rcu/tree.c
  }
  
  /*
-@@ -2922,7 +2924,7 @@ static void force_quiescent_state(struct
+@@ -2922,7 +2924,7 @@ static void force_quiescent_state(struct rcu_state *rsp)
  	}
  	WRITE_ONCE(rsp->gp_flags, READ_ONCE(rsp->gp_flags) | RCU_GP_FLAG_FQS);
  	raw_spin_unlock_irqrestore(&rnp_old->lock, flags);
@@ -876,7 +878,7 @@ Index: linux-cip-rt/kernel/rcu/tree.c
  }
  
  /*
-@@ -3645,7 +3647,7 @@ static void __rcu_report_exp_rnp(struct
+@@ -3645,7 +3647,7 @@ static void __rcu_report_exp_rnp(struct rcu_state *rsp, struct rcu_node *rnp,
  			raw_spin_unlock_irqrestore(&rnp->lock, flags);
  			if (wake) {
  				smp_mb(); /* EGP done before wake_up(). */
@@ -885,7 +887,7 @@ Index: linux-cip-rt/kernel/rcu/tree.c
  			}
  			break;
  		}
-@@ -3902,7 +3904,7 @@ static void synchronize_sched_expedited_
+@@ -3902,7 +3904,7 @@ static void synchronize_sched_expedited_wait(struct rcu_state *rsp)
  	jiffies_start = jiffies;
  
  	for (;;) {
@@ -894,7 +896,7 @@ Index: linux-cip-rt/kernel/rcu/tree.c
  				rsp->expedited_wq,
  				sync_rcu_preempt_exp_done(rnp_root),
  				jiffies_stall);
-@@ -4578,8 +4580,8 @@ static void __init rcu_init_one(struct r
+@@ -4578,8 +4580,8 @@ static void __init rcu_init_one(struct rcu_state *rsp,
  		}
  	}
  
@@ -905,10 +907,10 @@ Index: linux-cip-rt/kernel/rcu/tree.c
  	rnp = rsp->level[rcu_num_lvls - 1];
  	for_each_possible_cpu(i) {
  		while (i > rnp->grphi)
-Index: linux-cip-rt/kernel/rcu/tree.h
-===================================================================
---- linux-cip-rt.orig/kernel/rcu/tree.h
-+++ linux-cip-rt/kernel/rcu/tree.h
+diff --git a/kernel/rcu/tree.h b/kernel/rcu/tree.h
+index 2ba8f6c2e81e..c75834d8de24 100644
+--- a/kernel/rcu/tree.h
++++ b/kernel/rcu/tree.h
 @@ -27,8 +27,8 @@
  #include <linux/threads.h>
  #include <linux/cpumask.h>
@@ -955,7 +957,7 @@ Index: linux-cip-rt/kernel/rcu/tree.h
  	int ncpus_snap;				/* # CPUs seen last time. */
  
  	unsigned long jiffies_force_qs;		/* Time at which to invoke */
-@@ -607,7 +607,8 @@ static void zero_cpu_stall_ticks(struct
+@@ -607,7 +607,8 @@ static void zero_cpu_stall_ticks(struct rcu_data *rdp);
  static void increment_cpu_stall_ticks(void);
  static bool rcu_nocb_cpu_needs_barrier(struct rcu_state *rsp, int cpu);
  static void rcu_nocb_gp_set(struct rcu_node *rnp, int nrq);
@@ -965,11 +967,11 @@ Index: linux-cip-rt/kernel/rcu/tree.h
  static void rcu_init_one_nocb(struct rcu_node *rnp);
  static bool __call_rcu_nocb(struct rcu_data *rdp, struct rcu_head *rhp,
  			    bool lazy, unsigned long flags);
-Index: linux-cip-rt/kernel/rcu/tree_plugin.h
-===================================================================
---- linux-cip-rt.orig/kernel/rcu/tree_plugin.h
-+++ linux-cip-rt/kernel/rcu/tree_plugin.h
-@@ -1717,9 +1717,9 @@ early_param("rcu_nocb_poll", parse_rcu_n
+diff --git a/kernel/rcu/tree_plugin.h b/kernel/rcu/tree_plugin.h
+index 246cbd8324b9..45e3e3e02a5c 100644
+--- a/kernel/rcu/tree_plugin.h
++++ b/kernel/rcu/tree_plugin.h
+@@ -1717,9 +1717,9 @@ early_param("rcu_nocb_poll", parse_rcu_nocb_poll);
   * Wake up any no-CBs CPUs' kthreads that were waiting on the just-ended
   * grace period.
   */
@@ -981,7 +983,7 @@ Index: linux-cip-rt/kernel/rcu/tree_plugin.h
  }
  
  /*
-@@ -1735,10 +1735,15 @@ static void rcu_nocb_gp_set(struct rcu_n
+@@ -1735,10 +1735,15 @@ static void rcu_nocb_gp_set(struct rcu_node *rnp, int nrq)
  	rnp->need_future_gp[(rnp->completed + 1) & 0x1] += nrq;
  }
  
@@ -999,7 +1001,7 @@ Index: linux-cip-rt/kernel/rcu/tree_plugin.h
  }
  
  #ifndef CONFIG_RCU_NOCB_CPU_ALL
-@@ -1763,7 +1768,7 @@ static void wake_nocb_leader(struct rcu_
+@@ -1763,7 +1768,7 @@ static void wake_nocb_leader(struct rcu_data *rdp, bool force)
  	if (READ_ONCE(rdp_leader->nocb_leader_sleep) || force) {
  		/* Prior smp_mb__after_atomic() orders against prior enqueue. */
  		WRITE_ONCE(rdp_leader->nocb_leader_sleep, false);
@@ -1008,7 +1010,7 @@ Index: linux-cip-rt/kernel/rcu/tree_plugin.h
  	}
  }
  
-@@ -2079,7 +2084,7 @@ wait_again:
+@@ -2079,7 +2084,7 @@ static void nocb_leader_wait(struct rcu_data *my_rdp)
  			 * List was empty, wake up the follower.
  			 * Memory barriers supplied by atomic_long_add().
  			 */
@@ -1026,7 +1028,7 @@ Index: linux-cip-rt/kernel/rcu/tree_plugin.h
  	rdp->nocb_follower_tail = &rdp->nocb_follower_head;
  }
  
-@@ -2410,7 +2415,7 @@ static bool rcu_nocb_cpu_needs_barrier(s
+@@ -2410,7 +2415,7 @@ static bool rcu_nocb_cpu_needs_barrier(struct rcu_state *rsp, int cpu)
  	return false;
  }
  
@@ -1035,7 +1037,7 @@ Index: linux-cip-rt/kernel/rcu/tree_plugin.h
  {
  }
  
-@@ -2418,6 +2423,11 @@ static void rcu_nocb_gp_set(struct rcu_n
+@@ -2418,6 +2423,11 @@ static void rcu_nocb_gp_set(struct rcu_node *rnp, int nrq)
  {
  }
  
@@ -1047,10 +1049,10 @@ Index: linux-cip-rt/kernel/rcu/tree_plugin.h
  static void rcu_init_one_nocb(struct rcu_node *rnp)
  {
  }
-Index: linux-cip-rt/kernel/sched/Makefile
-===================================================================
---- linux-cip-rt.orig/kernel/sched/Makefile
-+++ linux-cip-rt/kernel/sched/Makefile
+diff --git a/kernel/sched/Makefile b/kernel/sched/Makefile
+index a22fdb617462..debedbee5692 100644
+--- a/kernel/sched/Makefile
++++ b/kernel/sched/Makefile
 @@ -13,7 +13,7 @@ endif
  
  obj-y += core.o loadavg.o clock.o cputime.o
@@ -1060,10 +1062,10 @@ Index: linux-cip-rt/kernel/sched/Makefile
  obj-$(CONFIG_SMP) += cpupri.o cpudeadline.o
  obj-$(CONFIG_SCHED_AUTOGROUP) += auto_group.o
  obj-$(CONFIG_SCHEDSTATS) += stats.o
-Index: linux-cip-rt/kernel/sched/completion.c
-===================================================================
---- linux-cip-rt.orig/kernel/sched/completion.c
-+++ linux-cip-rt/kernel/sched/completion.c
+diff --git a/kernel/sched/completion.c b/kernel/sched/completion.c
+index 45ebcffd9feb..b62cf6400fe0 100644
+--- a/kernel/sched/completion.c
++++ b/kernel/sched/completion.c
 @@ -32,7 +32,7 @@ void complete(struct completion *x)
  
  	raw_spin_lock_irqsave(&x->wait.lock, flags);
@@ -1103,10 +1105,11 @@ Index: linux-cip-rt/kernel/sched/completion.c
  		if (!x->done)
  			return timeout;
  	}
-Index: linux-cip-rt/kernel/sched/swait.c
-===================================================================
+diff --git a/kernel/sched/swait.c b/kernel/sched/swait.c
+new file mode 100644
+index 000000000000..8459561f0379
 --- /dev/null
-+++ linux-cip-rt/kernel/sched/swait.c
++++ b/kernel/sched/swait.c
 @@ -0,0 +1,140 @@
 +#include <linux/sched.h>
 +#include <linux/swait.h>
@@ -1248,9 +1251,10 @@ Index: linux-cip-rt/kernel/sched/swait.c
 +	}
 +}
 +EXPORT_SYMBOL(finish_swait);
-Index: linux-cip-rt/kernel/sched/wait-simple.c
-===================================================================
---- linux-cip-rt.orig/kernel/sched/wait-simple.c
+diff --git a/kernel/sched/wait-simple.c b/kernel/sched/wait-simple.c
+deleted file mode 100644
+index 7dfa86d1f654..000000000000
+--- a/kernel/sched/wait-simple.c
 +++ /dev/null
 @@ -1,115 +0,0 @@
 -/*
@@ -1368,10 +1372,10 @@ Index: linux-cip-rt/kernel/sched/wait-simple.c
 -	return woken;
 -}
 -EXPORT_SYMBOL(__swait_wake);
-Index: linux-cip-rt/kernel/sched/work-simple.c
-===================================================================
---- linux-cip-rt.orig/kernel/sched/work-simple.c
-+++ linux-cip-rt/kernel/sched/work-simple.c
+diff --git a/kernel/sched/work-simple.c b/kernel/sched/work-simple.c
+index e57a0522573f..9ffe40543c81 100644
+--- a/kernel/sched/work-simple.c
++++ b/kernel/sched/work-simple.c
 @@ -5,7 +5,7 @@
   * PREEMPT_RT_FULL safe. The callbacks are executed in kthread context.
   */
@@ -1390,7 +1394,7 @@ Index: linux-cip-rt/kernel/sched/work-simple.c
  
  	raw_spinlock_t lock;
  
-@@ -80,7 +80,7 @@ static struct sworker *swork_create(void
+@@ -80,7 +80,7 @@ static struct sworker *swork_create(void)
  
  	INIT_LIST_HEAD(&worker->events);
  	raw_spin_lock_init(&worker->lock);
@@ -1399,7 +1403,7 @@ Index: linux-cip-rt/kernel/sched/work-simple.c
  
  	worker->task = kthread_run(swork_kthread, worker, "kswork");
  	if (IS_ERR(worker->task)) {
-@@ -117,7 +117,7 @@ bool swork_queue(struct swork_event *sev
+@@ -117,7 +117,7 @@ bool swork_queue(struct swork_event *sev)
  	list_add_tail(&sev->item, &glob_worker->events);
  	raw_spin_unlock_irqrestore(&glob_worker->lock, flags);
  
@@ -1408,11 +1412,11 @@ Index: linux-cip-rt/kernel/sched/work-simple.c
  	return true;
  }
  EXPORT_SYMBOL_GPL(swork_queue);
-Index: linux-cip-rt/virt/kvm/async_pf.c
-===================================================================
---- linux-cip-rt.orig/virt/kvm/async_pf.c
-+++ linux-cip-rt/virt/kvm/async_pf.c
-@@ -98,8 +98,8 @@ static void async_pf_execute(struct work
+diff --git a/virt/kvm/async_pf.c b/virt/kvm/async_pf.c
+index 57d9436f7a9c..9378d0919ed8 100644
+--- a/virt/kvm/async_pf.c
++++ b/virt/kvm/async_pf.c
+@@ -98,8 +98,8 @@ static void async_pf_execute(struct work_struct *work)
  	 * This memory barrier pairs with prepare_to_wait's set_current_state()
  	 */
  	smp_mb();
@@ -1423,11 +1427,11 @@ Index: linux-cip-rt/virt/kvm/async_pf.c
  
  	mmput(mm);
  	kvm_put_kvm(vcpu->kvm);
-Index: linux-cip-rt/virt/kvm/kvm_main.c
-===================================================================
---- linux-cip-rt.orig/virt/kvm/kvm_main.c
-+++ linux-cip-rt/virt/kvm/kvm_main.c
-@@ -228,8 +228,7 @@ int kvm_vcpu_init(struct kvm_vcpu *vcpu,
+diff --git a/virt/kvm/kvm_main.c b/virt/kvm/kvm_main.c
+index 4132d601ba16..133e7fa2ec8b 100644
+--- a/virt/kvm/kvm_main.c
++++ b/virt/kvm/kvm_main.c
+@@ -228,8 +228,7 @@ int kvm_vcpu_init(struct kvm_vcpu *vcpu, struct kvm *kvm, unsigned id)
  	vcpu->kvm = kvm;
  	vcpu->vcpu_id = id;
  	vcpu->pid = NULL;
@@ -1437,7 +1441,7 @@ Index: linux-cip-rt/virt/kvm/kvm_main.c
  	kvm_async_pf_vcpu_init(vcpu);
  
  	vcpu->pre_pcpu = -1;
-@@ -2008,7 +2007,7 @@ static int kvm_vcpu_check_block(struct k
+@@ -2008,7 +2007,7 @@ static int kvm_vcpu_check_block(struct kvm_vcpu *vcpu)
  void kvm_vcpu_block(struct kvm_vcpu *vcpu)
  {
  	ktime_t start, cur;
@@ -1446,7 +1450,7 @@ Index: linux-cip-rt/virt/kvm/kvm_main.c
  	bool waited = false;
  	u64 block_ns;
  
-@@ -2033,7 +2032,7 @@ void kvm_vcpu_block(struct kvm_vcpu *vcp
+@@ -2033,7 +2032,7 @@ void kvm_vcpu_block(struct kvm_vcpu *vcpu)
  	kvm_arch_vcpu_blocking(vcpu);
  
  	for (;;) {
@@ -1455,7 +1459,7 @@ Index: linux-cip-rt/virt/kvm/kvm_main.c
  
  		if (kvm_vcpu_check_block(vcpu) < 0)
  			break;
-@@ -2042,7 +2041,7 @@ void kvm_vcpu_block(struct kvm_vcpu *vcp
+@@ -2042,7 +2041,7 @@ void kvm_vcpu_block(struct kvm_vcpu *vcpu)
  		schedule();
  	}
  
@@ -1464,7 +1468,7 @@ Index: linux-cip-rt/virt/kvm/kvm_main.c
  	cur = ktime_get();
  
  	kvm_arch_vcpu_unblocking(vcpu);
-@@ -2074,11 +2073,11 @@ void kvm_vcpu_kick(struct kvm_vcpu *vcpu
+@@ -2074,11 +2073,11 @@ void kvm_vcpu_kick(struct kvm_vcpu *vcpu)
  {
  	int me;
  	int cpu = vcpu->cpu;
@@ -1479,7 +1483,7 @@ Index: linux-cip-rt/virt/kvm/kvm_main.c
  		++vcpu->stat.halt_wakeup;
  	}
  
-@@ -2179,7 +2178,7 @@ void kvm_vcpu_on_spin(struct kvm_vcpu *m
+@@ -2179,7 +2178,7 @@ void kvm_vcpu_on_spin(struct kvm_vcpu *me)
  				continue;
  			if (vcpu == me)
  				continue;
@@ -1488,3 +1492,6 @@ Index: linux-cip-rt/virt/kvm/kvm_main.c
  				continue;
  			if (!kvm_vcpu_eligible_for_directed_yield(vcpu))
  				continue;
+-- 
+2.9.5
+

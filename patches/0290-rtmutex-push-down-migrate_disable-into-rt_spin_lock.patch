@@ -1,4 +1,4 @@
-From 3e9ccba352594b56f594fbfc6fd7ef59615d0919 Mon Sep 17 00:00:00 2001
+From 58c07e939913a80bb1a6f4da5fa87c217a9b6677 Mon Sep 17 00:00:00 2001
 From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 Date: Fri, 5 Feb 2016 18:26:11 +0100
 Subject: [PATCH 290/376] rtmutex: push down migrate_disable() into
@@ -24,10 +24,10 @@ Signed-off-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
  kernel/locking/rtmutex.c    | 44 +++++++++++++++++++++++++++++++++++++++++---
  6 files changed, 54 insertions(+), 29 deletions(-)
 
-Index: linux-cip-rt/include/linux/locallock.h
-===================================================================
---- linux-cip-rt.orig/include/linux/locallock.h
-+++ linux-cip-rt/include/linux/locallock.h
+diff --git a/include/linux/locallock.h b/include/linux/locallock.h
+index 339ba00adb9a..6fe5928fc2ab 100644
+--- a/include/linux/locallock.h
++++ b/include/linux/locallock.h
 @@ -43,9 +43,9 @@ struct local_irq_lock {
   * for CONFIG_PREEMPT_BASE map to the normal spin_* calls.
   */
@@ -41,10 +41,10 @@ Index: linux-cip-rt/include/linux/locallock.h
  #else
  # define spin_lock_local(lock)			spin_lock(lock)
  # define spin_trylock_local(lock)		spin_trylock(lock)
-Index: linux-cip-rt/include/linux/spinlock_rt.h
-===================================================================
---- linux-cip-rt.orig/include/linux/spinlock_rt.h
-+++ linux-cip-rt/include/linux/spinlock_rt.h
+diff --git a/include/linux/spinlock_rt.h b/include/linux/spinlock_rt.h
+index f757096b230c..3b2825537531 100644
+--- a/include/linux/spinlock_rt.h
++++ b/include/linux/spinlock_rt.h
 @@ -18,6 +18,10 @@ do {							\
  	__rt_spin_lock_init(slock, #slock, &__key);	\
  } while (0)
@@ -56,7 +56,7 @@ Index: linux-cip-rt/include/linux/spinlock_rt.h
  extern void __lockfunc rt_spin_lock(spinlock_t *lock);
  extern unsigned long __lockfunc rt_spin_lock_trace_flags(spinlock_t *lock);
  extern void __lockfunc rt_spin_lock_nested(spinlock_t *lock, int subclass);
-@@ -32,20 +36,16 @@ extern int atomic_dec_and_spin_lock(atom
+@@ -32,20 +36,16 @@ extern int atomic_dec_and_spin_lock(atomic_t *atomic, spinlock_t *lock);
   * lockdep-less calls, for derived types like rwlock:
   * (for trylock they can use rt_mutex_trylock() directly.
   */
@@ -79,7 +79,7 @@ Index: linux-cip-rt/include/linux/spinlock_rt.h
  		rt_spin_lock(lock);		\
  	} while (0)
  
-@@ -56,24 +56,19 @@ extern int __lockfunc __rt_spin_trylock(
+@@ -56,24 +56,19 @@ extern int __lockfunc __rt_spin_trylock(struct rt_mutex *lock);
  #define spin_trylock(lock)			\
  ({						\
  	int __locked;				\
@@ -104,7 +104,7 @@ Index: linux-cip-rt/include/linux/spinlock_rt.h
  		rt_spin_lock_nested(lock, subclass);	\
  	} while (0)
  
-@@ -81,7 +76,6 @@ extern int __lockfunc __rt_spin_trylock(
+@@ -81,7 +76,6 @@ extern int __lockfunc __rt_spin_trylock(struct rt_mutex *lock);
  	do {						 \
  		typecheck(unsigned long, flags);	 \
  		flags = 0;				 \
@@ -112,7 +112,7 @@ Index: linux-cip-rt/include/linux/spinlock_rt.h
  		rt_spin_lock_nested(lock, subclass);	 \
  	} while (0)
  #else
-@@ -117,16 +111,11 @@ static inline unsigned long spin_lock_tr
+@@ -117,16 +111,11 @@ static inline unsigned long spin_lock_trace_flags(spinlock_t *lock)
  /* FIXME: we need rt_spin_lock_nest_lock */
  #define spin_lock_nest_lock(lock, nest_lock) spin_lock_nested(lock, 0)
  
@@ -130,10 +130,10 @@ Index: linux-cip-rt/include/linux/spinlock_rt.h
  		local_bh_enable();			\
  	} while (0)
  
-Index: linux-cip-rt/kernel/cpu.c
-===================================================================
---- linux-cip-rt.orig/kernel/cpu.c
-+++ linux-cip-rt/kernel/cpu.c
+diff --git a/kernel/cpu.c b/kernel/cpu.c
+index 8e47316b1473..0be18c1684d8 100644
+--- a/kernel/cpu.c
++++ b/kernel/cpu.c
 @@ -127,8 +127,8 @@ struct hotplug_pcp {
  };
  
@@ -145,10 +145,10 @@ Index: linux-cip-rt/kernel/cpu.c
  #else
  # define hotplug_lock(hp) mutex_lock(&(hp)->mutex)
  # define hotplug_unlock(hp) mutex_unlock(&(hp)->mutex)
-Index: linux-cip-rt/kernel/locking/lglock.c
-===================================================================
---- linux-cip-rt.orig/kernel/locking/lglock.c
-+++ linux-cip-rt/kernel/locking/lglock.c
+diff --git a/kernel/locking/lglock.c b/kernel/locking/lglock.c
+index d8be4fcc14f8..51bfe64e7d16 100644
+--- a/kernel/locking/lglock.c
++++ b/kernel/locking/lglock.c
 @@ -10,7 +10,7 @@
  # define lg_do_unlock(l)	arch_spin_unlock(l)
  #else
@@ -158,10 +158,10 @@ Index: linux-cip-rt/kernel/locking/lglock.c
  # define lg_do_unlock(l)	__rt_spin_unlock(l)
  #endif
  /*
-Index: linux-cip-rt/kernel/locking/rt.c
-===================================================================
---- linux-cip-rt.orig/kernel/locking/rt.c
-+++ linux-cip-rt/kernel/locking/rt.c
+diff --git a/kernel/locking/rt.c b/kernel/locking/rt.c
+index 1bbbcad5e360..d4ab61c1848b 100644
+--- a/kernel/locking/rt.c
++++ b/kernel/locking/rt.c
 @@ -235,7 +235,6 @@ EXPORT_SYMBOL(rt_read_trylock);
  void __lockfunc rt_write_lock(rwlock_t *rwlock)
  {
@@ -170,7 +170,7 @@ Index: linux-cip-rt/kernel/locking/rt.c
  	__rt_spin_lock(&rwlock->lock);
  }
  EXPORT_SYMBOL(rt_write_lock);
-@@ -249,7 +248,6 @@ void __lockfunc rt_read_lock(rwlock_t *r
+@@ -249,7 +248,6 @@ void __lockfunc rt_read_lock(rwlock_t *rwlock)
  	 * recursive read locks succeed when current owns the lock
  	 */
  	if (rt_mutex_owner(lock) != current) {
@@ -178,11 +178,11 @@ Index: linux-cip-rt/kernel/locking/rt.c
  		rwlock_acquire(&rwlock->dep_map, 0, 0, _RET_IP_);
  		__rt_spin_lock(lock);
  	}
-Index: linux-cip-rt/kernel/locking/rtmutex.c
-===================================================================
---- linux-cip-rt.orig/kernel/locking/rtmutex.c
-+++ linux-cip-rt/kernel/locking/rtmutex.c
-@@ -1167,8 +1167,16 @@ static void  noinline __sched rt_spin_lo
+diff --git a/kernel/locking/rtmutex.c b/kernel/locking/rtmutex.c
+index 502fcf151831..1f96fe60eca1 100644
+--- a/kernel/locking/rtmutex.c
++++ b/kernel/locking/rtmutex.c
+@@ -1167,8 +1167,16 @@ static void  noinline __sched rt_spin_lock_slowunlock(struct rt_mutex *lock)
  	rt_mutex_adjust_prio(current);
  }
  
@@ -241,7 +241,7 @@ Index: linux-cip-rt/kernel/locking/rtmutex.c
  }
  EXPORT_SYMBOL(rt_spin_unlock);
  
-@@ -1220,12 +1245,27 @@ int __lockfunc __rt_spin_trylock(struct
+@@ -1220,12 +1245,27 @@ int __lockfunc __rt_spin_trylock(struct rt_mutex *lock)
  	return rt_mutex_trylock(lock);
  }
  
@@ -270,7 +270,7 @@ Index: linux-cip-rt/kernel/locking/rtmutex.c
  	return ret;
  }
  EXPORT_SYMBOL(rt_spin_trylock);
-@@ -1264,12 +1304,10 @@ int atomic_dec_and_spin_lock(atomic_t *a
+@@ -1264,12 +1304,10 @@ int atomic_dec_and_spin_lock(atomic_t *atomic, spinlock_t *lock)
  	/* Subtract 1 from counter unless that drops it to 0 (ie. it was 1) */
  	if (atomic_add_unless(atomic, -1, 1))
  		return 0;
@@ -283,3 +283,6 @@ Index: linux-cip-rt/kernel/locking/rtmutex.c
  	return 0;
  }
  EXPORT_SYMBOL(atomic_dec_and_spin_lock);
+-- 
+2.9.5
+

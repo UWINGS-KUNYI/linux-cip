@@ -1,4 +1,4 @@
-From ed08b351a296ee410ddc54f6c3ef02f7aa92c0e6 Mon Sep 17 00:00:00 2001
+From f7f9e31daa1096b82b0f1a7a9e2b20fbb7431dc4 Mon Sep 17 00:00:00 2001
 From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 Date: Wed, 23 Dec 2015 20:57:41 +0100
 Subject: [PATCH 082/376] hrtimer: enfore 64byte alignment
@@ -12,10 +12,10 @@ Signed-off-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
  include/linux/hrtimer.h | 4 ----
  1 file changed, 4 deletions(-)
 
-Index: linux-cip-rt/include/linux/hrtimer.h
-===================================================================
---- linux-cip-rt.orig/include/linux/hrtimer.h
-+++ linux-cip-rt/include/linux/hrtimer.h
+diff --git a/include/linux/hrtimer.h b/include/linux/hrtimer.h
+index cbbbff1b325a..d5e22d72537b 100644
+--- a/include/linux/hrtimer.h
++++ b/include/linux/hrtimer.h
 @@ -126,11 +126,7 @@ struct hrtimer_sleeper {
  	struct task_struct *task;
  };
@@ -28,3 +28,6 @@ Index: linux-cip-rt/include/linux/hrtimer.h
  
  /**
   * struct hrtimer_clock_base - the timer base for a specific clock
+-- 
+2.9.5
+

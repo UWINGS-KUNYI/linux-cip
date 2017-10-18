@@ -1,4 +1,4 @@
-From 6b06abe319e7d973112424fafd625dd10212503e Mon Sep 17 00:00:00 2001
+From 6e0c0fa152683f7ada45fd58d71ef4b60c87071d Mon Sep 17 00:00:00 2001
 From: Steven Rostedt <srostedt@redhat.com>
 Date: Mon, 16 Jul 2012 08:07:43 +0000
 Subject: [PATCH 219/376] cpu/rt: Rework cpu down for PREEMPT_RT
@@ -54,11 +54,11 @@ Signed-off-by: Thomas Gleixner <tglx@linutronix.de>
  kernel/sched/core.c   |  82 ++++++++++++++++-
  3 files changed, 283 insertions(+), 46 deletions(-)
 
-Index: linux-cip-rt/include/linux/sched.h
-===================================================================
---- linux-cip-rt.orig/include/linux/sched.h
-+++ linux-cip-rt/include/linux/sched.h
-@@ -2294,6 +2294,10 @@ extern void do_set_cpus_allowed(struct t
+diff --git a/include/linux/sched.h b/include/linux/sched.h
+index 3e7c09bc8906..e7afbb56e63f 100644
+--- a/include/linux/sched.h
++++ b/include/linux/sched.h
+@@ -2294,6 +2294,10 @@ extern void do_set_cpus_allowed(struct task_struct *p,
  
  extern int set_cpus_allowed_ptr(struct task_struct *p,
  				const struct cpumask *new_mask);
@@ -69,7 +69,7 @@ Index: linux-cip-rt/include/linux/sched.h
  #else
  static inline void do_set_cpus_allowed(struct task_struct *p,
  				      const struct cpumask *new_mask)
-@@ -2306,6 +2310,9 @@ static inline int set_cpus_allowed_ptr(s
+@@ -2306,6 +2310,9 @@ static inline int set_cpus_allowed_ptr(struct task_struct *p,
  		return -EINVAL;
  	return 0;
  }
@@ -79,10 +79,10 @@ Index: linux-cip-rt/include/linux/sched.h
  #endif
  
  #ifdef CONFIG_NO_HZ_COMMON
-Index: linux-cip-rt/kernel/cpu.c
-===================================================================
---- linux-cip-rt.orig/kernel/cpu.c
-+++ linux-cip-rt/kernel/cpu.c
+diff --git a/kernel/cpu.c b/kernel/cpu.c
+index 8693297766ed..cf35405fd186 100644
+--- a/kernel/cpu.c
++++ b/kernel/cpu.c
 @@ -60,16 +60,10 @@ static int cpu_hotplug_disabled;
  
  static struct {
@@ -172,7 +172,7 @@ Index: linux-cip-rt/kernel/cpu.c
  static DEFINE_PER_CPU(struct hotplug_pcp, hotplug_pcp);
  
  /**
-@@ -128,18 +138,39 @@ static DEFINE_PER_CPU(struct hotplug_pcp
+@@ -128,18 +138,39 @@ static DEFINE_PER_CPU(struct hotplug_pcp, hotplug_pcp);
  void pin_current_cpu(void)
  {
  	struct hotplug_pcp *hp;
@@ -308,7 +308,7 @@ Index: linux-cip-rt/kernel/cpu.c
  /*
   * Start the sync_unplug_thread on the target cpu and wait for it to
   * complete.
-@@ -187,23 +276,83 @@ static int sync_unplug_thread(void *data
+@@ -187,23 +276,83 @@ static int sync_unplug_thread(void *data)
  static int cpu_unplug_begin(unsigned int cpu)
  {
  	struct hotplug_pcp *hp = &per_cpu(hotplug_pcp, cpu);
@@ -434,7 +434,7 @@ Index: linux-cip-rt/kernel/cpu.c
  	cpuhp_lock_release();
  }
  
-@@ -516,6 +665,9 @@ static int _cpu_down(unsigned int cpu, i
+@@ -516,6 +665,9 @@ static int _cpu_down(unsigned int cpu, int tasks_frozen)
  
  	smpboot_park_threads(cpu);
  
@@ -444,11 +444,11 @@ Index: linux-cip-rt/kernel/cpu.c
  	/*
  	 * Prevent irq alloc/free while the dying cpu reorganizes the
  	 * interrupt affinities.
-Index: linux-cip-rt/kernel/sched/core.c
-===================================================================
---- linux-cip-rt.orig/kernel/sched/core.c
-+++ linux-cip-rt/kernel/sched/core.c
-@@ -1223,6 +1223,84 @@ void do_set_cpus_allowed(struct task_str
+diff --git a/kernel/sched/core.c b/kernel/sched/core.c
+index c11dd98158c3..9a7cf99a0adc 100644
+--- a/kernel/sched/core.c
++++ b/kernel/sched/core.c
+@@ -1223,6 +1223,84 @@ void do_set_cpus_allowed(struct task_struct *p, const struct cpumask *new_mask)
  		enqueue_task(rq, p, ENQUEUE_RESTORE);
  }
  
@@ -551,3 +551,6 @@ Index: linux-cip-rt/kernel/sched/core.c
  #ifdef CONFIG_SCHED_DEBUG
  		p->migrate_disable_atomic--;
  #endif
+-- 
+2.9.5
+

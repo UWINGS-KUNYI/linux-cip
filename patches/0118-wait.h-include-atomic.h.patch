@@ -1,4 +1,4 @@
-From 1d115db7305ffb6db58ebc3436ac927019f77ce6 Mon Sep 17 00:00:00 2001
+From d31d270db49922d36d8f74c2df1c627594691a15 Mon Sep 17 00:00:00 2001
 From: Grygorii Strashko <Grygorii.Strashko@linaro.org>
 Date: Tue, 21 Jul 2015 19:43:56 +0300
 Subject: [PATCH 118/376] wait.h: include atomic.h
@@ -25,10 +25,10 @@ Signed-off-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
  include/linux/pid.h | 1 +
  1 file changed, 1 insertion(+)
 
-Index: linux-cip-rt/include/linux/pid.h
-===================================================================
---- linux-cip-rt.orig/include/linux/pid.h
-+++ linux-cip-rt/include/linux/pid.h
+diff --git a/include/linux/pid.h b/include/linux/pid.h
+index 23705a53abba..2cc64b779f03 100644
+--- a/include/linux/pid.h
++++ b/include/linux/pid.h
 @@ -2,6 +2,7 @@
  #define _LINUX_PID_H
  
@@ -37,3 +37,6 @@ Index: linux-cip-rt/include/linux/pid.h
  
  enum pid_type
  {
+-- 
+2.9.5
+

@@ -1,4 +1,4 @@
-From b5b95f740c8f022d59dc17e7f45b540fe7a2d96f Mon Sep 17 00:00:00 2001
+From d95b1bc516922120bab937764e2c55611f750b45 Mon Sep 17 00:00:00 2001
 From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 Date: Wed, 13 Jan 2016 17:47:11 +0100
 Subject: [PATCH 259/376] fix compile for CONFIG_MISSED_TIMER_OFFSETS_HIST
@@ -9,11 +9,11 @@ Signed-off-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
  kernel/time/hrtimer.c | 11 +++++------
  1 file changed, 5 insertions(+), 6 deletions(-)
 
-Index: linux-cip-rt/kernel/time/hrtimer.c
-===================================================================
---- linux-cip-rt.orig/kernel/time/hrtimer.c
-+++ linux-cip-rt/kernel/time/hrtimer.c
-@@ -1459,6 +1459,7 @@ static inline int hrtimer_rt_defer(struc
+diff --git a/kernel/time/hrtimer.c b/kernel/time/hrtimer.c
+index 85109c4f0f5a..c2f84c56ee9b 100644
+--- a/kernel/time/hrtimer.c
++++ b/kernel/time/hrtimer.c
+@@ -1459,6 +1459,7 @@ static inline int hrtimer_rt_defer(struct hrtimer *timer) { return 0; }
  
  #endif
  
@@ -21,7 +21,7 @@ Index: linux-cip-rt/kernel/time/hrtimer.c
  
  static void __hrtimer_run_queues(struct hrtimer_cpu_base *cpu_base, ktime_t now)
  {
-@@ -1504,18 +1505,16 @@ static void __hrtimer_run_queues(struct
+@@ -1504,18 +1505,16 @@ static void __hrtimer_run_queues(struct hrtimer_cpu_base *cpu_base, ktime_t now)
  			if (basenow.tv64 < hrtimer_get_softexpires_tv64(timer))
  				break;
  
@@ -44,3 +44,6 @@ Index: linux-cip-rt/kernel/time/hrtimer.c
  #ifdef CONFIG_HIGH_RES_TIMERS
  
  /*
+-- 
+2.9.5
+

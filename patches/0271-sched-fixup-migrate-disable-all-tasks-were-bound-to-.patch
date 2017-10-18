@@ -1,4 +1,4 @@
-From cc9d4b5c68323b86776a54f40e696c8f67c3c65f Mon Sep 17 00:00:00 2001
+From 580ce5b496bdb0ab9eb9a58f9471ee8532220a43 Mon Sep 17 00:00:00 2001
 From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 Date: Thu, 21 Jan 2016 15:58:56 +0100
 Subject: [PATCH 271/376] sched: fixup migrate disable (all tasks were bound to
@@ -37,11 +37,11 @@ Signed-off-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
  kernel/sched/rt.c          | 24 +++++++-------
  6 files changed, 48 insertions(+), 104 deletions(-)
 
-Index: linux-cip-rt/include/linux/sched.h
-===================================================================
---- linux-cip-rt.orig/include/linux/sched.h
-+++ linux-cip-rt/include/linux/sched.h
-@@ -3293,14 +3293,19 @@ static inline int __migrate_disabled(str
+diff --git a/include/linux/sched.h b/include/linux/sched.h
+index c1b0eb7a3338..686c25164c8d 100644
+--- a/include/linux/sched.h
++++ b/include/linux/sched.h
+@@ -3293,14 +3293,19 @@ static inline int __migrate_disabled(struct task_struct *p)
  /* Future-safe accessor for struct task_struct's cpus_allowed. */
  static inline const struct cpumask *tsk_cpus_allowed(struct task_struct *p)
  {
@@ -64,11 +64,11 @@ Index: linux-cip-rt/include/linux/sched.h
  extern long sched_setaffinity(pid_t pid, const struct cpumask *new_mask);
  extern long sched_getaffinity(pid_t pid, struct cpumask *mask);
  
-Index: linux-cip-rt/kernel/sched/core.c
-===================================================================
---- linux-cip-rt.orig/kernel/sched/core.c
-+++ linux-cip-rt/kernel/sched/core.c
-@@ -1095,15 +1095,6 @@ void check_preempt_curr(struct rq *rq, s
+diff --git a/kernel/sched/core.c b/kernel/sched/core.c
+index ddfcbf3c3fde..dbc0192a3137 100644
+--- a/kernel/sched/core.c
++++ b/kernel/sched/core.c
+@@ -1095,15 +1095,6 @@ void check_preempt_curr(struct rq *rq, struct task_struct *p, int flags)
  		rq_clock_skip_update(rq, true);
  }
  
@@ -84,7 +84,7 @@ Index: linux-cip-rt/kernel/sched/core.c
  #ifdef CONFIG_SMP
  /*
   * This is how migration works:
-@@ -1228,7 +1219,7 @@ void do_set_cpus_allowed(struct task_str
+@@ -1228,7 +1219,7 @@ void do_set_cpus_allowed(struct task_struct *p, const struct cpumask *new_mask)
  
  	lockdep_assert_held(&p->pi_lock);
  
@@ -93,7 +93,7 @@ Index: linux-cip-rt/kernel/sched/core.c
  		cpumask_copy(&p->cpus_allowed, new_mask);
  		return;
  	}
-@@ -1777,7 +1768,7 @@ int select_task_rq(struct task_struct *p
+@@ -1777,7 +1768,7 @@ int select_task_rq(struct task_struct *p, int cpu, int sd_flags, int wake_flags)
  {
  	lockdep_assert_held(&p->pi_lock);
  
@@ -102,7 +102,7 @@ Index: linux-cip-rt/kernel/sched/core.c
  		cpu = p->sched_class->select_task_rq(p, cpu, sd_flags, wake_flags);
  
  	/*
-@@ -3188,38 +3179,6 @@ static inline void schedule_debug(struct
+@@ -3188,38 +3179,6 @@ static inline void schedule_debug(struct task_struct *prev)
  
  #if defined(CONFIG_PREEMPT_RT_FULL) && defined(CONFIG_SMP)
  
@@ -199,7 +199,7 @@ Index: linux-cip-rt/kernel/sched/core.c
  
  	unpin_current_cpu();
  	preempt_enable();
-@@ -3423,8 +3364,6 @@ static void __sched notrace __schedule(b
+@@ -3423,8 +3364,6 @@ static void __sched notrace __schedule(bool preempt)
  	raw_spin_lock_irq(&rq->lock);
  	lockdep_pin_lock(&rq->lock);
  
@@ -208,11 +208,11 @@ Index: linux-cip-rt/kernel/sched/core.c
  	rq->clock_skip_update <<= 1; /* promote REQ to ACT */
  
  	switch_count = &prev->nivcsw;
-Index: linux-cip-rt/kernel/sched/cpudeadline.c
-===================================================================
---- linux-cip-rt.orig/kernel/sched/cpudeadline.c
-+++ linux-cip-rt/kernel/sched/cpudeadline.c
-@@ -103,10 +103,10 @@ int cpudl_find(struct cpudl *cp, struct
+diff --git a/kernel/sched/cpudeadline.c b/kernel/sched/cpudeadline.c
+index 5a75b08cfd85..5be58820465c 100644
+--- a/kernel/sched/cpudeadline.c
++++ b/kernel/sched/cpudeadline.c
+@@ -103,10 +103,10 @@ int cpudl_find(struct cpudl *cp, struct task_struct *p,
  	const struct sched_dl_entity *dl_se = &p->dl;
  
  	if (later_mask &&
@@ -225,11 +225,11 @@ Index: linux-cip-rt/kernel/sched/cpudeadline.c
  			dl_time_before(dl_se->deadline, cp->elements[0].dl)) {
  		best_cpu = cpudl_maximum(cp);
  		if (later_mask)
-Index: linux-cip-rt/kernel/sched/cpupri.c
-===================================================================
---- linux-cip-rt.orig/kernel/sched/cpupri.c
-+++ linux-cip-rt/kernel/sched/cpupri.c
-@@ -103,11 +103,11 @@ int cpupri_find(struct cpupri *cp, struc
+diff --git a/kernel/sched/cpupri.c b/kernel/sched/cpupri.c
+index 981fcd7dc394..11e9705bf937 100644
+--- a/kernel/sched/cpupri.c
++++ b/kernel/sched/cpupri.c
+@@ -103,11 +103,11 @@ int cpupri_find(struct cpupri *cp, struct task_struct *p,
  		if (skip)
  			continue;
  
@@ -243,11 +243,11 @@ Index: linux-cip-rt/kernel/sched/cpupri.c
  
  			/*
  			 * We have to ensure that we have at least one bit
-Index: linux-cip-rt/kernel/sched/deadline.c
-===================================================================
---- linux-cip-rt.orig/kernel/sched/deadline.c
-+++ linux-cip-rt/kernel/sched/deadline.c
-@@ -134,7 +134,7 @@ static void inc_dl_migration(struct sche
+diff --git a/kernel/sched/deadline.c b/kernel/sched/deadline.c
+index c14eec455d61..20e0c9b9ace5 100644
+--- a/kernel/sched/deadline.c
++++ b/kernel/sched/deadline.c
+@@ -134,7 +134,7 @@ static void inc_dl_migration(struct sched_dl_entity *dl_se, struct dl_rq *dl_rq)
  {
  	struct task_struct *p = dl_task_of(dl_se);
  
@@ -256,7 +256,7 @@ Index: linux-cip-rt/kernel/sched/deadline.c
  		dl_rq->dl_nr_migratory++;
  
  	update_dl_migration(dl_rq);
-@@ -144,7 +144,7 @@ static void dec_dl_migration(struct sche
+@@ -144,7 +144,7 @@ static void dec_dl_migration(struct sched_dl_entity *dl_se, struct dl_rq *dl_rq)
  {
  	struct task_struct *p = dl_task_of(dl_se);
  
@@ -265,7 +265,7 @@ Index: linux-cip-rt/kernel/sched/deadline.c
  		dl_rq->dl_nr_migratory--;
  
  	update_dl_migration(dl_rq);
-@@ -990,7 +990,7 @@ static void enqueue_task_dl(struct rq *r
+@@ -990,7 +990,7 @@ static void enqueue_task_dl(struct rq *rq, struct task_struct *p, int flags)
  
  	enqueue_dl_entity(&p->dl, pi_se, flags);
  
@@ -274,7 +274,7 @@ Index: linux-cip-rt/kernel/sched/deadline.c
  		enqueue_pushable_dl_task(rq, p);
  }
  
-@@ -1068,9 +1068,9 @@ select_task_rq_dl(struct task_struct *p,
+@@ -1068,9 +1068,9 @@ select_task_rq_dl(struct task_struct *p, int cpu, int sd_flag, int flags)
  	 * try to make it stay here, it might be important.
  	 */
  	if (unlikely(dl_task(curr)) &&
@@ -286,7 +286,7 @@ Index: linux-cip-rt/kernel/sched/deadline.c
  		int target = find_later_rq(p);
  
  		if (target != -1 &&
-@@ -1091,7 +1091,7 @@ static void check_preempt_equal_dl(struc
+@@ -1091,7 +1091,7 @@ static void check_preempt_equal_dl(struct rq *rq, struct task_struct *p)
  	 * Current can't be migrated, useless to reschedule,
  	 * let's hope p can move out.
  	 */
@@ -295,7 +295,7 @@ Index: linux-cip-rt/kernel/sched/deadline.c
  	    cpudl_find(&rq->rd->cpudl, rq->curr, NULL) == -1)
  		return;
  
-@@ -1099,7 +1099,7 @@ static void check_preempt_equal_dl(struc
+@@ -1099,7 +1099,7 @@ static void check_preempt_equal_dl(struct rq *rq, struct task_struct *p)
  	 * p is migratable, so let's not schedule it and
  	 * see if it is pushed or pulled somewhere else.
  	 */
@@ -304,7 +304,7 @@ Index: linux-cip-rt/kernel/sched/deadline.c
  	    cpudl_find(&rq->rd->cpudl, p, NULL) != -1)
  		return;
  
-@@ -1213,7 +1213,7 @@ static void put_prev_task_dl(struct rq *
+@@ -1213,7 +1213,7 @@ static void put_prev_task_dl(struct rq *rq, struct task_struct *p)
  {
  	update_curr_dl(rq);
  
@@ -313,7 +313,7 @@ Index: linux-cip-rt/kernel/sched/deadline.c
  		enqueue_pushable_dl_task(rq, p);
  }
  
-@@ -1336,7 +1336,7 @@ static int find_later_rq(struct task_str
+@@ -1336,7 +1336,7 @@ static int find_later_rq(struct task_struct *task)
  	if (unlikely(!later_mask))
  		return -1;
  
@@ -322,7 +322,7 @@ Index: linux-cip-rt/kernel/sched/deadline.c
  		return -1;
  
  	/*
-@@ -1442,7 +1442,7 @@ static struct rq *find_lock_later_rq(str
+@@ -1442,7 +1442,7 @@ static struct rq *find_lock_later_rq(struct task_struct *task, struct rq *rq)
  		if (double_lock_balance(rq, later_rq)) {
  			if (unlikely(task_rq(task) != rq ||
  				     !cpumask_test_cpu(later_rq->cpu,
@@ -331,7 +331,7 @@ Index: linux-cip-rt/kernel/sched/deadline.c
  				     task_running(rq, task) ||
  				     !task_on_rq_queued(task))) {
  				double_unlock_balance(rq, later_rq);
-@@ -1481,7 +1481,7 @@ static struct task_struct *pick_next_pus
+@@ -1481,7 +1481,7 @@ static struct task_struct *pick_next_pushable_dl_task(struct rq *rq)
  
  	BUG_ON(rq->cpu != task_cpu(p));
  	BUG_ON(task_current(rq, p));
@@ -340,7 +340,7 @@ Index: linux-cip-rt/kernel/sched/deadline.c
  
  	BUG_ON(!task_on_rq_queued(p));
  	BUG_ON(!dl_task(p));
-@@ -1520,7 +1520,7 @@ retry:
+@@ -1520,7 +1520,7 @@ static int push_dl_task(struct rq *rq)
  	 */
  	if (dl_task(rq->curr) &&
  	    dl_time_before(next_task->dl.deadline, rq->curr->dl.deadline) &&
@@ -349,7 +349,7 @@ Index: linux-cip-rt/kernel/sched/deadline.c
  		resched_curr(rq);
  		return 0;
  	}
-@@ -1667,9 +1667,9 @@ static void task_woken_dl(struct rq *rq,
+@@ -1667,9 +1667,9 @@ static void task_woken_dl(struct rq *rq, struct task_struct *p)
  {
  	if (!task_running(rq, p) &&
  	    !test_tsk_need_resched(rq->curr) &&
@@ -361,7 +361,7 @@ Index: linux-cip-rt/kernel/sched/deadline.c
  	     !dl_entity_preempt(&p->dl, &rq->curr->dl))) {
  		push_dl_tasks(rq);
  	}
-@@ -1770,7 +1770,7 @@ static void switched_to_dl(struct rq *rq
+@@ -1770,7 +1770,7 @@ static void switched_to_dl(struct rq *rq, struct task_struct *p)
  {
  	if (task_on_rq_queued(p) && rq->curr != p) {
  #ifdef CONFIG_SMP
@@ -370,11 +370,11 @@ Index: linux-cip-rt/kernel/sched/deadline.c
  			queue_push_tasks(rq);
  #endif
  		if (dl_task(rq->curr))
-Index: linux-cip-rt/kernel/sched/rt.c
-===================================================================
---- linux-cip-rt.orig/kernel/sched/rt.c
-+++ linux-cip-rt/kernel/sched/rt.c
-@@ -328,7 +328,7 @@ static void inc_rt_migration(struct sche
+diff --git a/kernel/sched/rt.c b/kernel/sched/rt.c
+index 96cecc267432..4ac6937f4a65 100644
+--- a/kernel/sched/rt.c
++++ b/kernel/sched/rt.c
+@@ -328,7 +328,7 @@ static void inc_rt_migration(struct sched_rt_entity *rt_se, struct rt_rq *rt_rq)
  	rt_rq = &rq_of_rt_rq(rt_rq)->rt;
  
  	rt_rq->rt_nr_total++;
@@ -383,7 +383,7 @@ Index: linux-cip-rt/kernel/sched/rt.c
  		rt_rq->rt_nr_migratory++;
  
  	update_rt_migration(rt_rq);
-@@ -345,7 +345,7 @@ static void dec_rt_migration(struct sche
+@@ -345,7 +345,7 @@ static void dec_rt_migration(struct sched_rt_entity *rt_se, struct rt_rq *rt_rq)
  	rt_rq = &rq_of_rt_rq(rt_rq)->rt;
  
  	rt_rq->rt_nr_total--;
@@ -392,7 +392,7 @@ Index: linux-cip-rt/kernel/sched/rt.c
  		rt_rq->rt_nr_migratory--;
  
  	update_rt_migration(rt_rq);
-@@ -1264,7 +1264,7 @@ enqueue_task_rt(struct rq *rq, struct ta
+@@ -1264,7 +1264,7 @@ enqueue_task_rt(struct rq *rq, struct task_struct *p, int flags)
  
  	enqueue_rt_entity(rt_se, flags & ENQUEUE_HEAD);
  
@@ -401,7 +401,7 @@ Index: linux-cip-rt/kernel/sched/rt.c
  		enqueue_pushable_task(rq, p);
  }
  
-@@ -1353,7 +1353,7 @@ select_task_rq_rt(struct task_struct *p,
+@@ -1353,7 +1353,7 @@ select_task_rq_rt(struct task_struct *p, int cpu, int sd_flag, int flags)
  	 * will have to sort it out.
  	 */
  	if (curr && unlikely(rt_task(curr)) &&
@@ -410,7 +410,7 @@ Index: linux-cip-rt/kernel/sched/rt.c
  	     curr->prio <= p->prio)) {
  		int target = find_lowest_rq(p);
  
-@@ -1377,7 +1377,7 @@ static void check_preempt_equal_prio(str
+@@ -1377,7 +1377,7 @@ static void check_preempt_equal_prio(struct rq *rq, struct task_struct *p)
  	 * Current can't be migrated, useless to reschedule,
  	 * let's hope p can move out.
  	 */
@@ -419,7 +419,7 @@ Index: linux-cip-rt/kernel/sched/rt.c
  	    !cpupri_find(&rq->rd->cpupri, rq->curr, NULL))
  		return;
  
-@@ -1385,7 +1385,7 @@ static void check_preempt_equal_prio(str
+@@ -1385,7 +1385,7 @@ static void check_preempt_equal_prio(struct rq *rq, struct task_struct *p)
  	 * p is migratable, so let's not schedule it and
  	 * see if it is pushed or pulled somewhere else.
  	 */
@@ -428,7 +428,7 @@ Index: linux-cip-rt/kernel/sched/rt.c
  	    && cpupri_find(&rq->rd->cpupri, p, NULL))
  		return;
  
-@@ -1519,7 +1519,7 @@ static void put_prev_task_rt(struct rq *
+@@ -1519,7 +1519,7 @@ static void put_prev_task_rt(struct rq *rq, struct task_struct *p)
  	 * The previous task needs to be made eligible for pushing
  	 * if it is still active
  	 */
@@ -437,7 +437,7 @@ Index: linux-cip-rt/kernel/sched/rt.c
  		enqueue_pushable_task(rq, p);
  }
  
-@@ -1569,7 +1569,7 @@ static int find_lowest_rq(struct task_st
+@@ -1569,7 +1569,7 @@ static int find_lowest_rq(struct task_struct *task)
  	if (unlikely(!lowest_mask))
  		return -1;
  
@@ -446,7 +446,7 @@ Index: linux-cip-rt/kernel/sched/rt.c
  		return -1; /* No other targets possible */
  
  	if (!cpupri_find(&task_rq(task)->rd->cpupri, task, lowest_mask))
-@@ -1701,7 +1701,7 @@ static struct task_struct *pick_next_pus
+@@ -1701,7 +1701,7 @@ static struct task_struct *pick_next_pushable_task(struct rq *rq)
  
  	BUG_ON(rq->cpu != task_cpu(p));
  	BUG_ON(task_current(rq, p));
@@ -455,7 +455,7 @@ Index: linux-cip-rt/kernel/sched/rt.c
  
  	BUG_ON(!task_on_rq_queued(p));
  	BUG_ON(!rt_task(p));
-@@ -2061,9 +2061,9 @@ static void task_woken_rt(struct rq *rq,
+@@ -2061,9 +2061,9 @@ static void task_woken_rt(struct rq *rq, struct task_struct *p)
  {
  	if (!task_running(rq, p) &&
  	    !test_tsk_need_resched(rq->curr) &&
@@ -467,7 +467,7 @@ Index: linux-cip-rt/kernel/sched/rt.c
  	     rq->curr->prio <= p->prio))
  		push_rt_tasks(rq);
  }
-@@ -2136,7 +2136,7 @@ static void switched_to_rt(struct rq *rq
+@@ -2136,7 +2136,7 @@ static void switched_to_rt(struct rq *rq, struct task_struct *p)
  	 */
  	if (task_on_rq_queued(p) && rq->curr != p) {
  #ifdef CONFIG_SMP
@@ -476,3 +476,6 @@ Index: linux-cip-rt/kernel/sched/rt.c
  			queue_push_tasks(rq);
  #endif /* CONFIG_SMP */
  		if (p->prio < rq->curr->prio)
+-- 
+2.9.5
+

@@ -1,4 +1,4 @@
-From 8029e7b78e97f1f9d7fbc0ecb09d387daa99b5f6 Mon Sep 17 00:00:00 2001
+From cd2b0de612489cbfb5f544a0f42e8e9ea409eac6 Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Fri, 26 Oct 2012 18:50:54 +0100
 Subject: [PATCH 237/376] sched: Add support for lazy preemption
@@ -68,11 +68,11 @@ Signed-off-by: Thomas Gleixner <tglx@linutronix.de>
  kernel/trace/trace_output.c    | 13 +++++++++--
  13 files changed, 204 insertions(+), 29 deletions(-)
 
-Index: linux-cip-rt/arch/x86/include/asm/preempt.h
-===================================================================
---- linux-cip-rt.orig/arch/x86/include/asm/preempt.h
-+++ linux-cip-rt/arch/x86/include/asm/preempt.h
-@@ -79,17 +79,33 @@ static __always_inline void __preempt_co
+diff --git a/arch/x86/include/asm/preempt.h b/arch/x86/include/asm/preempt.h
+index 01bcde84d3e4..5dbd2d0f91e0 100644
+--- a/arch/x86/include/asm/preempt.h
++++ b/arch/x86/include/asm/preempt.h
+@@ -79,17 +79,33 @@ static __always_inline void __preempt_count_sub(int val)
   * a decrement which hits zero means we have no preempt_count and should
   * reschedule.
   */
@@ -107,10 +107,10 @@ Index: linux-cip-rt/arch/x86/include/asm/preempt.h
  }
  
  #ifdef CONFIG_PREEMPT
-Index: linux-cip-rt/include/linux/preempt.h
-===================================================================
---- linux-cip-rt.orig/include/linux/preempt.h
-+++ linux-cip-rt/include/linux/preempt.h
+diff --git a/include/linux/preempt.h b/include/linux/preempt.h
+index 5f733773f54e..1cfb1cb72354 100644
+--- a/include/linux/preempt.h
++++ b/include/linux/preempt.h
 @@ -153,6 +153,20 @@ extern void preempt_count_sub(int val);
  #define preempt_count_inc() preempt_count_add(1)
  #define preempt_count_dec() preempt_count_sub(1)
@@ -168,11 +168,11 @@ Index: linux-cip-rt/include/linux/preempt.h
  		set_preempt_need_resched(); \
  } while (0)
  
-Index: linux-cip-rt/include/linux/sched.h
-===================================================================
---- linux-cip-rt.orig/include/linux/sched.h
-+++ linux-cip-rt/include/linux/sched.h
-@@ -2973,6 +2973,43 @@ static inline int test_tsk_need_resched(
+diff --git a/include/linux/sched.h b/include/linux/sched.h
+index e7afbb56e63f..f76b976853bf 100644
+--- a/include/linux/sched.h
++++ b/include/linux/sched.h
+@@ -2973,6 +2973,43 @@ static inline int test_tsk_need_resched(struct task_struct *tsk)
  	return unlikely(test_tsk_thread_flag(tsk,TIF_NEED_RESCHED));
  }
  
@@ -216,11 +216,11 @@ Index: linux-cip-rt/include/linux/sched.h
  static inline int restart_syscall(void)
  {
  	set_tsk_thread_flag(current, TIF_SIGPENDING);
-Index: linux-cip-rt/include/linux/thread_info.h
-===================================================================
---- linux-cip-rt.orig/include/linux/thread_info.h
-+++ linux-cip-rt/include/linux/thread_info.h
-@@ -102,7 +102,17 @@ static inline int test_ti_thread_flag(st
+diff --git a/include/linux/thread_info.h b/include/linux/thread_info.h
+index ff307b548ed3..be9f9dc6a4e1 100644
+--- a/include/linux/thread_info.h
++++ b/include/linux/thread_info.h
+@@ -102,7 +102,17 @@ static inline int test_ti_thread_flag(struct thread_info *ti, int flag)
  #define test_thread_flag(flag) \
  	test_ti_thread_flag(current_thread_info(), flag)
  
@@ -239,10 +239,10 @@ Index: linux-cip-rt/include/linux/thread_info.h
  
  #if defined TIF_RESTORE_SIGMASK && !defined HAVE_SET_RESTORE_SIGMASK
  /*
-Index: linux-cip-rt/include/linux/trace_events.h
-===================================================================
---- linux-cip-rt.orig/include/linux/trace_events.h
-+++ linux-cip-rt/include/linux/trace_events.h
+diff --git a/include/linux/trace_events.h b/include/linux/trace_events.h
+index 28ece38f2f95..a591f414da6f 100644
+--- a/include/linux/trace_events.h
++++ b/include/linux/trace_events.h
 @@ -68,6 +68,7 @@ struct trace_entry {
  	int			pid;
  	unsigned short		migrate_disable;
@@ -251,10 +251,10 @@ Index: linux-cip-rt/include/linux/trace_events.h
  };
  
  #define TRACE_EVENT_TYPE_MAX						\
-Index: linux-cip-rt/kernel/Kconfig.preempt
-===================================================================
---- linux-cip-rt.orig/kernel/Kconfig.preempt
-+++ linux-cip-rt/kernel/Kconfig.preempt
+diff --git a/kernel/Kconfig.preempt b/kernel/Kconfig.preempt
+index f8a2982bdbde..11dbe26a8279 100644
+--- a/kernel/Kconfig.preempt
++++ b/kernel/Kconfig.preempt
 @@ -6,6 +6,12 @@ config PREEMPT_RT_BASE
  	bool
  	select PREEMPT
@@ -268,10 +268,10 @@ Index: linux-cip-rt/kernel/Kconfig.preempt
  choice
  	prompt "Preemption Model"
  	default PREEMPT_NONE
-Index: linux-cip-rt/kernel/sched/core.c
-===================================================================
---- linux-cip-rt.orig/kernel/sched/core.c
-+++ linux-cip-rt/kernel/sched/core.c
+diff --git a/kernel/sched/core.c b/kernel/sched/core.c
+index 9a7cf99a0adc..b7d5f75f6fe1 100644
+--- a/kernel/sched/core.c
++++ b/kernel/sched/core.c
 @@ -603,6 +603,38 @@ void resched_curr(struct rq *rq)
  		trace_sched_wake_idle_without_ipi(cpu);
  }
@@ -311,7 +311,7 @@ Index: linux-cip-rt/kernel/sched/core.c
  void resched_cpu(int cpu)
  {
  	struct rq *rq = cpu_rq(cpu);
-@@ -2378,6 +2410,9 @@ int sched_fork(unsigned long clone_flags
+@@ -2378,6 +2410,9 @@ int sched_fork(unsigned long clone_flags, struct task_struct *p)
  	p->on_cpu = 0;
  #endif
  	init_task_preempt_count(p);
@@ -337,7 +337,7 @@ Index: linux-cip-rt/kernel/sched/core.c
  }
  EXPORT_SYMBOL(migrate_enable);
  #endif
-@@ -3406,6 +3443,7 @@ static void __sched notrace __schedule(b
+@@ -3406,6 +3443,7 @@ static void __sched notrace __schedule(bool preempt)
  
  	next = pick_next_task(rq, prev);
  	clear_tsk_need_resched(prev);
@@ -345,7 +345,7 @@ Index: linux-cip-rt/kernel/sched/core.c
  	clear_preempt_need_resched();
  	rq->clock_skip_update = 0;
  
-@@ -3551,6 +3589,14 @@ asmlinkage __visible void __sched notrac
+@@ -3551,6 +3589,14 @@ asmlinkage __visible void __sched notrace preempt_schedule_notrace(void)
  	if (likely(!preemptible()))
  		return;
  
@@ -360,7 +360,7 @@ Index: linux-cip-rt/kernel/sched/core.c
  	do {
  		preempt_disable_notrace();
  		/*
-@@ -5293,7 +5339,9 @@ void init_idle(struct task_struct *idle,
+@@ -5293,7 +5339,9 @@ void init_idle(struct task_struct *idle, int cpu)
  
  	/* Set the preempt count _outside_ the spinlocks! */
  	init_idle_preempt_count(idle, cpu);
@@ -371,11 +371,11 @@ Index: linux-cip-rt/kernel/sched/core.c
  	/*
  	 * The idle tasks have their own, simple scheduling class:
  	 */
-Index: linux-cip-rt/kernel/sched/fair.c
-===================================================================
---- linux-cip-rt.orig/kernel/sched/fair.c
-+++ linux-cip-rt/kernel/sched/fair.c
-@@ -3166,7 +3166,7 @@ check_preempt_tick(struct cfs_rq *cfs_rq
+diff --git a/kernel/sched/fair.c b/kernel/sched/fair.c
+index 812069b66f47..ddf1424bcc78 100644
+--- a/kernel/sched/fair.c
++++ b/kernel/sched/fair.c
+@@ -3166,7 +3166,7 @@ check_preempt_tick(struct cfs_rq *cfs_rq, struct sched_entity *curr)
  	ideal_runtime = sched_slice(cfs_rq, curr);
  	delta_exec = curr->sum_exec_runtime - curr->prev_sum_exec_runtime;
  	if (delta_exec > ideal_runtime) {
@@ -384,7 +384,7 @@ Index: linux-cip-rt/kernel/sched/fair.c
  		/*
  		 * The current task ran long enough, ensure it doesn't get
  		 * re-elected due to buddy favours.
-@@ -3190,7 +3190,7 @@ check_preempt_tick(struct cfs_rq *cfs_rq
+@@ -3190,7 +3190,7 @@ check_preempt_tick(struct cfs_rq *cfs_rq, struct sched_entity *curr)
  		return;
  
  	if (delta > ideal_runtime)
@@ -393,7 +393,7 @@ Index: linux-cip-rt/kernel/sched/fair.c
  }
  
  static void
-@@ -3330,7 +3330,7 @@ entity_tick(struct cfs_rq *cfs_rq, struc
+@@ -3330,7 +3330,7 @@ entity_tick(struct cfs_rq *cfs_rq, struct sched_entity *curr, int queued)
  	 * validating it and just reschedule.
  	 */
  	if (queued) {
@@ -402,7 +402,7 @@ Index: linux-cip-rt/kernel/sched/fair.c
  		return;
  	}
  	/*
-@@ -3512,7 +3512,7 @@ static void __account_cfs_rq_runtime(str
+@@ -3512,7 +3512,7 @@ static void __account_cfs_rq_runtime(struct cfs_rq *cfs_rq, u64 delta_exec)
  	 * hierarchy can be throttled
  	 */
  	if (!assign_cfs_rq_runtime(cfs_rq) && likely(cfs_rq->curr))
@@ -411,7 +411,7 @@ Index: linux-cip-rt/kernel/sched/fair.c
  }
  
  static __always_inline
-@@ -4144,7 +4144,7 @@ static void hrtick_start_fair(struct rq
+@@ -4144,7 +4144,7 @@ static void hrtick_start_fair(struct rq *rq, struct task_struct *p)
  
  		if (delta < 0) {
  			if (rq->curr == p)
@@ -420,7 +420,7 @@ Index: linux-cip-rt/kernel/sched/fair.c
  			return;
  		}
  		hrtick_start(rq, delta);
-@@ -5232,7 +5232,7 @@ static void check_preempt_wakeup(struct
+@@ -5232,7 +5232,7 @@ static void check_preempt_wakeup(struct rq *rq, struct task_struct *p, int wake_
  	return;
  
  preempt:
@@ -429,7 +429,7 @@ Index: linux-cip-rt/kernel/sched/fair.c
  	/*
  	 * Only set the backward buddy when the current task is still
  	 * on the rq. This can happen when a wakeup gets interleaved
-@@ -7983,7 +7983,7 @@ static void task_fork_fair(struct task_s
+@@ -7983,7 +7983,7 @@ static void task_fork_fair(struct task_struct *p)
  		 * 'current' within the tree based on its new key value.
  		 */
  		swap(curr->vruntime, se->vruntime);
@@ -438,7 +438,7 @@ Index: linux-cip-rt/kernel/sched/fair.c
  	}
  
  	se->vruntime -= cfs_rq->min_vruntime;
-@@ -8008,7 +8008,7 @@ prio_changed_fair(struct rq *rq, struct
+@@ -8008,7 +8008,7 @@ prio_changed_fair(struct rq *rq, struct task_struct *p, int oldprio)
  	 */
  	if (rq->curr == p) {
  		if (p->prio > oldprio)
@@ -447,10 +447,10 @@ Index: linux-cip-rt/kernel/sched/fair.c
  	} else
  		check_preempt_curr(rq, p, 0);
  }
-Index: linux-cip-rt/kernel/sched/features.h
-===================================================================
---- linux-cip-rt.orig/kernel/sched/features.h
-+++ linux-cip-rt/kernel/sched/features.h
+diff --git a/kernel/sched/features.h b/kernel/sched/features.h
+index 11258a0feae7..6d28fcd08872 100644
+--- a/kernel/sched/features.h
++++ b/kernel/sched/features.h
 @@ -47,6 +47,9 @@ SCHED_FEAT(NONTASK_CAPACITY, true)
  
  #ifdef CONFIG_PREEMPT_RT_FULL
@@ -461,10 +461,10 @@ Index: linux-cip-rt/kernel/sched/features.h
  #else
  
  /*
-Index: linux-cip-rt/kernel/sched/sched.h
-===================================================================
---- linux-cip-rt.orig/kernel/sched/sched.h
-+++ linux-cip-rt/kernel/sched/sched.h
+diff --git a/kernel/sched/sched.h b/kernel/sched/sched.h
+index c47acea12956..ae26df3bd63f 100644
+--- a/kernel/sched/sched.h
++++ b/kernel/sched/sched.h
 @@ -1300,6 +1300,15 @@ extern void init_sched_fair_class(void);
  extern void resched_curr(struct rq *rq);
  extern void resched_cpu(int cpu);
@@ -481,11 +481,11 @@ Index: linux-cip-rt/kernel/sched/sched.h
  extern struct rt_bandwidth def_rt_bandwidth;
  extern void init_rt_bandwidth(struct rt_bandwidth *rt_b, u64 period, u64 runtime);
  
-Index: linux-cip-rt/kernel/trace/trace.c
-===================================================================
---- linux-cip-rt.orig/kernel/trace/trace.c
-+++ linux-cip-rt/kernel/trace/trace.c
-@@ -1652,6 +1652,7 @@ tracing_generic_entry_update(struct trac
+diff --git a/kernel/trace/trace.c b/kernel/trace/trace.c
+index cd5bb6f21cdf..0fb8bc9b56ca 100644
+--- a/kernel/trace/trace.c
++++ b/kernel/trace/trace.c
+@@ -1652,6 +1652,7 @@ tracing_generic_entry_update(struct trace_entry *entry, unsigned long flags,
  	struct task_struct *tsk = current;
  
  	entry->preempt_count		= pc & 0xff;
@@ -493,7 +493,7 @@ Index: linux-cip-rt/kernel/trace/trace.c
  	entry->pid			= (tsk) ? tsk->pid : 0;
  	entry->flags =
  #ifdef CONFIG_TRACE_IRQFLAGS_SUPPORT
-@@ -1661,7 +1662,8 @@ tracing_generic_entry_update(struct trac
+@@ -1661,7 +1662,8 @@ tracing_generic_entry_update(struct trace_entry *entry, unsigned long flags,
  #endif
  		((pc & HARDIRQ_MASK) ? TRACE_FLAG_HARDIRQ : 0) |
  		((pc & SOFTIRQ_MASK) ? TRACE_FLAG_SOFTIRQ : 0) |
@@ -503,7 +503,7 @@ Index: linux-cip-rt/kernel/trace/trace.c
  		(test_preempt_need_resched() ? TRACE_FLAG_PREEMPT_RESCHED : 0);
  
  	entry->migrate_disable = (tsk) ? __migrate_disabled(tsk) & 0xFF : 0;
-@@ -2557,15 +2559,17 @@ get_total_entries(struct trace_buffer *b
+@@ -2557,15 +2559,17 @@ get_total_entries(struct trace_buffer *buf,
  
  static void print_lat_help_header(struct seq_file *m)
  {
@@ -530,7 +530,7 @@ Index: linux-cip-rt/kernel/trace/trace.c
  }
  
  static void print_event_info(struct trace_buffer *buf, struct seq_file *m)
-@@ -2591,11 +2595,14 @@ static void print_func_help_header_irq(s
+@@ -2591,11 +2595,14 @@ static void print_func_help_header_irq(struct trace_buffer *buf, struct seq_file
  	print_event_info(buf, m);
  	seq_puts(m, "#                              _-----=> irqs-off\n"
  		    "#                             / _----=> need-resched\n"
@@ -550,10 +550,10 @@ Index: linux-cip-rt/kernel/trace/trace.c
  }
  
  void
-Index: linux-cip-rt/kernel/trace/trace.h
-===================================================================
---- linux-cip-rt.orig/kernel/trace/trace.h
-+++ linux-cip-rt/kernel/trace/trace.h
+diff --git a/kernel/trace/trace.h b/kernel/trace/trace.h
+index 919d9d07686f..3bf86ece683c 100644
+--- a/kernel/trace/trace.h
++++ b/kernel/trace/trace.h
 @@ -117,6 +117,7 @@ struct kretprobe_trace_entry_head {
   *  NEED_RESCHED	- reschedule is requested
   *  HARDIRQ		- inside an interrupt handler
@@ -570,11 +570,11 @@ Index: linux-cip-rt/kernel/trace/trace.h
  };
  
  #define TRACE_BUF_SIZE		1024
-Index: linux-cip-rt/kernel/trace/trace_output.c
-===================================================================
---- linux-cip-rt.orig/kernel/trace/trace_output.c
-+++ linux-cip-rt/kernel/trace/trace_output.c
-@@ -386,6 +386,7 @@ int trace_print_lat_fmt(struct trace_seq
+diff --git a/kernel/trace/trace_output.c b/kernel/trace/trace_output.c
+index d7192cbff44a..9f19d839a756 100644
+--- a/kernel/trace/trace_output.c
++++ b/kernel/trace/trace_output.c
+@@ -386,6 +386,7 @@ int trace_print_lat_fmt(struct trace_seq *s, struct trace_entry *entry)
  {
  	char hardsoft_irq;
  	char need_resched;
@@ -582,7 +582,7 @@ Index: linux-cip-rt/kernel/trace/trace_output.c
  	char irqs_off;
  	int hardirq;
  	int softirq;
-@@ -413,6 +414,8 @@ int trace_print_lat_fmt(struct trace_seq
+@@ -413,6 +414,8 @@ int trace_print_lat_fmt(struct trace_seq *s, struct trace_entry *entry)
  		need_resched = '.';
  		break;
  	}
@@ -591,7 +591,7 @@ Index: linux-cip-rt/kernel/trace/trace_output.c
  
  	hardsoft_irq =
  		(hardirq && softirq) ? 'H' :
-@@ -420,14 +423,20 @@ int trace_print_lat_fmt(struct trace_seq
+@@ -420,14 +423,20 @@ int trace_print_lat_fmt(struct trace_seq *s, struct trace_entry *entry)
  		softirq ? 's' :
  		'.';
  
@@ -614,3 +614,6 @@ Index: linux-cip-rt/kernel/trace/trace_output.c
  	if (entry->migrate_disable)
  		trace_seq_printf(s, "%x", entry->migrate_disable);
  	else
+-- 
+2.9.5
+

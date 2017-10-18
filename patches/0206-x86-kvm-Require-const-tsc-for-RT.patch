@@ -1,4 +1,4 @@
-From d1efc87473c39b79a38ad2cc018ef126112886b4 Mon Sep 17 00:00:00 2001
+From a51a1a784c29fa002a6669971b4470509d675257 Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Sun, 6 Nov 2011 12:26:18 +0100
 Subject: [PATCH 206/376] x86: kvm Require const tsc for RT
@@ -13,10 +13,10 @@ Signed-off-by: Thomas Gleixner <tglx@linutronix.de>
  arch/x86/kvm/x86.c | 7 +++++++
  1 file changed, 7 insertions(+)
 
-Index: linux-cip-rt/arch/x86/kvm/x86.c
-===================================================================
---- linux-cip-rt.orig/arch/x86/kvm/x86.c
-+++ linux-cip-rt/arch/x86/kvm/x86.c
+diff --git a/arch/x86/kvm/x86.c b/arch/x86/kvm/x86.c
+index 6c82792487e9..501cd321cf8f 100644
+--- a/arch/x86/kvm/x86.c
++++ b/arch/x86/kvm/x86.c
 @@ -5827,6 +5827,13 @@ int kvm_arch_init(void *opaque)
  		goto out;
  	}
@@ -31,3 +31,6 @@ Index: linux-cip-rt/arch/x86/kvm/x86.c
  	r = kvm_mmu_module_init();
  	if (r)
  		goto out_free_percpu;
+-- 
+2.9.5
+

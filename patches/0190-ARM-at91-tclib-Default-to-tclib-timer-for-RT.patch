@@ -1,4 +1,4 @@
-From 074f0ecbc0bb9f134aeaa14459a5cb424a73e5b3 Mon Sep 17 00:00:00 2001
+From fa4c861681469e37c42cd949f591ad1c02972e3b Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Sat, 1 May 2010 18:29:35 +0200
 Subject: [PATCH 190/376] ARM: at91: tclib: Default to tclib timer for RT
@@ -11,10 +11,10 @@ Signed-off-by: Thomas Gleixner <tglx@linutronix.de>
  drivers/misc/Kconfig | 3 ++-
  1 file changed, 2 insertions(+), 1 deletion(-)
 
-Index: linux-cip-rt/drivers/misc/Kconfig
-===================================================================
---- linux-cip-rt.orig/drivers/misc/Kconfig
-+++ linux-cip-rt/drivers/misc/Kconfig
+diff --git a/drivers/misc/Kconfig b/drivers/misc/Kconfig
+index 0068f8f7cf84..6f7e99ad6e29 100644
+--- a/drivers/misc/Kconfig
++++ b/drivers/misc/Kconfig
 @@ -54,6 +54,7 @@ config AD525X_DPOT_SPI
  config ATMEL_TCLIB
  	bool "Atmel AT32/AT91 Timer/Counter Library"
@@ -32,3 +32,6 @@ Index: linux-cip-rt/drivers/misc/Kconfig
  	help
  	  Select this to use 32 KiHz base clock rate as TC block clock
  	  source for clock events.
+-- 
+2.9.5
+

@@ -1,4 +1,4 @@
-From 3e7a229b1d71537c7e0c78ac7c1943845f8f61ed Mon Sep 17 00:00:00 2001
+From f9e56fd605fea03c3ff478ccda378244f0377c22 Mon Sep 17 00:00:00 2001
 From: Peter Zijlstra <peterz@infradead.org>
 Date: Fri, 5 Oct 2012 09:03:24 +0100
 Subject: [PATCH 230/376] crypto: Convert crypto notifier chain to SRCU
@@ -119,10 +119,10 @@ Signed-off-by: Thomas Gleixner <tglx@linutronix.de>
  crypto/internal.h | 4 ++--
  3 files changed, 7 insertions(+), 7 deletions(-)
 
-Index: linux-cip-rt/crypto/algapi.c
-===================================================================
---- linux-cip-rt.orig/crypto/algapi.c
-+++ linux-cip-rt/crypto/algapi.c
+diff --git a/crypto/algapi.c b/crypto/algapi.c
+index 43f5bdb6b570..b54fd9187d12 100644
+--- a/crypto/algapi.c
++++ b/crypto/algapi.c
 @@ -720,13 +720,13 @@ EXPORT_SYMBOL_GPL(crypto_spawn_tfm2);
  
  int crypto_register_notifier(struct notifier_block *nb)
@@ -139,10 +139,10 @@ Index: linux-cip-rt/crypto/algapi.c
  }
  EXPORT_SYMBOL_GPL(crypto_unregister_notifier);
  
-Index: linux-cip-rt/crypto/api.c
-===================================================================
---- linux-cip-rt.orig/crypto/api.c
-+++ linux-cip-rt/crypto/api.c
+diff --git a/crypto/api.c b/crypto/api.c
+index bbc147cb5dec..bc1a848f02ec 100644
+--- a/crypto/api.c
++++ b/crypto/api.c
 @@ -31,7 +31,7 @@ EXPORT_SYMBOL_GPL(crypto_alg_list);
  DECLARE_RWSEM(crypto_alg_sem);
  EXPORT_SYMBOL_GPL(crypto_alg_sem);
@@ -152,7 +152,7 @@ Index: linux-cip-rt/crypto/api.c
  EXPORT_SYMBOL_GPL(crypto_chain);
  
  static struct crypto_alg *crypto_larval_wait(struct crypto_alg *alg);
-@@ -236,10 +236,10 @@ int crypto_probing_notify(unsigned long
+@@ -236,10 +236,10 @@ int crypto_probing_notify(unsigned long val, void *v)
  {
  	int ok;
  
@@ -165,10 +165,10 @@ Index: linux-cip-rt/crypto/api.c
  	}
  
  	return ok;
-Index: linux-cip-rt/crypto/internal.h
-===================================================================
---- linux-cip-rt.orig/crypto/internal.h
-+++ linux-cip-rt/crypto/internal.h
+diff --git a/crypto/internal.h b/crypto/internal.h
+index 00e42a3ed814..2e85551e235f 100644
+--- a/crypto/internal.h
++++ b/crypto/internal.h
 @@ -47,7 +47,7 @@ struct crypto_larval {
  
  extern struct list_head crypto_alg_list;
@@ -178,7 +178,7 @@ Index: linux-cip-rt/crypto/internal.h
  
  #ifdef CONFIG_PROC_FS
  void __init crypto_init_proc(void);
-@@ -143,7 +143,7 @@ static inline int crypto_is_moribund(str
+@@ -143,7 +143,7 @@ static inline int crypto_is_moribund(struct crypto_alg *alg)
  
  static inline void crypto_notify(unsigned long val, void *v)
  {
@@ -187,3 +187,6 @@ Index: linux-cip-rt/crypto/internal.h
  }
  
  #endif	/* _CRYPTO_INTERNAL_H */
+-- 
+2.9.5
+

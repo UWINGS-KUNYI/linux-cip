@@ -1,4 +1,4 @@
-From f7aa6726517d16ebb48fa1135487796855f7e41a Mon Sep 17 00:00:00 2001
+From eee530863b288475d931183ea0eca26d903798fd Mon Sep 17 00:00:00 2001
 From: Josh Cartwright <joshc@ni.com>
 Date: Thu, 11 Feb 2016 11:54:00 -0600
 Subject: [PATCH 294/376] genirq: update irq_set_irqchip_state documentation
@@ -13,11 +13,11 @@ Signed-off-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
  kernel/irq/manage.c | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-Index: linux-cip-rt/kernel/irq/manage.c
-===================================================================
---- linux-cip-rt.orig/kernel/irq/manage.c
-+++ linux-cip-rt/kernel/irq/manage.c
-@@ -2062,7 +2062,7 @@ EXPORT_SYMBOL_GPL(irq_get_irqchip_state)
+diff --git a/kernel/irq/manage.c b/kernel/irq/manage.c
+index 02ebb7e26092..2cf55df7ad0e 100644
+--- a/kernel/irq/manage.c
++++ b/kernel/irq/manage.c
+@@ -2062,7 +2062,7 @@ EXPORT_SYMBOL_GPL(irq_get_irqchip_state);
   *	This call sets the internal irqchip state of an interrupt,
   *	depending on the value of @which.
   *
@@ -26,3 +26,6 @@ Index: linux-cip-rt/kernel/irq/manage.c
   *	interrupt controller has per-cpu registers.
   */
  int irq_set_irqchip_state(unsigned int irq, enum irqchip_irq_state which,
+-- 
+2.9.5
+

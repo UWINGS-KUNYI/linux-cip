@@ -1,4 +1,4 @@
-From a16abc02956e96648ddc2813053f233142fc48e1 Mon Sep 17 00:00:00 2001
+From 094e266e87ab62b05458f423570d49cb852d4cf2 Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Tue, 23 Jul 2013 15:45:51 +0200
 Subject: [PATCH 008/376] vtime: Split lock and seqcount
@@ -14,11 +14,11 @@ Signed-off-by: Thomas Gleixner <tglx@linutronix.de>
  kernel/sched/cputime.c    | 62 ++++++++++++++++++++++++++++++-----------------
  4 files changed, 46 insertions(+), 25 deletions(-)
 
-Index: linux-cip-rt/include/linux/init_task.h
-===================================================================
---- linux-cip-rt.orig/include/linux/init_task.h
-+++ linux-cip-rt/include/linux/init_task.h
-@@ -150,7 +150,8 @@ extern struct task_group root_task_group
+diff --git a/include/linux/init_task.h b/include/linux/init_task.h
+index 1c1ff7e4faa4..6b42f297c53e 100644
+--- a/include/linux/init_task.h
++++ b/include/linux/init_task.h
+@@ -150,7 +150,8 @@ extern struct task_group root_task_group;
  
  #ifdef CONFIG_VIRT_CPU_ACCOUNTING_GEN
  # define INIT_VTIME(tsk)						\
@@ -28,10 +28,10 @@ Index: linux-cip-rt/include/linux/init_task.h
  	.vtime_snap = 0,				\
  	.vtime_snap_whence = VTIME_SYS,
  #else
-Index: linux-cip-rt/include/linux/sched.h
-===================================================================
---- linux-cip-rt.orig/include/linux/sched.h
-+++ linux-cip-rt/include/linux/sched.h
+diff --git a/include/linux/sched.h b/include/linux/sched.h
+index 2e65a600dd63..868496b6b654 100644
+--- a/include/linux/sched.h
++++ b/include/linux/sched.h
 @@ -1526,7 +1526,8 @@ struct task_struct {
  	cputime_t gtime;
  	struct prev_cputime prev_cputime;
@@ -42,11 +42,11 @@ Index: linux-cip-rt/include/linux/sched.h
  	unsigned long long vtime_snap;
  	enum {
  		VTIME_SLEEPING = 0,
-Index: linux-cip-rt/kernel/fork.c
-===================================================================
---- linux-cip-rt.orig/kernel/fork.c
-+++ linux-cip-rt/kernel/fork.c
-@@ -1375,7 +1375,8 @@ static struct task_struct *copy_process(
+diff --git a/kernel/fork.c b/kernel/fork.c
+index 68cfda1c1800..450fc3a692ac 100644
+--- a/kernel/fork.c
++++ b/kernel/fork.c
+@@ -1375,7 +1375,8 @@ static struct task_struct *copy_process(unsigned long clone_flags,
  	prev_cputime_init(&p->prev_cputime);
  
  #ifdef CONFIG_VIRT_CPU_ACCOUNTING_GEN
@@ -56,11 +56,11 @@ Index: linux-cip-rt/kernel/fork.c
  	p->vtime_snap = 0;
  	p->vtime_snap_whence = VTIME_SLEEPING;
  #endif
-Index: linux-cip-rt/kernel/sched/cputime.c
-===================================================================
---- linux-cip-rt.orig/kernel/sched/cputime.c
-+++ linux-cip-rt/kernel/sched/cputime.c
-@@ -701,37 +701,45 @@ static void __vtime_account_system(struc
+diff --git a/kernel/sched/cputime.c b/kernel/sched/cputime.c
+index a1aecbedf5b1..09c2e7ada00a 100644
+--- a/kernel/sched/cputime.c
++++ b/kernel/sched/cputime.c
+@@ -701,37 +701,45 @@ static void __vtime_account_system(struct task_struct *tsk)
  
  void vtime_account_system(struct task_struct *tsk)
  {
@@ -114,7 +114,7 @@ Index: linux-cip-rt/kernel/sched/cputime.c
  }
  
  void vtime_guest_enter(struct task_struct *tsk)
-@@ -743,19 +751,23 @@ void vtime_guest_enter(struct task_struc
+@@ -743,19 +751,23 @@ void vtime_guest_enter(struct task_struct *tsk)
  	 * synchronization against the reader (task_gtime())
  	 * that can thus safely catch up with a tickless delta.
  	 */
@@ -142,7 +142,7 @@ Index: linux-cip-rt/kernel/sched/cputime.c
  }
  EXPORT_SYMBOL_GPL(vtime_guest_exit);
  
-@@ -768,24 +780,30 @@ void vtime_account_idle(struct task_stru
+@@ -768,24 +780,30 @@ void vtime_account_idle(struct task_struct *tsk)
  
  void arch_vtime_task_switch(struct task_struct *prev)
  {
@@ -179,7 +179,7 @@ Index: linux-cip-rt/kernel/sched/cputime.c
  }
  
  cputime_t task_gtime(struct task_struct *t)
-@@ -797,13 +815,13 @@ cputime_t task_gtime(struct task_struct
+@@ -797,13 +815,13 @@ cputime_t task_gtime(struct task_struct *t)
  		return t->gtime;
  
  	do {
@@ -195,7 +195,7 @@ Index: linux-cip-rt/kernel/sched/cputime.c
  
  	return gtime;
  }
-@@ -826,7 +844,7 @@ fetch_task_cputime(struct task_struct *t
+@@ -826,7 +844,7 @@ fetch_task_cputime(struct task_struct *t,
  		*udelta = 0;
  		*sdelta = 0;
  
@@ -204,7 +204,7 @@ Index: linux-cip-rt/kernel/sched/cputime.c
  
  		if (u_dst)
  			*u_dst = *u_src;
-@@ -850,7 +868,7 @@ fetch_task_cputime(struct task_struct *t
+@@ -850,7 +868,7 @@ fetch_task_cputime(struct task_struct *t,
  			if (t->vtime_snap_whence == VTIME_SYS)
  				*sdelta = delta;
  		}
@@ -213,3 +213,6 @@ Index: linux-cip-rt/kernel/sched/cputime.c
  }
  
  
+-- 
+2.9.5
+

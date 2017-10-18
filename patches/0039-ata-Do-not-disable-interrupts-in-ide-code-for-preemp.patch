@@ -1,4 +1,4 @@
-From 3f88d73aaabcffa8db2b898133db1de03d382d9c Mon Sep 17 00:00:00 2001
+From 499ca69321bcb5920762c23f460e14fe87bea372 Mon Sep 17 00:00:00 2001
 From: Steven Rostedt <srostedt@redhat.com>
 Date: Fri, 3 Jul 2009 08:44:29 -0500
 Subject: [PATCH 039/376] ata: Do not disable interrupts in ide code for
@@ -13,11 +13,11 @@ Signed-off-by: Thomas Gleixner <tglx@linutronix.de>
  drivers/ata/libata-sff.c | 12 ++++++------
  1 file changed, 6 insertions(+), 6 deletions(-)
 
-Index: linux-cip-rt/drivers/ata/libata-sff.c
-===================================================================
---- linux-cip-rt.orig/drivers/ata/libata-sff.c
-+++ linux-cip-rt/drivers/ata/libata-sff.c
-@@ -678,9 +678,9 @@ unsigned int ata_sff_data_xfer_noirq(str
+diff --git a/drivers/ata/libata-sff.c b/drivers/ata/libata-sff.c
+index 7dbba387d12a..65beb7abb4e7 100644
+--- a/drivers/ata/libata-sff.c
++++ b/drivers/ata/libata-sff.c
+@@ -678,9 +678,9 @@ unsigned int ata_sff_data_xfer_noirq(struct ata_device *dev, unsigned char *buf,
  	unsigned long flags;
  	unsigned int consumed;
  
@@ -29,7 +29,7 @@ Index: linux-cip-rt/drivers/ata/libata-sff.c
  
  	return consumed;
  }
-@@ -719,7 +719,7 @@ static void ata_pio_sector(struct ata_qu
+@@ -719,7 +719,7 @@ static void ata_pio_sector(struct ata_queued_cmd *qc)
  		unsigned long flags;
  
  		/* FIXME: use a bounce buffer */
@@ -38,7 +38,7 @@ Index: linux-cip-rt/drivers/ata/libata-sff.c
  		buf = kmap_atomic(page);
  
  		/* do the actual data transfer */
-@@ -727,7 +727,7 @@ static void ata_pio_sector(struct ata_qu
+@@ -727,7 +727,7 @@ static void ata_pio_sector(struct ata_queued_cmd *qc)
  				       do_write);
  
  		kunmap_atomic(buf);
@@ -47,7 +47,7 @@ Index: linux-cip-rt/drivers/ata/libata-sff.c
  	} else {
  		buf = page_address(page);
  		ap->ops->sff_data_xfer(qc->dev, buf + offset, qc->sect_size,
-@@ -864,7 +864,7 @@ next_sg:
+@@ -864,7 +864,7 @@ static int __atapi_pio_bytes(struct ata_queued_cmd *qc, unsigned int bytes)
  		unsigned long flags;
  
  		/* FIXME: use bounce buffer */
@@ -56,7 +56,7 @@ Index: linux-cip-rt/drivers/ata/libata-sff.c
  		buf = kmap_atomic(page);
  
  		/* do the actual data transfer */
-@@ -872,7 +872,7 @@ next_sg:
+@@ -872,7 +872,7 @@ static int __atapi_pio_bytes(struct ata_queued_cmd *qc, unsigned int bytes)
  								count, rw);
  
  		kunmap_atomic(buf);
@@ -65,3 +65,6 @@ Index: linux-cip-rt/drivers/ata/libata-sff.c
  	} else {
  		buf = page_address(page);
  		consumed = ap->ops->sff_data_xfer(dev,  buf + offset,
+-- 
+2.9.5
+

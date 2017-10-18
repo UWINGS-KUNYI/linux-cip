@@ -1,4 +1,4 @@
-From e09f6ef060ca8d792a2921fc5cea3aa140b626f6 Mon Sep 17 00:00:00 2001
+From 0303493697efe99042fac4611835eff72812021f Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Sat, 27 Feb 2016 10:47:10 +0100
 Subject: [PATCH 297/376] tick/broadcast: Make broadcast hrtimer irqsafe
@@ -47,10 +47,10 @@ Signed-off-by: Thomas Gleixner <tglx@linutronix.de>
  kernel/time/tick-broadcast-hrtimer.c | 1 +
  1 file changed, 1 insertion(+)
 
-Index: linux-cip-rt/kernel/time/tick-broadcast-hrtimer.c
-===================================================================
---- linux-cip-rt.orig/kernel/time/tick-broadcast-hrtimer.c
-+++ linux-cip-rt/kernel/time/tick-broadcast-hrtimer.c
+diff --git a/kernel/time/tick-broadcast-hrtimer.c b/kernel/time/tick-broadcast-hrtimer.c
+index 53d7184da0be..1b4ac3361c3f 100644
+--- a/kernel/time/tick-broadcast-hrtimer.c
++++ b/kernel/time/tick-broadcast-hrtimer.c
 @@ -106,5 +106,6 @@ void tick_setup_hrtimer_broadcast(void)
  {
  	hrtimer_init(&bctimer, CLOCK_MONOTONIC, HRTIMER_MODE_ABS);
@@ -58,3 +58,6 @@ Index: linux-cip-rt/kernel/time/tick-broadcast-hrtimer.c
 +	bctimer.irqsafe = true;
  	clockevents_register_device(&ce_broadcast_hrtimer);
  }
+-- 
+2.9.5
+

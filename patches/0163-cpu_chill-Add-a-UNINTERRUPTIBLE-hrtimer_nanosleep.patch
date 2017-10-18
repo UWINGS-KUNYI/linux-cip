@@ -1,4 +1,4 @@
-From ac3f3c916c63ff2c6e39e99427fa27e6cbfe550d Mon Sep 17 00:00:00 2001
+From 7533ba3416c939a0e5db43577d8b817769aca836 Mon Sep 17 00:00:00 2001
 From: Steven Rostedt <rostedt@goodmis.org>
 Date: Tue, 4 Mar 2014 12:28:32 -0500
 Subject: [PATCH 163/376] cpu_chill: Add a UNINTERRUPTIBLE hrtimer_nanosleep
@@ -32,11 +32,11 @@ Signed-off-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
  kernel/time/hrtimer.c | 25 ++++++++++++++++++-------
  1 file changed, 18 insertions(+), 7 deletions(-)
 
-Index: linux-cip-rt/kernel/time/hrtimer.c
-===================================================================
---- linux-cip-rt.orig/kernel/time/hrtimer.c
-+++ linux-cip-rt/kernel/time/hrtimer.c
-@@ -1681,12 +1681,13 @@ void hrtimer_init_sleeper(struct hrtimer
+diff --git a/kernel/time/hrtimer.c b/kernel/time/hrtimer.c
+index 83e44715e365..85109c4f0f5a 100644
+--- a/kernel/time/hrtimer.c
++++ b/kernel/time/hrtimer.c
+@@ -1681,12 +1681,13 @@ void hrtimer_init_sleeper(struct hrtimer_sleeper *sl, struct task_struct *task)
  }
  EXPORT_SYMBOL_GPL(hrtimer_init_sleeper);
  
@@ -52,7 +52,7 @@ Index: linux-cip-rt/kernel/time/hrtimer.c
  		hrtimer_start_expires(&t->timer, mode);
  
  		if (likely(t->task))
-@@ -1728,7 +1729,8 @@ long __sched hrtimer_nanosleep_restart(s
+@@ -1728,7 +1729,8 @@ long __sched hrtimer_nanosleep_restart(struct restart_block *restart)
  				HRTIMER_MODE_ABS);
  	hrtimer_set_expires_tv64(&t.timer, restart->nanosleep.expires);
  
@@ -62,7 +62,7 @@ Index: linux-cip-rt/kernel/time/hrtimer.c
  		goto out;
  
  	rmtp = restart->nanosleep.rmtp;
-@@ -1745,8 +1747,10 @@ out:
+@@ -1745,8 +1747,10 @@ long __sched hrtimer_nanosleep_restart(struct restart_block *restart)
  	return ret;
  }
  
@@ -75,7 +75,7 @@ Index: linux-cip-rt/kernel/time/hrtimer.c
  {
  	struct restart_block *restart;
  	struct hrtimer_sleeper t;
-@@ -1759,7 +1763,7 @@ long hrtimer_nanosleep(struct timespec *
+@@ -1759,7 +1763,7 @@ long hrtimer_nanosleep(struct timespec *rqtp, struct timespec __user *rmtp,
  
  	hrtimer_init_on_stack(&t.timer, clockid, mode);
  	hrtimer_set_expires_range_ns(&t.timer, timespec_to_ktime(*rqtp), slack);
@@ -84,7 +84,7 @@ Index: linux-cip-rt/kernel/time/hrtimer.c
  		goto out;
  
  	/* Absolute timers do not update the rmtp value and restart: */
-@@ -1786,6 +1790,12 @@ out:
+@@ -1786,6 +1790,12 @@ long hrtimer_nanosleep(struct timespec *rqtp, struct timespec __user *rmtp,
  	return ret;
  }
  
@@ -107,3 +107,6 @@ Index: linux-cip-rt/kernel/time/hrtimer.c
  	if (!freeze_flag)
  		current->flags &= ~PF_NOFREEZE;
  }
+-- 
+2.9.5
+

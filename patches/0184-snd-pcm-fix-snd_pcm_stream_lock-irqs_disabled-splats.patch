@@ -1,4 +1,4 @@
-From 367dbf264a341aadc592dd02468eb07be29d2d1c Mon Sep 17 00:00:00 2001
+From 9ddea0a6c558eaab74929119500ace70ddbd5886 Mon Sep 17 00:00:00 2001
 From: Mike Galbraith <umgwanakikbuti@gmail.com>
 Date: Wed, 18 Feb 2015 15:09:23 +0100
 Subject: [PATCH 184/376] snd/pcm: fix snd_pcm_stream_lock*() irqs_disabled()
@@ -31,11 +31,11 @@ Signed-off-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
  sound/core/pcm_native.c | 8 ++++----
  1 file changed, 4 insertions(+), 4 deletions(-)
 
-Index: linux-cip-rt/sound/core/pcm_native.c
-===================================================================
---- linux-cip-rt.orig/sound/core/pcm_native.c
-+++ linux-cip-rt/sound/core/pcm_native.c
-@@ -135,7 +135,7 @@ EXPORT_SYMBOL_GPL(snd_pcm_stream_unlock)
+diff --git a/sound/core/pcm_native.c b/sound/core/pcm_native.c
+index 4ba64fd49759..34e50186885d 100644
+--- a/sound/core/pcm_native.c
++++ b/sound/core/pcm_native.c
+@@ -135,7 +135,7 @@ EXPORT_SYMBOL_GPL(snd_pcm_stream_unlock);
  void snd_pcm_stream_lock_irq(struct snd_pcm_substream *substream)
  {
  	if (!substream->pcm->nonatomic)
@@ -44,7 +44,7 @@ Index: linux-cip-rt/sound/core/pcm_native.c
  	snd_pcm_stream_lock(substream);
  }
  EXPORT_SYMBOL_GPL(snd_pcm_stream_lock_irq);
-@@ -150,7 +150,7 @@ void snd_pcm_stream_unlock_irq(struct sn
+@@ -150,7 +150,7 @@ void snd_pcm_stream_unlock_irq(struct snd_pcm_substream *substream)
  {
  	snd_pcm_stream_unlock(substream);
  	if (!substream->pcm->nonatomic)
@@ -53,7 +53,7 @@ Index: linux-cip-rt/sound/core/pcm_native.c
  }
  EXPORT_SYMBOL_GPL(snd_pcm_stream_unlock_irq);
  
-@@ -158,7 +158,7 @@ unsigned long _snd_pcm_stream_lock_irqsa
+@@ -158,7 +158,7 @@ unsigned long _snd_pcm_stream_lock_irqsave(struct snd_pcm_substream *substream)
  {
  	unsigned long flags = 0;
  	if (!substream->pcm->nonatomic)
@@ -62,7 +62,7 @@ Index: linux-cip-rt/sound/core/pcm_native.c
  	snd_pcm_stream_lock(substream);
  	return flags;
  }
-@@ -176,7 +176,7 @@ void snd_pcm_stream_unlock_irqrestore(st
+@@ -176,7 +176,7 @@ void snd_pcm_stream_unlock_irqrestore(struct snd_pcm_substream *substream,
  {
  	snd_pcm_stream_unlock(substream);
  	if (!substream->pcm->nonatomic)
@@ -71,3 +71,6 @@ Index: linux-cip-rt/sound/core/pcm_native.c
  }
  EXPORT_SYMBOL_GPL(snd_pcm_stream_unlock_irqrestore);
  
+-- 
+2.9.5
+

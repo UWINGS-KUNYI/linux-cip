@@ -1,4 +1,4 @@
-From 7ee66cda2363d946d00fb258a74aaa5c0522f64e Mon Sep 17 00:00:00 2001
+From 5cb17a5b1fb925c60d321d1412dd88e99077ac76 Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Mon, 13 Dec 2010 16:33:39 +0100
 Subject: [PATCH 150/376] x86: Convert mce timer to hrtimer
@@ -25,10 +25,10 @@ fold in:
  arch/x86/kernel/cpu/mcheck/mce.c | 52 ++++++++++++++++------------------------
  1 file changed, 20 insertions(+), 32 deletions(-)
 
-Index: linux-cip-rt/arch/x86/kernel/cpu/mcheck/mce.c
-===================================================================
---- linux-cip-rt.orig/arch/x86/kernel/cpu/mcheck/mce.c
-+++ linux-cip-rt/arch/x86/kernel/cpu/mcheck/mce.c
+diff --git a/arch/x86/kernel/cpu/mcheck/mce.c b/arch/x86/kernel/cpu/mcheck/mce.c
+index 7e8a736d09db..6e7eee8c3d5c 100644
+--- a/arch/x86/kernel/cpu/mcheck/mce.c
++++ b/arch/x86/kernel/cpu/mcheck/mce.c
 @@ -41,6 +41,7 @@
  #include <linux/debugfs.h>
  #include <linux/irq_work.h>
@@ -37,7 +37,7 @@ Index: linux-cip-rt/arch/x86/kernel/cpu/mcheck/mce.c
  
  #include <asm/processor.h>
  #include <asm/traps.h>
-@@ -1236,7 +1237,7 @@ void mce_log_therm_throt_event(__u64 sta
+@@ -1236,7 +1237,7 @@ void mce_log_therm_throt_event(__u64 status)
  static unsigned long check_interval = INITIAL_CHECK_INTERVAL;
  
  static DEFINE_PER_CPU(unsigned long, mce_next_interval); /* in jiffies */
@@ -46,7 +46,7 @@ Index: linux-cip-rt/arch/x86/kernel/cpu/mcheck/mce.c
  
  static unsigned long mce_adjust_timer_default(unsigned long interval)
  {
-@@ -1245,32 +1246,18 @@ static unsigned long mce_adjust_timer_de
+@@ -1245,32 +1246,18 @@ static unsigned long mce_adjust_timer_default(unsigned long interval)
  
  static unsigned long (*mce_adjust_timer)(unsigned long interval) = mce_adjust_timer_default;
  
@@ -85,7 +85,7 @@ Index: linux-cip-rt/arch/x86/kernel/cpu/mcheck/mce.c
  	iv = __this_cpu_read(mce_next_interval);
  
  	if (mce_available(this_cpu_ptr(&cpu_info))) {
-@@ -1293,7 +1280,7 @@ static void mce_timer_fn(unsigned long d
+@@ -1293,7 +1280,7 @@ static void mce_timer_fn(unsigned long data)
  
  done:
  	__this_cpu_write(mce_next_interval, iv);
@@ -94,7 +94,7 @@ Index: linux-cip-rt/arch/x86/kernel/cpu/mcheck/mce.c
  }
  
  /*
-@@ -1301,7 +1288,7 @@ done:
+@@ -1301,7 +1288,7 @@ static void mce_timer_fn(unsigned long data)
   */
  void mce_timer_kick(unsigned long interval)
  {
@@ -112,7 +112,7 @@ Index: linux-cip-rt/arch/x86/kernel/cpu/mcheck/mce.c
  }
  
  static void mce_do_trigger(struct work_struct *work)
-@@ -1639,7 +1626,7 @@ static void __mcheck_cpu_clear_vendor(st
+@@ -1639,7 +1626,7 @@ static void __mcheck_cpu_clear_vendor(struct cpuinfo_x86 *c)
  	}
  }
  
@@ -121,7 +121,7 @@ Index: linux-cip-rt/arch/x86/kernel/cpu/mcheck/mce.c
  {
  	unsigned long iv = check_interval * HZ;
  
-@@ -1648,16 +1635,17 @@ static void mce_start_timer(unsigned int
+@@ -1648,16 +1635,17 @@ static void mce_start_timer(unsigned int cpu, struct timer_list *t)
  
  	per_cpu(mce_next_interval, cpu) = iv;
  
@@ -168,7 +168,7 @@ Index: linux-cip-rt/arch/x86/kernel/cpu/mcheck/mce.c
  
  	switch (action & ~CPU_TASKS_FROZEN) {
  	case CPU_ONLINE:
-@@ -2425,11 +2415,9 @@ mce_cpu_callback(struct notifier_block *
+@@ -2425,11 +2415,9 @@ mce_cpu_callback(struct notifier_block *nfb, unsigned long action, void *hcpu)
  		break;
  	case CPU_DOWN_PREPARE:
  		smp_call_function_single(cpu, mce_disable_cpu, &action, 1);
@@ -180,3 +180,6 @@ Index: linux-cip-rt/arch/x86/kernel/cpu/mcheck/mce.c
  		break;
  	}
  
+-- 
+2.9.5
+

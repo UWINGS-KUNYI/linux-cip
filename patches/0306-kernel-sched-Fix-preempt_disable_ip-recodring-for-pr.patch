@@ -1,4 +1,4 @@
-From 1150e84d7be298d56421907ced98f2312647002d Mon Sep 17 00:00:00 2001
+From 429f7f5e1dd2eb43a36e26835b1bfee93e6fbbf0 Mon Sep 17 00:00:00 2001
 From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 Date: Thu, 11 Feb 2016 22:06:28 +0100
 Subject: [PATCH 306/376] kernel: sched: Fix preempt_disable_ip recodring for
@@ -23,11 +23,11 @@ Signed-off-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
  kernel/softirq.c       |  4 ++--
  4 files changed, 16 insertions(+), 16 deletions(-)
 
-Index: linux-cip-rt/include/linux/ftrace.h
-===================================================================
---- linux-cip-rt.orig/include/linux/ftrace.h
-+++ linux-cip-rt/include/linux/ftrace.h
-@@ -694,6 +694,18 @@ static inline void __ftrace_enabled_rest
+diff --git a/include/linux/ftrace.h b/include/linux/ftrace.h
+index 60048c50404e..f2cd67624f18 100644
+--- a/include/linux/ftrace.h
++++ b/include/linux/ftrace.h
+@@ -694,6 +694,18 @@ static inline void __ftrace_enabled_restore(int enabled)
  #define CALLER_ADDR5 ((unsigned long)ftrace_return_address(5))
  #define CALLER_ADDR6 ((unsigned long)ftrace_return_address(6))
  
@@ -46,10 +46,10 @@ Index: linux-cip-rt/include/linux/ftrace.h
  #ifdef CONFIG_IRQSOFF_TRACER
    extern void time_hardirqs_on(unsigned long a0, unsigned long a1);
    extern void time_hardirqs_off(unsigned long a0, unsigned long a1);
-Index: linux-cip-rt/include/linux/sched.h
-===================================================================
---- linux-cip-rt.orig/include/linux/sched.h
-+++ linux-cip-rt/include/linux/sched.h
+diff --git a/include/linux/sched.h b/include/linux/sched.h
+index 686c25164c8d..4132ab973a52 100644
+--- a/include/linux/sched.h
++++ b/include/linux/sched.h
 @@ -183,8 +183,6 @@ extern void update_cpu_load_nohz(void);
  static inline void update_cpu_load_nohz(void) { }
  #endif
@@ -59,10 +59,10 @@ Index: linux-cip-rt/include/linux/sched.h
  extern void dump_cpu_task(int cpu);
  
  struct seq_file;
-Index: linux-cip-rt/kernel/sched/core.c
-===================================================================
---- linux-cip-rt.orig/kernel/sched/core.c
-+++ linux-cip-rt/kernel/sched/core.c
+diff --git a/kernel/sched/core.c b/kernel/sched/core.c
+index c028e47b9afd..4b9de3446fa0 100644
+--- a/kernel/sched/core.c
++++ b/kernel/sched/core.c
 @@ -3064,16 +3064,6 @@ u64 scheduler_tick_max_deferment(void)
  }
  #endif
@@ -98,11 +98,11 @@ Index: linux-cip-rt/kernel/sched/core.c
  	__preempt_count_sub(val);
  }
  EXPORT_SYMBOL(preempt_count_sub);
-Index: linux-cip-rt/kernel/softirq.c
-===================================================================
---- linux-cip-rt.orig/kernel/softirq.c
-+++ linux-cip-rt/kernel/softirq.c
-@@ -287,9 +287,9 @@ void __local_bh_disable_ip(unsigned long
+diff --git a/kernel/softirq.c b/kernel/softirq.c
+index 2ca63cc1469e..cb9c1d5dee10 100644
+--- a/kernel/softirq.c
++++ b/kernel/softirq.c
+@@ -287,9 +287,9 @@ void __local_bh_disable_ip(unsigned long ip, unsigned int cnt)
  
  	if (preempt_count() == cnt) {
  #ifdef CONFIG_DEBUG_PREEMPT
@@ -114,3 +114,6 @@ Index: linux-cip-rt/kernel/softirq.c
  	}
  }
  EXPORT_SYMBOL(__local_bh_disable_ip);
+-- 
+2.9.5
+

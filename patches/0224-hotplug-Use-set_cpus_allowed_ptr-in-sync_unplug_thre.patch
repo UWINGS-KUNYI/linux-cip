@@ -1,4 +1,4 @@
-From 5b093cd4d6a5922e3a812f6f3e2758721bda1a2e Mon Sep 17 00:00:00 2001
+From 574e78dc6de51b159c0f0469ea2911ae33dfcef2 Mon Sep 17 00:00:00 2001
 From: Mike Galbraith <umgwanakikbuti@gmail.com>
 Date: Tue, 24 Mar 2015 08:14:49 +0100
 Subject: [PATCH 224/376] hotplug: Use set_cpus_allowed_ptr() in
@@ -35,11 +35,11 @@ Signed-off-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
  kernel/cpu.c | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-Index: linux-cip-rt/kernel/cpu.c
-===================================================================
---- linux-cip-rt.orig/kernel/cpu.c
-+++ linux-cip-rt/kernel/cpu.c
-@@ -268,7 +268,7 @@ static int sync_unplug_thread(void *data
+diff --git a/kernel/cpu.c b/kernel/cpu.c
+index 60867d04bcf6..8e47316b1473 100644
+--- a/kernel/cpu.c
++++ b/kernel/cpu.c
+@@ -268,7 +268,7 @@ static int sync_unplug_thread(void *data)
  	 * we don't want any more work on this CPU.
  	 */
  	current->flags &= ~PF_NO_SETAFFINITY;
@@ -48,3 +48,6 @@ Index: linux-cip-rt/kernel/cpu.c
  	migrate_me();
  	return 0;
  }
+-- 
+2.9.5
+

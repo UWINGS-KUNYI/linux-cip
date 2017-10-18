@@ -1,4 +1,4 @@
-From 3572a2c783139f8a65e9d22ed3a56f01b0a942d9 Mon Sep 17 00:00:00 2001
+From aae3cd31636a6784f4e57476b87961467bb67ac2 Mon Sep 17 00:00:00 2001
 From: Steven Rostedt <rostedt@goodmis.org>
 Date: Tue, 14 Jul 2015 14:26:34 +0200
 Subject: [PATCH 116/376] futex: Fix bug on when a requeued RT task times out
@@ -54,11 +54,11 @@ Signed-off-by: Thomas Gleixner <tglx@linutronix.de>
  kernel/locking/rtmutex_common.h |  1 +
  2 files changed, 32 insertions(+), 1 deletion(-)
 
-Index: linux-cip-rt/kernel/locking/rtmutex.c
-===================================================================
---- linux-cip-rt.orig/kernel/locking/rtmutex.c
-+++ linux-cip-rt/kernel/locking/rtmutex.c
-@@ -135,7 +135,8 @@ static void fixup_rt_mutex_waiters(struc
+diff --git a/kernel/locking/rtmutex.c b/kernel/locking/rtmutex.c
+index 5e776f431447..9cf1a1abfd20 100644
+--- a/kernel/locking/rtmutex.c
++++ b/kernel/locking/rtmutex.c
+@@ -135,7 +135,8 @@ static void fixup_rt_mutex_waiters(struct rt_mutex *lock)
  
  static int rt_mutex_real_waiter(struct rt_mutex_waiter *waiter)
  {
@@ -68,7 +68,7 @@ Index: linux-cip-rt/kernel/locking/rtmutex.c
  }
  
  /*
-@@ -1695,6 +1696,35 @@ int rt_mutex_start_proxy_lock(struct rt_
+@@ -1695,6 +1696,35 @@ int rt_mutex_start_proxy_lock(struct rt_mutex *lock,
  		return 1;
  	}
  
@@ -104,10 +104,10 @@ Index: linux-cip-rt/kernel/locking/rtmutex.c
  	/* We enforce deadlock detection for futexes */
  	ret = task_blocks_on_rt_mutex(lock, waiter, task,
  				      RT_MUTEX_FULL_CHAINWALK);
-Index: linux-cip-rt/kernel/locking/rtmutex_common.h
-===================================================================
---- linux-cip-rt.orig/kernel/locking/rtmutex_common.h
-+++ linux-cip-rt/kernel/locking/rtmutex_common.h
+diff --git a/kernel/locking/rtmutex_common.h b/kernel/locking/rtmutex_common.h
+index 018bed13e32c..ebe955d856b0 100644
+--- a/kernel/locking/rtmutex_common.h
++++ b/kernel/locking/rtmutex_common.h
 @@ -99,6 +99,7 @@ enum rtmutex_chainwalk {
   * PI-futex support (proxy locking functions, etc.):
   */
@@ -116,3 +116,6 @@ Index: linux-cip-rt/kernel/locking/rtmutex_common.h
  
  extern struct task_struct *rt_mutex_next_owner(struct rt_mutex *lock);
  extern void rt_mutex_init_proxy_locked(struct rt_mutex *lock,
+-- 
+2.9.5
+

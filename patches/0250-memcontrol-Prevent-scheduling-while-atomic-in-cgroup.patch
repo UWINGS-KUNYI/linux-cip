@@ -1,4 +1,4 @@
-From 8cc04975a97e9ea886504b5f2375d783f3cb22b0 Mon Sep 17 00:00:00 2001
+From 0525d7553820cccdf7cec48d02091642bbc9b1fa Mon Sep 17 00:00:00 2001
 From: Mike Galbraith <umgwanakikbuti@gmail.com>
 Date: Sat, 21 Jun 2014 10:09:48 +0200
 Subject: [PATCH 250/376] memcontrol: Prevent scheduling while atomic in cgroup
@@ -42,11 +42,11 @@ Signed-off-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
  mm/memcontrol.c | 7 +++++--
  1 file changed, 5 insertions(+), 2 deletions(-)
 
-Index: linux-cip-rt/mm/memcontrol.c
-===================================================================
---- linux-cip-rt.orig/mm/memcontrol.c
-+++ linux-cip-rt/mm/memcontrol.c
-@@ -1925,14 +1925,17 @@ static void drain_local_stock(struct wor
+diff --git a/mm/memcontrol.c b/mm/memcontrol.c
+index e4a020497561..1c619267d9da 100644
+--- a/mm/memcontrol.c
++++ b/mm/memcontrol.c
+@@ -1925,14 +1925,17 @@ static void drain_local_stock(struct work_struct *dummy)
   */
  static void refill_stock(struct mem_cgroup *memcg, unsigned int nr_pages)
  {
@@ -66,3 +66,6 @@ Index: linux-cip-rt/mm/memcontrol.c
  }
  
  /*
+-- 
+2.9.5
+

@@ -1,4 +1,4 @@
-From 8a13584e87616d3d3066430d9c39f23c17b7099a Mon Sep 17 00:00:00 2001
+From eb391de7f714f7626cc900b9bf5272c4a1d1167c Mon Sep 17 00:00:00 2001
 From: Juri Lelli <juri.lelli@gmail.com>
 Date: Tue, 13 May 2014 15:30:20 +0200
 Subject: [PATCH 084/376] sched/deadline: dl_task_timer has to be irqsafe
@@ -11,11 +11,11 @@ Signed-off-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
  kernel/sched/deadline.c | 1 +
  1 file changed, 1 insertion(+)
 
-Index: linux-cip-rt/kernel/sched/deadline.c
-===================================================================
---- linux-cip-rt.orig/kernel/sched/deadline.c
-+++ linux-cip-rt/kernel/sched/deadline.c
-@@ -697,6 +697,7 @@ void init_dl_task_timer(struct sched_dl_
+diff --git a/kernel/sched/deadline.c b/kernel/sched/deadline.c
+index e984f059e5fc..c14eec455d61 100644
+--- a/kernel/sched/deadline.c
++++ b/kernel/sched/deadline.c
+@@ -697,6 +697,7 @@ void init_dl_task_timer(struct sched_dl_entity *dl_se)
  
  	hrtimer_init(timer, CLOCK_MONOTONIC, HRTIMER_MODE_REL);
  	timer->function = dl_task_timer;
@@ -23,3 +23,6 @@ Index: linux-cip-rt/kernel/sched/deadline.c
  }
  
  static
+-- 
+2.9.5
+

@@ -1,4 +1,4 @@
-From 13702ff29a2dea2d2aff1bef77c2f70b98a181c6 Mon Sep 17 00:00:00 2001
+From 243de45cbee761cef6a88713b98b2cc89ef1cdde Mon Sep 17 00:00:00 2001
 From: Peter Zijlstra <peterz@infradead.org>
 Date: Mon, 16 May 2016 15:01:11 +0200
 Subject: [PATCH 342/376] sched,preempt: Fix preempt_count manipulations
@@ -35,10 +35,10 @@ Signed-off-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
  include/asm-generic/preempt.h | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-Index: linux-cip-rt/include/asm-generic/preempt.h
-===================================================================
---- linux-cip-rt.orig/include/asm-generic/preempt.h
-+++ linux-cip-rt/include/asm-generic/preempt.h
+diff --git a/include/asm-generic/preempt.h b/include/asm-generic/preempt.h
+index 5d8ffa3e6f8c..c1cde3577551 100644
+--- a/include/asm-generic/preempt.h
++++ b/include/asm-generic/preempt.h
 @@ -7,10 +7,10 @@
  
  static __always_inline int preempt_count(void)
@@ -52,3 +52,6 @@ Index: linux-cip-rt/include/asm-generic/preempt.h
  {
  	return &current_thread_info()->preempt_count;
  }
+-- 
+2.9.5
+

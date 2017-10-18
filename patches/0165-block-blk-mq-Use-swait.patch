@@ -1,4 +1,4 @@
-From f1a09ec3c58c407e818b59685a50cb7313cac364 Mon Sep 17 00:00:00 2001
+From c6605081173834ddc1e07b81b5574bb9d85f3c78 Mon Sep 17 00:00:00 2001
 From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 Date: Fri, 13 Feb 2015 11:01:26 +0100
 Subject: [PATCH 165/376] block: blk-mq: Use swait
@@ -44,11 +44,11 @@ Signed-off-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
  include/linux/blkdev.h | 2 +-
  3 files changed, 7 insertions(+), 7 deletions(-)
 
-Index: linux-cip-rt/block/blk-core.c
-===================================================================
---- linux-cip-rt.orig/block/blk-core.c
-+++ linux-cip-rt/block/blk-core.c
-@@ -662,7 +662,7 @@ int blk_queue_enter(struct request_queue
+diff --git a/block/blk-core.c b/block/blk-core.c
+index b5556a338f2e..62fb80b781c3 100644
+--- a/block/blk-core.c
++++ b/block/blk-core.c
+@@ -662,7 +662,7 @@ int blk_queue_enter(struct request_queue *q, gfp_t gfp)
  		if (!gfpflags_allow_blocking(gfp))
  			return -EBUSY;
  
@@ -57,7 +57,7 @@ Index: linux-cip-rt/block/blk-core.c
  				!atomic_read(&q->mq_freeze_depth) ||
  				blk_queue_dying(q));
  		if (blk_queue_dying(q))
-@@ -682,7 +682,7 @@ static void blk_queue_usage_counter_rele
+@@ -682,7 +682,7 @@ static void blk_queue_usage_counter_release(struct percpu_ref *ref)
  	struct request_queue *q =
  		container_of(ref, struct request_queue, q_usage_counter);
  
@@ -66,7 +66,7 @@ Index: linux-cip-rt/block/blk-core.c
  }
  
  struct request_queue *blk_alloc_queue_node(gfp_t gfp_mask, int node_id)
-@@ -744,7 +744,7 @@ struct request_queue *blk_alloc_queue_no
+@@ -744,7 +744,7 @@ struct request_queue *blk_alloc_queue_node(gfp_t gfp_mask, int node_id)
  	q->bypass_depth = 1;
  	__set_bit(QUEUE_FLAG_BYPASS, &q->queue_flags);
  
@@ -75,11 +75,11 @@ Index: linux-cip-rt/block/blk-core.c
  
  	/*
  	 * Init percpu_ref in atomic mode so that it's faster to shutdown.
-Index: linux-cip-rt/block/blk-mq.c
-===================================================================
---- linux-cip-rt.orig/block/blk-mq.c
-+++ linux-cip-rt/block/blk-mq.c
-@@ -92,7 +92,7 @@ EXPORT_SYMBOL_GPL(blk_mq_freeze_queue_st
+diff --git a/block/blk-mq.c b/block/blk-mq.c
+index 9695e86019c9..cf39d0dd9fa7 100644
+--- a/block/blk-mq.c
++++ b/block/blk-mq.c
+@@ -92,7 +92,7 @@ EXPORT_SYMBOL_GPL(blk_mq_freeze_queue_start);
  
  static void blk_mq_freeze_queue_wait(struct request_queue *q)
  {
@@ -88,7 +88,7 @@ Index: linux-cip-rt/block/blk-mq.c
  }
  
  /*
-@@ -130,7 +130,7 @@ void blk_mq_unfreeze_queue(struct reques
+@@ -130,7 +130,7 @@ void blk_mq_unfreeze_queue(struct request_queue *q)
  	WARN_ON_ONCE(freeze_depth < 0);
  	if (!freeze_depth) {
  		percpu_ref_reinit(&q->q_usage_counter);
@@ -97,7 +97,7 @@ Index: linux-cip-rt/block/blk-mq.c
  	}
  }
  EXPORT_SYMBOL_GPL(blk_mq_unfreeze_queue);
-@@ -149,7 +149,7 @@ void blk_mq_wake_waiters(struct request_
+@@ -149,7 +149,7 @@ void blk_mq_wake_waiters(struct request_queue *q)
  	 * dying, we need to ensure that processes currently waiting on
  	 * the queue are notified as well.
  	 */
@@ -106,10 +106,10 @@ Index: linux-cip-rt/block/blk-mq.c
  }
  
  bool blk_mq_can_queue(struct blk_mq_hw_ctx *hctx)
-Index: linux-cip-rt/include/linux/blkdev.h
-===================================================================
---- linux-cip-rt.orig/include/linux/blkdev.h
-+++ linux-cip-rt/include/linux/blkdev.h
+diff --git a/include/linux/blkdev.h b/include/linux/blkdev.h
+index d78d06782b8e..7102201e6e55 100644
+--- a/include/linux/blkdev.h
++++ b/include/linux/blkdev.h
 @@ -456,7 +456,7 @@ struct request_queue {
  	struct throtl_data *td;
  #endif
@@ -119,3 +119,6 @@ Index: linux-cip-rt/include/linux/blkdev.h
  	struct percpu_ref	q_usage_counter;
  	struct list_head	all_q_node;
  
+-- 
+2.9.5
+

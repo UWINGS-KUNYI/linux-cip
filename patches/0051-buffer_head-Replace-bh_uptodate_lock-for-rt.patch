@@ -1,4 +1,4 @@
-From 3e9149158c9fd21feda4ef9f5e66e7fb52fdc52e Mon Sep 17 00:00:00 2001
+From 65e7a23fe1904288b18748523e48624d4f10ce0c Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Fri, 18 Mar 2011 09:18:52 +0100
 Subject: [PATCH 051/376] buffer_head: Replace bh_uptodate_lock for -rt
@@ -13,11 +13,11 @@ Signed-off-by: Thomas Gleixner <tglx@linutronix.de>
  include/linux/buffer_head.h | 34 ++++++++++++++++++++++++++++++++++
  3 files changed, 44 insertions(+), 21 deletions(-)
 
-Index: linux-cip-rt/fs/buffer.c
-===================================================================
---- linux-cip-rt.orig/fs/buffer.c
-+++ linux-cip-rt/fs/buffer.c
-@@ -305,8 +305,7 @@ static void end_buffer_async_read(struct
+diff --git a/fs/buffer.c b/fs/buffer.c
+index 6f7d519a093b..96b943e924cc 100644
+--- a/fs/buffer.c
++++ b/fs/buffer.c
+@@ -305,8 +305,7 @@ static void end_buffer_async_read(struct buffer_head *bh, int uptodate)
  	 * decide that the page is now completely done.
  	 */
  	first = page_buffers(page);
@@ -27,7 +27,7 @@ Index: linux-cip-rt/fs/buffer.c
  	clear_buffer_async_read(bh);
  	unlock_buffer(bh);
  	tmp = bh;
-@@ -319,8 +318,7 @@ static void end_buffer_async_read(struct
+@@ -319,8 +318,7 @@ static void end_buffer_async_read(struct buffer_head *bh, int uptodate)
  		}
  		tmp = tmp->b_this_page;
  	} while (tmp != bh);
@@ -37,7 +37,7 @@ Index: linux-cip-rt/fs/buffer.c
  
  	/*
  	 * If none of the buffers had errors and they are all
-@@ -332,9 +330,7 @@ static void end_buffer_async_read(struct
+@@ -332,9 +330,7 @@ static void end_buffer_async_read(struct buffer_head *bh, int uptodate)
  	return;
  
  still_busy:
@@ -48,7 +48,7 @@ Index: linux-cip-rt/fs/buffer.c
  }
  
  /*
-@@ -362,8 +358,7 @@ void end_buffer_async_write(struct buffe
+@@ -362,8 +358,7 @@ void end_buffer_async_write(struct buffer_head *bh, int uptodate)
  	}
  
  	first = page_buffers(page);
@@ -58,7 +58,7 @@ Index: linux-cip-rt/fs/buffer.c
  
  	clear_buffer_async_write(bh);
  	unlock_buffer(bh);
-@@ -375,15 +370,12 @@ void end_buffer_async_write(struct buffe
+@@ -375,15 +370,12 @@ void end_buffer_async_write(struct buffer_head *bh, int uptodate)
  		}
  		tmp = tmp->b_this_page;
  	}
@@ -76,7 +76,7 @@ Index: linux-cip-rt/fs/buffer.c
  }
  EXPORT_SYMBOL(end_buffer_async_write);
  
-@@ -3325,6 +3317,7 @@ struct buffer_head *alloc_buffer_head(gf
+@@ -3325,6 +3317,7 @@ struct buffer_head *alloc_buffer_head(gfp_t gfp_flags)
  	struct buffer_head *ret = kmem_cache_zalloc(bh_cachep, gfp_flags);
  	if (ret) {
  		INIT_LIST_HEAD(&ret->b_assoc_buffers);
@@ -84,11 +84,11 @@ Index: linux-cip-rt/fs/buffer.c
  		preempt_disable();
  		__this_cpu_inc(bh_accounting.nr);
  		recalc_bh_state();
-Index: linux-cip-rt/fs/ntfs/aops.c
-===================================================================
---- linux-cip-rt.orig/fs/ntfs/aops.c
-+++ linux-cip-rt/fs/ntfs/aops.c
-@@ -107,8 +107,7 @@ static void ntfs_end_buffer_async_read(s
+diff --git a/fs/ntfs/aops.c b/fs/ntfs/aops.c
+index 7521e11db728..39b08f5b8c76 100644
+--- a/fs/ntfs/aops.c
++++ b/fs/ntfs/aops.c
+@@ -107,8 +107,7 @@ static void ntfs_end_buffer_async_read(struct buffer_head *bh, int uptodate)
  				"0x%llx.", (unsigned long long)bh->b_blocknr);
  	}
  	first = page_buffers(page);
@@ -98,7 +98,7 @@ Index: linux-cip-rt/fs/ntfs/aops.c
  	clear_buffer_async_read(bh);
  	unlock_buffer(bh);
  	tmp = bh;
-@@ -123,8 +122,7 @@ static void ntfs_end_buffer_async_read(s
+@@ -123,8 +122,7 @@ static void ntfs_end_buffer_async_read(struct buffer_head *bh, int uptodate)
  		}
  		tmp = tmp->b_this_page;
  	} while (tmp != bh);
@@ -108,7 +108,7 @@ Index: linux-cip-rt/fs/ntfs/aops.c
  	/*
  	 * If none of the buffers had errors then we can set the page uptodate,
  	 * but we first have to perform the post read mst fixups, if the
-@@ -159,9 +157,7 @@ static void ntfs_end_buffer_async_read(s
+@@ -159,9 +157,7 @@ static void ntfs_end_buffer_async_read(struct buffer_head *bh, int uptodate)
  	unlock_page(page);
  	return;
  still_busy:
@@ -119,10 +119,10 @@ Index: linux-cip-rt/fs/ntfs/aops.c
  }
  
  /**
-Index: linux-cip-rt/include/linux/buffer_head.h
-===================================================================
---- linux-cip-rt.orig/include/linux/buffer_head.h
-+++ linux-cip-rt/include/linux/buffer_head.h
+diff --git a/include/linux/buffer_head.h b/include/linux/buffer_head.h
+index 89d9aa9e79bf..ab045274704b 100644
+--- a/include/linux/buffer_head.h
++++ b/include/linux/buffer_head.h
 @@ -75,8 +75,42 @@ struct buffer_head {
  	struct address_space *b_assoc_map;	/* mapping this buffer is
  						   associated with */
@@ -166,3 +166,6 @@ Index: linux-cip-rt/include/linux/buffer_head.h
  /*
   * macro tricks to expand the set_buffer_foo(), clear_buffer_foo()
   * and buffer_foo() functions.
+-- 
+2.9.5
+

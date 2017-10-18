@@ -1,4 +1,4 @@
-From fbf5469e4a28a5fa96f3c9fd3115f3ba2ac918da Mon Sep 17 00:00:00 2001
+From 3f570bad47bfdc360475f6ba51f6ae0e2e93f864 Mon Sep 17 00:00:00 2001
 From: Ingo Molnar <mingo@elte.hu>
 Date: Fri, 3 Jul 2009 08:29:57 -0500
 Subject: [PATCH 054/376] genirq: Disable irqpoll on -rt
@@ -11,11 +11,11 @@ Signed-off-by: Thomas Gleixner <tglx@linutronix.de>
  kernel/irq/spurious.c | 8 ++++++++
  1 file changed, 8 insertions(+)
 
-Index: linux-cip-rt/kernel/irq/spurious.c
-===================================================================
---- linux-cip-rt.orig/kernel/irq/spurious.c
-+++ linux-cip-rt/kernel/irq/spurious.c
-@@ -444,6 +444,10 @@ MODULE_PARM_DESC(noirqdebug, "Disable ir
+diff --git a/kernel/irq/spurious.c b/kernel/irq/spurious.c
+index 32144175458d..ed26f2554972 100644
+--- a/kernel/irq/spurious.c
++++ b/kernel/irq/spurious.c
+@@ -444,6 +444,10 @@ MODULE_PARM_DESC(noirqdebug, "Disable irq lockup detection when true");
  
  static int __init irqfixup_setup(char *str)
  {
@@ -37,3 +37,6 @@ Index: linux-cip-rt/kernel/irq/spurious.c
  	irqfixup = 2;
  	printk(KERN_WARNING "Misrouted IRQ fixup and polling support "
  				"enabled\n");
+-- 
+2.9.5
+

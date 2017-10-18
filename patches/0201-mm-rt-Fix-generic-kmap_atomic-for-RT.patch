@@ -1,4 +1,4 @@
-From c29c12cab20466926b525e36bbd4adfb201216ef Mon Sep 17 00:00:00 2001
+From d0c3a0ef7df279baf7314c5355e0163740a9b858 Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Sat, 19 Sep 2015 10:15:00 +0200
 Subject: [PATCH 201/376] mm: rt: Fix generic kmap_atomic for RT
@@ -19,11 +19,11 @@ Signed-off-by: Thomas Gleixner <tglx@linutronix.de>
  include/linux/highmem.h | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-Index: linux-cip-rt/include/linux/highmem.h
-===================================================================
---- linux-cip-rt.orig/include/linux/highmem.h
-+++ linux-cip-rt/include/linux/highmem.h
-@@ -65,7 +65,7 @@ static inline void kunmap(struct page *p
+diff --git a/include/linux/highmem.h b/include/linux/highmem.h
+index 1a8a811ae882..04ec5c35c2d5 100644
+--- a/include/linux/highmem.h
++++ b/include/linux/highmem.h
+@@ -65,7 +65,7 @@ static inline void kunmap(struct page *page)
  
  static inline void *kmap_atomic(struct page *page)
  {
@@ -32,7 +32,7 @@ Index: linux-cip-rt/include/linux/highmem.h
  	pagefault_disable();
  	return page_address(page);
  }
-@@ -74,7 +74,7 @@ static inline void *kmap_atomic(struct p
+@@ -74,7 +74,7 @@ static inline void *kmap_atomic(struct page *page)
  static inline void __kunmap_atomic(void *addr)
  {
  	pagefault_enable();
@@ -41,3 +41,6 @@ Index: linux-cip-rt/include/linux/highmem.h
  }
  
  #define kmap_atomic_pfn(pfn)	kmap_atomic(pfn_to_page(pfn))
+-- 
+2.9.5
+

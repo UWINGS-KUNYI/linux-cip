@@ -1,4 +1,4 @@
-From 6c91a22064e2884fadfed23989f1cca5961cfe2a Mon Sep 17 00:00:00 2001
+From 5aa1920d3de69b322ec1f60ac4931dc4bad5e415 Mon Sep 17 00:00:00 2001
 From: Steven Rostedt <rostedt@goodmis.org>
 Date: Mon, 19 Aug 2013 17:33:26 -0400
 Subject: [PATCH 026/376] hwlat-detector: Use trace_clock_local if available
@@ -15,10 +15,10 @@ Signed-off-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
  drivers/misc/hwlat_detector.c | 34 +++++++++++++++++++++++++---------
  1 file changed, 25 insertions(+), 9 deletions(-)
 
-Index: linux-cip-rt/drivers/misc/hwlat_detector.c
-===================================================================
---- linux-cip-rt.orig/drivers/misc/hwlat_detector.c
-+++ linux-cip-rt/drivers/misc/hwlat_detector.c
+diff --git a/drivers/misc/hwlat_detector.c b/drivers/misc/hwlat_detector.c
+index c07e85932cbf..0fcc0e38df42 100644
+--- a/drivers/misc/hwlat_detector.c
++++ b/drivers/misc/hwlat_detector.c
 @@ -51,6 +51,7 @@
  #include <linux/version.h>
  #include <linux/delay.h>
@@ -27,7 +27,7 @@ Index: linux-cip-rt/drivers/misc/hwlat_detector.c
  
  #define BUF_SIZE_DEFAULT	262144UL		/* 8K*(sizeof(entry)) */
  #define BUF_FLAGS		(RB_FL_OVERWRITE)	/* no block on full */
-@@ -211,6 +212,21 @@ static struct sample *buffer_get_sample(
+@@ -211,6 +212,21 @@ static struct sample *buffer_get_sample(struct sample *sample)
  	return sample;
  }
  
@@ -49,7 +49,7 @@ Index: linux-cip-rt/drivers/misc/hwlat_detector.c
  /**
   * get_sample - sample the CPU TSC and look for likely hardware latencies
   * @unused: This is not used but is a part of the stop_machine API
-@@ -220,23 +236,23 @@ static struct sample *buffer_get_sample(
+@@ -220,23 +236,23 @@ static struct sample *buffer_get_sample(struct sample *sample)
   */
  static int get_sample(void *unused)
  {
@@ -93,3 +93,6 @@ Index: linux-cip-rt/drivers/misc/hwlat_detector.c
  
  		/* This shouldn't happen */
  		if (diff < 0) {
+-- 
+2.9.5
+
