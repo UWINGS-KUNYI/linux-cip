@@ -1,7 +1,7 @@
-From f2ca0258db3604649a733d92a48755713bd49387 Mon Sep 17 00:00:00 2001
+From 008aca24730eaff1d57dfcd997178eaec8bbe03b Mon Sep 17 00:00:00 2001
 From: Alexandre Belloni <alexandre.belloni@free-electrons.com>
 Date: Wed, 27 Jan 2016 15:05:55 +0100
-Subject: [PATCH 319/377] clk: at91: pmc: remove useless capacities handling
+Subject: [PATCH 319/376] clk: at91: pmc: remove useless capacities handling
 
 Capacities only handles interrupts and they are not use anymore. Remove the
 whole initialisation.
@@ -157,5 +157,5 @@ index dce285549de2..526df5ba042d 100644
 -CLK_OF_DECLARE(sama5d3_clk_pmc, "atmel,sama5d3-pmc",
 -	       of_sama5d3_pmc_setup);
 -- 
-2.9.5
+2.14.3
 

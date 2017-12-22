@@ -1,7 +1,7 @@
-From cb3949837685bb9f0bbc5edc032f7ebe20b1580b Mon Sep 17 00:00:00 2001
+From f167fa8a8b04ccd8a88a457e67fcfc1a43b3d038 Mon Sep 17 00:00:00 2001
 From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 Date: Wed, 13 Jan 2016 15:55:02 +0100
-Subject: [PATCH 266/377] net: move xmit_recursion to per-task variable on -RT
+Subject: [PATCH 266/376] net: move xmit_recursion to per-task variable on -RT
 
 A softirq on -RT can be preempted. That means one task is in
 __dev_queue_xmit(), gets preempted and another task may enter
@@ -47,24 +47,24 @@ index 9fb9f532de5c..cac6fb03971e 100644
  struct net_device *dev_get_by_index(struct net *net, int ifindex);
  struct net_device *__dev_get_by_index(struct net *net, int ifindex);
 diff --git a/include/linux/sched.h b/include/linux/sched.h
-index f76b976853bf..c1b0eb7a3338 100644
+index 4a4eb031c440..6e350aa1441b 100644
 --- a/include/linux/sched.h
 +++ b/include/linux/sched.h
-@@ -1868,6 +1868,9 @@ struct task_struct {
+@@ -1877,6 +1877,9 @@ struct task_struct {
+ #endif
  #ifdef CONFIG_DEBUG_ATOMIC_SLEEP
  	unsigned long	task_state_change;
- #endif
++#endif
 +#ifdef CONFIG_PREEMPT_RT_FULL
 +	int xmit_recursion;
-+#endif
+ #endif
  	int pagefault_disabled;
  /* CPU-specific state of this task */
- 	struct thread_struct thread;
 diff --git a/net/core/dev.c b/net/core/dev.c
-index 8371360e45e7..a7159f2e750f 100644
+index bde4dc73f9d4..3455ac197751 100644
 --- a/net/core/dev.c
 +++ b/net/core/dev.c
-@@ -2974,9 +2974,44 @@ static void skb_update_prio(struct sk_buff *skb)
+@@ -2982,9 +2982,44 @@ static void skb_update_prio(struct sk_buff *skb)
  #define skb_update_prio(skb)
  #endif
  
@@ -109,7 +109,7 @@ index 8371360e45e7..a7159f2e750f 100644
  #define RECURSION_LIMIT 10
  
  /**
-@@ -3171,7 +3206,7 @@ static int __dev_queue_xmit(struct sk_buff *skb, void *accel_priv)
+@@ -3179,7 +3214,7 @@ static int __dev_queue_xmit(struct sk_buff *skb, void *accel_priv)
  
  		if (txq->xmit_lock_owner != cpu) {
  
@@ -118,7 +118,7 @@ index 8371360e45e7..a7159f2e750f 100644
  				goto recursion_alert;
  
  			skb = validate_xmit_skb(skb, dev);
-@@ -3181,9 +3216,9 @@ static int __dev_queue_xmit(struct sk_buff *skb, void *accel_priv)
+@@ -3189,9 +3224,9 @@ static int __dev_queue_xmit(struct sk_buff *skb, void *accel_priv)
  			HARD_TX_LOCK(dev, txq, cpu);
  
  			if (!netif_xmit_stopped(txq)) {
@@ -131,5 +131,5 @@ index 8371360e45e7..a7159f2e750f 100644
  					HARD_TX_UNLOCK(dev, txq);
  					goto out;
 -- 
-2.9.5
+2.14.3
 

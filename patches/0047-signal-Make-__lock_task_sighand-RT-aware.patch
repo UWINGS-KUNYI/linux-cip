@@ -1,7 +1,7 @@
-From 159c501c17d97d13ed4f02905c2fe9015a14af41 Mon Sep 17 00:00:00 2001
+From e2bae1d1106c8838e433d1003f7d5246461428d5 Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Fri, 22 Jul 2011 08:07:08 +0200
-Subject: [PATCH 047/377] signal: Make __lock_task_sighand() RT aware
+Subject: [PATCH 047/376] signal: Make __lock_task_sighand() RT aware
 
 local_irq_save() + spin_lock(&sighand->siglock) does not work on
 -RT. Use the nort variants.
@@ -12,7 +12,7 @@ Signed-off-by: Thomas Gleixner <tglx@linutronix.de>
  1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/kernel/signal.c b/kernel/signal.c
-index 6828eb61f292..5bf1e445a874 100644
+index 311b5258333a..f0486ece44d6 100644
 --- a/kernel/signal.c
 +++ b/kernel/signal.c
 @@ -1284,12 +1284,12 @@ struct sighand_struct *__lock_task_sighand(struct task_struct *tsk,
@@ -40,5 +40,5 @@ index 6828eb61f292..5bf1e445a874 100644
  
  	return sighand;
 -- 
-2.9.5
+2.14.3
 

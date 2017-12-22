@@ -1,7 +1,7 @@
-From b2eed482ac788f0a78b5de9e7d71d96125129598 Mon Sep 17 00:00:00 2001
+From 60a9d982673219240a90c68b91ceb1c9c95a64e7 Mon Sep 17 00:00:00 2001
 From: Yang Shi <yang.shi@windriver.com>
 Date: Tue, 23 Feb 2016 13:23:23 -0800
-Subject: [PATCH 302/377] trace: Use rcuidle version for preemptoff_hist trace
+Subject: [PATCH 302/376] trace: Use rcuidle version for preemptoff_hist trace
  point
 
 When running -rt kernel with both PREEMPT_OFF_HIST and LOCKDEP enabled,
@@ -90,5 +90,5 @@ index 5c3fcb7cf9ae..553e71254ad6 100644
  
  #else /* !CONFIG_PROVE_LOCKING */
 -- 
-2.9.5
+2.14.3
 

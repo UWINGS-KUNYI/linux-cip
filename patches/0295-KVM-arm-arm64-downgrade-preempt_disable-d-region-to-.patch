@@ -1,7 +1,7 @@
-From e12b4615c247d8ee12508754e4959e2b68ded96d Mon Sep 17 00:00:00 2001
+From 013f1dc12bcb619dd280b3baa27a425f6cbb9949 Mon Sep 17 00:00:00 2001
 From: Josh Cartwright <joshc@ni.com>
 Date: Thu, 11 Feb 2016 11:54:01 -0600
-Subject: [PATCH 295/377] KVM: arm/arm64: downgrade preempt_disable()d region
+Subject: [PATCH 295/376] KVM: arm/arm64: downgrade preempt_disable()d region
  to migrate_disable()
 
 kvm_arch_vcpu_ioctl_run() disables the use of preemption when updating
@@ -54,5 +54,5 @@ index 0310e51d7e43..64037a646f3f 100644
  		ret = handle_exit(vcpu, run, ret);
  	}
 -- 
-2.9.5
+2.14.3
 

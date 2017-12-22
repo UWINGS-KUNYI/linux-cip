@@ -1,7 +1,7 @@
-From d1e26d765b40e0dc256367141d9414dc0d17fe4d Mon Sep 17 00:00:00 2001
+From 9f2dfb54610a062bb4acaf7fc0a8f3b9a5f8b749 Mon Sep 17 00:00:00 2001
 From: Luiz Capitulino <lcapitulino@redhat.com>
 Date: Fri, 27 May 2016 15:03:28 +0200
-Subject: [PATCH 347/377] mm: perform lru_add_drain_all() remotely
+Subject: [PATCH 347/376] mm: perform lru_add_drain_all() remotely
 
 lru_add_drain_all() works by scheduling lru_add_drain_cpu() to run
 on all CPUs that have non-empty LRU pagevecs and then waiting for
@@ -103,5 +103,5 @@ index ca194aeb45d0..ad16649221d7 100644
  	put_online_cpus();
  	mutex_unlock(&lock);
 -- 
-2.9.5
+2.14.3
 

@@ -1,7 +1,7 @@
-From 28f31880f2d85723c156b08949c76ca024ae464f Mon Sep 17 00:00:00 2001
+From 289d55393f0e9c1c58e9ce7d785b70aae85de0a2 Mon Sep 17 00:00:00 2001
 From: Paul Gortmaker <paul.gortmaker@windriver.com>
 Date: Sun, 31 May 2015 14:44:42 -0400
-Subject: [PATCH 189/377] powerpc: ps3/device-init.c - adapt to completions
+Subject: [PATCH 189/376] powerpc: ps3/device-init.c - adapt to completions
  using swait vs wait
 
 To fix:
@@ -34,5 +34,5 @@ index 3f175e8aedb4..c4c02f91904c 100644
  	if (kthread_should_stop())
  		res = -EINTR;
 -- 
-2.9.5
+2.14.3
 

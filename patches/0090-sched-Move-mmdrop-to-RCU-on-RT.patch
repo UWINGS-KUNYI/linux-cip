@@ -1,7 +1,7 @@
-From b06a44b4600fc6433e225285d8b7290ae4b18585 Mon Sep 17 00:00:00 2001
+From b6a41113601952dc05e6b33ce978ab32495591e4 Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Mon, 6 Jun 2011 12:20:33 +0200
-Subject: [PATCH 090/377] sched: Move mmdrop to RCU on RT
+Subject: [PATCH 090/376] sched: Move mmdrop to RCU on RT
 
 Takes sleeping locks and calls into the memory allocator, so nothing
 we want to do in task switch and oder atomic contexts.
@@ -15,7 +15,7 @@ Signed-off-by: Thomas Gleixner <tglx@linutronix.de>
  4 files changed, 45 insertions(+), 2 deletions(-)
 
 diff --git a/include/linux/mm_types.h b/include/linux/mm_types.h
-index 2ccccbfcd532..4b016eb6265b 100644
+index 36f4695aa604..2be9cca8be08 100644
 --- a/include/linux/mm_types.h
 +++ b/include/linux/mm_types.h
 @@ -11,6 +11,7 @@
@@ -26,8 +26,8 @@ index 2ccccbfcd532..4b016eb6265b 100644
  #include <linux/page-flags-layout.h>
  #include <asm/page.h>
  #include <asm/mmu.h>
-@@ -505,6 +506,9 @@ struct mm_struct {
- 	bool tlb_flush_pending;
+@@ -509,6 +510,9 @@ struct mm_struct {
+ 	bool tlb_flush_batched;
  #endif
  	struct uprobes_state uprobes_state;
 +#ifdef CONFIG_PREEMPT_RT_BASE
@@ -37,10 +37,10 @@ index 2ccccbfcd532..4b016eb6265b 100644
  	/* address of the bounds directory */
  	void __user *bd_addr;
 diff --git a/include/linux/sched.h b/include/linux/sched.h
-index 2be990e9ba51..81afc061de74 100644
+index fc1171e7aa7d..e40226cf9eec 100644
 --- a/include/linux/sched.h
 +++ b/include/linux/sched.h
-@@ -2615,12 +2615,24 @@ extern struct mm_struct * mm_alloc(void);
+@@ -2625,12 +2625,24 @@ extern struct mm_struct * mm_alloc(void);
  
  /* mmdrop drops the mm and the page tables */
  extern void __mmdrop(struct mm_struct *);
@@ -90,7 +90,7 @@ index 7185ea1f9ae1..43b57fd644e4 100644
   * Decrement the use count and release all resources for an mm.
   */
 diff --git a/kernel/sched/core.c b/kernel/sched/core.c
-index ec3d684ad90a..bf3deb8d2db2 100644
+index b57f2df267fc..0bf028acc9f2 100644
 --- a/kernel/sched/core.c
 +++ b/kernel/sched/core.c
 @@ -2627,8 +2627,12 @@ static struct rq *finish_task_switch(struct task_struct *prev)
@@ -129,7 +129,7 @@ index ec3d684ad90a..bf3deb8d2db2 100644
  }
  
  /*
-@@ -5732,6 +5742,10 @@ migration_call(struct notifier_block *nfb, unsigned long action, void *hcpu)
+@@ -5731,6 +5741,10 @@ migration_call(struct notifier_block *nfb, unsigned long action, void *hcpu)
  
  	case CPU_DEAD:
  		calc_load_migrate(rq);
@@ -141,5 +141,5 @@ index ec3d684ad90a..bf3deb8d2db2 100644
  #endif
  	}
 -- 
-2.9.5
+2.14.3
 

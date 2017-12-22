@@ -1,7 +1,7 @@
-From ec2a02f63dda9b728b2f7f63a326ba54afa79934 Mon Sep 17 00:00:00 2001
+From 70c3a2f7bf7a3e02395c1cb67026f7bc81892811 Mon Sep 17 00:00:00 2001
 From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 Date: Thu, 25 Apr 2013 18:12:52 +0200
-Subject: [PATCH 247/377] drm/i915: drop trace_i915_gem_ring_dispatch on rt
+Subject: [PATCH 247/376] drm/i915: drop trace_i915_gem_ring_dispatch on rt
 
 This tracepoint is responsible for:
 
@@ -60,5 +60,5 @@ index 6ed7d63a0688..9da7482ad256 100644
  	i915_gem_execbuffer_move_to_active(vmas, params->request);
  	i915_gem_execbuffer_retire_commands(params);
 -- 
-2.9.5
+2.14.3
 

@@ -1,7 +1,7 @@
-From eeb365597b3990d566cfe4d643a3d2030290aad5 Mon Sep 17 00:00:00 2001
+From 875840c59e46b22cd626f162773356dcef32e7a5 Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Tue, 31 May 2011 16:59:16 +0200
-Subject: [PATCH 088/377] sched: Move task_struct cleanup to RCU
+Subject: [PATCH 088/376] sched: Move task_struct cleanup to RCU
 
 __put_task_struct() does quite some expensive work. We don't want to
 burden random tasks with that.
@@ -13,10 +13,10 @@ Signed-off-by: Thomas Gleixner <tglx@linutronix.de>
  2 files changed, 27 insertions(+), 1 deletion(-)
 
 diff --git a/include/linux/sched.h b/include/linux/sched.h
-index 8f10c94803f8..2be990e9ba51 100644
+index 763fa54f8647..fc1171e7aa7d 100644
 --- a/include/linux/sched.h
 +++ b/include/linux/sched.h
-@@ -1840,6 +1840,9 @@ struct task_struct {
+@@ -1850,6 +1850,9 @@ struct task_struct {
  	unsigned int	sequential_io;
  	unsigned int	sequential_io_avg;
  #endif
@@ -26,7 +26,7 @@ index 8f10c94803f8..2be990e9ba51 100644
  #ifdef CONFIG_DEBUG_ATOMIC_SLEEP
  	unsigned long	task_state_change;
  #endif
-@@ -2049,6 +2052,15 @@ extern struct pid *cad_pid;
+@@ -2059,6 +2062,15 @@ extern struct pid *cad_pid;
  extern void free_task(struct task_struct *tsk);
  #define get_task_struct(tsk) do { atomic_inc(&(tsk)->usage); } while(0)
  
@@ -42,7 +42,7 @@ index 8f10c94803f8..2be990e9ba51 100644
  extern void __put_task_struct(struct task_struct *t);
  
  static inline void put_task_struct(struct task_struct *t)
-@@ -2056,6 +2068,7 @@ static inline void put_task_struct(struct task_struct *t)
+@@ -2066,6 +2078,7 @@ static inline void put_task_struct(struct task_struct *t)
  	if (atomic_dec_and_test(&t->usage))
  		__put_task_struct(t);
  }
@@ -85,5 +85,5 @@ index 788a95dc4957..7185ea1f9ae1 100644
  void __init __weak arch_task_cache_init(void) { }
  
 -- 
-2.9.5
+2.14.3
 

@@ -1,9 +1,8 @@
-From 3f161905d271b51b4a88dcb1fe8ddaab7215bf19 Mon Sep 17 00:00:00 2001
+From d5a877fee019ea77bb8912d532bebd06b0319802 Mon Sep 17 00:00:00 2001
 From: Daniel Wagner <daniel.wagner@siemens.com>
-Date: Tue, 17 Oct 2017 14:14:45 +0200
-Subject: [PATCH 376/377] localversion: Add -rt postfix to version
+Date: Wed, 18 Oct 2017 10:36:53 +0200
+Subject: [PATCH 376/376] Linux 4.4.83-cip8-rt3 REBASE
 
-Signed-off-by: Daniel Wagner <daniel.wagner@siemens.com>
 ---
  localversion-cip-rt | 1 +
  1 file changed, 1 insertion(+)
@@ -11,11 +10,11 @@ Signed-off-by: Daniel Wagner <daniel.wagner@siemens.com>
 
 diff --git a/localversion-cip-rt b/localversion-cip-rt
 new file mode 100644
-index 000000000000..6f206be67cd2
+index 000000000000..1445cd65885c
 --- /dev/null
 +++ b/localversion-cip-rt
 @@ -0,0 +1 @@
-+-rt1
++-rt3
 -- 
-2.9.5
+2.14.3
 

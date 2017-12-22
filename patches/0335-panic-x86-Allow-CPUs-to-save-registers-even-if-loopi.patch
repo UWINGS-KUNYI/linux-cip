@@ -1,7 +1,7 @@
-From 4b39ca3dba1d81e6585250a51c40127c2117714c Mon Sep 17 00:00:00 2001
+From a0b0f65e2c54b2b85ef154971fdd4a5f3937486b Mon Sep 17 00:00:00 2001
 From: Hidehiro Kawai <hidehiro.kawai.ez@hitachi.com>
 Date: Mon, 14 Dec 2015 11:19:10 +0100
-Subject: [PATCH 335/377] panic, x86: Allow CPUs to save registers even if
+Subject: [PATCH 335/376] panic, x86: Allow CPUs to save registers even if
  looping in NMI context
 
 Currently, kdump_nmi_shootdown_cpus(), a subroutine of crash_kexec(),
@@ -221,7 +221,7 @@ index 031a22a2174b..743884d600e8 100644
  
  /*
 diff --git a/kernel/panic.c b/kernel/panic.c
-index bde9df363d58..f169e17d0fa1 100644
+index 26e4cb653b7d..7bdcd0fb18c9 100644
 --- a/kernel/panic.c
 +++ b/kernel/panic.c
 @@ -61,6 +61,15 @@ void __weak panic_smp_self_stop(void)
@@ -254,5 +254,5 @@ index ca9f4bf94da3..fa2e079cc314 100644
  		__this_cpu_write(hard_watchdog_warn, true);
  		return;
 -- 
-2.9.5
+2.14.3
 

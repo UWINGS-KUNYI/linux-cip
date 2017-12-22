@@ -1,7 +1,7 @@
-From d7dc5ae8764fd6237c12e012f9c3dde11d6956db Mon Sep 17 00:00:00 2001
+From 7e2ce4adc145925ee1a2469d139e777daf73f5bd Mon Sep 17 00:00:00 2001
 From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 Date: Sun, 16 Aug 2015 14:27:50 +0200
-Subject: [PATCH 161/377] dump stack: don't disable preemption during trace
+Subject: [PATCH 161/376] dump stack: don't disable preemption during trace
 
 I see here large latencies during a stack dump on x86. The
 preempt_disable() and get_cpu() should forbid moving the task to another
@@ -81,5 +81,5 @@ index 5f1c6266eb30..c331e3fef465 100644
  	pr_cont("\n");
  	show_trace_log_lvl(task, regs, sp, bp, log_lvl);
 -- 
-2.9.5
+2.14.3
 

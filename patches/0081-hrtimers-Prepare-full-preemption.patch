@@ -1,7 +1,7 @@
-From 1dc5711dc4ebf40b21d0e0971f49a5288fa3605e Mon Sep 17 00:00:00 2001
+From 60342758b740ccb470baee05f3d03c21d4654dc2 Mon Sep 17 00:00:00 2001
 From: Ingo Molnar <mingo@elte.hu>
 Date: Fri, 3 Jul 2009 08:29:34 -0500
-Subject: [PATCH 081/377] hrtimers: Prepare full preemption
+Subject: [PATCH 081/376] hrtimers: Prepare full preemption
 
 Make cancellation of a running callback in softirq context safe
 against preemption.
@@ -19,16 +19,16 @@ diff --git a/include/linux/hrtimer.h b/include/linux/hrtimer.h
 index 4a2e499a8b9b..cbbbff1b325a 100644
 --- a/include/linux/hrtimer.h
 +++ b/include/linux/hrtimer.h
-@@ -206,6 +206,9 @@ struct hrtimer_cpu_base {
+@@ -205,6 +205,9 @@ struct hrtimer_cpu_base {
+ 	unsigned int			nr_retries;
  	unsigned int			nr_hangs;
  	unsigned int			max_hang_time;
- #endif
++#endif
 +#ifdef CONFIG_PREEMPT_RT_BASE
 +	wait_queue_head_t		wait;
-+#endif
+ #endif
  	struct hrtimer_clock_base	clock_base[HRTIMER_MAX_CLOCK_BASES];
  } ____cacheline_aligned;
- 
 @@ -415,6 +418,13 @@ static inline void hrtimer_restart(struct hrtimer *timer)
  	hrtimer_start_expires(timer, HRTIMER_MODE_ABS);
  }
@@ -211,5 +211,5 @@ index 81aec84e65e7..464a98155a0e 100644
  	}
  	list_del(&timer->list);
 -- 
-2.9.5
+2.14.3
 

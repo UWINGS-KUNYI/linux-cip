@@ -1,7 +1,7 @@
-From 2f4a3ffcd1c0c258a01e805e3d3e784ccf1cf53b Mon Sep 17 00:00:00 2001
+From ba598ff88ac617216d3053bb2e011c7da474a379 Mon Sep 17 00:00:00 2001
 From: Ingo Molnar <mingo@elte.hu>
 Date: Fri, 3 Jul 2009 08:30:13 -0500
-Subject: [PATCH 062/377] mm/vmstat: Protect per cpu variables with preempt
+Subject: [PATCH 062/376] mm/vmstat: Protect per cpu variables with preempt
  disable on RT
 
 Disable preemption on -RT for the vmstat code. On vanila the code runs in
@@ -92,5 +92,5 @@ index c54fd2924f25..64416fd7c209 100644
  
  void __dec_zone_page_state(struct page *page, enum zone_stat_item item)
 -- 
-2.9.5
+2.14.3
 

@@ -1,7 +1,7 @@
-From 99e469bd9ba89a452026278c54096dcb49909fde Mon Sep 17 00:00:00 2001
+From 51706fe566c99d20e9e340fede542de32b64f56e Mon Sep 17 00:00:00 2001
 From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 Date: Wed, 13 Jan 2016 17:41:53 +0100
-Subject: [PATCH 255/377] move update_migrate_disable() definition
+Subject: [PATCH 255/376] move update_migrate_disable() definition
 
 so it is not within CONFIG_SMP, fixes build on SMP=n
 
@@ -12,7 +12,7 @@ Signed-off-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
  1 file changed, 9 insertions(+), 9 deletions(-)
 
 diff --git a/kernel/sched/core.c b/kernel/sched/core.c
-index 811062593937..ddfcbf3c3fde 100644
+index 492569fc419a..144934a9e446 100644
 --- a/kernel/sched/core.c
 +++ b/kernel/sched/core.c
 @@ -1095,6 +1095,15 @@ void check_preempt_curr(struct rq *rq, struct task_struct *p, int flags)
@@ -48,5 +48,5 @@ index 811062593937..ddfcbf3c3fde 100644
  {
  	struct rq *rq = task_rq(p);
 -- 
-2.9.5
+2.14.3
 

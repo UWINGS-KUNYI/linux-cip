@@ -1,7 +1,7 @@
-From 16bb04b747beb7e59e34879780f97a5a15448328 Mon Sep 17 00:00:00 2001
+From dcef6a1182303bd1fc52b0d1322e006a0ceea168 Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Fri, 17 Jun 2011 12:39:57 +0200
-Subject: [PATCH 031/377] rt: Provide PREEMPT_RT_BASE config switch
+Subject: [PATCH 031/376] rt: Provide PREEMPT_RT_BASE config switch
 
 Introduce PREEMPT_RT_BASE which enables parts of
 PREEMPT_RT_FULL. Forces interrupt threading and enables some of the RT
@@ -55,5 +55,5 @@ index 3f9c97419f02..c669134982ec 100644
  
  config PREEMPT_COUNT
 -- 
-2.9.5
+2.14.3
 

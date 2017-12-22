@@ -1,7 +1,7 @@
-From c3f4323a73b72436bfdc32b92ec24006765b8360 Mon Sep 17 00:00:00 2001
+From 868201733938c021c0f225b2d6043e513dcaf5c6 Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Fri, 3 Jul 2009 08:29:20 -0500
-Subject: [PATCH 012/377] posix-timers: Prevent broadcast signals
+Subject: [PATCH 012/376] posix-timers: Prevent broadcast signals
 
 Posix timers should not send broadcast signals and kernel only
 signals. Prevent it.
@@ -34,5 +34,5 @@ index f2826c35e918..81aec84e65e7 100644
  
  	return task_pid(rtn);
 -- 
-2.9.5
+2.14.3
 

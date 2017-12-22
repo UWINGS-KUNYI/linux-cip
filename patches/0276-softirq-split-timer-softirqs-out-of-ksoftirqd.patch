@@ -1,7 +1,7 @@
-From d796532728d60916ce2e08e7f306ce45e1b6aba6 Mon Sep 17 00:00:00 2001
+From 2463462099ff0818951b977e0cdf84733cab9e7c Mon Sep 17 00:00:00 2001
 From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 Date: Wed, 20 Jan 2016 16:34:17 +0100
-Subject: [PATCH 276/377] softirq: split timer softirqs out of ksoftirqd
+Subject: [PATCH 276/376] softirq: split timer softirqs out of ksoftirqd
 
 The softirqd runs in -RT with SCHED_FIFO (prio 1) and deals mostly with
 timer wakeup which can not happen in hardirq context. The prio has been
@@ -125,10 +125,11 @@ index f4c2e679a7d7..aff764fad236 100644
  }
  
  static inline int ksoftirqd_softirq_pending(void)
-@@ -676,22 +708,37 @@ static inline void _local_bh_enable_nort(void) { }
+@@ -675,23 +707,38 @@ static inline void local_bh_disable_nort(void) { }
+ static inline void _local_bh_enable_nort(void) { }
  
  static inline void ksoftirqd_set_sched_params(unsigned int cpu)
- {
++{
 +	/* Take over all but timer pending softirqs when starting */
 +	local_irq_disable();
 +	current->softirqs_raised = local_softirq_pending() & ~TIMER_SOFTIRQS;
@@ -136,7 +137,7 @@ index f4c2e679a7d7..aff764fad236 100644
 +}
 +
 +static inline void ktimer_softirqd_set_sched_params(unsigned int cpu)
-+{
+ {
  	struct sched_param param = { .sched_priority = 1 };
  
  	sched_setscheduler(current, SCHED_FIFO, &param);
@@ -209,5 +210,5 @@ index f4c2e679a7d7..aff764fad236 100644
  	return 0;
  }
 -- 
-2.9.5
+2.14.3
 

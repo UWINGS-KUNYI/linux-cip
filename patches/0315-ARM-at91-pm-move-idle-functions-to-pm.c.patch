@@ -1,7 +1,7 @@
-From b01e64b20a6b7520e0a6ab649829528509356589 Mon Sep 17 00:00:00 2001
+From 1c32ff50c4888516cc03b85a26e5931ab815615f Mon Sep 17 00:00:00 2001
 From: Alexandre Belloni <alexandre.belloni@free-electrons.com>
 Date: Wed, 30 Sep 2015 01:58:40 +0200
-Subject: [PATCH 315/377] ARM: at91: pm: move idle functions to pm.c
+Subject: [PATCH 315/376] ARM: at91: pm: move idle functions to pm.c
 
 Avoid using code from clk/at91 for PM.
 This also has the bonus effect of setting arm_pm_idle for sama5 platforms.
@@ -213,5 +213,5 @@ index 0b255e7fc718..361ea0c1d3c9 100644
  			  struct clk_range *range)
  {
 -- 
-2.9.5
+2.14.3
 

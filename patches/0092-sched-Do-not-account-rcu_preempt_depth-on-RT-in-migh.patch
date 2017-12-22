@@ -1,7 +1,7 @@
-From ac537f3f81a165b0537ece2f3873e19e347f2919 Mon Sep 17 00:00:00 2001
+From 6b111eb9286b8f1e17c78667b9982278e26e3f1e Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Tue, 7 Jun 2011 09:19:06 +0200
-Subject: [PATCH 092/377] sched: Do not account rcu_preempt_depth on RT in
+Subject: [PATCH 092/376] sched: Do not account rcu_preempt_depth on RT in
  might_sleep()
 
 RT changes the rcu_preempt_depth semantics, so we cannot check for it
@@ -39,10 +39,10 @@ index a0189ba67fde..1eef045c95d1 100644
  
  /* Internal to kernel */
 diff --git a/kernel/sched/core.c b/kernel/sched/core.c
-index 11d7918765b4..388e6112bfa2 100644
+index e479fc0f654e..4f5b6ef1d9d3 100644
 --- a/kernel/sched/core.c
 +++ b/kernel/sched/core.c
-@@ -7758,7 +7758,7 @@ void __init sched_init(void)
+@@ -7773,7 +7773,7 @@ void __init sched_init(void)
  #ifdef CONFIG_DEBUG_ATOMIC_SLEEP
  static inline int preempt_count_equals(int preempt_offset)
  {
@@ -52,5 +52,5 @@ index 11d7918765b4..388e6112bfa2 100644
  	return (nested == preempt_offset);
  }
 -- 
-2.9.5
+2.14.3
 

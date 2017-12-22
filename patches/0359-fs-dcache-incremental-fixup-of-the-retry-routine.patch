@@ -1,7 +1,7 @@
-From 1778d71218d99126247548c3c49fc7556eb20c05 Mon Sep 17 00:00:00 2001
+From 3ba93be4ffd1aff1cdfcb702e0efbcaa248b3f6a Mon Sep 17 00:00:00 2001
 From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 Date: Thu, 15 Sep 2016 18:25:47 +0200
-Subject: [PATCH 359/377] fs/dcache: incremental fixup of the retry routine
+Subject: [PATCH 359/376] fs/dcache: incremental fixup of the retry routine
 
 It has been pointed out by tglx that on UP the non-RT task could spin
 its entire time slice because the lock owner is preempted. This won't
@@ -15,7 +15,7 @@ Signed-off-by: Steven Rostedt <rostedt@goodmis.org>
  1 file changed, 3 insertions(+), 4 deletions(-)
 
 diff --git a/fs/dcache.c b/fs/dcache.c
-index b683ef3813a3..995995130191 100644
+index 79a727f7fb52..1437dd042e13 100644
 --- a/fs/dcache.c
 +++ b/fs/dcache.c
 @@ -40,8 +40,6 @@
@@ -27,7 +27,7 @@ index b683ef3813a3..995995130191 100644
  
  #include "internal.h"
  #include "mount.h"
-@@ -795,10 +793,11 @@ void dput(struct dentry *dentry)
+@@ -822,10 +820,11 @@ void dput(struct dentry *dentry)
  		if (parent == dentry) {
  			/* the task with the highest priority won't schedule */
  			r = cond_resched();
@@ -42,5 +42,5 @@ index b683ef3813a3..995995130191 100644
  	}
  }
 -- 
-2.9.5
+2.14.3
 

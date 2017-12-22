@@ -1,7 +1,7 @@
-From f5b005353f2875f7ee35969ee80f983a3ca21e60 Mon Sep 17 00:00:00 2001
+From 677de4c64e4ef177239e31cc32b090a936c6f168 Mon Sep 17 00:00:00 2001
 From: Bogdan Purcareata <bogdan.purcareata@freescale.com>
 Date: Fri, 24 Apr 2015 15:53:13 +0000
-Subject: [PATCH 188/377] powerpc/kvm: Disable in-kernel MPIC emulation for
+Subject: [PATCH 188/376] powerpc/kvm: Disable in-kernel MPIC emulation for
  PREEMPT_RT_FULL
 
 While converting the openpic emulation code to use a raw_spinlock_t enables
@@ -40,5 +40,5 @@ index c2024ac9d4e8..2303788da7e1 100644
  	select HAVE_KVM_IRQFD
  	select HAVE_KVM_IRQ_ROUTING
 -- 
-2.9.5
+2.14.3
 

@@ -1,7 +1,7 @@
-From 4c8ffed6b8148c14001d1cc72cb9dde266398820 Mon Sep 17 00:00:00 2001
+From cd65e9484b77a26aa813e173b6a74aa1cd4e903e Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Fri, 3 Jul 2009 08:44:31 -0500
-Subject: [PATCH 083/377] hrtimer: Fixup hrtimer callback changes for
+Subject: [PATCH 083/376] hrtimer: Fixup hrtimer callback changes for
  preempt-rt
 
 In preempt-rt we can not call the callbacks which take sleeping locks
@@ -51,7 +51,7 @@ index d5e22d72537b..6f78ca13ffdf 100644
  	unsigned int			active_bases;
  	unsigned int			clock_was_set_seq;
 diff --git a/kernel/sched/core.c b/kernel/sched/core.c
-index ced9cb9da556..41c4b968790a 100644
+index 486e4ac848ca..f4a080b6b22a 100644
 --- a/kernel/sched/core.c
 +++ b/kernel/sched/core.c
 @@ -438,6 +438,7 @@ static void init_rq_hrtick(struct rq *rq)
@@ -337,5 +337,5 @@ index 4f107e320fe8..b690180506b3 100644
  	/* Enable the perf event */
  	watchdog_nmi_enable(cpu);
 -- 
-2.9.5
+2.14.3
 

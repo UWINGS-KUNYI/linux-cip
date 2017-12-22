@@ -1,7 +1,7 @@
-From c480e10d082a44f6b091cf2e6e5a613ce75fa712 Mon Sep 17 00:00:00 2001
+From 7d3082e887421aefbb5bba3c884a14a450beb0c3 Mon Sep 17 00:00:00 2001
 From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 Date: Thu, 29 Sep 2016 18:49:22 +0200
-Subject: [PATCH 360/377] kernel/futex: don't deboost too early
+Subject: [PATCH 360/376] kernel/futex: don't deboost too early
 
 The sequence:
  T1 holds futex
@@ -170,5 +170,5 @@ index 4d13dfa8b35a..0e9a6260441d 100644
  {
  	rt_spin_lock_fastunlock(lock, rt_spin_lock_slowunlock);
 -- 
-2.9.5
+2.14.3
 

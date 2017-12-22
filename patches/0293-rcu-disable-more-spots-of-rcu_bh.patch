@@ -1,7 +1,7 @@
-From a8b54b56e1f9c92ee1df33bd9262a685e41fc617 Mon Sep 17 00:00:00 2001
+From b677a18297c1175d8ff78897d9a8048f25a31142 Mon Sep 17 00:00:00 2001
 From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 Date: Wed, 10 Feb 2016 18:30:56 +0100
-Subject: [PATCH 293/377] rcu: disable more spots of rcu_bh
+Subject: [PATCH 293/376] rcu: disable more spots of rcu_bh
 
 We don't use ru_bh on -RT but we still fork a thread for it and keep it
 as a flavour. No more.
@@ -67,5 +67,5 @@ index 588509d94bbd..2ba8f6c2e81e 100644
  #ifdef CONFIG_PREEMPT_RCU
  extern struct rcu_state rcu_preempt_state;
 -- 
-2.9.5
+2.14.3
 

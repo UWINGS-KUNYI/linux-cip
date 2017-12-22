@@ -1,7 +1,7 @@
-From 1d3b5bf6db7b3d74761d9925f2f084a047de99c1 Mon Sep 17 00:00:00 2001
+From de4a43a22e822f034be4da6ac2f874740bff4c41 Mon Sep 17 00:00:00 2001
 From: Marcelo Tosatti <mtosatti@redhat.com>
 Date: Wed, 8 Apr 2015 20:33:24 -0300
-Subject: [PATCH 208/377] KVM: use simple waitqueue for vcpu->wq
+Subject: [PATCH 208/376] KVM: use simple waitqueue for vcpu->wq
 
 The problem:
 
@@ -117,7 +117,7 @@ index a92d95aee42d..b5766efb5848 100644
  	int ret;
  	int trap;
 diff --git a/arch/powerpc/kvm/book3s_hv.c b/arch/powerpc/kvm/book3s_hv.c
-index 396dc44e783b..b639d1fea6ac 100644
+index 428563b195c3..72ceeb0f21f5 100644
 --- a/arch/powerpc/kvm/book3s_hv.c
 +++ b/arch/powerpc/kvm/book3s_hv.c
 @@ -114,11 +114,11 @@ static bool kvmppc_ipi_thread(int cpu)
@@ -354,5 +354,5 @@ index cb092bd9965b..4132d601ba16 100644
  			if (!kvm_vcpu_eligible_for_directed_yield(vcpu))
  				continue;
 -- 
-2.9.5
+2.14.3
 

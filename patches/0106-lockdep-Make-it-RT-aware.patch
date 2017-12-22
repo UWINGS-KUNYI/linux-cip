@@ -1,7 +1,7 @@
-From d33e48ba80bb6b2862b020b2debf78a871716d80 Mon Sep 17 00:00:00 2001
+From f2fe952ec11c40c60c99333aec487abc45d87f38 Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Sun, 17 Jul 2011 18:51:23 +0200
-Subject: [PATCH 106/377] lockdep: Make it RT aware
+Subject: [PATCH 106/376] lockdep: Make it RT aware
 
 teach lockdep that we don't really do softirqs on -RT.
 
@@ -62,5 +62,5 @@ index 60ace56618f6..e98ee958a353 100644
  	if (!debug_locks)
  		print_irqtrace_events(current);
 -- 
-2.9.5
+2.14.3
 

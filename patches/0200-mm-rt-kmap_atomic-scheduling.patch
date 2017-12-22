@@ -1,7 +1,7 @@
-From 9d770b761fed22d962f1472c8c92574edcae02aa Mon Sep 17 00:00:00 2001
+From 9cec4ae3fe52ce11ee414587f538ca40d3f88d43 Mon Sep 17 00:00:00 2001
 From: Peter Zijlstra <peterz@infradead.org>
 Date: Thu, 28 Jul 2011 10:43:51 +0200
-Subject: [PATCH 200/377] mm, rt: kmap_atomic scheduling
+Subject: [PATCH 200/376] mm, rt: kmap_atomic scheduling
 
 In fact, with migrate_disable() existing one could play games with
 kmap_atomic. You could save/restore the kmap_atomic slots on context
@@ -229,7 +229,7 @@ index bb3f3297062a..1a8a811ae882 100644
  }
  
 diff --git a/include/linux/sched.h b/include/linux/sched.h
-index ef6105ce0726..3e7c09bc8906 100644
+index 0cce1c778852..9d61865f54e3 100644
 --- a/include/linux/sched.h
 +++ b/include/linux/sched.h
 @@ -26,6 +26,7 @@ struct sched_param {
@@ -240,7 +240,7 @@ index ef6105ce0726..3e7c09bc8906 100644
  
  #include <asm/page.h>
  #include <asm/ptrace.h>
-@@ -1858,6 +1859,12 @@ struct task_struct {
+@@ -1868,6 +1869,12 @@ struct task_struct {
  	int softirq_nestcnt;
  	unsigned int softirqs_raised;
  #endif
@@ -302,5 +302,5 @@ index 123bcd3ed4f2..16e8cf26d38a 100644
  unsigned int nr_free_highpages (void)
  {
 -- 
-2.9.5
+2.14.3
 

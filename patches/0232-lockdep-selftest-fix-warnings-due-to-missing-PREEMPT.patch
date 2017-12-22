@@ -1,7 +1,7 @@
-From 0e7f3024a88bab8ac7787e4279ebae5e0bd971e5 Mon Sep 17 00:00:00 2001
+From e573da1b8a776c451b86ae8b9e0d45be93e745a2 Mon Sep 17 00:00:00 2001
 From: Josh Cartwright <josh.cartwright@ni.com>
 Date: Wed, 28 Jan 2015 13:08:45 -0600
-Subject: [PATCH 232/377] lockdep: selftest: fix warnings due to missing
+Subject: [PATCH 232/376] lockdep: selftest: fix warnings due to missing
  PREEMPT_RT conditionals
 
 "lockdep: Selftest: Only do hardirq context test for raw spinlock"
@@ -144,5 +144,5 @@ index 19ae2366a7a9..b93a6103fa4d 100644
   * read-lock / write-lock recursion that is unsafe.
   */
 -- 
-2.9.5
+2.14.3
 

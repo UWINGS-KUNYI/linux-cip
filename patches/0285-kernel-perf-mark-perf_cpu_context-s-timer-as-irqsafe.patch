@@ -1,7 +1,7 @@
-From b287f223bb795e1d85e77fcde3d223e56379c204 Mon Sep 17 00:00:00 2001
+From 420998c773bb22b1c8694c992d10168beee909f6 Mon Sep 17 00:00:00 2001
 From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 Date: Thu, 4 Feb 2016 16:38:10 +0100
-Subject: [PATCH 285/377] kernel/perf: mark perf_cpu_context's timer as irqsafe
+Subject: [PATCH 285/376] kernel/perf: mark perf_cpu_context's timer as irqsafe
 
 Otherwise we get a WARN_ON() backtrace and some events are reported as
 "not counted".
@@ -14,7 +14,7 @@ Signed-off-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
  1 file changed, 1 insertion(+)
 
 diff --git a/kernel/events/core.c b/kernel/events/core.c
-index 1e438af79f5b..ae0f8ebab3c4 100644
+index 562c8e97687e..03166fb2364e 100644
 --- a/kernel/events/core.c
 +++ b/kernel/events/core.c
 @@ -802,6 +802,7 @@ static void __perf_mux_hrtimer_init(struct perf_cpu_context *cpuctx, int cpu)
@@ -26,5 +26,5 @@ index 1e438af79f5b..ae0f8ebab3c4 100644
  
  static int perf_mux_hrtimer_restart(struct perf_cpu_context *cpuctx)
 -- 
-2.9.5
+2.14.3
 

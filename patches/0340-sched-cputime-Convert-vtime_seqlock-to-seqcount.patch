@@ -1,7 +1,7 @@
-From 7cbc64ead5b87a720e24ff35a426fc23471ca69e Mon Sep 17 00:00:00 2001
+From 0efe3f165c0e2a35cbb9aa8bdeedb1471d543d98 Mon Sep 17 00:00:00 2001
 From: Frederic Weisbecker <fweisbec@gmail.com>
 Date: Thu, 19 Nov 2015 16:47:34 +0100
-Subject: [PATCH 340/377] sched/cputime: Convert vtime_seqlock to seqcount
+Subject: [PATCH 340/376] sched/cputime: Convert vtime_seqlock to seqcount
 
 The cputime can only be updated by the current task itself, even in
 vtime case. So we can safely use seqcount instead of seqlock as there
@@ -47,10 +47,10 @@ index c52f61d08fbb..60fadde71a44 100644
  	.vtime_snap_whence = VTIME_SYS,
  #else
 diff --git a/include/linux/sched.h b/include/linux/sched.h
-index a678e2e7b701..fa33c8f9e905 100644
+index 38c55951d504..a672619da806 100644
 --- a/include/linux/sched.h
 +++ b/include/linux/sched.h
-@@ -1544,7 +1544,7 @@ struct task_struct {
+@@ -1554,7 +1554,7 @@ struct task_struct {
  	cputime_t gtime;
  	struct prev_cputime prev_cputime;
  #ifdef CONFIG_VIRT_CPU_ACCOUNTING_GEN
@@ -214,5 +214,5 @@ index ac7559bbb156..558b98af241d 100644
  
  
 -- 
-2.9.5
+2.14.3
 

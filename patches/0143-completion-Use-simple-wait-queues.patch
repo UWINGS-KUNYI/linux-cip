@@ -1,7 +1,7 @@
-From 382c3caa069751fa375e0b2110be19f3d1dc7249 Mon Sep 17 00:00:00 2001
+From e68865ab546cab2ff293e7f36b91f053a5ab7ef1 Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Fri, 11 Jan 2013 11:23:51 +0100
-Subject: [PATCH 143/377] completion: Use simple wait queues
+Subject: [PATCH 143/376] completion: Use simple wait queues
 
 Completions have no long lasting callbacks and therefor do not need
 the complex waitqueue variant. Use simple waitqueues which reduces the
@@ -32,7 +32,7 @@ index f2cd513d54b2..6c0f4c9638a2 100644
  		}
  		break;
 diff --git a/drivers/usb/gadget/function/f_fs.c b/drivers/usb/gadget/function/f_fs.c
-index 6d8f865a2fb7..1ae437a1cd4e 100644
+index 732e6ed5d7b4..98ac05123169 100644
 --- a/drivers/usb/gadget/function/f_fs.c
 +++ b/drivers/usb/gadget/function/f_fs.c
 @@ -1404,7 +1404,7 @@ static void ffs_data_put(struct ffs_data *ffs)
@@ -210,7 +210,7 @@ index 8d0f35debf35..45ebcffd9feb 100644
  }
  EXPORT_SYMBOL(completion_done);
 diff --git a/kernel/sched/core.c b/kernel/sched/core.c
-index fcabe97e3519..45e7a848d246 100644
+index 4fcba765b454..987e6afd0b8d 100644
 --- a/kernel/sched/core.c
 +++ b/kernel/sched/core.c
 @@ -3169,7 +3169,10 @@ void migrate_disable(void)
@@ -238,5 +238,5 @@ index fcabe97e3519..45e7a848d246 100644
  	WARN_ON_ONCE(p->migrate_disable <= 0);
  
 -- 
-2.9.5
+2.14.3
 

@@ -1,7 +1,7 @@
-From 499ca69321bcb5920762c23f460e14fe87bea372 Mon Sep 17 00:00:00 2001
+From 1a2bafd667c3e8e157a16aa8fa214506e7b75341 Mon Sep 17 00:00:00 2001
 From: Steven Rostedt <srostedt@redhat.com>
 Date: Fri, 3 Jul 2009 08:44:29 -0500
-Subject: [PATCH 039/377] ata: Do not disable interrupts in ide code for
+Subject: [PATCH 039/376] ata: Do not disable interrupts in ide code for
  preempt-rt
 
 Use the local_irq_*_nort variants.
@@ -66,5 +66,5 @@ index 7dbba387d12a..65beb7abb4e7 100644
  		buf = page_address(page);
  		consumed = ap->ops->sff_data_xfer(dev,  buf + offset,
 -- 
-2.9.5
+2.14.3
 

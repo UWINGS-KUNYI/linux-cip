@@ -1,7 +1,7 @@
-From 9867237bab5c4aebda97ea0349a8161ed6f07fad Mon Sep 17 00:00:00 2001
+From 2b6d199a5702c21afeec9c12008a10e013f303b1 Mon Sep 17 00:00:00 2001
 From: Alexandre Belloni <alexandre.belloni@free-electrons.com>
 Date: Wed, 27 Jan 2016 14:59:47 +0100
-Subject: [PATCH 311/377] clk: at91: pmc: merge at91_pmc_init in
+Subject: [PATCH 311/376] clk: at91: pmc: merge at91_pmc_init in
  atmel_pmc_probe
 
 at91_pmc_init() doesn't do much anymore, merge it in atmel_pmc_probe().
@@ -73,5 +73,5 @@ index f17a2a1f1e85..01d049d4248a 100644
  
  static void __init of_at91rm9200_pmc_setup(struct device_node *np)
 -- 
-2.9.5
+2.14.3
 

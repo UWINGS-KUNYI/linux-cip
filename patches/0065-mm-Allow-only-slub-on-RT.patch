@@ -1,7 +1,7 @@
-From e81e2cea0bed9570a490e0f65aef15cb63afb6b8 Mon Sep 17 00:00:00 2001
+From e609e9bcace31b4e2442f933c696da84c0d7b175 Mon Sep 17 00:00:00 2001
 From: Ingo Molnar <mingo@elte.hu>
 Date: Fri, 3 Jul 2009 08:44:03 -0500
-Subject: [PATCH 065/377] mm: Allow only slub on RT
+Subject: [PATCH 065/376] mm: Allow only slub on RT
 
 Disable SLAB and SLOB on -RT. Only SLUB is adopted to -RT needs.
 
@@ -32,5 +32,5 @@ index 235c7a2c0d20..0e0759f484f8 100644
  	   SLOB replaces the stock allocator with a drastically simpler
  	   allocator. SLOB is generally more space efficient but
 -- 
-2.9.5
+2.14.3
 

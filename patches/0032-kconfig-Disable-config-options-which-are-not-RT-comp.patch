@@ -1,7 +1,7 @@
-From d1155e9fea47fa915ee6f638acab4ba3e8459c6b Mon Sep 17 00:00:00 2001
+From 242944271e352f6c4b5f1f324f7f98232df7d995 Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Sun, 24 Jul 2011 12:11:43 +0200
-Subject: [PATCH 032/377] kconfig: Disable config options which are not RT
+Subject: [PATCH 032/376] kconfig: Disable config options which are not RT
  compatible
 
 Disable stuff which is known to have issues on RT
@@ -38,5 +38,5 @@ index 97a4e06b15c0..9614351e68b8 100644
  	help
  	  Transparent Hugepages allows the kernel to use huge pages and
 -- 
-2.9.5
+2.14.3
 

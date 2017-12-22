@@ -1,7 +1,7 @@
-From 2302b6e66ad8da276ef57653de4041898b961b6d Mon Sep 17 00:00:00 2001
+From 48e86a9ee0098734391ec0aa7121beacf9bc4c41 Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Wed, 8 Jul 2015 17:14:48 +0200
-Subject: [PATCH 177/377] jump-label: disable if stop_machine() is used
+Subject: [PATCH 177/376] jump-label: disable if stop_machine() is used
 
 Some architectures are using stop_machine() while switching the opcode which
 leads to latency spikes.
@@ -37,5 +37,5 @@ index a1b8ca129a8a..16e3f3843032 100644
  	select HAVE_ARCH_MMAP_RND_BITS if MMU
  	select HAVE_ARCH_SECCOMP_FILTER if (AEABI && !OABI_COMPAT)
 -- 
-2.9.5
+2.14.3
 

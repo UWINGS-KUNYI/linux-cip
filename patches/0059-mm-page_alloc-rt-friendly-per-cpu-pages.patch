@@ -1,7 +1,7 @@
-From f6b28de18f10b106409e834b2dd8bb7b5e7cd3f5 Mon Sep 17 00:00:00 2001
+From e0ad81bea68f351be476508405c858b75d819502 Mon Sep 17 00:00:00 2001
 From: Ingo Molnar <mingo@elte.hu>
 Date: Fri, 3 Jul 2009 08:29:37 -0500
-Subject: [PATCH 059/377] mm: page_alloc: rt-friendly per-cpu pages
+Subject: [PATCH 059/376] mm: page_alloc: rt-friendly per-cpu pages
 
 rt-friendly per-cpu pages: convert the irqs-off per-cpu locking
 method into a preemptible, explicit-per-cpu-locks method.
@@ -17,7 +17,7 @@ Signed-off-by: Thomas Gleixner <tglx@linutronix.de>
  1 file changed, 41 insertions(+), 16 deletions(-)
 
 diff --git a/mm/page_alloc.c b/mm/page_alloc.c
-index d340117a6217..d7950c19477a 100644
+index 0ddf4aaa5bcf..c439494d42b1 100644
 --- a/mm/page_alloc.c
 +++ b/mm/page_alloc.c
 @@ -60,6 +60,7 @@
@@ -208,5 +208,5 @@ index d340117a6217..d7950c19477a 100644
  
  #ifdef CONFIG_MEMORY_HOTREMOVE
 -- 
-2.9.5
+2.14.3
 

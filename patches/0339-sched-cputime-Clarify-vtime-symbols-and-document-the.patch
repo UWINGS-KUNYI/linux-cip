@@ -1,7 +1,7 @@
-From 98f294ab9c825222f258e4b1826963228fdf6a04 Mon Sep 17 00:00:00 2001
+From 0e751b462e9ed68e28e205975558ce3733983ca5 Mon Sep 17 00:00:00 2001
 From: Frederic Weisbecker <fweisbec@gmail.com>
 Date: Thu, 19 Nov 2015 16:47:30 +0100
-Subject: [PATCH 339/377] sched/cputime: Clarify vtime symbols and document
+Subject: [PATCH 339/376] sched/cputime: Clarify vtime symbols and document
  them
 
 VTIME_SLEEPING state happens either when:
@@ -35,10 +35,10 @@ Signed-off-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
  3 files changed, 8 insertions(+), 5 deletions(-)
 
 diff --git a/include/linux/sched.h b/include/linux/sched.h
-index 127c9cd85ee8..a678e2e7b701 100644
+index 8e92168547dd..38c55951d504 100644
 --- a/include/linux/sched.h
 +++ b/include/linux/sched.h
-@@ -1547,8 +1547,11 @@ struct task_struct {
+@@ -1557,8 +1557,11 @@ struct task_struct {
  	seqlock_t vtime_seqlock;
  	unsigned long long vtime_snap;
  	enum {
@@ -96,5 +96,5 @@ index a1aecbedf5b1..ac7559bbb156 100644
  			continue;
  
 -- 
-2.9.5
+2.14.3
 

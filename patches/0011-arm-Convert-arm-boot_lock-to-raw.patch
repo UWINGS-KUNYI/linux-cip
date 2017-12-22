@@ -1,7 +1,7 @@
-From ba22adcaa08b683c9e2df4a64f0db23489a19fc1 Mon Sep 17 00:00:00 2001
+From 783f8f182eca421dbdade23fac06b6e03b7b9ce3 Mon Sep 17 00:00:00 2001
 From: Frank Rowand <frank.rowand@am.sony.com>
 Date: Mon, 19 Sep 2011 14:51:14 -0700
-Subject: [PATCH 011/377] arm: Convert arm boot_lock to raw
+Subject: [PATCH 011/376] arm: Convert arm boot_lock to raw
 
 The arm boot_lock is used by the secondary processor startup code.  The locking
 task is the idle thread, which has idle->sched_class == &idle_sched_class.
@@ -423,5 +423,5 @@ index 53feb90c840c..b4a8d54fc3f3 100644
  	return pen_release != -1 ? -ENOSYS : 0;
  }
 -- 
-2.9.5
+2.14.3
 

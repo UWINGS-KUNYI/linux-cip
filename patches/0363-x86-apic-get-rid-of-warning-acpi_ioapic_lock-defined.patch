@@ -1,7 +1,7 @@
-From 2ca86e10b2caeb6abd99a20fee88c5f5646a3be2 Mon Sep 17 00:00:00 2001
+From b33c8e6f50fa4ee3b6785a7f3b678265ac6770dc Mon Sep 17 00:00:00 2001
 From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 Date: Fri, 21 Oct 2016 10:29:11 +0200
-Subject: [PATCH 363/377] x86/apic: get rid of "warning: 'acpi_ioapic_lock'
+Subject: [PATCH 363/376] x86/apic: get rid of "warning: 'acpi_ioapic_lock'
  defined but not used"
 
 kbuild test robot reported this against the -RT tree:
@@ -32,7 +32,7 @@ Signed-off-by: Steven Rostedt <rostedt@goodmis.org>
  1 file changed, 2 insertions(+)
 
 diff --git a/arch/x86/kernel/acpi/boot.c b/arch/x86/kernel/acpi/boot.c
-index e75907601a41..a29fc4f84fc4 100644
+index 1e5eb9f2ff5f..50df2c8baced 100644
 --- a/arch/x86/kernel/acpi/boot.c
 +++ b/arch/x86/kernel/acpi/boot.c
 @@ -87,7 +87,9 @@ static u64 acpi_lapic_addr __initdata = APIC_DEFAULT_PHYS_BASE;
@@ -46,5 +46,5 @@ index e75907601a41..a29fc4f84fc4 100644
  /* --------------------------------------------------------------------------
                                Boot-time Configuration
 -- 
-2.9.5
+2.14.3
 

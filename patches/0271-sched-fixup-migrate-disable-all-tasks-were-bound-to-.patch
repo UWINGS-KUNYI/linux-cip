@@ -1,7 +1,7 @@
-From 580ce5b496bdb0ab9eb9a58f9471ee8532220a43 Mon Sep 17 00:00:00 2001
+From 6c633228cbd372773b038a75e6ae90c856722031 Mon Sep 17 00:00:00 2001
 From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 Date: Thu, 21 Jan 2016 15:58:56 +0100
-Subject: [PATCH 271/377] sched: fixup migrate disable (all tasks were bound to
+Subject: [PATCH 271/376] sched: fixup migrate disable (all tasks were bound to
  CPU0)
 
 Includes:
@@ -38,10 +38,10 @@ Signed-off-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
  6 files changed, 48 insertions(+), 104 deletions(-)
 
 diff --git a/include/linux/sched.h b/include/linux/sched.h
-index c1b0eb7a3338..686c25164c8d 100644
+index 6e350aa1441b..bd5983dafc8b 100644
 --- a/include/linux/sched.h
 +++ b/include/linux/sched.h
-@@ -3293,14 +3293,19 @@ static inline int __migrate_disabled(struct task_struct *p)
+@@ -3303,14 +3303,19 @@ static inline int __migrate_disabled(struct task_struct *p)
  /* Future-safe accessor for struct task_struct's cpus_allowed. */
  static inline const struct cpumask *tsk_cpus_allowed(struct task_struct *p)
  {
@@ -65,7 +65,7 @@ index c1b0eb7a3338..686c25164c8d 100644
  extern long sched_getaffinity(pid_t pid, struct cpumask *mask);
  
 diff --git a/kernel/sched/core.c b/kernel/sched/core.c
-index ddfcbf3c3fde..dbc0192a3137 100644
+index 144934a9e446..0b19f03312be 100644
 --- a/kernel/sched/core.c
 +++ b/kernel/sched/core.c
 @@ -1095,15 +1095,6 @@ void check_preempt_curr(struct rq *rq, struct task_struct *p, int flags)
@@ -477,5 +477,5 @@ index 96cecc267432..4ac6937f4a65 100644
  #endif /* CONFIG_SMP */
  		if (p->prio < rq->curr->prio)
 -- 
-2.9.5
+2.14.3
 

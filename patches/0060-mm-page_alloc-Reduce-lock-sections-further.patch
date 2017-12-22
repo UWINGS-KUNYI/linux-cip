@@ -1,7 +1,7 @@
-From 0701bc71c3007274221035b05e7c2aebbde15453 Mon Sep 17 00:00:00 2001
+From fa9e60dccea17b46c33667f194f6f9224bcb0d1f Mon Sep 17 00:00:00 2001
 From: Peter Zijlstra <peterz@infradead.org>
 Date: Fri, 3 Jul 2009 08:44:37 -0500
-Subject: [PATCH 060/377] mm: page_alloc: Reduce lock sections further
+Subject: [PATCH 060/376] mm: page_alloc: Reduce lock sections further
 
 Split out the pages which are to be freed into a separate list and
 call free_pages_bulk() outside of the percpu page allocator locks.
@@ -13,7 +13,7 @@ Signed-off-by: Thomas Gleixner <tglx@linutronix.de>
  1 file changed, 63 insertions(+), 26 deletions(-)
 
 diff --git a/mm/page_alloc.c b/mm/page_alloc.c
-index d7950c19477a..526b91c2164e 100644
+index c439494d42b1..7c4bcd54445f 100644
 --- a/mm/page_alloc.c
 +++ b/mm/page_alloc.c
 @@ -818,7 +818,7 @@ static inline int free_pages_check(struct page *page)
@@ -199,5 +199,5 @@ index d7950c19477a..526b91c2164e 100644
  
  out:
 -- 
-2.9.5
+2.14.3
 

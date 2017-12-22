@@ -1,7 +1,7 @@
-From 429f7f5e1dd2eb43a36e26835b1bfee93e6fbbf0 Mon Sep 17 00:00:00 2001
+From 0fcfc0d04f78d82b6b63e328ddfd9fba9ada9526 Mon Sep 17 00:00:00 2001
 From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 Date: Thu, 11 Feb 2016 22:06:28 +0100
-Subject: [PATCH 306/377] kernel: sched: Fix preempt_disable_ip recodring for
+Subject: [PATCH 306/376] kernel: sched: Fix preempt_disable_ip recodring for
  preempt_disable()
 
 preempt_disable() invokes preempt_count_add() which saves the caller in
@@ -47,7 +47,7 @@ index 60048c50404e..f2cd67624f18 100644
    extern void time_hardirqs_on(unsigned long a0, unsigned long a1);
    extern void time_hardirqs_off(unsigned long a0, unsigned long a1);
 diff --git a/include/linux/sched.h b/include/linux/sched.h
-index 686c25164c8d..4132ab973a52 100644
+index bd5983dafc8b..4971a4433a56 100644
 --- a/include/linux/sched.h
 +++ b/include/linux/sched.h
 @@ -183,8 +183,6 @@ extern void update_cpu_load_nohz(void);
@@ -60,7 +60,7 @@ index 686c25164c8d..4132ab973a52 100644
  
  struct seq_file;
 diff --git a/kernel/sched/core.c b/kernel/sched/core.c
-index c028e47b9afd..4b9de3446fa0 100644
+index fabc46387436..6358d6f66189 100644
 --- a/kernel/sched/core.c
 +++ b/kernel/sched/core.c
 @@ -3064,16 +3064,6 @@ u64 scheduler_tick_max_deferment(void)
@@ -115,5 +115,5 @@ index 2ca63cc1469e..cb9c1d5dee10 100644
  }
  EXPORT_SYMBOL(__local_bh_disable_ip);
 -- 
-2.9.5
+2.14.3
 

@@ -1,7 +1,7 @@
-From d95b1bc516922120bab937764e2c55611f750b45 Mon Sep 17 00:00:00 2001
+From 3cf3568006955adaf6ca0e48e9c141e5aac22eb5 Mon Sep 17 00:00:00 2001
 From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 Date: Wed, 13 Jan 2016 17:47:11 +0100
-Subject: [PATCH 259/377] fix compile for CONFIG_MISSED_TIMER_OFFSETS_HIST
+Subject: [PATCH 259/376] fix compile for CONFIG_MISSED_TIMER_OFFSETS_HIST
 
 Reported-by: kernel test robot <ying.huang@linux.intel.com>
 Signed-off-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
@@ -45,5 +45,5 @@ index 85109c4f0f5a..c2f84c56ee9b 100644
  
  /*
 -- 
-2.9.5
+2.14.3
 

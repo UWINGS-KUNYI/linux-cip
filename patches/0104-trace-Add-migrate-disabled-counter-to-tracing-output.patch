@@ -1,7 +1,7 @@
-From 9364e71023401e00731748b337a246c7fac28f11 Mon Sep 17 00:00:00 2001
+From 85eeb5c0b47d1a9b48b4fe37afd6def4fd2f08d6 Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Sun, 17 Jul 2011 21:56:42 +0200
-Subject: [PATCH 104/377] trace: Add migrate-disabled counter to tracing output
+Subject: [PATCH 104/376] trace: Add migrate-disabled counter to tracing output
 
 Signed-off-by: Thomas Gleixner <tglx@linutronix.de>
 ---
@@ -25,11 +25,11 @@ index 925730bc9fc1..28ece38f2f95 100644
  
  #define TRACE_EVENT_TYPE_MAX						\
 diff --git a/kernel/trace/trace.c b/kernel/trace/trace.c
-index 4c21c0b7dc91..cd5bb6f21cdf 100644
+index d59ebd9d21df..b66bf99733e9 100644
 --- a/kernel/trace/trace.c
 +++ b/kernel/trace/trace.c
 @@ -1663,6 +1663,8 @@ tracing_generic_entry_update(struct trace_entry *entry, unsigned long flags,
- 		((pc & SOFTIRQ_MASK) ? TRACE_FLAG_SOFTIRQ : 0) |
+ 		((pc & SOFTIRQ_OFFSET) ? TRACE_FLAG_SOFTIRQ : 0) |
  		(tif_need_resched() ? TRACE_FLAG_NEED_RESCHED : 0) |
  		(test_preempt_need_resched() ? TRACE_FLAG_PREEMPT_RESCHED : 0);
 +
@@ -81,5 +81,5 @@ index 282982195e09..d7192cbff44a 100644
  }
  
 -- 
-2.9.5
+2.14.3
 

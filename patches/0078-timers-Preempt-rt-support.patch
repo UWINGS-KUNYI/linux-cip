@@ -1,7 +1,7 @@
-From 449acef5f5135a4ecda71692a7fd9d89c17c012b Mon Sep 17 00:00:00 2001
+From 1520c21ae99b41c2b6562456fa9e23b0c54e1d85 Mon Sep 17 00:00:00 2001
 From: Ingo Molnar <mingo@elte.hu>
 Date: Fri, 3 Jul 2009 08:30:20 -0500
-Subject: [PATCH 078/377] timers: Preempt-rt support
+Subject: [PATCH 078/376] timers: Preempt-rt support
 
 The base->lock is a sleeping lock. Try not to workaround with a
 spin_trylock(). The rt-mutex lock is not irq save even the try-lock
@@ -56,5 +56,5 @@ index 5fa215eefa52..2230419c5155 100644
  
  static int timer_cpu_notify(struct notifier_block *self,
 -- 
-2.9.5
+2.14.3
 

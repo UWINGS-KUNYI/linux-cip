@@ -1,7 +1,7 @@
-From 0fc11e0e1cf321aac31b8920225029e5fdfbbafd Mon Sep 17 00:00:00 2001
+From be23ddbe3fb1c02ffe13f27664a752e99df12394 Mon Sep 17 00:00:00 2001
 From: Alexandre Belloni <alexandre.belloni@free-electrons.com>
 Date: Thu, 17 Sep 2015 15:26:46 +0200
-Subject: [PATCH 312/377] clk: at91: pmc: move pmc structures to C file
+Subject: [PATCH 312/376] clk: at91: pmc: move pmc structures to C file
 
 pmc.c is now the only user of struct at91_pmc*, move their definition in
 the C file.
@@ -56,5 +56,5 @@ index b06a332b056a..5771fff0ee3f 100644
  			  struct clk_range *range);
  
 -- 
-2.9.5
+2.14.3
 

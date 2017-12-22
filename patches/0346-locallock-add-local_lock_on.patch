@@ -1,7 +1,7 @@
-From 71151709ba9a01230d43cde62f64a43f210ffb81 Mon Sep 17 00:00:00 2001
+From 142aff037d3872759a70d5bcefe3122ccea278a1 Mon Sep 17 00:00:00 2001
 From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 Date: Fri, 27 May 2016 15:11:51 +0200
-Subject: [PATCH 346/377] locallock: add local_lock_on()
+Subject: [PATCH 346/376] locallock: add local_lock_on()
 
 Signed-off-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 Signed-off-by: Steven Rostedt <rostedt@goodmis.org>
@@ -34,5 +34,5 @@ index 6fe5928fc2ab..e572a3971631 100644
  {
  	spin_lock_irqsave(&lv->lock, lv->flags);
 -- 
-2.9.5
+2.14.3
 

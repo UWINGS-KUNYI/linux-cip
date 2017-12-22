@@ -1,7 +1,7 @@
-From 64e7c9d4b773608f5f25bc8a868ba53ae94fa7a5 Mon Sep 17 00:00:00 2001
+From 8472af734a505c29f3f82b5066e5f1222f460fda Mon Sep 17 00:00:00 2001
 From: Ingo Molnar <mingo@elte.hu>
 Date: Fri, 3 Jul 2009 08:29:27 -0500
-Subject: [PATCH 021/377] x86/ioapic: Do not unmask io_apic when interrupt is
+Subject: [PATCH 021/376] x86/ioapic: Do not unmask io_apic when interrupt is
  in progress
 
 With threaded interrupts we might see an interrupt in progress on
@@ -14,7 +14,7 @@ Signed-off-by: Thomas Gleixner <tglx@linutronix.de>
  1 file changed, 2 insertions(+), 1 deletion(-)
 
 diff --git a/arch/x86/kernel/apic/io_apic.c b/arch/x86/kernel/apic/io_apic.c
-index 1e5d2f07416b..ac0127bb155e 100644
+index fc91c98bee01..29c4f1b078a1 100644
 --- a/arch/x86/kernel/apic/io_apic.c
 +++ b/arch/x86/kernel/apic/io_apic.c
 @@ -1711,7 +1711,8 @@ static bool io_apic_level_ack_pending(struct mp_chip_data *data)
@@ -28,5 +28,5 @@ index 1e5d2f07416b..ac0127bb155e 100644
  		return true;
  	}
 -- 
-2.9.5
+2.14.3
 

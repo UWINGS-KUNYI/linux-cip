@@ -1,7 +1,7 @@
-From 3e212640603337ad4be0da9dba56bef2760a0b03 Mon Sep 17 00:00:00 2001
+From 17576ba0f6075a861ec59f786bb16065c75eba4f Mon Sep 17 00:00:00 2001
 From: Carsten Emde <C.Emde@osadl.org>
 Date: Tue, 19 Jul 2011 13:53:12 +0100
-Subject: [PATCH 024/377] hwlatdetect.patch
+Subject: [PATCH 024/376] hwlatdetect.patch
 
 Jon Masters developed this wonderful SMI detector. For details please
 consult Documentation/hwlat_detector.txt. It could be ported to Linux
@@ -1358,5 +1358,5 @@ index 000000000000..6864f3c24c8b
 +module_init(detector_init);
 +module_exit(detector_exit);
 -- 
-2.9.5
+2.14.3
 

@@ -1,7 +1,7 @@
-From 6802455472957383d32cedfe72444cb32773d4b8 Mon Sep 17 00:00:00 2001
+From d0bd1384e565f1a1c984b8f7fc27036e341db175 Mon Sep 17 00:00:00 2001
 From: Grygorii Strashko <grygorii.strashko@ti.com>
 Date: Fri, 9 Oct 2015 09:25:49 -0500
-Subject: [PATCH 181/377] net/core/cpuhotplug: Drain input_pkt_queue lockless
+Subject: [PATCH 181/376] net/core/cpuhotplug: Drain input_pkt_queue lockless
 
 I can constantly see below error report with 4.1 RT-kernel on TI ARM dra7-evm
 if I'm trying to unplug cpu1:
@@ -35,10 +35,10 @@ Cc: stable-rt@vger.kernel.org
  1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/net/core/dev.c b/net/core/dev.c
-index 2800f1ea296e..6fdfc25ee83c 100644
+index d6a842978e50..1b32af770cdc 100644
 --- a/net/core/dev.c
 +++ b/net/core/dev.c
-@@ -7520,7 +7520,7 @@ static int dev_cpu_callback(struct notifier_block *nfb,
+@@ -7538,7 +7538,7 @@ static int dev_cpu_callback(struct notifier_block *nfb,
  		netif_rx_ni(skb);
  		input_queue_head_incr(oldsd);
  	}
@@ -48,5 +48,5 @@ index 2800f1ea296e..6fdfc25ee83c 100644
  		input_queue_head_incr(oldsd);
  	}
 -- 
-2.9.5
+2.14.3
 

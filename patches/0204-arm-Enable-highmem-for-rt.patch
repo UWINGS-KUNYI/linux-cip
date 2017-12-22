@@ -1,7 +1,7 @@
-From edc40b8fa00bfb27c74dce65cddf1e728128c7ac Mon Sep 17 00:00:00 2001
+From db87c44355d557936cb2e7c4db686ca7e7e0951e Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Wed, 13 Feb 2013 11:03:11 +0100
-Subject: [PATCH 204/377] arm: Enable highmem for rt
+Subject: [PATCH 204/376] arm: Enable highmem for rt
 
 fixup highmem for ARM.
 
@@ -149,5 +149,5 @@ index 04ec5c35c2d5..a117a33ef72c 100644
  #include <asm/cacheflush.h>
  
 -- 
-2.9.5
+2.14.3
 

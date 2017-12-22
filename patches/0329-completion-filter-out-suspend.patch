@@ -1,7 +1,7 @@
-From 9aad81ddadd38544c81ffa2566ce1e9463a45052 Mon Sep 17 00:00:00 2001
+From dc760031aac47eb695e94a9e8e927f6c4bfd63c4 Mon Sep 17 00:00:00 2001
 From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 Date: Fri, 1 Apr 2016 11:47:54 +0200
-Subject: [PATCH 329/377] completion: filter out suspend
+Subject: [PATCH 329/376] completion: filter out suspend
 
 Clark Williams that he saw a few backtraces while comming out of
 suspend. So for now we filter suspends out.
@@ -116,5 +116,5 @@ index 8459561f0379..205fe36868f9 100644
  EXPORT_SYMBOL(swake_up_all_locked);
  
 -- 
-2.9.5
+2.14.3
 

@@ -1,7 +1,7 @@
-From fa4c861681469e37c42cd949f591ad1c02972e3b Mon Sep 17 00:00:00 2001
+From 70d00ccc7d732ecec95a0eee7d0ada22d6300262 Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Sat, 1 May 2010 18:29:35 +0200
-Subject: [PATCH 190/377] ARM: at91: tclib: Default to tclib timer for RT
+Subject: [PATCH 190/376] ARM: at91: tclib: Default to tclib timer for RT
 
 RT is not too happy about the shared timer interrupt in AT91
 devices. Default to tclib timer for RT.
@@ -33,5 +33,5 @@ index 0068f8f7cf84..6f7e99ad6e29 100644
  	  Select this to use 32 KiHz base clock rate as TC block clock
  	  source for clock events.
 -- 
-2.9.5
+2.14.3
 

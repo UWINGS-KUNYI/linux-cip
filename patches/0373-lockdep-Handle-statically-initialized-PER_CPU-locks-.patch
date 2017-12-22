@@ -1,7 +1,7 @@
-From 19152ebe1be5daa2be85534df2e3d3e822fbc388 Mon Sep 17 00:00:00 2001
+From f2252cc8d9288f87f2dd15e7154e271ab5101435 Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Fri, 17 Feb 2017 19:44:39 +0100
-Subject: [PATCH 373/377] lockdep: Handle statically initialized PER_CPU locks
+Subject: [PATCH 373/376] lockdep: Handle statically initialized PER_CPU locks
  proper
 
 If a PER_CPU struct which contains a spin_lock is statically initialized
@@ -239,7 +239,7 @@ index ef6353f0adbd..33ccbac7cdb8 100644
  {
  #ifdef CONFIG_SMP
  	const size_t static_size = __per_cpu_end - __per_cpu_start;
-@@ -1305,16 +1294,36 @@ bool is_kernel_percpu_address(unsigned long addr)
+@@ -1305,15 +1294,35 @@ bool is_kernel_percpu_address(unsigned long addr)
  
  	for_each_possible_cpu(cpu) {
  		void *start = per_cpu_ptr(base, cpu);
@@ -258,7 +258,7 @@ index ef6353f0adbd..33ccbac7cdb8 100644
  	return false;
  }
  
- /**
++/**
 + * is_kernel_percpu_address - test whether address is from static percpu area
 + * @addr: address to test
 + *
@@ -274,10 +274,9 @@ index ef6353f0adbd..33ccbac7cdb8 100644
 +	return __is_kernel_percpu_address(addr, NULL);
 +}
 +
-+/**
+ /**
   * per_cpu_ptr_to_phys - convert translated percpu address to physical address
   * @addr: the address to be converted to physical address
-  *
 -- 
-2.9.5
+2.14.3
 

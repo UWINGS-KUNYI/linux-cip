@@ -1,7 +1,7 @@
-From 841b90127057c8c27eb5d4496f94e270b9ade3c4 Mon Sep 17 00:00:00 2001
+From f60b706c33c887f90a9284d104bec654e34ff8f4 Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Mon, 18 Jul 2011 17:08:34 +0200
-Subject: [PATCH 198/377] powerpc: Disable highmem on RT
+Subject: [PATCH 198/376] powerpc: Disable highmem on RT
 
 The current highmem handling on -RT is not compatible and needs fixups.
 
@@ -24,5 +24,5 @@ index 3261b112c80a..52a9853b8ebf 100644
  source kernel/Kconfig.hz
  source kernel/Kconfig.preempt
 -- 
-2.9.5
+2.14.3
 

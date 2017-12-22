@@ -1,7 +1,7 @@
-From 9295a38a563cc625c2faabf069f21ddd31cbf980 Mon Sep 17 00:00:00 2001
+From f72d0530b16d07859bd02f68ccd44a64dfb5e64a Mon Sep 17 00:00:00 2001
 From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 Date: Wed, 9 Mar 2016 11:24:03 +0100
-Subject: [PATCH 321/377] Add upstream swait
+Subject: [PATCH 321/376] Add upstream swait
 
 This patch includes the chanages queued for upstream currently sitting in
 the TIP tree:
@@ -51,10 +51,10 @@ Signed-off-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
  delete mode 100644 kernel/sched/wait-simple.c
 
 diff --git a/Makefile b/Makefile
-index 7331d6b86046..562e3224b52a 100644
+index 01eb8898296e..e5a4d097a755 100644
 --- a/Makefile
 +++ b/Makefile
-@@ -785,6 +785,9 @@ KBUILD_CFLAGS   += $(call cc-option,-Werror=strict-prototypes)
+@@ -794,6 +794,9 @@ KBUILD_CFLAGS   += $(call cc-option,-Werror=strict-prototypes)
  # Prohibit date/time macros, which would make the build non-deterministic
  KBUILD_CFLAGS   += $(call cc-option,-Werror=date-time)
  
@@ -159,7 +159,7 @@ index b5766efb5848..20376580583f 100644
  	int ret;
  	int trap;
 diff --git a/arch/powerpc/kvm/book3s_hv.c b/arch/powerpc/kvm/book3s_hv.c
-index b639d1fea6ac..b5f87b011baf 100644
+index 72ceeb0f21f5..4c42c3935025 100644
 --- a/arch/powerpc/kvm/book3s_hv.c
 +++ b/arch/powerpc/kvm/book3s_hv.c
 @@ -114,11 +114,11 @@ static bool kvmppc_ipi_thread(int cpu)
@@ -338,7 +338,7 @@ index 541f7248dd38..106fac4d59a1 100644
  
  bool blk_mq_can_queue(struct blk_mq_hw_ctx *hctx)
 diff --git a/drivers/usb/gadget/function/f_fs.c b/drivers/usb/gadget/function/f_fs.c
-index 1ae437a1cd4e..dd14a8e2f470 100644
+index 98ac05123169..3690c1b8fc4c 100644
 --- a/drivers/usb/gadget/function/f_fs.c
 +++ b/drivers/usb/gadget/function/f_fs.c
 @@ -1404,7 +1404,7 @@ static void ffs_data_put(struct ffs_data *ffs)
@@ -1493,5 +1493,5 @@ index 4132d601ba16..133e7fa2ec8b 100644
  			if (!kvm_vcpu_eligible_for_directed_yield(vcpu))
  				continue;
 -- 
-2.9.5
+2.14.3
 

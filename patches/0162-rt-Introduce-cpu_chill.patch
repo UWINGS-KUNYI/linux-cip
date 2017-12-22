@@ -1,7 +1,7 @@
-From c72c698d38da621b71d36015d28914750b2b216f Mon Sep 17 00:00:00 2001
+From d70341389cbeb6cc9c8c42585b613c07b01df9a8 Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Wed, 7 Mar 2012 20:51:03 +0100
-Subject: [PATCH 162/377] rt: Introduce cpu_chill()
+Subject: [PATCH 162/376] rt: Introduce cpu_chill()
 
 Retry loops on RT might loop forever when the modifying side was
 preempted. Add cpu_chill() to replace cpu_relax(). cpu_chill()
@@ -132,5 +132,5 @@ index a6295ae8d16c..83e44715e365 100644
   * Functions related to boot-time initialization:
   */
 -- 
-2.9.5
+2.14.3
 

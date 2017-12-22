@@ -1,7 +1,7 @@
-From 5a1186436b60e7576a4ef8e7a95fd803badfac63 Mon Sep 17 00:00:00 2001
+From dc36397736dee58ff814e9cfced18c33b4e670ee Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Wed, 15 Jun 2011 12:36:06 +0200
-Subject: [PATCH 101/377] hotplug: Lightweight get online cpus
+Subject: [PATCH 101/376] hotplug: Lightweight get online cpus
 
 get_online_cpus() is a heavy weight function which involves a global
 mutex. migrate_disable() wants a simpler construct which prevents only
@@ -208,5 +208,5 @@ index 40d20bf5de28..cbc70b472665 100644
  	if (!err)
  		cpu_notify_nofail(CPU_POST_DEAD | mod, hcpu);
 -- 
-2.9.5
+2.14.3
 

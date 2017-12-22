@@ -1,7 +1,7 @@
-From 4343be3b3c945c8f742100a00e397385bc4a3c26 Mon Sep 17 00:00:00 2001
+From 4cb8d19bf282d1395dfdc15bb7f6283ca43c05ba Mon Sep 17 00:00:00 2001
 From: Tiejun Chen <tiejun.chen@windriver.com>
 Date: Thu, 7 Nov 2013 10:06:07 +0800
-Subject: [PATCH 223/377] cpu_down: move migrate_enable() back
+Subject: [PATCH 223/376] cpu_down: move migrate_enable() back
 
 Commit 08c1ab68, "hotplug-use-migrate-disable.patch", intends to
 use migrate_enable()/migrate_disable() to replace that combination
@@ -54,5 +54,5 @@ index 04987ff893a3..60867d04bcf6 100644
  	if (!err)
  		cpu_notify_nofail(CPU_POST_DEAD | mod, hcpu);
 -- 
-2.9.5
+2.14.3
 

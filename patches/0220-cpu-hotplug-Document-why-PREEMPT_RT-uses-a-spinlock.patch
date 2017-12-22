@@ -1,7 +1,7 @@
-From 7abeae1ce1a746a5e97bf80469e513d632b9f235 Mon Sep 17 00:00:00 2001
+From c3f6c316c726c230bebba0507b0ee313dd813b19 Mon Sep 17 00:00:00 2001
 From: Steven Rostedt <rostedt@goodmis.org>
 Date: Thu, 5 Dec 2013 09:16:52 -0500
-Subject: [PATCH 220/377] cpu hotplug: Document why PREEMPT_RT uses a spinlock
+Subject: [PATCH 220/376] cpu hotplug: Document why PREEMPT_RT uses a spinlock
 
 The patch:
 
@@ -57,5 +57,5 @@ index cf35405fd186..b90f087335b8 100644
  #else
  	struct mutex mutex;
 -- 
-2.9.5
+2.14.3
 

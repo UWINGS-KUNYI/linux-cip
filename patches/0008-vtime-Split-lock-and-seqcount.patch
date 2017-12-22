@@ -1,7 +1,7 @@
-From 094e266e87ab62b05458f423570d49cb852d4cf2 Mon Sep 17 00:00:00 2001
+From 2efd55ef9628e6f209269e281b24bf7578ca0bb1 Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Tue, 23 Jul 2013 15:45:51 +0200
-Subject: [PATCH 008/377] vtime: Split lock and seqcount
+Subject: [PATCH 008/376] vtime: Split lock and seqcount
 
 Replace vtime_seqlock seqlock with a simple seqcounter and a rawlock
 so it can taken in atomic context on RT.
@@ -29,10 +29,10 @@ index 1c1ff7e4faa4..6b42f297c53e 100644
  	.vtime_snap_whence = VTIME_SYS,
  #else
 diff --git a/include/linux/sched.h b/include/linux/sched.h
-index 2e65a600dd63..868496b6b654 100644
+index e53ce7381dc3..72c3501b7aeb 100644
 --- a/include/linux/sched.h
 +++ b/include/linux/sched.h
-@@ -1526,7 +1526,8 @@ struct task_struct {
+@@ -1536,7 +1536,8 @@ struct task_struct {
  	cputime_t gtime;
  	struct prev_cputime prev_cputime;
  #ifdef CONFIG_VIRT_CPU_ACCOUNTING_GEN
@@ -214,5 +214,5 @@ index a1aecbedf5b1..09c2e7ada00a 100644
  
  
 -- 
-2.9.5
+2.14.3
 

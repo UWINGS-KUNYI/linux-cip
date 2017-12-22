@@ -1,7 +1,7 @@
-From f3dc083ece4476fba0239e9d115c074dc976d075 Mon Sep 17 00:00:00 2001
+From 5bc3dc9291b93c39e85347bb236bb4d2e63f7fb5 Mon Sep 17 00:00:00 2001
 From: Paul Gortmaker <paul.gortmaker@windriver.com>
 Date: Fri, 21 Jun 2013 15:07:25 -0400
-Subject: [PATCH 053/377] list_bl: Make list head locking RT safe
+Subject: [PATCH 053/376] list_bl: Make list head locking RT safe
 
 As per changes in include/linux/jbd_common.h for avoiding the
 bit_spin_locks on RT ("fs: jbd/jbd2: Make state lock and journal
@@ -116,5 +116,5 @@ index 8132214e8efd..44f0b5560473 100644
  
  static inline bool hlist_bl_is_locked(struct hlist_bl_head *b)
 -- 
-2.9.5
+2.14.3
 

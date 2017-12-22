@@ -1,7 +1,7 @@
-From cd2b0de612489cbfb5f544a0f42e8e9ea409eac6 Mon Sep 17 00:00:00 2001
+From 5ac61dc1adea87ab156201b12a3b22ef42f94382 Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Fri, 26 Oct 2012 18:50:54 +0100
-Subject: [PATCH 237/377] sched: Add support for lazy preemption
+Subject: [PATCH 237/376] sched: Add support for lazy preemption
 
 It has become an obsession to mitigate the determinism vs. throughput
 loss of RT. Looking at the mainline semantics of preemption points
@@ -169,10 +169,10 @@ index 5f733773f54e..1cfb1cb72354 100644
  } while (0)
  
 diff --git a/include/linux/sched.h b/include/linux/sched.h
-index e7afbb56e63f..f76b976853bf 100644
+index a98dee6b451a..4a4eb031c440 100644
 --- a/include/linux/sched.h
 +++ b/include/linux/sched.h
-@@ -2973,6 +2973,43 @@ static inline int test_tsk_need_resched(struct task_struct *tsk)
+@@ -2983,6 +2983,43 @@ static inline int test_tsk_need_resched(struct task_struct *tsk)
  	return unlikely(test_tsk_thread_flag(tsk,TIF_NEED_RESCHED));
  }
  
@@ -269,7 +269,7 @@ index f8a2982bdbde..11dbe26a8279 100644
  	prompt "Preemption Model"
  	default PREEMPT_NONE
 diff --git a/kernel/sched/core.c b/kernel/sched/core.c
-index 9a7cf99a0adc..b7d5f75f6fe1 100644
+index cd958d6ab71e..27725f314a3a 100644
 --- a/kernel/sched/core.c
 +++ b/kernel/sched/core.c
 @@ -603,6 +603,38 @@ void resched_curr(struct rq *rq)
@@ -462,7 +462,7 @@ index 11258a0feae7..6d28fcd08872 100644
  
  /*
 diff --git a/kernel/sched/sched.h b/kernel/sched/sched.h
-index c47acea12956..ae26df3bd63f 100644
+index b5b2e4ff4717..bdae128d0c38 100644
 --- a/kernel/sched/sched.h
 +++ b/kernel/sched/sched.h
 @@ -1300,6 +1300,15 @@ extern void init_sched_fair_class(void);
@@ -482,7 +482,7 @@ index c47acea12956..ae26df3bd63f 100644
  extern void init_rt_bandwidth(struct rt_bandwidth *rt_b, u64 period, u64 runtime);
  
 diff --git a/kernel/trace/trace.c b/kernel/trace/trace.c
-index cd5bb6f21cdf..0fb8bc9b56ca 100644
+index b66bf99733e9..cea7a9edbbd8 100644
 --- a/kernel/trace/trace.c
 +++ b/kernel/trace/trace.c
 @@ -1652,6 +1652,7 @@ tracing_generic_entry_update(struct trace_entry *entry, unsigned long flags,
@@ -496,7 +496,7 @@ index cd5bb6f21cdf..0fb8bc9b56ca 100644
 @@ -1661,7 +1662,8 @@ tracing_generic_entry_update(struct trace_entry *entry, unsigned long flags,
  #endif
  		((pc & HARDIRQ_MASK) ? TRACE_FLAG_HARDIRQ : 0) |
- 		((pc & SOFTIRQ_MASK) ? TRACE_FLAG_SOFTIRQ : 0) |
+ 		((pc & SOFTIRQ_OFFSET) ? TRACE_FLAG_SOFTIRQ : 0) |
 -		(tif_need_resched() ? TRACE_FLAG_NEED_RESCHED : 0) |
 +		(tif_need_resched_now() ? TRACE_FLAG_NEED_RESCHED : 0) |
 +		(need_resched_lazy() ? TRACE_FLAG_NEED_RESCHED_LAZY : 0) |
@@ -615,5 +615,5 @@ index d7192cbff44a..9f19d839a756 100644
  		trace_seq_printf(s, "%x", entry->migrate_disable);
  	else
 -- 
-2.9.5
+2.14.3
 

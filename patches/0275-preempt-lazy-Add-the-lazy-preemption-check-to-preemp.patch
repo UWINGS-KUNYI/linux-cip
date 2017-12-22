@@ -1,7 +1,7 @@
-From 42c0fae4f0996020e31adfde10c7034269f3218d Mon Sep 17 00:00:00 2001
+From 47b1f23367cd05f78d5dd91977b094a451847701 Mon Sep 17 00:00:00 2001
 From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 Date: Wed, 20 Jan 2016 15:13:30 +0100
-Subject: [PATCH 275/377] preempt-lazy: Add the lazy-preemption check to
+Subject: [PATCH 275/376] preempt-lazy: Add the lazy-preemption check to
  preempt_schedule()
 
 Probably in the rebase onto v4.1 this check got moved into less commonly used
@@ -14,7 +14,7 @@ Signed-off-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
  1 file changed, 28 insertions(+), 8 deletions(-)
 
 diff --git a/kernel/sched/core.c b/kernel/sched/core.c
-index dbc0192a3137..bdf5dbff8070 100644
+index 0b19f03312be..d03a401746ae 100644
 --- a/kernel/sched/core.c
 +++ b/kernel/sched/core.c
 @@ -3490,6 +3490,30 @@ static void __sched notrace preempt_schedule_common(void)
@@ -76,5 +76,5 @@ index dbc0192a3137..bdf5dbff8070 100644
  		preempt_disable_notrace();
  		/*
 -- 
-2.9.5
+2.14.3
 

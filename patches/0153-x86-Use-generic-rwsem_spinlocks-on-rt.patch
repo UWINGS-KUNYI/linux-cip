@@ -1,7 +1,7 @@
-From f3807de5a0ad3f0d1aa7c5b57f3b20edb86b84f3 Mon Sep 17 00:00:00 2001
+From be0f98309591b5b1ae62dd3271b18a52769b4d42 Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Sun, 26 Jul 2009 02:21:32 +0200
-Subject: [PATCH 153/377] x86: Use generic rwsem_spinlocks on -rt
+Subject: [PATCH 153/376] x86: Use generic rwsem_spinlocks on -rt
 
 Simplifies the separation of anon_rw_semaphores and rw_semaphores for
 -rt.
@@ -29,5 +29,5 @@ index 93f3e924f848..5f3f35decb5e 100644
  config GENERIC_CALIBRATE_DELAY
  	def_bool y
 -- 
-2.9.5
+2.14.3
 

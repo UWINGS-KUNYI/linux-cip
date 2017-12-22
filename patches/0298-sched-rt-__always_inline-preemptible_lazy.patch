@@ -1,7 +1,7 @@
-From af1a41f850e5f1fa6f2169b1a875c1bdd3ea1099 Mon Sep 17 00:00:00 2001
+From 3343c270229f2d65f5971fb4bd805846ea081493 Mon Sep 17 00:00:00 2001
 From: Mike Galbraith <umgwanakikbuti@gmail.com>
 Date: Sun, 21 Feb 2016 16:11:30 +0100
-Subject: [PATCH 298/377] sched,rt: __always_inline preemptible_lazy()
+Subject: [PATCH 298/376] sched,rt: __always_inline preemptible_lazy()
 
 homer: # nm kernel/sched/core.o|grep preemptible_lazy
 00000000000000b5 t preemptible_lazy
@@ -19,7 +19,7 @@ Signed-off-by: Thomas Gleixner <tglx@linutronix.de>
  1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/kernel/sched/core.c b/kernel/sched/core.c
-index 6cd3a24ef58e..c028e47b9afd 100644
+index fce4f0c83b4d..fabc46387436 100644
 --- a/kernel/sched/core.c
 +++ b/kernel/sched/core.c
 @@ -3495,7 +3495,7 @@ static void __sched notrace preempt_schedule_common(void)
@@ -32,5 +32,5 @@ index 6cd3a24ef58e..c028e47b9afd 100644
  	if (test_thread_flag(TIF_NEED_RESCHED))
  		return 1;
 -- 
-2.9.5
+2.14.3
 

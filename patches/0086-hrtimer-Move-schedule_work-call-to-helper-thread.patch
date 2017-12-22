@@ -1,7 +1,7 @@
-From 68d7706039d12a3a899b5fc456544623f5320447 Mon Sep 17 00:00:00 2001
+From bbce156acd6612cc3c606d27b7995475ff100196 Mon Sep 17 00:00:00 2001
 From: Yang Shi <yang.shi@windriver.com>
 Date: Mon, 16 Sep 2013 14:09:19 -0700
-Subject: [PATCH 086/377] hrtimer: Move schedule_work call to helper thread
+Subject: [PATCH 086/376] hrtimer: Move schedule_work call to helper thread
 
 When run ltp leapsec_timer test, the following call trace is caught:
 
@@ -119,5 +119,5 @@ index f17a1b6c0b5e..a6295ae8d16c 100644
  #else
  
 -- 
-2.9.5
+2.14.3
 

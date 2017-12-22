@@ -1,7 +1,7 @@
-From 5e882d085edf2fc817db7075cb8f0b5596de694a Mon Sep 17 00:00:00 2001
+From 4b78cc61935d28b5b50811512c0e18a2f293c9ca Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Sun, 17 Jul 2011 19:35:29 +0200
-Subject: [PATCH 105/377] hotplug: Use migrate disable on unplug
+Subject: [PATCH 105/376] hotplug: Use migrate disable on unplug
 
 Migration needs to be disabled accross the unplug handling to make
 sure that the unplug thread is off the unplugged cpu.
@@ -41,5 +41,5 @@ index e343dbda85b6..5f1a6763094b 100644
  	if (!err)
  		cpu_notify_nofail(CPU_POST_DEAD | mod, hcpu);
 -- 
-2.9.5
+2.14.3
 

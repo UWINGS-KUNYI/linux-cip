@@ -1,7 +1,7 @@
-From 7ad3887578d921c15a3547610142f09f4a315db2 Mon Sep 17 00:00:00 2001
+From 92c084dc94f8c091b6ca7422930f307768d73ead Mon Sep 17 00:00:00 2001
 From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 Date: Fri, 5 Feb 2016 12:17:14 +0100
-Subject: [PATCH 287/377] mm: backing-dev: don't disable IRQs in
+Subject: [PATCH 287/376] mm: backing-dev: don't disable IRQs in
  wb_congested_put()
 
 it triggers:
@@ -44,5 +44,5 @@ index a988d4ef39da..f2c2ee1d5191 100644
  	}
  
 -- 
-2.9.5
+2.14.3
 

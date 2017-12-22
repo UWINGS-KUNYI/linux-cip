@@ -1,7 +1,7 @@
-From 06ce095671e368824f9fc30eb35878f1ada3cdf9 Mon Sep 17 00:00:00 2001
+From c1786372b3076a8740835251f7ce899d4f187655 Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Sun, 19 Jul 2009 08:44:27 -0500
-Subject: [PATCH 145/377] fs: namespace preemption fix
+Subject: [PATCH 145/376] fs: namespace preemption fix
 
 On RT we cannot loop with preemption disabled here as
 mnt_make_readonly() might have been preempted. We can safely enable
@@ -14,10 +14,10 @@ Signed-off-by: Thomas Gleixner <tglx@linutronix.de>
  1 file changed, 4 insertions(+), 1 deletion(-)
 
 diff --git a/fs/namespace.c b/fs/namespace.c
-index f26d18d69712..1908155baada 100644
+index ec4078d16eb7..57b24cbb458d 100644
 --- a/fs/namespace.c
 +++ b/fs/namespace.c
-@@ -356,8 +356,11 @@ int __mnt_want_write(struct vfsmount *m)
+@@ -357,8 +357,11 @@ int __mnt_want_write(struct vfsmount *m)
  	 * incremented count after it has set MNT_WRITE_HOLD.
  	 */
  	smp_mb();
@@ -31,5 +31,5 @@ index f26d18d69712..1908155baada 100644
  	 * After the slowpath clears MNT_WRITE_HOLD, mnt_is_readonly will
  	 * be set to match its requirements. So we must not load that until
 -- 
-2.9.5
+2.14.3
 

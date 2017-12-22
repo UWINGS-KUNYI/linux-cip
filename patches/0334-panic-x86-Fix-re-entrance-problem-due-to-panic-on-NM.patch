@@ -1,7 +1,7 @@
-From 91646e1ede422d89958dc5dfd224c94a765d50ae Mon Sep 17 00:00:00 2001
+From 8837d6d2d00cc4f432672ba8768d31395302a6c8 Mon Sep 17 00:00:00 2001
 From: Hidehiro Kawai <hidehiro.kawai.ez@hitachi.com>
 Date: Mon, 14 Dec 2015 11:19:09 +0100
-Subject: [PATCH 334/377] panic, x86: Fix re-entrance problem due to panic on
+Subject: [PATCH 334/376] panic, x86: Fix re-entrance problem due to panic on
  NMI
 
 If panic on NMI happens just after panic() on the same CPU, panic() is
@@ -105,10 +105,11 @@ diff --git a/include/linux/kernel.h b/include/linux/kernel.h
 index 7fba4faff30f..031a22a2174b 100644
 --- a/include/linux/kernel.h
 +++ b/include/linux/kernel.h
-@@ -452,6 +452,26 @@ extern int sysctl_panic_on_stackoverflow;
+@@ -451,6 +451,26 @@ extern int sysctl_panic_on_stackoverflow;
+ 
  extern bool crash_kexec_post_notifiers;
  
- /*
++/*
 + * panic_cpu is used for synchronizing panic() and crash_kexec() execution. It
 + * holds a CPU number which is executing panic() currently. A value of
 + * PANIC_CPU_INVALID means no CPU has entered panic() or crash_kexec().
@@ -128,12 +129,11 @@ index 7fba4faff30f..031a22a2174b 100644
 +		panic(fmt, ##__VA_ARGS__);				\
 +} while (0)
 +
-+/*
+ /*
   * Only to be used by arch init code. If the user over-wrote the default
   * CONFIG_PANIC_TIMEOUT, honor it.
-  */
 diff --git a/kernel/panic.c b/kernel/panic.c
-index 50d4ae2e7d1b..bde9df363d58 100644
+index 56e03427d710..26e4cb653b7d 100644
 --- a/kernel/panic.c
 +++ b/kernel/panic.c
 @@ -61,6 +61,8 @@ void __weak panic_smp_self_stop(void)
@@ -197,5 +197,5 @@ index b690180506b3..ca9f4bf94da3 100644
  		__this_cpu_write(hard_watchdog_warn, true);
  		return;
 -- 
-2.9.5
+2.14.3
 

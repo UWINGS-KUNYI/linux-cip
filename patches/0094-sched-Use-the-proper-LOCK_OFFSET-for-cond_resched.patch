@@ -1,7 +1,7 @@
-From a3d95d4af29db25e4d485ef8bdb4a1d81af7c121 Mon Sep 17 00:00:00 2001
+From fa4a7ef01e1e61be3e2d52d834a34b72069913d1 Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Sun, 17 Jul 2011 22:51:33 +0200
-Subject: [PATCH 094/377] sched: Use the proper LOCK_OFFSET for cond_resched()
+Subject: [PATCH 094/376] sched: Use the proper LOCK_OFFSET for cond_resched()
 
 RT does not increment preempt count when a 'sleeping' spinlock is
 locked. Update PREEMPT_LOCK_OFFSET for that case.
@@ -28,5 +28,5 @@ index 57c7731bfe04..210bd26b1882 100644
  /*
   * The preempt_count offset needed for things like:
 -- 
-2.9.5
+2.14.3
 

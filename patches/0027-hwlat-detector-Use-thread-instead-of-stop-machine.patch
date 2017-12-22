@@ -1,7 +1,7 @@
-From e5ba85b89e2c2a5633e13d3dae32d5f8ee116410 Mon Sep 17 00:00:00 2001
+From 8f205eb5034dfb29566b0228f663ed619d30b2d4 Mon Sep 17 00:00:00 2001
 From: Steven Rostedt <rostedt@goodmis.org>
 Date: Mon, 19 Aug 2013 17:33:27 -0400
-Subject: [PATCH 027/377] hwlat-detector: Use thread instead of stop machine
+Subject: [PATCH 027/376] hwlat-detector: Use thread instead of stop machine
 
 There's no reason to use stop machine to search for hardware latency.
 Simply disabling interrupts while running the loop will do enough to
@@ -185,5 +185,5 @@ index 0fcc0e38df42..6e88113bc098 100644
  static ssize_t simple_data_write(struct file *filp, const char __user *ubuf,
  				 size_t cnt, loff_t *ppos, u64 *entry)
 -- 
-2.9.5
+2.14.3
 

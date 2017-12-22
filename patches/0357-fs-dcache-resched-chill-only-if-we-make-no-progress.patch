@@ -1,7 +1,7 @@
-From 8f2f02d64874c1ebf26f0439a9bf4907ab5fe837 Mon Sep 17 00:00:00 2001
+From 7de4bf88109686bcad1477a52adfa9924ccfaca9 Mon Sep 17 00:00:00 2001
 From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 Date: Thu, 8 Sep 2016 18:33:52 +0200
-Subject: [PATCH 357/377] fs/dcache: resched/chill only if we make no progress
+Subject: [PATCH 357/376] fs/dcache: resched/chill only if we make no progress
 
 Upstream commit 47be61845c77 ("fs/dcache.c: avoid soft-lockup in
 dput()") changed the condition _when_ cpu_relax() / cond_resched() was
@@ -29,7 +29,7 @@ Signed-off-by: Steven Rostedt <rostedt@goodmis.org>
  1 file changed, 13 insertions(+), 6 deletions(-)
 
 diff --git a/fs/dcache.c b/fs/dcache.c
-index 7d015db86fe8..b683ef3813a3 100644
+index 4056b35a60ce..79a727f7fb52 100644
 --- a/fs/dcache.c
 +++ b/fs/dcache.c
 @@ -40,6 +40,8 @@
@@ -41,7 +41,7 @@ index 7d015db86fe8..b683ef3813a3 100644
  
  #include "internal.h"
  #include "mount.h"
-@@ -748,6 +750,8 @@ static inline bool fast_dput(struct dentry *dentry)
+@@ -775,6 +777,8 @@ static inline bool fast_dput(struct dentry *dentry)
   */
  void dput(struct dentry *dentry)
  {
@@ -50,7 +50,7 @@ index 7d015db86fe8..b683ef3813a3 100644
  	if (unlikely(!dentry))
  		return;
  
-@@ -784,14 +788,17 @@ void dput(struct dentry *dentry)
+@@ -811,14 +815,17 @@ void dput(struct dentry *dentry)
  	return;
  
  kill_it:
@@ -75,5 +75,5 @@ index 7d015db86fe8..b683ef3813a3 100644
  	}
  }
 -- 
-2.9.5
+2.14.3
 

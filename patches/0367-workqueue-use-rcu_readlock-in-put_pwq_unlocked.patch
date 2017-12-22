@@ -1,7 +1,7 @@
-From 027faf348e5c75e771c8a4418a7d98cd1434634c Mon Sep 17 00:00:00 2001
+From 25623cc70c36ea996c05b7790b6d7d1013a51729 Mon Sep 17 00:00:00 2001
 From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 Date: Mon, 12 Dec 2016 16:14:18 +0100
-Subject: [PATCH 367/377] workqueue: use rcu_readlock() in put_pwq_unlocked()
+Subject: [PATCH 367/376] workqueue: use rcu_readlock() in put_pwq_unlocked()
 
 The RCU sched protection was changed to RCU only and so all IRQ-off and
 preempt-off disabled region were changed to the relevant rcu-read-lock
@@ -36,7 +36,7 @@ Signed-off-by: Steven Rostedt (VMware) <rostedt@goodmis.org>
  1 file changed, 2 insertions(+)
 
 diff --git a/kernel/workqueue.c b/kernel/workqueue.c
-index 965d5f65e847..d5b0f4fc0eb0 100644
+index c0b13264d47c..cbc0b09e6143 100644
 --- a/kernel/workqueue.c
 +++ b/kernel/workqueue.c
 @@ -1135,9 +1135,11 @@ static void put_pwq_unlocked(struct pool_workqueue *pwq)
@@ -52,5 +52,5 @@ index 965d5f65e847..d5b0f4fc0eb0 100644
  }
  
 -- 
-2.9.5
+2.14.3
 

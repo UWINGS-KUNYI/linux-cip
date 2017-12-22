@@ -1,7 +1,7 @@
-From 69bb2b27a989b982e791ab92a4ece4e5098cfa1f Mon Sep 17 00:00:00 2001
+From 061f613656508402ae75c7cc78b3d963a8bc45ea Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Wed, 7 Mar 2012 21:00:34 +0100
-Subject: [PATCH 168/377] fs: dcache: Use cpu_chill() in trylock loops
+Subject: [PATCH 168/376] fs: dcache: Use cpu_chill() in trylock loops
 
 Retry loops on RT might loop forever when the modifying side was
 preempted. Use cpu_chill() instead of cpu_relax() to let the system
@@ -41,7 +41,7 @@ index 7a5a598a2d94..d08bcdc30566 100644
  			}
  			spin_unlock(&p->d_lock);
 diff --git a/fs/dcache.c b/fs/dcache.c
-index 849c1c1e787b..7d015db86fe8 100644
+index 3ed642e0a0c2..4056b35a60ce 100644
 --- a/fs/dcache.c
 +++ b/fs/dcache.c
 @@ -19,6 +19,7 @@
@@ -52,7 +52,7 @@ index 849c1c1e787b..7d015db86fe8 100644
  #include <linux/slab.h>
  #include <linux/init.h>
  #include <linux/hash.h>
-@@ -785,7 +786,12 @@ void dput(struct dentry *dentry)
+@@ -812,7 +813,12 @@ void dput(struct dentry *dentry)
  kill_it:
  	dentry = dentry_kill(dentry);
  	if (dentry) {
@@ -66,7 +66,7 @@ index 849c1c1e787b..7d015db86fe8 100644
  		goto repeat;
  	}
  }
-@@ -2397,7 +2403,7 @@ void d_delete(struct dentry * dentry)
+@@ -2425,7 +2431,7 @@ void d_delete(struct dentry * dentry)
  	if (dentry->d_lockref.count == 1) {
  		if (!spin_trylock(&inode->i_lock)) {
  			spin_unlock(&dentry->d_lock);
@@ -76,7 +76,7 @@ index 849c1c1e787b..7d015db86fe8 100644
  		}
  		dentry->d_flags &= ~DCACHE_CANT_MOUNT;
 diff --git a/fs/namespace.c b/fs/namespace.c
-index 1908155baada..6e0e024715e8 100644
+index 57b24cbb458d..1780601dcbdd 100644
 --- a/fs/namespace.c
 +++ b/fs/namespace.c
 @@ -14,6 +14,7 @@
@@ -87,7 +87,7 @@ index 1908155baada..6e0e024715e8 100644
  #include <linux/security.h>
  #include <linux/idr.h>
  #include <linux/init.h>		/* init_rootfs */
-@@ -358,7 +359,7 @@ int __mnt_want_write(struct vfsmount *m)
+@@ -359,7 +360,7 @@ int __mnt_want_write(struct vfsmount *m)
  	smp_mb();
  	while (ACCESS_ONCE(mnt->mnt.mnt_flags) & MNT_WRITE_HOLD) {
  		preempt_enable();
@@ -97,5 +97,5 @@ index 1908155baada..6e0e024715e8 100644
  	}
  	/*
 -- 
-2.9.5
+2.14.3
 

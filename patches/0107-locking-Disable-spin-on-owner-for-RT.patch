@@ -1,7 +1,7 @@
-From 580ca2fa3ca06ea2adadf3ab191c856d0843688a Mon Sep 17 00:00:00 2001
+From cbbb9e8c7f59f4fddc45b086c23b155fc41bd238 Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Sun, 17 Jul 2011 21:51:45 +0200
-Subject: [PATCH 107/377] locking: Disable spin on owner for RT
+Subject: [PATCH 107/376] locking: Disable spin on owner for RT
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -33,5 +33,5 @@ index ebdb0043203a..b9e6aa7e5aa6 100644
  config LOCK_SPIN_ON_OWNER
         def_bool y
 -- 
-2.9.5
+2.14.3
 

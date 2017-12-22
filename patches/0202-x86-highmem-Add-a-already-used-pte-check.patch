@@ -1,7 +1,7 @@
-From d8f3f529770df138770a05eb01744dc4bc0eb278 Mon Sep 17 00:00:00 2001
+From ef71b57d6d28722939645b8da48289d826bc7fb0 Mon Sep 17 00:00:00 2001
 From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 Date: Mon, 11 Mar 2013 17:09:55 +0100
-Subject: [PATCH 202/377] x86/highmem: Add a "already used pte" check
+Subject: [PATCH 202/376] x86/highmem: Add a "already used pte" check
 
 This is a copy from kmap_atomic_prot().
 
@@ -24,5 +24,5 @@ index 5a72574f91f3..dd25dd1671b6 100644
  	current->kmap_pte[type] = pte;
  #endif
 -- 
-2.9.5
+2.14.3
 

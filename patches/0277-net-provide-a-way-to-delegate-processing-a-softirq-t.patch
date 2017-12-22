@@ -1,7 +1,7 @@
-From 7b241c624adda856302755142c6c7b846fddf2ad Mon Sep 17 00:00:00 2001
+From e82a5eb5fa34e9f250af16d8087d8945fa6451b6 Mon Sep 17 00:00:00 2001
 From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 Date: Wed, 20 Jan 2016 15:39:05 +0100
-Subject: [PATCH 277/377] net: provide a way to delegate processing a softirq
+Subject: [PATCH 277/376] net: provide a way to delegate processing a softirq
  to ksoftirqd
 
 If the NET_RX uses up all of his budget it moves the following NAPI
@@ -42,10 +42,11 @@ diff --git a/kernel/softirq.c b/kernel/softirq.c
 index aff764fad236..d1e999e74d23 100644
 --- a/kernel/softirq.c
 +++ b/kernel/softirq.c
-@@ -673,6 +673,27 @@ void __raise_softirq_irqoff(unsigned int nr)
+@@ -672,6 +672,27 @@ void __raise_softirq_irqoff(unsigned int nr)
+ 		wakeup_proper_softirq(nr);
  }
  
- /*
++/*
 + * Same as __raise_softirq_irqoff() but will process them in ksoftirqd
 + */
 +void __raise_softirq_irqoff_ksoft(unsigned int nr)
@@ -66,15 +67,14 @@ index aff764fad236..d1e999e74d23 100644
 +	wakeup_proper_softirq(nr);
 +}
 +
-+/*
+ /*
   * This function must run with irqs disabled!
   */
- void raise_softirq_irqoff(unsigned int nr)
 diff --git a/net/core/dev.c b/net/core/dev.c
-index a7159f2e750f..e82bd3955b65 100644
+index 3455ac197751..e148ee81aec7 100644
 --- a/net/core/dev.c
 +++ b/net/core/dev.c
-@@ -5004,7 +5004,7 @@ static void net_rx_action(struct softirq_action *h)
+@@ -5022,7 +5022,7 @@ static void net_rx_action(struct softirq_action *h)
  	list_splice_tail(&repoll, &list);
  	list_splice(&list, &sd->poll_list);
  	if (!list_empty(&sd->poll_list))
@@ -84,5 +84,5 @@ index a7159f2e750f..e82bd3955b65 100644
  	net_rps_action_and_irq_enable(sd);
  }
 -- 
-2.9.5
+2.14.3
 

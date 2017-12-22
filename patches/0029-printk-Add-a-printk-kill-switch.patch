@@ -1,7 +1,7 @@
-From c65acaec4f156a07868735aa45fc27cf35b96d12 Mon Sep 17 00:00:00 2001
+From fc44dfae3eaf2723bc8491b0b6918660565a59a4 Mon Sep 17 00:00:00 2001
 From: Ingo Molnar <mingo@elte.hu>
 Date: Fri, 22 Jul 2011 17:58:40 +0200
-Subject: [PATCH 029/377] printk: Add a printk kill switch
+Subject: [PATCH 029/376] printk: Add a printk kill switch
 
 Add a prinkt-kill-switch. This is used from (NMI) watchdog to ensure that
 it does not dead-lock with the early printk code.
@@ -166,5 +166,5 @@ index c1e0b5f429b6..4f107e320fe8 100644
  			panic("Hard LOCKUP");
  
 -- 
-2.9.5
+2.14.3
 

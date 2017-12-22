@@ -1,7 +1,7 @@
-From e04a7ece67f457efd358dbf11a727eaadc149da8 Mon Sep 17 00:00:00 2001
+From 5c4c2ab8022486eea50055f4c86f9c3c1a87de8f Mon Sep 17 00:00:00 2001
 From: Mike Galbraith <umgwanakikbuti@gmail.com>
 Date: Sun, 2 Nov 2014 08:31:37 +0100
-Subject: [PATCH 154/377] x86: UV: raw_spinlock conversion
+Subject: [PATCH 154/376] x86: UV: raw_spinlock conversion
 
 Shrug.  Lots of hobbyists have a beast in their basement, right?
 
@@ -254,5 +254,5 @@ index 2b158a9fa1d7..5e0b122620cb 100644
  
  /*
 -- 
-2.9.5
+2.14.3
 

@@ -1,7 +1,7 @@
-From 06462dde3c707886abb0b3f1f725dd89f6da4c8d Mon Sep 17 00:00:00 2001
+From 7788e5307d426a3f0619fd885e82a9881367c6ad Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Fri, 17 Jun 2011 15:42:38 +0200
-Subject: [PATCH 037/377] Intrduce migrate_disable() + cpu_light()
+Subject: [PATCH 037/376] Intrduce migrate_disable() + cpu_light()
 
 Introduce migrate_disable(). The task can't be pushed to another CPU but can
 be preempted.
@@ -80,10 +80,10 @@ index a15f948667e9..57c7731bfe04 100644
  
  #ifdef CONFIG_PREEMPT_NOTIFIERS
 diff --git a/include/linux/sched.h b/include/linux/sched.h
-index 429917bba476..baf8538138c4 100644
+index a76dbb080e34..422acaf0e06c 100644
 --- a/include/linux/sched.h
 +++ b/include/linux/sched.h
-@@ -1415,6 +1415,12 @@ struct task_struct {
+@@ -1425,6 +1425,12 @@ struct task_struct {
  #endif
  
  	unsigned int policy;
@@ -96,7 +96,7 @@ index 429917bba476..baf8538138c4 100644
  	int nr_cpus_allowed;
  	cpumask_t cpus_allowed;
  
-@@ -1847,9 +1853,6 @@ extern int arch_task_struct_size __read_mostly;
+@@ -1857,9 +1863,6 @@ extern int arch_task_struct_size __read_mostly;
  # define arch_task_struct_size (sizeof(struct task_struct))
  #endif
  
@@ -106,7 +106,7 @@ index 429917bba476..baf8538138c4 100644
  #define TNF_MIGRATED	0x01
  #define TNF_NO_GROUP	0x02
  #define TNF_SHARED	0x04
-@@ -3126,6 +3129,26 @@ static inline void set_task_cpu(struct task_struct *p, unsigned int cpu)
+@@ -3136,6 +3139,26 @@ static inline void set_task_cpu(struct task_struct *p, unsigned int cpu)
  
  #endif /* CONFIG_SMP */
  
@@ -148,7 +148,7 @@ index c4414074bd88..e6ab36aeaaab 100644
   * Callback to arch code if there's nosmp or maxcpus=0 on the
   * boot command line:
 diff --git a/kernel/sched/core.c b/kernel/sched/core.c
-index ec70b4414899..6efab5c1814b 100644
+index f521ec0f17bb..95c24dfe2a20 100644
 --- a/kernel/sched/core.c
 +++ b/kernel/sched/core.c
 @@ -1167,6 +1167,15 @@ void set_cpus_allowed_common(struct task_struct *p, const struct cpumask *new_ma
@@ -360,5 +360,5 @@ index 1afec32de6f2..11fa431046a8 100644
  	print_symbol("caller is %s\n", (long)__builtin_return_address(0));
  	dump_stack();
 -- 
-2.9.5
+2.14.3
 

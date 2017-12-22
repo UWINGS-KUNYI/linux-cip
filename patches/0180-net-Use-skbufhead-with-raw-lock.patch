@@ -1,7 +1,7 @@
-From 29b485f0aa7457953343d7c12893914e9389d501 Mon Sep 17 00:00:00 2001
+From 73221006c483cd64456ba8a6b83c795a3d7b0ff8 Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Tue, 12 Jul 2011 15:38:34 +0200
-Subject: [PATCH 180/377] net: Use skbufhead with raw lock
+Subject: [PATCH 180/376] net: Use skbufhead with raw lock
 
 Use the rps lock as rawlock so we can keep irq-off regions. It looks low
 latency. However we can't kfree() from this context therefore we defer this
@@ -52,7 +52,7 @@ index 3f61c647fc5c..8499d0300c38 100644
  		struct lock_class_key *class)
  {
 diff --git a/net/core/dev.c b/net/core/dev.c
-index 8b8152c523db..2800f1ea296e 100644
+index 3787815bb09a..d6a842978e50 100644
 --- a/net/core/dev.c
 +++ b/net/core/dev.c
 @@ -207,14 +207,14 @@ static inline struct hlist_head *dev_index_hash(struct net *net, int ifindex)
@@ -72,7 +72,7 @@ index 8b8152c523db..2800f1ea296e 100644
  #endif
  }
  
-@@ -4091,7 +4091,7 @@ static void flush_backlog(void *arg)
+@@ -4099,7 +4099,7 @@ static void flush_backlog(void *arg)
  	skb_queue_walk_safe(&sd->input_pkt_queue, skb, tmp) {
  		if (skb->dev == dev) {
  			__skb_unlink(skb, &sd->input_pkt_queue);
@@ -81,7 +81,7 @@ index 8b8152c523db..2800f1ea296e 100644
  			input_queue_head_incr(sd);
  		}
  	}
-@@ -4100,10 +4100,13 @@ static void flush_backlog(void *arg)
+@@ -4108,10 +4108,13 @@ static void flush_backlog(void *arg)
  	skb_queue_walk_safe(&sd->process_queue, skb, tmp) {
  		if (skb->dev == dev) {
  			__skb_unlink(skb, &sd->process_queue);
@@ -96,7 +96,7 @@ index 8b8152c523db..2800f1ea296e 100644
  }
  
  static int napi_gro_complete(struct sk_buff *skb)
-@@ -7521,6 +7524,9 @@ static int dev_cpu_callback(struct notifier_block *nfb,
+@@ -7539,6 +7542,9 @@ static int dev_cpu_callback(struct notifier_block *nfb,
  		netif_rx_ni(skb);
  		input_queue_head_incr(oldsd);
  	}
@@ -106,7 +106,7 @@ index 8b8152c523db..2800f1ea296e 100644
  
  	return NOTIFY_OK;
  }
-@@ -7822,8 +7828,9 @@ static int __init net_dev_init(void)
+@@ -7840,8 +7846,9 @@ static int __init net_dev_init(void)
  	for_each_possible_cpu(i) {
  		struct softnet_data *sd = &per_cpu(softnet_data, i);
  
@@ -119,5 +119,5 @@ index 8b8152c523db..2800f1ea296e 100644
  		sd->output_queue_tailp = &sd->output_queue;
  #ifdef CONFIG_RPS
 -- 
-2.9.5
+2.14.3
 

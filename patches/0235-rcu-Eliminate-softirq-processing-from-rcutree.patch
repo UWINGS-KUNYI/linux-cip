@@ -1,7 +1,7 @@
-From 261854c875bb8f2a875d6cf7e8532b88795a3565 Mon Sep 17 00:00:00 2001
+From b5b9daabe1715320e7a3e7424fcd6b5f5fc31b93 Mon Sep 17 00:00:00 2001
 From: "Paul E. McKenney" <paulmck@linux.vnet.ibm.com>
 Date: Mon, 4 Nov 2013 13:21:10 -0800
-Subject: [PATCH 235/377] rcu: Eliminate softirq processing from rcutree
+Subject: [PATCH 235/376] rcu: Eliminate softirq processing from rcutree
 
 Running RCU out of softirq is a problem for some workloads that would
 like to manage RCU core processing independently of other softirq work,
@@ -308,10 +308,11 @@ index 86af12335cd2..246cbd8324b9 100644
  /*
   * Carry out RCU priority boosting on the task indicated by ->exp_tasks
   * or ->boost_tasks, advancing the pointer to the next task in the
-@@ -1116,23 +1102,6 @@ static void rcu_initiate_boost(struct rcu_node *rnp, unsigned long flags)
+@@ -1115,23 +1101,6 @@ static void rcu_initiate_boost(struct rcu_node *rnp, unsigned long flags)
+ 	}
  }
  
- /*
+-/*
 - * Wake up the per-CPU kthread to invoke RCU callbacks.
 - */
 -static void invoke_rcu_callbacks_kthread(void)
@@ -328,10 +329,9 @@ index 86af12335cd2..246cbd8324b9 100644
 -	local_irq_restore(flags);
 -}
 -
--/*
+ /*
   * Is the current CPU running the RCU-callbacks kthread?
   * Caller must have preemption disabled.
-  */
 @@ -1187,67 +1156,6 @@ static int rcu_spawn_one_boost_kthread(struct rcu_state *rsp,
  	return 0;
  }
@@ -440,5 +440,5 @@ index 86af12335cd2..246cbd8324b9 100644
  {
  	return false;
 -- 
-2.9.5
+2.14.3
 

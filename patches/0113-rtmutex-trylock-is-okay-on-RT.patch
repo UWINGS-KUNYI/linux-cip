@@ -1,7 +1,7 @@
-From 7a920903b76cc491688327a0a3741f27c7380171 Mon Sep 17 00:00:00 2001
+From 33b3b6cdc06d821ba533f16bd7477bc55dcd8990 Mon Sep 17 00:00:00 2001
 From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 Date: Wed, 2 Dec 2015 11:34:07 +0100
-Subject: [PATCH 113/377] rtmutex: trylock is okay on -RT
+Subject: [PATCH 113/376] rtmutex: trylock is okay on -RT
 
 non-RT kernel could deadlock on rt_mutex_trylock() in softirq context. On
 -RT we don't run softirqs in IRQ context but in thread context so it is
@@ -29,5 +29,5 @@ index e10cd0ec66fe..a0709fa1b1f6 100644
  
  	return rt_mutex_fasttrylock(lock, rt_mutex_slowtrylock);
 -- 
-2.9.5
+2.14.3
 

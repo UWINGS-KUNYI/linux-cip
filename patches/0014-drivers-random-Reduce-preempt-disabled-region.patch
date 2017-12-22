@@ -1,7 +1,7 @@
-From 5902e05b0b3da8ec04061772bf01cd9728968fe1 Mon Sep 17 00:00:00 2001
+From af63e90717628346d3a37a11fe87b81cc32957ef Mon Sep 17 00:00:00 2001
 From: Ingo Molnar <mingo@elte.hu>
 Date: Fri, 3 Jul 2009 08:29:30 -0500
-Subject: [PATCH 014/377] drivers: random: Reduce preempt disabled region
+Subject: [PATCH 014/376] drivers: random: Reduce preempt disabled region
 
 No need to keep preemption disabled across the whole function.
 
@@ -33,5 +33,5 @@ index 1822472dffab..ca6d0ffcd94c 100644
  
  void add_input_randomness(unsigned int type, unsigned int code,
 -- 
-2.9.5
+2.14.3
 

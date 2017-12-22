@@ -1,7 +1,7 @@
-From 9dc8acf6ec31c3486ea6bb6ea5a68486742e696e Mon Sep 17 00:00:00 2001
+From 98f5d51b4b7586cff86dbdbbf2ffcb57a45c38f9 Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Wed, 31 Oct 2012 12:04:11 +0100
-Subject: [PATCH 239/377] arm: Add support for lazy preemption
+Subject: [PATCH 239/376] arm: Add support for lazy preemption
 
 Implement the arm pieces for lazy preempt.
 
@@ -115,5 +115,5 @@ index 7b8f2141427b..96541e00b74a 100644
  		} else {
  			if (unlikely(!user_mode(regs)))
 -- 
-2.9.5
+2.14.3
 

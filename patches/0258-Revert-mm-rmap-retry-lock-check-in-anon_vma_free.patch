@@ -1,7 +1,7 @@
-From 6d373780c085971666f7357e721c944dfdb2c4ee Mon Sep 17 00:00:00 2001
+From c79e1b3a888261b7baf4cf665830880a99a20459 Mon Sep 17 00:00:00 2001
 From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 Date: Wed, 13 Jan 2016 17:44:47 +0100
-Subject: [PATCH 258/377] Revert "mm/rmap: retry lock check in anon_vma_free()"
+Subject: [PATCH 258/376] Revert "mm/rmap: retry lock check in anon_vma_free()"
 
 This is probably just a duct tape patch and root cause has been
 fixed in the meantime.
@@ -12,7 +12,7 @@ Signed-off-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
  1 file changed, 1 insertion(+), 11 deletions(-)
 
 diff --git a/mm/rmap.c b/mm/rmap.c
-index 950d79743e8f..b577fbb98d4b 100644
+index 3e5e6f455256..ede183c32f45 100644
 --- a/mm/rmap.c
 +++ b/mm/rmap.c
 @@ -89,10 +89,8 @@ static inline struct anon_vma *anon_vma_alloc(void)
@@ -46,5 +46,5 @@ index 950d79743e8f..b577fbb98d4b 100644
  
  	kmem_cache_free(anon_vma_cachep, anon_vma);
 -- 
-2.9.5
+2.14.3
 

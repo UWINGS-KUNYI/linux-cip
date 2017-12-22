@@ -1,7 +1,7 @@
-From d5ffd15db87f84104dc3522e802ae0b8c4a50b43 Mon Sep 17 00:00:00 2001
+From 989dd7928ee01b4103d57fabc8c56d4926a48781 Mon Sep 17 00:00:00 2001
 From: Alexandre Belloni <alexandre.belloni@free-electrons.com>
 Date: Wed, 30 Sep 2015 12:57:10 +0200
-Subject: [PATCH 317/377] usb: gadget: atmel: access the PMC using regmap
+Subject: [PATCH 317/376] usb: gadget: atmel: access the PMC using regmap
 
 Use regmap to access the PMC to avoid using at91_pmc_read and
 at91_pmc_write.
@@ -79,5 +79,5 @@ index ea448a344767..3e1c9d589dfa 100644
  
  static inline struct usba_ep *to_usba_ep(struct usb_ep *ep)
 -- 
-2.9.5
+2.14.3
 

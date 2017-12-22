@@ -1,7 +1,7 @@
-From 869681a283548d05ab78b2fe960ede13d7644f2c Mon Sep 17 00:00:00 2001
+From 7e0803a52c8fed9eb31e98bab1f10e59c5e5ab85 Mon Sep 17 00:00:00 2001
 From: Peter Zijlstra <peterz@infradead.org>
 Date: Wed, 14 Sep 2011 11:57:04 +0200
-Subject: [PATCH 205/377] ipc/sem: Rework semaphore wakeups
+Subject: [PATCH 205/376] ipc/sem: Rework semaphore wakeups
 
 Current sysv sems have a weird ass wakeup scheme that involves keeping
 preemption disabled over a potential O(n^2) loop and busy waiting on
@@ -71,5 +71,5 @@ index 9862c3d1c26d..ef34d7376697 100644
  
  static void unlink_queue(struct sem_array *sma, struct sem_queue *q)
 -- 
-2.9.5
+2.14.3
 

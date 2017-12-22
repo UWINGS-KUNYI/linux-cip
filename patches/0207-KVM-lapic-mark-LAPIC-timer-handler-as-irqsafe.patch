@@ -1,7 +1,7 @@
-From 2e823cb391189953f06052c27b2b8d15c710733c Mon Sep 17 00:00:00 2001
+From 9f8e38f6f64679171be331d3e4e37fd11bcdf60d Mon Sep 17 00:00:00 2001
 From: Marcelo Tosatti <mtosatti@redhat.com>
 Date: Wed, 8 Apr 2015 20:33:25 -0300
-Subject: [PATCH 207/377] KVM: lapic: mark LAPIC timer handler as irqsafe
+Subject: [PATCH 207/376] KVM: lapic: mark LAPIC timer handler as irqsafe
 
 Since lapic timer handler only wakes up a simple waitqueue,
 it can be executed from hardirq context.
@@ -27,5 +27,5 @@ index 1c96f09367ae..907edd921e26 100644
  	/*
  	 * APIC is created enabled. This will prevent kvm_lapic_set_base from
 -- 
-2.9.5
+2.14.3
 

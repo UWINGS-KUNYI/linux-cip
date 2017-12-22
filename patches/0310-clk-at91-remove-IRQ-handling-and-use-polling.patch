@@ -1,7 +1,7 @@
-From 08130b47f8fe5e0d39e90de0e32210a163d21f05 Mon Sep 17 00:00:00 2001
+From a026af6d8972586b732aadd5a3046e220e6aad39 Mon Sep 17 00:00:00 2001
 From: Alexandre Belloni <alexandre.belloni@free-electrons.com>
 Date: Wed, 16 Sep 2015 23:47:39 +0200
-Subject: [PATCH 310/377] clk: at91: remove IRQ handling and use polling
+Subject: [PATCH 310/376] clk: at91: remove IRQ handling and use polling
 
 The AT91 clock drivers make use of IRQs to avoid polling when waiting for
 some clocks to be enabled. Unfortunately, this leads to a crash when those
@@ -1047,5 +1047,5 @@ index e160cb640e4a..b06a332b056a 100644
  
  int of_at91_get_clk_range(struct device_node *np, const char *propname,
 -- 
-2.9.5
+2.14.3
 

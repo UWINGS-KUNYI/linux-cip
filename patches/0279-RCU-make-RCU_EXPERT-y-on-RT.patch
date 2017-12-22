@@ -1,7 +1,7 @@
-From bb2df2e59d53afe0a8e91069827c2e2ebdfcec61 Mon Sep 17 00:00:00 2001
+From 2c298be9c3c1f8c4fd6ebbd1a9597094fb53cda3 Mon Sep 17 00:00:00 2001
 From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 Date: Fri, 22 Jan 2016 21:42:32 +0100
-Subject: [PATCH 279/377] RCU: make RCU_EXPERT y on RT
+Subject: [PATCH 279/376] RCU: make RCU_EXPERT y on RT
 
 because we want RCU_BOOST y on RT
 
@@ -24,5 +24,5 @@ index 6f4408adf62d..a7c81c0911da 100644
  	  This option needs to be enabled if you wish to make
  	  expert-level adjustments to RCU configuration.  By default,
 -- 
-2.9.5
+2.14.3
 

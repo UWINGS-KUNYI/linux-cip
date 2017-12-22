@@ -1,7 +1,7 @@
-From c614d5c049fde52a157a49de0e07fe9d4059905b Mon Sep 17 00:00:00 2001
+From 8d0e7a15897e502c66e590edc8e2a617b6a83d60 Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Thu, 4 Oct 2012 14:20:47 +0100
-Subject: [PATCH 111/377] softirq: Split softirq locks
+Subject: [PATCH 111/376] softirq: Split softirq locks
 
 The 3.x RT series removed the split softirq implementation in favour
 of pushing softirq processing into the context of the thread which
@@ -178,10 +178,10 @@ index 2b761d0c89d6..5f733773f54e 100644
  /*
   * Are we in NMI context?
 diff --git a/include/linux/sched.h b/include/linux/sched.h
-index 0ddb5773382c..c39c7be07df0 100644
+index 0556b31167df..bd936a1693ac 100644
 --- a/include/linux/sched.h
 +++ b/include/linux/sched.h
-@@ -1843,6 +1843,8 @@ struct task_struct {
+@@ -1853,6 +1853,8 @@ struct task_struct {
  #endif
  #ifdef CONFIG_PREEMPT_RT_BASE
  	struct rcu_head put_rcu;
@@ -190,7 +190,7 @@ index 0ddb5773382c..c39c7be07df0 100644
  #endif
  #ifdef CONFIG_DEBUG_ATOMIC_SLEEP
  	unsigned long	task_state_change;
-@@ -2108,6 +2110,7 @@ extern void thread_group_cputime_adjusted(struct task_struct *p, cputime_t *ut,
+@@ -2118,6 +2120,7 @@ extern void thread_group_cputime_adjusted(struct task_struct *p, cputime_t *ut,
  /*
   * Per process flags
   */
@@ -439,10 +439,11 @@ index b7e9846d5906..61de6e9d1e68 100644
  
  	pending = local_softirq_pending();
  	if (pending) {
-@@ -321,6 +445,246 @@ asmlinkage __visible void do_softirq(void)
+@@ -320,6 +444,246 @@ asmlinkage __visible void do_softirq(void)
+ 	local_irq_restore(flags);
  }
  
- /*
++/*
 + * This function must run with irqs disabled!
 + */
 +void raise_softirq_irqoff(unsigned int nr)
@@ -682,10 +683,9 @@ index b7e9846d5906..61de6e9d1e68 100644
 +}
 +
 +#endif /* PREEMPT_RT_FULL */
-+/*
+ /*
   * Enter an interrupt context.
   */
- void irq_enter(void)
 @@ -331,9 +695,9 @@ void irq_enter(void)
  		 * Prevent raise_softirq from needlessly waking up ksoftirqd
  		 * here, as softirq will be serviced on return from interrupt.
@@ -817,10 +817,10 @@ index f92ba9983ab9..aa46c515931b 100644
  	}
  
 diff --git a/net/core/dev.c b/net/core/dev.c
-index db34fbb9e6bb..defa17315fea 100644
+index f86837fb294f..d18373709100 100644
 --- a/net/core/dev.c
 +++ b/net/core/dev.c
-@@ -3620,11 +3620,9 @@ int netif_rx_ni(struct sk_buff *skb)
+@@ -3628,11 +3628,9 @@ int netif_rx_ni(struct sk_buff *skb)
  
  	trace_netif_rx_ni_entry(skb);
  
@@ -835,5 +835,5 @@ index db34fbb9e6bb..defa17315fea 100644
  	return err;
  }
 -- 
-2.9.5
+2.14.3
 

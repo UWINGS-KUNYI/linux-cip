@@ -1,7 +1,7 @@
-From 5df39beb9a972a9a3e854c452fe5bf3241381ac2 Mon Sep 17 00:00:00 2001
+From b3ce371f342f10a77b6a3e151e92b35c240835fa Mon Sep 17 00:00:00 2001
 From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 Date: Fri, 7 Jun 2013 22:37:06 +0200
-Subject: [PATCH 221/377] kernel/cpu: fix cpu down problem if kthread's cpu is
+Subject: [PATCH 221/376] kernel/cpu: fix cpu down problem if kthread's cpu is
  going down
 
 If kthread is pinned to CPUx and CPUx is going down then we get into
@@ -88,5 +88,5 @@ index b90f087335b8..7e67afa35779 100644
  
  	/* Notifiers are done. Don't let any more tasks pin this CPU. */
 -- 
-2.9.5
+2.14.3
 

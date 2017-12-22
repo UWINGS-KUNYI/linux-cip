@@ -1,7 +1,7 @@
-From b2975fb245d6b2ce3ab9a3a374a9f6f33d7c49ce Mon Sep 17 00:00:00 2001
+From 983b7eda382ae53ca1093b79f0a1f55d073b06e6 Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Wed, 9 Jan 2013 12:11:12 +0100
-Subject: [PATCH 244/377] mmci: Remove bogus local_irq_save()
+Subject: [PATCH 244/376] mmci: Remove bogus local_irq_save()
 
 On !RT interrupt runs with interrupts disabled. On RT it's in a
 thread, so no need to disable interrupts at all.
@@ -41,5 +41,5 @@ index acece3299756..58ea04a03fa9 100644
  	 * If we have less than the fifo 'half-full' threshold to transfer,
  	 * trigger a PIO interrupt as soon as any data is available.
 -- 
-2.9.5
+2.14.3
 

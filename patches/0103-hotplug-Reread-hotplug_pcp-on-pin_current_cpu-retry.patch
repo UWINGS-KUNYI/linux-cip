@@ -1,7 +1,7 @@
-From 8217f7ecbaeaf6cd3fd33f3351d29c6ffcd95e43 Mon Sep 17 00:00:00 2001
+From e803c058822236cc5f33b863abb451fdd58fe9e5 Mon Sep 17 00:00:00 2001
 From: Yong Zhang <yong.zhang0@gmail.com>
 Date: Thu, 28 Jul 2011 11:16:00 +0800
-Subject: [PATCH 103/377] hotplug: Reread hotplug_pcp on pin_current_cpu()
+Subject: [PATCH 103/376] hotplug: Reread hotplug_pcp on pin_current_cpu()
  retry
 
 When retry happens, it's likely that the task has been migrated to
@@ -37,5 +37,5 @@ index 9897d70cb531..e343dbda85b6 100644
  	    hp->unplug == current) {
  		hp->refcount++;
 -- 
-2.9.5
+2.14.3
 

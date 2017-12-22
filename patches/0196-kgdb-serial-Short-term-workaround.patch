@@ -1,7 +1,7 @@
-From 1b2a4e5cb094769808b6320d6fcb8390a3ce056f Mon Sep 17 00:00:00 2001
+From 9e4827f292e7c2e5e1d25a46d6c9d3bc7fd5a213 Mon Sep 17 00:00:00 2001
 From: Jason Wessel <jason.wessel@windriver.com>
 Date: Thu, 28 Jul 2011 12:42:23 -0500
-Subject: [PATCH 196/377] kgdb/serial: Short term workaround
+Subject: [PATCH 196/376] kgdb/serial: Short term workaround
 
 On 07/27/2011 04:37 PM, Thomas Gleixner wrote:
 >  - KGDB (not yet disabled) is reportedly unusable on -rt right now due
@@ -106,5 +106,5 @@ index fc1ef736253c..83c666537a7a 100644
  	return r;
  }
 -- 
-2.9.5
+2.14.3
 

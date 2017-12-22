@@ -1,7 +1,7 @@
-From 6929a44b8cdbeb7bb15ea5316ea64f2e528bc7ab Mon Sep 17 00:00:00 2001
+From e0a0e9a44e0423a86eb27117de020081bfc030c2 Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Wed, 26 Sep 2012 16:21:08 +0200
-Subject: [PATCH 227/377] net: Another local_irq_disable/kmalloc headache
+Subject: [PATCH 227/376] net: Another local_irq_disable/kmalloc headache
 
 Replace it by a local lock. Though that's pretty inefficient :(
 
@@ -44,5 +44,5 @@ index 73dfd7729bc9..f34c032d2bf2 100644
  }
  
 -- 
-2.9.5
+2.14.3
 

@@ -1,7 +1,7 @@
-From 681850e869b1770da0e95c8e79c4ce6894cc7ffa Mon Sep 17 00:00:00 2001
+From ee695bf645ff8eb71a5ecd7a8f3f2b0a77d5bfe4 Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Fri, 3 Jul 2009 08:44:56 -0500
-Subject: [PATCH 013/377] signals: Allow rt tasks to cache one sigqueue struct
+Subject: [PATCH 013/376] signals: Allow rt tasks to cache one sigqueue struct
 
 To avoid allocation allow rt tasks to cache one sigqueue struct in
 task struct.
@@ -16,10 +16,10 @@ Signed-off-by: Thomas Gleixner <tglx@linutronix.de>
  5 files changed, 69 insertions(+), 5 deletions(-)
 
 diff --git a/include/linux/sched.h b/include/linux/sched.h
-index 868496b6b654..5c9a2116e23a 100644
+index 72c3501b7aeb..f4c504b52fc3 100644
 --- a/include/linux/sched.h
 +++ b/include/linux/sched.h
-@@ -1574,6 +1574,7 @@ struct task_struct {
+@@ -1584,6 +1584,7 @@ struct task_struct {
  /* signal handlers */
  	struct signal_struct *signal;
  	struct sighand_struct *sighand;
@@ -65,7 +65,7 @@ index 450fc3a692ac..402953f4ca4f 100644
  	p->utime = p->stime = p->gtime = 0;
  	p->utimescaled = p->stimescaled = 0;
 diff --git a/kernel/signal.c b/kernel/signal.c
-index 0fa9e9741d01..6828eb61f292 100644
+index d4f182151c5c..311b5258333a 100644
 --- a/kernel/signal.c
 +++ b/kernel/signal.c
 @@ -14,6 +14,7 @@
@@ -156,10 +156,11 @@ index 0fa9e9741d01..6828eb61f292 100644
  void flush_sigqueue(struct sigpending *queue)
  {
  	struct sigqueue *q;
-@@ -414,6 +457,21 @@ void flush_sigqueue(struct sigpending *queue)
+@@ -413,6 +456,21 @@ void flush_sigqueue(struct sigpending *queue)
+ 	}
  }
  
- /*
++/*
 + * Called from __exit_signal. Flush tsk->pending and
 + * tsk->sigqueue_cache
 + */
@@ -174,10 +175,9 @@ index 0fa9e9741d01..6828eb61f292 100644
 +		kmem_cache_free(sigqueue_cachep, q);
 +}
 +
-+/*
+ /*
   * Flush all pending signals for this kthread.
   */
- void flush_signals(struct task_struct *t)
 @@ -532,7 +590,7 @@ static void collect_signal(int sig, struct sigpending *list, siginfo_t *info,
  			(info->si_code == SI_TIMER) &&
  			(info->si_sys_private);
@@ -207,5 +207,5 @@ index 0fa9e9741d01..6828eb61f292 100644
  	if (q)
  		q->flags |= SIGQUEUE_PREALLOC;
 -- 
-2.9.5
+2.14.3
 
