@@ -1,4 +1,4 @@
-From dd37fa2e0068f10de52a76074654b6ef99e2ed63 Mon Sep 17 00:00:00 2001
+From 8e767a034c3b4f4318e38682ccd8e94e4e03eaa8 Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Tue, 7 Jun 2011 09:19:06 +0200
 Subject: [PATCH 092/376] sched: Do not account rcu_preempt_depth on RT in
@@ -39,10 +39,10 @@ index a0189ba67fde..1eef045c95d1 100644
  
  /* Internal to kernel */
 diff --git a/kernel/sched/core.c b/kernel/sched/core.c
-index e479fc0f654e..4f5b6ef1d9d3 100644
+index 52e6565d8e13..114313a0b7fb 100644
 --- a/kernel/sched/core.c
 +++ b/kernel/sched/core.c
-@@ -7773,7 +7773,7 @@ void __init sched_init(void)
+@@ -7772,7 +7772,7 @@ void __init sched_init(void)
  #ifdef CONFIG_DEBUG_ATOMIC_SLEEP
  static inline int preempt_count_equals(int preempt_offset)
  {

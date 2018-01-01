@@ -1,4 +1,4 @@
-From 44ffea5b53dcd6b22040b79024dfabd2ad6b96a7 Mon Sep 17 00:00:00 2001
+From c52d3835a52c59f5fee03a6344ba241878b830e3 Mon Sep 17 00:00:00 2001
 From: Paul Gortmaker <paul.gortmaker@windriver.com>
 Date: Sat, 14 Feb 2015 11:01:16 -0500
 Subject: [PATCH 210/376] sas-ata/isci: dont't disable interrupts in qc_issue

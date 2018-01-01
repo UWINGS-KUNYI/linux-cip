@@ -1,4 +1,4 @@
-From f2a24cb6189611823ebba012a43264e89817cde1 Mon Sep 17 00:00:00 2001
+From c060dd05198cd5a9bd00ca748fd86f19623ee23e Mon Sep 17 00:00:00 2001
 From: Josh Cartwright <joshc@ni.com>
 Date: Tue, 27 Oct 2015 07:31:53 -0500
 Subject: [PATCH 179/376] net: Make synchronize_rcu_expedited() conditional on
@@ -25,10 +25,10 @@ Signed-off-by: Thomas Gleixner <tglx@linutronix.de>
  1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/net/core/dev.c b/net/core/dev.c
-index d18373709100..3787815bb09a 100644
+index 80dfb9e1be01..0ae001c14810 100644
 --- a/net/core/dev.c
 +++ b/net/core/dev.c
-@@ -7287,7 +7287,7 @@ EXPORT_SYMBOL(free_netdev);
+@@ -7290,7 +7290,7 @@ EXPORT_SYMBOL(free_netdev);
  void synchronize_net(void)
  {
  	might_sleep();

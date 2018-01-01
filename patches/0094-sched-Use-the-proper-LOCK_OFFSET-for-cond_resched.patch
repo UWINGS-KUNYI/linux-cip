@@ -1,4 +1,4 @@
-From 0b0ad42fd247ed5f6ad79846ec10c44cb4419c4e Mon Sep 17 00:00:00 2001
+From 8cab1f8a41b139ac2fff9b3dd3128ab2f69b315d Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Sun, 17 Jul 2011 22:51:33 +0200
 Subject: [PATCH 094/376] sched: Use the proper LOCK_OFFSET for cond_resched()

@@ -1,4 +1,4 @@
-From 7768b98e22e0ef9a4f0e32cbef2cf39ec2551c68 Mon Sep 17 00:00:00 2001
+From 10527b63b57a830ae8aac1b6e447a0e5b51a8b59 Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Tue, 21 Jul 2009 22:34:14 +0200
 Subject: [PATCH 035/376] rt: local_irq_* variants depending on RT/!RT

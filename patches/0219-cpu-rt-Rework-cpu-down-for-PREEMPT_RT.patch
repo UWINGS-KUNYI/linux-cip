@@ -1,4 +1,4 @@
-From 9bc78f5ecd2e98b2b44b90380ad96e60c682f06b Mon Sep 17 00:00:00 2001
+From 8834a8ec75047b654f831ee02bae2b00be38f6ea Mon Sep 17 00:00:00 2001
 From: Steven Rostedt <srostedt@redhat.com>
 Date: Mon, 16 Jul 2012 08:07:43 +0000
 Subject: [PATCH 219/376] cpu/rt: Rework cpu down for PREEMPT_RT
@@ -55,10 +55,10 @@ Signed-off-by: Thomas Gleixner <tglx@linutronix.de>
  3 files changed, 283 insertions(+), 46 deletions(-)
 
 diff --git a/include/linux/sched.h b/include/linux/sched.h
-index 9d61865f54e3..a98dee6b451a 100644
+index 7201dbc09251..86cd3682fdd8 100644
 --- a/include/linux/sched.h
 +++ b/include/linux/sched.h
-@@ -2304,6 +2304,10 @@ extern void do_set_cpus_allowed(struct task_struct *p,
+@@ -2308,6 +2308,10 @@ extern void do_set_cpus_allowed(struct task_struct *p,
  
  extern int set_cpus_allowed_ptr(struct task_struct *p,
  				const struct cpumask *new_mask);
@@ -69,7 +69,7 @@ index 9d61865f54e3..a98dee6b451a 100644
  #else
  static inline void do_set_cpus_allowed(struct task_struct *p,
  				      const struct cpumask *new_mask)
-@@ -2316,6 +2320,9 @@ static inline int set_cpus_allowed_ptr(struct task_struct *p,
+@@ -2320,6 +2324,9 @@ static inline int set_cpus_allowed_ptr(struct task_struct *p,
  		return -EINVAL;
  	return 0;
  }
@@ -445,7 +445,7 @@ index 8693297766ed..cf35405fd186 100644
  	 * Prevent irq alloc/free while the dying cpu reorganizes the
  	 * interrupt affinities.
 diff --git a/kernel/sched/core.c b/kernel/sched/core.c
-index 293e5b1e43c5..cd958d6ab71e 100644
+index bb4519b20340..c386e7b1064c 100644
 --- a/kernel/sched/core.c
 +++ b/kernel/sched/core.c
 @@ -1223,6 +1223,84 @@ void do_set_cpus_allowed(struct task_struct *p, const struct cpumask *new_mask)

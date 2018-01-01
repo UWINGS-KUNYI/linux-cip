@@ -1,4 +1,4 @@
-From fa2291d5aa5651bde3c9024126a218ada3e6cf6b Mon Sep 17 00:00:00 2001
+From bf63348af8882feff213ddd400254784431c21c0 Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Thu, 1 Nov 2012 11:03:47 +0100
 Subject: [PATCH 238/376] x86: Support for lazy preemption
@@ -70,7 +70,7 @@ index ae678ad128a9..3bcef8bdb911 100644
  	jz	restore_all
  	call	preempt_schedule_irq
 diff --git a/arch/x86/entry/entry_64.S b/arch/x86/entry/entry_64.S
-index 5783f8f5ef2c..316081a2ca85 100644
+index 98731389bc17..eca15f6edd84 100644
 --- a/arch/x86/entry/entry_64.S
 +++ b/arch/x86/entry/entry_64.S
 @@ -579,7 +579,23 @@ GLOBAL(retint_user)

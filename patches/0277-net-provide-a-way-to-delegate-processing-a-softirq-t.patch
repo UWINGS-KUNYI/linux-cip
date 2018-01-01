@@ -1,4 +1,4 @@
-From aee4158e9f50609879d033d8e3ee1388ca929afb Mon Sep 17 00:00:00 2001
+From 532507bcca0056ebe89c676423047615d72746f2 Mon Sep 17 00:00:00 2001
 From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 Date: Wed, 20 Jan 2016 15:39:05 +0100
 Subject: [PATCH 277/376] net: provide a way to delegate processing a softirq
@@ -71,10 +71,10 @@ index aff764fad236..d1e999e74d23 100644
   * This function must run with irqs disabled!
   */
 diff --git a/net/core/dev.c b/net/core/dev.c
-index 3455ac197751..e148ee81aec7 100644
+index 7156c48aa164..7e2395b9bf32 100644
 --- a/net/core/dev.c
 +++ b/net/core/dev.c
-@@ -5022,7 +5022,7 @@ static void net_rx_action(struct softirq_action *h)
+@@ -5025,7 +5025,7 @@ static void net_rx_action(struct softirq_action *h)
  	list_splice_tail(&repoll, &list);
  	list_splice(&list, &sd->poll_list);
  	if (!list_empty(&sd->poll_list))

@@ -1,4 +1,4 @@
-From 60e190c21aa03513d2d00226705c9373ed31f4a6 Mon Sep 17 00:00:00 2001
+From b74e548640b16c494f533fe9b7785d49a80e00ff Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Fri, 17 Feb 2017 19:44:39 +0100
 Subject: [PATCH 373/376] lockdep: Handle statically initialized PER_CPU locks

@@ -1,4 +1,4 @@
-From fbad0208adbb71599e71eb287970b35dcd5cbf8b Mon Sep 17 00:00:00 2001
+From b81a86c990cb78438d72cd3011f6ecd3c5d4bc33 Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Mon, 6 Jun 2011 12:12:51 +0200
 Subject: [PATCH 089/376] sched: Limit the number of task migrations per batch
@@ -12,7 +12,7 @@ Signed-off-by: Thomas Gleixner <tglx@linutronix.de>
  1 file changed, 4 insertions(+)
 
 diff --git a/kernel/sched/core.c b/kernel/sched/core.c
-index f4a080b6b22a..b57f2df267fc 100644
+index d4b027333ad4..27bca971f316 100644
 --- a/kernel/sched/core.c
 +++ b/kernel/sched/core.c
 @@ -260,7 +260,11 @@ late_initcall(sched_init_debug);

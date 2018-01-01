@@ -1,4 +1,4 @@
-From b0aaf4b17c9790a5ce8d5e1293e8ee69a12e0ac2 Mon Sep 17 00:00:00 2001
+From 63daa30d11db95ad8bfb211c123ffbc1703f7694 Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Wed, 29 Jun 2011 19:34:01 +0200
 Subject: [PATCH 121/376] spinlock: Split the lock types header

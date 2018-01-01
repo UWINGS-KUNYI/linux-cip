@@ -1,4 +1,4 @@
-From 1901e8b425d6b7de0ac9c64506dcdc0f6bfd4e07 Mon Sep 17 00:00:00 2001
+From 3c93398f12e099aef1bccce10691f8e90d31e830 Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Tue, 12 Jul 2011 15:38:34 +0200
 Subject: [PATCH 180/376] net: Use skbufhead with raw lock
@@ -52,7 +52,7 @@ index 3f61c647fc5c..8499d0300c38 100644
  		struct lock_class_key *class)
  {
 diff --git a/net/core/dev.c b/net/core/dev.c
-index 3787815bb09a..d6a842978e50 100644
+index 0ae001c14810..20b181a9e00c 100644
 --- a/net/core/dev.c
 +++ b/net/core/dev.c
 @@ -207,14 +207,14 @@ static inline struct hlist_head *dev_index_hash(struct net *net, int ifindex)
@@ -72,7 +72,7 @@ index 3787815bb09a..d6a842978e50 100644
  #endif
  }
  
-@@ -4099,7 +4099,7 @@ static void flush_backlog(void *arg)
+@@ -4102,7 +4102,7 @@ static void flush_backlog(void *arg)
  	skb_queue_walk_safe(&sd->input_pkt_queue, skb, tmp) {
  		if (skb->dev == dev) {
  			__skb_unlink(skb, &sd->input_pkt_queue);
@@ -81,7 +81,7 @@ index 3787815bb09a..d6a842978e50 100644
  			input_queue_head_incr(sd);
  		}
  	}
-@@ -4108,10 +4108,13 @@ static void flush_backlog(void *arg)
+@@ -4111,10 +4111,13 @@ static void flush_backlog(void *arg)
  	skb_queue_walk_safe(&sd->process_queue, skb, tmp) {
  		if (skb->dev == dev) {
  			__skb_unlink(skb, &sd->process_queue);
@@ -96,7 +96,7 @@ index 3787815bb09a..d6a842978e50 100644
  }
  
  static int napi_gro_complete(struct sk_buff *skb)
-@@ -7539,6 +7542,9 @@ static int dev_cpu_callback(struct notifier_block *nfb,
+@@ -7542,6 +7545,9 @@ static int dev_cpu_callback(struct notifier_block *nfb,
  		netif_rx_ni(skb);
  		input_queue_head_incr(oldsd);
  	}
@@ -106,7 +106,7 @@ index 3787815bb09a..d6a842978e50 100644
  
  	return NOTIFY_OK;
  }
-@@ -7840,8 +7846,9 @@ static int __init net_dev_init(void)
+@@ -7843,8 +7849,9 @@ static int __init net_dev_init(void)
  	for_each_possible_cpu(i) {
  		struct softnet_data *sd = &per_cpu(softnet_data, i);
  

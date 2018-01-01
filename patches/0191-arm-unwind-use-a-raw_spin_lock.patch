@@ -1,4 +1,4 @@
-From 4af1f7808bd4c4a8e4b0520c55fc3a955f36739e Mon Sep 17 00:00:00 2001
+From bd3e96735eb848b348d964494a912416d98ee808 Mon Sep 17 00:00:00 2001
 From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 Date: Fri, 20 Sep 2013 14:31:54 +0200
 Subject: [PATCH 191/376] arm/unwind: use a raw_spin_lock

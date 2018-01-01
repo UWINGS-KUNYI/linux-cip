@@ -1,4 +1,4 @@
-From 1656cd0a5edb10c007c96b8483708281c33cd377 Mon Sep 17 00:00:00 2001
+From f3594dd08d575e71153de449ddd9eb7d576d9969 Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Fri, 17 Jun 2011 15:42:38 +0200
 Subject: [PATCH 037/376] Intrduce migrate_disable() + cpu_light()
@@ -80,7 +80,7 @@ index a15f948667e9..57c7731bfe04 100644
  
  #ifdef CONFIG_PREEMPT_NOTIFIERS
 diff --git a/include/linux/sched.h b/include/linux/sched.h
-index a76dbb080e34..422acaf0e06c 100644
+index a93a7fdbd8b1..5678560ab288 100644
 --- a/include/linux/sched.h
 +++ b/include/linux/sched.h
 @@ -1425,6 +1425,12 @@ struct task_struct {
@@ -106,7 +106,7 @@ index a76dbb080e34..422acaf0e06c 100644
  #define TNF_MIGRATED	0x01
  #define TNF_NO_GROUP	0x02
  #define TNF_SHARED	0x04
-@@ -3136,6 +3139,26 @@ static inline void set_task_cpu(struct task_struct *p, unsigned int cpu)
+@@ -3140,6 +3143,26 @@ static inline void set_task_cpu(struct task_struct *p, unsigned int cpu)
  
  #endif /* CONFIG_SMP */
  
@@ -148,7 +148,7 @@ index c4414074bd88..e6ab36aeaaab 100644
   * Callback to arch code if there's nosmp or maxcpus=0 on the
   * boot command line:
 diff --git a/kernel/sched/core.c b/kernel/sched/core.c
-index f521ec0f17bb..95c24dfe2a20 100644
+index 2a3c79434cd1..1ca96d9d4d73 100644
 --- a/kernel/sched/core.c
 +++ b/kernel/sched/core.c
 @@ -1167,6 +1167,15 @@ void set_cpus_allowed_common(struct task_struct *p, const struct cpumask *new_ma

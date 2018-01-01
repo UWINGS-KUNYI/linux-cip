@@ -1,4 +1,4 @@
-From 05ef38779419afc3b8279f6a9a108b8b41c18766 Mon Sep 17 00:00:00 2001
+From 3c90647b7125f9293aae69b35f8d365769298df6 Mon Sep 17 00:00:00 2001
 From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 Date: Thu, 29 Aug 2013 18:21:04 +0200
 Subject: [PATCH 127/376] ptrace: fix ptrace vs tasklist_lock race
@@ -30,7 +30,7 @@ Signed-off-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
  3 files changed, 66 insertions(+), 6 deletions(-)
 
 diff --git a/include/linux/sched.h b/include/linux/sched.h
-index f8dcc809a217..0cce1c778852 100644
+index 7fd8e6f43d0a..f3b14d03c559 100644
 --- a/include/linux/sched.h
 +++ b/include/linux/sched.h
 @@ -242,10 +242,7 @@ extern char ___assert_task_state[1 - 2*!!(
@@ -44,7 +44,7 @@ index f8dcc809a217..0cce1c778852 100644
  #define task_contributes_to_load(task)	\
  				((task->state & TASK_UNINTERRUPTIBLE) != 0 && \
  				 (task->flags & PF_FROZEN) == 0 && \
-@@ -3003,6 +3000,51 @@ static inline int signal_pending_state(long state, struct task_struct *p)
+@@ -3007,6 +3004,51 @@ static inline int signal_pending_state(long state, struct task_struct *p)
  	return (state & TASK_INTERRUPTIBLE) || __fatal_signal_pending(p);
  }
  
@@ -115,7 +115,7 @@ index 5e2cd1030702..1c4f41a4eeff 100644
  	}
  	spin_unlock_irq(&task->sighand->siglock);
 diff --git a/kernel/sched/core.c b/kernel/sched/core.c
-index 0480bdf432e2..4fcba765b454 100644
+index 93dd3bf51889..dd5cc4266be4 100644
 --- a/kernel/sched/core.c
 +++ b/kernel/sched/core.c
 @@ -1438,6 +1438,18 @@ int migrate_swap(struct task_struct *cur, struct task_struct *p)

@@ -1,4 +1,4 @@
-From 714288203653638de9cb20e1e7e700b6fc91a38b Mon Sep 17 00:00:00 2001
+From 1015b5abdb87baa3b3023874c6e1150bac2f14d7 Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Tue, 23 Jul 2013 15:45:51 +0200
 Subject: [PATCH 008/376] vtime: Split lock and seqcount
@@ -29,7 +29,7 @@ index 1c1ff7e4faa4..6b42f297c53e 100644
  	.vtime_snap_whence = VTIME_SYS,
  #else
 diff --git a/include/linux/sched.h b/include/linux/sched.h
-index e53ce7381dc3..72c3501b7aeb 100644
+index 8c06db0ec496..f35858f2933c 100644
 --- a/include/linux/sched.h
 +++ b/include/linux/sched.h
 @@ -1536,7 +1536,8 @@ struct task_struct {

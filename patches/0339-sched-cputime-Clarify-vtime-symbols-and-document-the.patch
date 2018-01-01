@@ -1,4 +1,4 @@
-From b6b78409485433f8913117d761a7f5fd485c8882 Mon Sep 17 00:00:00 2001
+From 0ee902fbe78b8652cde87300667c1a8b6a29a172 Mon Sep 17 00:00:00 2001
 From: Frederic Weisbecker <fweisbec@gmail.com>
 Date: Thu, 19 Nov 2015 16:47:30 +0100
 Subject: [PATCH 339/376] sched/cputime: Clarify vtime symbols and document
@@ -35,7 +35,7 @@ Signed-off-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
  3 files changed, 8 insertions(+), 5 deletions(-)
 
 diff --git a/include/linux/sched.h b/include/linux/sched.h
-index 8e92168547dd..38c55951d504 100644
+index 3d1044d588ab..c01506de91e6 100644
 --- a/include/linux/sched.h
 +++ b/include/linux/sched.h
 @@ -1557,8 +1557,11 @@ struct task_struct {

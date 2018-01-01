@@ -1,4 +1,4 @@
-From 7efecab86063f32899c0ef04e679220254640333 Mon Sep 17 00:00:00 2001
+From 8a7995cb67b8d1381d49bb8d92992f6c1fccef3a Mon Sep 17 00:00:00 2001
 From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 Date: Wed, 13 Jan 2016 17:41:53 +0100
 Subject: [PATCH 255/376] move update_migrate_disable() definition
@@ -12,7 +12,7 @@ Signed-off-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
  1 file changed, 9 insertions(+), 9 deletions(-)
 
 diff --git a/kernel/sched/core.c b/kernel/sched/core.c
-index 492569fc419a..144934a9e446 100644
+index a01f4e7cad63..4846c68dc6d9 100644
 --- a/kernel/sched/core.c
 +++ b/kernel/sched/core.c
 @@ -1095,6 +1095,15 @@ void check_preempt_curr(struct rq *rq, struct task_struct *p, int flags)

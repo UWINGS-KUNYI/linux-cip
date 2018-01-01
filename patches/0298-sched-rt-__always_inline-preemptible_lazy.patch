@@ -1,4 +1,4 @@
-From 02a367c3f626eecc66a28884475a2a5971f04b2c Mon Sep 17 00:00:00 2001
+From ea4722d915206949f26080afef9ee98c7935e20c Mon Sep 17 00:00:00 2001
 From: Mike Galbraith <umgwanakikbuti@gmail.com>
 Date: Sun, 21 Feb 2016 16:11:30 +0100
 Subject: [PATCH 298/376] sched,rt: __always_inline preemptible_lazy()
@@ -19,7 +19,7 @@ Signed-off-by: Thomas Gleixner <tglx@linutronix.de>
  1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/kernel/sched/core.c b/kernel/sched/core.c
-index fce4f0c83b4d..fabc46387436 100644
+index 2aad5cd271e5..07f1d7651d19 100644
 --- a/kernel/sched/core.c
 +++ b/kernel/sched/core.c
 @@ -3495,7 +3495,7 @@ static void __sched notrace preempt_schedule_common(void)

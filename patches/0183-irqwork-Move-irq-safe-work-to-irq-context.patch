@@ -1,4 +1,4 @@
-From c311c355ed2e26c2d3f2b6faedb5872aa37c2f52 Mon Sep 17 00:00:00 2001
+From 84d5897f4606792b92c1e714db45f1f155d4f7cc Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Sun, 15 Nov 2015 18:40:17 +0100
 Subject: [PATCH 183/376] irqwork: Move irq safe work to irq context
@@ -59,7 +59,7 @@ index 0ddaf1e66d8c..2899ba0d23d1 100644
  /*
   * Synchronize against the irq_work @entry, ensures the entry is not
 diff --git a/kernel/time/timer.c b/kernel/time/timer.c
-index acfd69bfa194..c3314fc41316 100644
+index b49727876ff2..b1c7d2167d25 100644
 --- a/kernel/time/timer.c
 +++ b/kernel/time/timer.c
 @@ -1484,7 +1484,7 @@ void update_process_times(int user_tick)

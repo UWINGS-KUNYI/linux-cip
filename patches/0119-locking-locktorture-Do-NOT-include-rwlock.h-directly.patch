@@ -1,4 +1,4 @@
-From e93a864f3fd9b69f0fc52b373f86a749c191b24a Mon Sep 17 00:00:00 2001
+From db50ade4674ee5fa54f7e778cce55366e9e373b8 Mon Sep 17 00:00:00 2001
 From: "Wolfgang M. Reimer" <linuxball@gmail.com>
 Date: Tue, 21 Jul 2015 16:20:07 +0200
 Subject: [PATCH 119/376] locking: locktorture: Do NOT include rwlock.h
@@ -17,7 +17,7 @@ Signed-off-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
  1 file changed, 1 deletion(-)
 
 diff --git a/kernel/locking/locktorture.c b/kernel/locking/locktorture.c
-index 8ef1919d63b2..291fc19e28e0 100644
+index d580b7d6ee6d..4680c502b65b 100644
 --- a/kernel/locking/locktorture.c
 +++ b/kernel/locking/locktorture.c
 @@ -26,7 +26,6 @@

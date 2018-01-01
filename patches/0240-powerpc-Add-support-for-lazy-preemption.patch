@@ -1,4 +1,4 @@
-From f0e68843c4554f7c8afed821abae40ab192530db Mon Sep 17 00:00:00 2001
+From cd6470953b4530347dada3016b5afdfc48aa9935 Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Thu, 1 Nov 2012 10:14:11 +0100
 Subject: [PATCH 240/376] powerpc: Add support for lazy preemption

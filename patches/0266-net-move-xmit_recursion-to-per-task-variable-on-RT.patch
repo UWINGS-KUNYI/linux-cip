@@ -1,4 +1,4 @@
-From 12c8fe63b076bfef087d9b277b5fbdc2ef010ffd Mon Sep 17 00:00:00 2001
+From 48b0da59ea0b2066313933d9c2267db593247c75 Mon Sep 17 00:00:00 2001
 From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 Date: Wed, 13 Jan 2016 15:55:02 +0100
 Subject: [PATCH 266/376] net: move xmit_recursion to per-task variable on -RT
@@ -47,7 +47,7 @@ index 9fb9f532de5c..cac6fb03971e 100644
  struct net_device *dev_get_by_index(struct net *net, int ifindex);
  struct net_device *__dev_get_by_index(struct net *net, int ifindex);
 diff --git a/include/linux/sched.h b/include/linux/sched.h
-index 4a4eb031c440..6e350aa1441b 100644
+index f5f88caf9ffe..f259727cebe3 100644
 --- a/include/linux/sched.h
 +++ b/include/linux/sched.h
 @@ -1877,6 +1877,9 @@ struct task_struct {
@@ -61,10 +61,10 @@ index 4a4eb031c440..6e350aa1441b 100644
  	int pagefault_disabled;
  /* CPU-specific state of this task */
 diff --git a/net/core/dev.c b/net/core/dev.c
-index bde4dc73f9d4..3455ac197751 100644
+index cfdc05be8a2f..7156c48aa164 100644
 --- a/net/core/dev.c
 +++ b/net/core/dev.c
-@@ -2982,9 +2982,44 @@ static void skb_update_prio(struct sk_buff *skb)
+@@ -2985,9 +2985,44 @@ static void skb_update_prio(struct sk_buff *skb)
  #define skb_update_prio(skb)
  #endif
  
@@ -109,7 +109,7 @@ index bde4dc73f9d4..3455ac197751 100644
  #define RECURSION_LIMIT 10
  
  /**
-@@ -3179,7 +3214,7 @@ static int __dev_queue_xmit(struct sk_buff *skb, void *accel_priv)
+@@ -3182,7 +3217,7 @@ static int __dev_queue_xmit(struct sk_buff *skb, void *accel_priv)
  
  		if (txq->xmit_lock_owner != cpu) {
  
@@ -118,7 +118,7 @@ index bde4dc73f9d4..3455ac197751 100644
  				goto recursion_alert;
  
  			skb = validate_xmit_skb(skb, dev);
-@@ -3189,9 +3224,9 @@ static int __dev_queue_xmit(struct sk_buff *skb, void *accel_priv)
+@@ -3192,9 +3227,9 @@ static int __dev_queue_xmit(struct sk_buff *skb, void *accel_priv)
  			HARD_TX_LOCK(dev, txq, cpu);
  
  			if (!netif_xmit_stopped(txq)) {

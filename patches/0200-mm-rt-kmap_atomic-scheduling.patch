@@ -1,4 +1,4 @@
-From 37bba792ec78e4898f5a1f188aee3c6846d875bc Mon Sep 17 00:00:00 2001
+From 5fe0c793b8e05c492105de14e308f4f2f8f2f4d4 Mon Sep 17 00:00:00 2001
 From: Peter Zijlstra <peterz@infradead.org>
 Date: Thu, 28 Jul 2011 10:43:51 +0200
 Subject: [PATCH 200/376] mm, rt: kmap_atomic scheduling
@@ -229,7 +229,7 @@ index bb3f3297062a..1a8a811ae882 100644
  }
  
 diff --git a/include/linux/sched.h b/include/linux/sched.h
-index 0cce1c778852..9d61865f54e3 100644
+index f3b14d03c559..7201dbc09251 100644
 --- a/include/linux/sched.h
 +++ b/include/linux/sched.h
 @@ -26,6 +26,7 @@ struct sched_param {

@@ -1,4 +1,4 @@
-From 4431a277e85ef0370e257161486aa680bb8a6685 Mon Sep 17 00:00:00 2001
+From 6018b17920d4b8af734f844a109e6f5dfe72f58d Mon Sep 17 00:00:00 2001
 From: Ingo Molnar <mingo@elte.hu>
 Date: Fri, 3 Jul 2009 08:29:34 -0500
 Subject: [PATCH 077/376] timers: Prepare for full preemption
@@ -29,7 +29,7 @@ index 61aa61dc410c..299d2b78591f 100644
  #else
  # define del_timer_sync(t)		del_timer(t)
 diff --git a/kernel/sched/core.c b/kernel/sched/core.c
-index 95c24dfe2a20..486e4ac848ca 100644
+index 1ca96d9d4d73..56285449fac2 100644
 --- a/kernel/sched/core.c
 +++ b/kernel/sched/core.c
 @@ -618,11 +618,14 @@ void resched_cpu(int cpu)
@@ -59,7 +59,7 @@ index 95c24dfe2a20..486e4ac848ca 100644
  }
  /*
 diff --git a/kernel/time/timer.c b/kernel/time/timer.c
-index bbc5d1114583..5fa215eefa52 100644
+index 125407144c01..9edc7b5cf87d 100644
 --- a/kernel/time/timer.c
 +++ b/kernel/time/timer.c
 @@ -80,6 +80,9 @@ struct tvec_root {

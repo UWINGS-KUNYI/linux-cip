@@ -1,4 +1,4 @@
-From c7b1d78f8bfa018c1a8f827aa272ae34340a547b Mon Sep 17 00:00:00 2001
+From 20721d950bccdd167a5346931156552e36d7db47 Mon Sep 17 00:00:00 2001
 From: Oleg Nesterov <oleg@redhat.com>
 Date: Tue, 14 Jul 2015 14:26:34 +0200
 Subject: [PATCH 048/376] signal/x86: Delay calling signals in atomic
@@ -79,7 +79,7 @@ index 2138c9ae19ee..a32fe27f27c3 100644
  typedef sigset_t compat_sigset_t;
  #endif
 diff --git a/include/linux/sched.h b/include/linux/sched.h
-index 422acaf0e06c..2a2b07db9111 100644
+index 5678560ab288..d4a38f3ff004 100644
 --- a/include/linux/sched.h
 +++ b/include/linux/sched.h
 @@ -1595,6 +1595,10 @@ struct task_struct {

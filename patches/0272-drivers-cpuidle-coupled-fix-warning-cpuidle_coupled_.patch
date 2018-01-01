@@ -1,4 +1,4 @@
-From a01a75d869dc5617ca71d93d3c8f1da4b4f85162 Mon Sep 17 00:00:00 2001
+From 77f37170d5ee7b5351e3396f1a4e260c02f1001b Mon Sep 17 00:00:00 2001
 From: Anders Roxell <anders.roxell@linaro.org>
 Date: Fri, 15 Jan 2016 20:21:12 +0100
 Subject: [PATCH 272/376] drivers/cpuidle: coupled: fix warning

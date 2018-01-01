@@ -1,4 +1,4 @@
-From 7cafe0dcccf1e4a45d52aaed9f85e9dd416c93a8 Mon Sep 17 00:00:00 2001
+From 05cbe2090a1a264d1068c3c2642e12b3fa4960d5 Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Sun, 17 Jul 2011 21:56:42 +0200
 Subject: [PATCH 104/376] trace: Add migrate-disabled counter to tracing output
@@ -25,7 +25,7 @@ index 925730bc9fc1..28ece38f2f95 100644
  
  #define TRACE_EVENT_TYPE_MAX						\
 diff --git a/kernel/trace/trace.c b/kernel/trace/trace.c
-index d59ebd9d21df..b66bf99733e9 100644
+index b64f35afee4e..52c395dee835 100644
 --- a/kernel/trace/trace.c
 +++ b/kernel/trace/trace.c
 @@ -1663,6 +1663,8 @@ tracing_generic_entry_update(struct trace_entry *entry, unsigned long flags,

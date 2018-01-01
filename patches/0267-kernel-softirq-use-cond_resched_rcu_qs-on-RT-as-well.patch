@@ -1,4 +1,4 @@
-From cc603e8a19326ebef4584aa8fd0b3c881c22a32a Mon Sep 17 00:00:00 2001
+From fec20b1aa84174549476ef37603ee73a5f5efd69 Mon Sep 17 00:00:00 2001
 From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 Date: Fri, 15 Jan 2016 18:05:16 +0100
 Subject: [PATCH 267/376] kernel/softirq: use cond_resched_rcu_qs() on -RT as

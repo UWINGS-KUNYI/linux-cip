@@ -1,4 +1,4 @@
-From e85377dc9666f6ec3f118aff5bdb50cf4780aa5d Mon Sep 17 00:00:00 2001
+From 448817fbb31d55cc91611c4400eeeddbec0883cf Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Thu, 27 Sep 2012 11:11:46 +0200
 Subject: [PATCH 069/376] mm: page_alloc: Use local_lock_on() instead of plain
@@ -13,7 +13,7 @@ Signed-off-by: Thomas Gleixner <tglx@linutronix.de>
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/mm/page_alloc.c b/mm/page_alloc.c
-index 7c4bcd54445f..242ba1cc2fb0 100644
+index 572c1627ca71..5f56f255841a 100644
 --- a/mm/page_alloc.c
 +++ b/mm/page_alloc.c
 @@ -269,9 +269,9 @@ static DEFINE_LOCAL_IRQ_LOCK(pa_lock);

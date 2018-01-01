@@ -1,4 +1,4 @@
-From 8e461b7a96a91ffcc6656f1354f090f9f16d6a8d Mon Sep 17 00:00:00 2001
+From fb1ba3eeaa17f5641fe7a2eabfd9d430589aea93 Mon Sep 17 00:00:00 2001
 From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 Date: Wed, 13 Jan 2016 17:42:54 +0100
 Subject: [PATCH 256/376] kernel/time/timer: SMP=n fix
@@ -10,7 +10,7 @@ Signed-off-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
  1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/kernel/time/timer.c b/kernel/time/timer.c
-index c3314fc41316..a460cbb60055 100644
+index b1c7d2167d25..74eba1720960 100644
 --- a/kernel/time/timer.c
 +++ b/kernel/time/timer.c
 @@ -1118,7 +1118,7 @@ int try_to_del_timer_sync(struct timer_list *timer)

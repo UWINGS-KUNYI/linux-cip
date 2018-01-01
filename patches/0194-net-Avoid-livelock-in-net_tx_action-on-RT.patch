@@ -1,4 +1,4 @@
-From 535c6eb919d7170fe95e178fd334957d486d2271 Mon Sep 17 00:00:00 2001
+From a56e75a7a01512bec6c823fb5c8faf6b40b2613f Mon Sep 17 00:00:00 2001
 From: Steven Rostedt <srostedt@redhat.com>
 Date: Thu, 6 Oct 2011 10:48:39 -0400
 Subject: [PATCH 194/376] net: Avoid livelock in net_tx_action() on RT
@@ -43,10 +43,10 @@ Signed-off-by: Thomas Gleixner <tglx@linutronix.de>
  1 file changed, 31 insertions(+), 1 deletion(-)
 
 diff --git a/net/core/dev.c b/net/core/dev.c
-index 1b32af770cdc..262b4e3d3f3e 100644
+index 5310bc86cf54..4cfddf6db8e9 100644
 --- a/net/core/dev.c
 +++ b/net/core/dev.c
-@@ -3636,6 +3636,36 @@ int netif_rx_ni(struct sk_buff *skb)
+@@ -3639,6 +3639,36 @@ int netif_rx_ni(struct sk_buff *skb)
  }
  EXPORT_SYMBOL(netif_rx_ni);
  
@@ -83,7 +83,7 @@ index 1b32af770cdc..262b4e3d3f3e 100644
  static void net_tx_action(struct softirq_action *h)
  {
  	struct softnet_data *sd = this_cpu_ptr(&softnet_data);
-@@ -3677,7 +3707,7 @@ static void net_tx_action(struct softirq_action *h)
+@@ -3680,7 +3710,7 @@ static void net_tx_action(struct softirq_action *h)
  			head = head->next_sched;
  
  			root_lock = qdisc_lock(q);

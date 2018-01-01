@@ -1,4 +1,4 @@
-From 9a0c1ff391037b9bcd059d78e14a5ccc2c827dd7 Mon Sep 17 00:00:00 2001
+From 21b3833d6a2258f6cd7cbf4da39f364b59123506 Mon Sep 17 00:00:00 2001
 From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 Date: Fri, 15 Jan 2016 18:02:39 +0100
 Subject: [PATCH 265/376] kernel/time: fix wrong next wakeup computation in
@@ -12,7 +12,7 @@ Signed-off-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
  1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/kernel/time/timer.c b/kernel/time/timer.c
-index a460cbb60055..fee8682c209e 100644
+index 74eba1720960..8a50e575561b 100644
 --- a/kernel/time/timer.c
 +++ b/kernel/time/timer.c
 @@ -1453,7 +1453,7 @@ u64 get_next_timer_interrupt(unsigned long basej, u64 basem)

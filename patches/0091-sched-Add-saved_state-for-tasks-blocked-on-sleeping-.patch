@@ -1,4 +1,4 @@
-From a13ed6a041561785648963b2b46ead1585001737 Mon Sep 17 00:00:00 2001
+From f4d1c215be9741d2332455d6a28b29d7c67c02ac Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Sat, 25 Jun 2011 09:21:04 +0200
 Subject: [PATCH 091/376] sched: Add saved_state for tasks blocked on sleeping
@@ -18,7 +18,7 @@ Signed-off-by: Thomas Gleixner <tglx@linutronix.de>
  3 files changed, 33 insertions(+), 1 deletion(-)
 
 diff --git a/include/linux/sched.h b/include/linux/sched.h
-index e40226cf9eec..7037f9757604 100644
+index 2b1bdd74c5a6..405c599582dd 100644
 --- a/include/linux/sched.h
 +++ b/include/linux/sched.h
 @@ -1389,6 +1389,7 @@ struct tlbflush_unmap_batch {
@@ -29,7 +29,7 @@ index e40226cf9eec..7037f9757604 100644
  	void *stack;
  	atomic_t usage;
  	unsigned int flags;	/* per process flags, defined below */
-@@ -2502,6 +2503,7 @@ extern void xtime_update(unsigned long ticks);
+@@ -2506,6 +2507,7 @@ extern void xtime_update(unsigned long ticks);
  
  extern int wake_up_state(struct task_struct *tsk, unsigned int state);
  extern int wake_up_process(struct task_struct *tsk);
@@ -38,7 +38,7 @@ index e40226cf9eec..7037f9757604 100644
  #ifdef CONFIG_SMP
   extern void kick_process(struct task_struct *tsk);
 diff --git a/kernel/sched/core.c b/kernel/sched/core.c
-index 0bf028acc9f2..e479fc0f654e 100644
+index 476e20ec4aec..52e6565d8e13 100644
 --- a/kernel/sched/core.c
 +++ b/kernel/sched/core.c
 @@ -1961,8 +1961,25 @@ try_to_wake_up(struct task_struct *p, unsigned int state, int wake_flags)

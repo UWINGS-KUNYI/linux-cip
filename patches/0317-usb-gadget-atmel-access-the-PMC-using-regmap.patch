@@ -1,4 +1,4 @@
-From 0bdec68ad7646a6e1896577c067181c203c25066 Mon Sep 17 00:00:00 2001
+From 3fea66f6ac44612ed28640c207deaa4dd97dcd2c Mon Sep 17 00:00:00 2001
 From: Alexandre Belloni <alexandre.belloni@free-electrons.com>
 Date: Wed, 30 Sep 2015 12:57:10 +0200
 Subject: [PATCH 317/376] usb: gadget: atmel: access the PMC using regmap
@@ -16,7 +16,7 @@ Signed-off-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
  2 files changed, 12 insertions(+), 10 deletions(-)
 
 diff --git a/drivers/usb/gadget/udc/atmel_usba_udc.c b/drivers/usb/gadget/udc/atmel_usba_udc.c
-index f92f5aff0dd5..f9bba26e3655 100644
+index 585cb8734f50..1e469be2c216 100644
 --- a/drivers/usb/gadget/udc/atmel_usba_udc.c
 +++ b/drivers/usb/gadget/udc/atmel_usba_udc.c
 @@ -17,7 +17,9 @@
@@ -29,7 +29,7 @@ index f92f5aff0dd5..f9bba26e3655 100644
  #include <linux/usb/ch9.h>
  #include <linux/usb/gadget.h>
  #include <linux/usb/atmel_usba_udc.h>
-@@ -1888,20 +1890,15 @@ static int atmel_usba_stop(struct usb_gadget *gadget)
+@@ -1890,20 +1892,15 @@ static int atmel_usba_stop(struct usb_gadget *gadget)
  #ifdef CONFIG_OF
  static void at91sam9rl_toggle_bias(struct usba_udc *udc, int is_on)
  {
@@ -55,7 +55,7 @@ index f92f5aff0dd5..f9bba26e3655 100644
  }
  
  static const struct usba_udc_errata at91sam9rl_errata = {
-@@ -1938,6 +1935,9 @@ static struct usba_ep * atmel_udc_of_init(struct platform_device *pdev,
+@@ -1940,6 +1937,9 @@ static struct usba_ep * atmel_udc_of_init(struct platform_device *pdev,
  		return ERR_PTR(-EINVAL);
  
  	udc->errata = match->data;

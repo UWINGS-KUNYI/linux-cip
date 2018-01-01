@@ -1,4 +1,4 @@
-From f1693d203655cc26f5cd5ea69269360266affdb4 Mon Sep 17 00:00:00 2001
+From 05cecc9ac1bdb33f034d9857210f9409e18af0fd Mon Sep 17 00:00:00 2001
 From: Frank Rowand <frank.rowand@am.sony.com>
 Date: Mon, 19 Sep 2011 14:51:14 -0700
 Subject: [PATCH 011/376] arm: Convert arm boot_lock to raw

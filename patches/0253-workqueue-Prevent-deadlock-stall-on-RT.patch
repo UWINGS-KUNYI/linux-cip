@@ -1,4 +1,4 @@
-From 2860f955328130d40753d7d5ee23ae2daa93cd90 Mon Sep 17 00:00:00 2001
+From 99edbe2c02cf8395d8b85f3c9256282a70b99976 Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Fri, 27 Jun 2014 16:24:52 +0200
 Subject: [PATCH 253/376] workqueue: Prevent deadlock/stall on RT
@@ -42,7 +42,7 @@ Cc: Steven Rostedt <rostedt@goodmis.org>
  2 files changed, 53 insertions(+), 15 deletions(-)
 
 diff --git a/kernel/sched/core.c b/kernel/sched/core.c
-index 27725f314a3a..492569fc419a 100644
+index a9682f18dcb1..a01f4e7cad63 100644
 --- a/kernel/sched/core.c
 +++ b/kernel/sched/core.c
 @@ -3465,9 +3465,8 @@ static void __sched notrace __schedule(bool preempt)

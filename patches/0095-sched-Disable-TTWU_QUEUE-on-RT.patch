@@ -1,4 +1,4 @@
-From f8020f63ec72e24cc8e77a638e8fb8aa96d11d3d Mon Sep 17 00:00:00 2001
+From 02727a0d666e0f0837032c7b7e3323c3e8c0987b Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Tue, 13 Sep 2011 16:42:35 +0200
 Subject: [PATCH 095/376] sched: Disable TTWU_QUEUE on RT

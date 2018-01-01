@@ -1,4 +1,4 @@
-From 9b2907d031e471f951485b01c49ff2e2865a2f4b Mon Sep 17 00:00:00 2001
+From 6427132d1c37f8422afa93a56d01d008456897c1 Mon Sep 17 00:00:00 2001
 From: Mike Galbraith <umgwanakikbuti@gmail.com>
 Date: Sat, 23 Jan 2016 08:11:53 +0100
 Subject: [PATCH 280/376] sched: fix ->nr_cpus_allowed = 1 transcription error
@@ -14,7 +14,7 @@ Signed-off-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
  1 file changed, 1 deletion(-)
 
 diff --git a/kernel/sched/core.c b/kernel/sched/core.c
-index d03a401746ae..f1adbbc6b776 100644
+index 19a1e5a41917..e47f953fa8da 100644
 --- a/kernel/sched/core.c
 +++ b/kernel/sched/core.c
 @@ -3206,7 +3206,6 @@ void migrate_disable(void)

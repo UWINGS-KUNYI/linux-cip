@@ -1,4 +1,4 @@
-From cb42190f9b6be7cc52117833e20d693fef0a4d6b Mon Sep 17 00:00:00 2001
+From adbc7036af1cb7161849db311f081b6aa0f40ff6 Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Fri, 26 Oct 2012 18:50:54 +0100
 Subject: [PATCH 237/376] sched: Add support for lazy preemption
@@ -169,10 +169,10 @@ index 5f733773f54e..1cfb1cb72354 100644
  } while (0)
  
 diff --git a/include/linux/sched.h b/include/linux/sched.h
-index a98dee6b451a..4a4eb031c440 100644
+index 86cd3682fdd8..f5f88caf9ffe 100644
 --- a/include/linux/sched.h
 +++ b/include/linux/sched.h
-@@ -2983,6 +2983,43 @@ static inline int test_tsk_need_resched(struct task_struct *tsk)
+@@ -2987,6 +2987,43 @@ static inline int test_tsk_need_resched(struct task_struct *tsk)
  	return unlikely(test_tsk_thread_flag(tsk,TIF_NEED_RESCHED));
  }
  
@@ -269,7 +269,7 @@ index f8a2982bdbde..11dbe26a8279 100644
  	prompt "Preemption Model"
  	default PREEMPT_NONE
 diff --git a/kernel/sched/core.c b/kernel/sched/core.c
-index cd958d6ab71e..27725f314a3a 100644
+index c386e7b1064c..a9682f18dcb1 100644
 --- a/kernel/sched/core.c
 +++ b/kernel/sched/core.c
 @@ -603,6 +603,38 @@ void resched_curr(struct rq *rq)
@@ -482,7 +482,7 @@ index b5b2e4ff4717..bdae128d0c38 100644
  extern void init_rt_bandwidth(struct rt_bandwidth *rt_b, u64 period, u64 runtime);
  
 diff --git a/kernel/trace/trace.c b/kernel/trace/trace.c
-index b66bf99733e9..cea7a9edbbd8 100644
+index 52c395dee835..c0afc90fdbd0 100644
 --- a/kernel/trace/trace.c
 +++ b/kernel/trace/trace.c
 @@ -1652,6 +1652,7 @@ tracing_generic_entry_update(struct trace_entry *entry, unsigned long flags,

@@ -1,4 +1,4 @@
-From d62698675aae760861e11ca08754b555281cbcc1 Mon Sep 17 00:00:00 2001
+From bd4a7ce65a71ed7c47d506e4b2b5e4bee6d74bdd Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Wed, 9 Jan 2013 12:08:15 +0100
 Subject: [PATCH 067/376] slub: Enable irqs for __GFP_WAIT

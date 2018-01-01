@@ -1,4 +1,4 @@
-From b2aeda38cdad32500028f8f555b00972a8ac16c6 Mon Sep 17 00:00:00 2001
+From eb5696e432aae45f76710e78949397c151afc0f6 Mon Sep 17 00:00:00 2001
 From: Steven Rostedt <rostedt@goodmis.org>
 Date: Mon, 18 Mar 2013 15:12:49 -0400
 Subject: [PATCH 098/376] sched/workqueue: Only wake up idle workers if not
@@ -24,7 +24,7 @@ Signed-off-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
  1 file changed, 3 insertions(+), 1 deletion(-)
 
 diff --git a/kernel/sched/core.c b/kernel/sched/core.c
-index 081715527155..6ec7498be740 100644
+index 8139565346c7..e7b70c546a28 100644
 --- a/kernel/sched/core.c
 +++ b/kernel/sched/core.c
 @@ -3352,8 +3352,10 @@ static void __sched notrace __schedule(bool preempt)

@@ -1,4 +1,4 @@
-From 68d9b1557ab77460378183cc90b5b8cf0645979e Mon Sep 17 00:00:00 2001
+From 835f37f7384e6d957e50c9ad4db722808df40e1c Mon Sep 17 00:00:00 2001
 From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 Date: Thu, 14 Apr 2016 14:42:55 +0200
 Subject: [PATCH 338/376] Revert "vtime: Split lock and seqcount"
@@ -27,7 +27,7 @@ index d8ec0f202eee..c52f61d08fbb 100644
  	.vtime_snap_whence = VTIME_SYS,
  #else
 diff --git a/include/linux/sched.h b/include/linux/sched.h
-index 4971a4433a56..8e92168547dd 100644
+index 03823d679535..3d1044d588ab 100644
 --- a/include/linux/sched.h
 +++ b/include/linux/sched.h
 @@ -1554,8 +1554,7 @@ struct task_struct {

@@ -1,4 +1,4 @@
-From d8b2d1de0850ba05d12bb01680ecdd039e1be7dc Mon Sep 17 00:00:00 2001
+From 79ee7007b5e6e2c3a380fedc897ddf4cc7a29384 Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Mon, 18 Jul 2011 13:59:17 +0200
 Subject: [PATCH 110/376] softirq: Disable softirq stacks for RT
@@ -119,7 +119,7 @@ index bfbde8c4ffb2..62e7e06013c5 100644
  #ifdef CONFIG_HOTPLUG_CPU
  void fixup_irqs(void)
 diff --git a/arch/x86/entry/entry_64.S b/arch/x86/entry/entry_64.S
-index a55697d19824..5783f8f5ef2c 100644
+index cc0f2f5da19b..98731389bc17 100644
 --- a/arch/x86/entry/entry_64.S
 +++ b/arch/x86/entry/entry_64.S
 @@ -867,6 +867,7 @@ END(native_load_gs_index)

@@ -1,4 +1,4 @@
-From 21dad076446082635d8ed7f2c6adfa15adfbd861 Mon Sep 17 00:00:00 2001
+From 88965843c72eb7db27b261d3bd6ea3e68bb487d6 Mon Sep 17 00:00:00 2001
 From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 Date: Wed, 25 May 2016 14:03:50 +0200
 Subject: [PATCH 348/376] trace: correct off by one while recording the

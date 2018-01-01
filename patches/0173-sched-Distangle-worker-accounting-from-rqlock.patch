@@ -1,4 +1,4 @@
-From 8f738f9e316c2d96773ee502f32a78c1fbe6501b Mon Sep 17 00:00:00 2001
+From 8d57b85dbd1597b2a9285b49eb1ec9aea42cceb6 Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Wed, 22 Jun 2011 19:47:03 +0200
 Subject: [PATCH 173/376] sched: Distangle worker accounting from rqlock
@@ -30,7 +30,7 @@ Signed-off-by: Thomas Gleixner <tglx@linutronix.de>
  3 files changed, 41 insertions(+), 99 deletions(-)
 
 diff --git a/kernel/sched/core.c b/kernel/sched/core.c
-index 987e6afd0b8d..293e5b1e43c5 100644
+index 48502c20b110..bb4519b20340 100644
 --- a/kernel/sched/core.c
 +++ b/kernel/sched/core.c
 @@ -1747,10 +1747,6 @@ static inline void ttwu_activate(struct rq *rq, struct task_struct *p, int en_fl

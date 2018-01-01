@@ -1,4 +1,4 @@
-From b34fca10b569468123fd4f96e4b394b37b9508f2 Mon Sep 17 00:00:00 2001
+From 164f89da4123236341b2d90f9881a0b08e22d554 Mon Sep 17 00:00:00 2001
 From: Alexandre Belloni <alexandre.belloni@free-electrons.com>
 Date: Wed, 30 Sep 2015 01:58:40 +0200
 Subject: [PATCH 315/376] ARM: at91: pm: move idle functions to pm.c
@@ -79,7 +79,7 @@ index b0fa7dc7286d..d224e195706a 100644
  
  #endif /* _AT91_GENERIC_H */
 diff --git a/arch/arm/mach-at91/pm.c b/arch/arm/mach-at91/pm.c
-index 9ca99c1cda20..ab53332a9637 100644
+index 500baacfc067..bff0d062bf68 100644
 --- a/arch/arm/mach-at91/pm.c
 +++ b/arch/arm/mach-at91/pm.c
 @@ -31,6 +31,7 @@

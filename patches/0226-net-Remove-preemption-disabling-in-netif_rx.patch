@@ -1,4 +1,4 @@
-From 02243825a1d1e29756f4f9600b1692d3f89d8fc4 Mon Sep 17 00:00:00 2001
+From e053a2df7b32a9f2f1d538644b2df445ca5986b9 Mon Sep 17 00:00:00 2001
 From: Priyanka Jain <Priyanka.Jain@freescale.com>
 Date: Thu, 17 May 2012 09:35:11 +0530
 Subject: [PATCH 226/376] net: Remove preemption disabling in netif_rx()
@@ -35,10 +35,10 @@ Signed-off-by: Thomas Gleixner <tglx@linutronix.de>
  1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/net/core/dev.c b/net/core/dev.c
-index 262b4e3d3f3e..c2535d026461 100644
+index 4cfddf6db8e9..f1d955522b1b 100644
 --- a/net/core/dev.c
 +++ b/net/core/dev.c
-@@ -3578,7 +3578,7 @@ static int netif_rx_internal(struct sk_buff *skb)
+@@ -3581,7 +3581,7 @@ static int netif_rx_internal(struct sk_buff *skb)
  		struct rps_dev_flow voidflow, *rflow = &voidflow;
  		int cpu;
  
@@ -47,7 +47,7 @@ index 262b4e3d3f3e..c2535d026461 100644
  		rcu_read_lock();
  
  		cpu = get_rps_cpu(skb->dev, skb, &rflow);
-@@ -3588,13 +3588,13 @@ static int netif_rx_internal(struct sk_buff *skb)
+@@ -3591,13 +3591,13 @@ static int netif_rx_internal(struct sk_buff *skb)
  		ret = enqueue_to_backlog(skb, cpu, &rflow->last_qtail);
  
  		rcu_read_unlock();

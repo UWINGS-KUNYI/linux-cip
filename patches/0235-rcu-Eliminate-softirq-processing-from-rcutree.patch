@@ -1,4 +1,4 @@
-From c1659d6f14448cefe01aabc731036fc63598a3a2 Mon Sep 17 00:00:00 2001
+From e475714355083126adc57503f73dade11274fe53 Mon Sep 17 00:00:00 2001
 From: "Paul E. McKenney" <paulmck@linux.vnet.ibm.com>
 Date: Mon, 4 Nov 2013 13:21:10 -0800
 Subject: [PATCH 235/376] rcu: Eliminate softirq processing from rcutree

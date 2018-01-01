@@ -1,4 +1,4 @@
-From e4e13555073dcaf30bedba79cf960232793fdece Mon Sep 17 00:00:00 2001
+From bc2a1bd999ad5638a56b7309ad1b4a7ae59bbab6 Mon Sep 17 00:00:00 2001
 From: Clark Williams <williams@redhat.com>
 Date: Tue, 26 May 2015 10:43:43 -0500
 Subject: [PATCH 248/376] i915: bogus warning from i915 when running on

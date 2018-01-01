@@ -1,4 +1,4 @@
-From 038123d5452e3b5faffd300df3f7fd74f6a4b53d Mon Sep 17 00:00:00 2001
+From 6d86060bc98bb9d12bfe045691841c88dc1d6361 Mon Sep 17 00:00:00 2001
 From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 Date: Thu, 4 Feb 2016 18:59:19 +0100
 Subject: [PATCH 282/376] net: dev: make xmit_rec_dec() void
@@ -9,10 +9,10 @@ Signed-off-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
  1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/net/core/dev.c b/net/core/dev.c
-index e148ee81aec7..5ac865b8b3e5 100644
+index 7e2395b9bf32..044c9bb39d7a 100644
 --- a/net/core/dev.c
 +++ b/net/core/dev.c
-@@ -3014,7 +3014,7 @@ static inline void xmit_rec_inc(void)
+@@ -3017,7 +3017,7 @@ static inline void xmit_rec_inc(void)
  	__this_cpu_inc(xmit_recursion);
  }
  

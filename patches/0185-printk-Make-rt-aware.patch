@@ -1,4 +1,4 @@
-From 4bd3ff94a803b0a3f1900343fb4db281c2685c56 Mon Sep 17 00:00:00 2001
+From aca27db7ea58add99be3721c6fd3072b2f811d50 Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Wed, 19 Sep 2012 14:50:37 +0200
 Subject: [PATCH 185/376] printk: Make rt aware

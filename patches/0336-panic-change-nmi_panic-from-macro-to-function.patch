@@ -1,4 +1,4 @@
-From e2557dbf6ef0dfdbb8659b0dc04f28e9ecbf425e Mon Sep 17 00:00:00 2001
+From 7ff47eb3e8e3d0f36910263e9548b1ae0edc41c7 Mon Sep 17 00:00:00 2001
 From: Hidehiro Kawai <hidehiro.kawai.ez@hitachi.com>
 Date: Tue, 22 Mar 2016 14:27:17 -0700
 Subject: [PATCH 336/376] panic: change nmi_panic from macro to function

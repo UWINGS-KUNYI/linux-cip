@@ -1,4 +1,4 @@
-From fe9707fee0a000f74df624e237332c5f329433cb Mon Sep 17 00:00:00 2001
+From 100042f2b2184ce90e81cb83a376712ed22b03f7 Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Thu, 4 Oct 2012 14:20:47 +0100
 Subject: [PATCH 111/376] softirq: Split softirq locks
@@ -178,7 +178,7 @@ index 2b761d0c89d6..5f733773f54e 100644
  /*
   * Are we in NMI context?
 diff --git a/include/linux/sched.h b/include/linux/sched.h
-index 0556b31167df..bd936a1693ac 100644
+index b2f46065b66c..2c555e0103ef 100644
 --- a/include/linux/sched.h
 +++ b/include/linux/sched.h
 @@ -1853,6 +1853,8 @@ struct task_struct {
@@ -190,7 +190,7 @@ index 0556b31167df..bd936a1693ac 100644
  #endif
  #ifdef CONFIG_DEBUG_ATOMIC_SLEEP
  	unsigned long	task_state_change;
-@@ -2118,6 +2120,7 @@ extern void thread_group_cputime_adjusted(struct task_struct *p, cputime_t *ut,
+@@ -2122,6 +2124,7 @@ extern void thread_group_cputime_adjusted(struct task_struct *p, cputime_t *ut,
  /*
   * Per process flags
   */
@@ -817,10 +817,10 @@ index f92ba9983ab9..aa46c515931b 100644
  	}
  
 diff --git a/net/core/dev.c b/net/core/dev.c
-index f86837fb294f..d18373709100 100644
+index 568b0ae6f231..80dfb9e1be01 100644
 --- a/net/core/dev.c
 +++ b/net/core/dev.c
-@@ -3628,11 +3628,9 @@ int netif_rx_ni(struct sk_buff *skb)
+@@ -3631,11 +3631,9 @@ int netif_rx_ni(struct sk_buff *skb)
  
  	trace_netif_rx_ni_entry(skb);
  

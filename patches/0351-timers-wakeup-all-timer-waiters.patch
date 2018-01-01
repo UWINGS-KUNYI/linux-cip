@@ -1,4 +1,4 @@
-From 11e846823911fbcda65cb05d350c1df691447448 Mon Sep 17 00:00:00 2001
+From 1136c81ecfc95f555af9a7d65429f4e56861ae4f Mon Sep 17 00:00:00 2001
 From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 Date: Wed, 13 Jul 2016 17:13:23 +0200
 Subject: [PATCH 351/376] timers: wakeup all timer waiters
@@ -20,7 +20,7 @@ Signed-off-by: Steven Rostedt <rostedt@goodmis.org>
  1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/kernel/time/timer.c b/kernel/time/timer.c
-index fee8682c209e..d5212147ae19 100644
+index 8a50e575561b..549c34e7d227 100644
 --- a/kernel/time/timer.c
 +++ b/kernel/time/timer.c
 @@ -1051,7 +1051,7 @@ static void wait_for_running_timer(struct timer_list *timer)

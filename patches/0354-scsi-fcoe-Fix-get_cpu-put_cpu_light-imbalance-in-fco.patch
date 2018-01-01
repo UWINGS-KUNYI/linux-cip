@@ -1,4 +1,4 @@
-From 62932d80f550c275759446748c4a9f2d45e9b9b1 Mon Sep 17 00:00:00 2001
+From 5373bcb5c16d8794a96cdcfc4025c58eefeb405b Mon Sep 17 00:00:00 2001
 From: Mike Galbraith <umgwanakikbuti@gmail.com>
 Date: Thu, 28 Jul 2016 06:04:49 +0200
 Subject: [PATCH 354/376] scsi/fcoe: Fix get_cpu()/put_cpu_light() imbalance in

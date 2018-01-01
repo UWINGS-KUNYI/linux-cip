@@ -1,4 +1,4 @@
-From c283bd9ef6b392fb908f1503fb680c83a38b2163 Mon Sep 17 00:00:00 2001
+From 576d65c122d65cc47644769f156c430f30af4ff3 Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Thu, 21 Jul 2011 15:23:39 +0200
 Subject: [PATCH 080/376] timers: Avoid the switch timers base set to NULL
@@ -13,7 +13,7 @@ Signed-off-by: Thomas Gleixner <tglx@linutronix.de>
  1 file changed, 35 insertions(+), 10 deletions(-)
 
 diff --git a/kernel/time/timer.c b/kernel/time/timer.c
-index f1a3c4a095ef..161fd57c1426 100644
+index 9ca034910130..915f8354b48e 100644
 --- a/kernel/time/timer.c
 +++ b/kernel/time/timer.c
 @@ -780,6 +780,39 @@ static struct tvec_base *lock_timer_base(struct timer_list *timer,

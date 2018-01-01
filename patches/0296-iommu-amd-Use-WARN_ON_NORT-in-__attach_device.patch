@@ -1,4 +1,4 @@
-From ee36ef2bdb72463b28b5c3a3a5b8ee12c631d5db Mon Sep 17 00:00:00 2001
+From 541409150039cca2a7756a2427eb9412ca2ece3f Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Sat, 27 Feb 2016 10:22:23 +0100
 Subject: [PATCH 296/376] iommu/amd: Use WARN_ON_NORT in __attach_device()

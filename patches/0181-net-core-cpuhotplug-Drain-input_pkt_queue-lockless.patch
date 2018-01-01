@@ -1,4 +1,4 @@
-From be1f899836ecca6bcc43b3ff8cf78be4e80433ff Mon Sep 17 00:00:00 2001
+From e2a62ad05e9674812ee02a61e28bd436c8bd7305 Mon Sep 17 00:00:00 2001
 From: Grygorii Strashko <grygorii.strashko@ti.com>
 Date: Fri, 9 Oct 2015 09:25:49 -0500
 Subject: [PATCH 181/376] net/core/cpuhotplug: Drain input_pkt_queue lockless
@@ -35,10 +35,10 @@ Cc: stable-rt@vger.kernel.org
  1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/net/core/dev.c b/net/core/dev.c
-index d6a842978e50..1b32af770cdc 100644
+index 20b181a9e00c..5310bc86cf54 100644
 --- a/net/core/dev.c
 +++ b/net/core/dev.c
-@@ -7538,7 +7538,7 @@ static int dev_cpu_callback(struct notifier_block *nfb,
+@@ -7541,7 +7541,7 @@ static int dev_cpu_callback(struct notifier_block *nfb,
  		netif_rx_ni(skb);
  		input_queue_head_incr(oldsd);
  	}

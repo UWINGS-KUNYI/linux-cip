@@ -1,4 +1,4 @@
-From afd9b39dbd315c21fb434d1f70d52e37e6163b9d Mon Sep 17 00:00:00 2001
+From ad2d622f1fc964fdbb8edca61a3dc33e6c3fadaf Mon Sep 17 00:00:00 2001
 From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 Date: Fri, 7 Jun 2013 22:37:06 +0200
 Subject: [PATCH 221/376] kernel/cpu: fix cpu down problem if kthread's cpu is

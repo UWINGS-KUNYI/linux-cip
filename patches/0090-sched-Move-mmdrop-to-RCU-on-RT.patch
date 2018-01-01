@@ -1,4 +1,4 @@
-From 84d3a7374da9dea44d5cdaf8662847d5f5a73139 Mon Sep 17 00:00:00 2001
+From 6aa3c16e2781a258fdcf7981b788ec9b054a1f9b Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Mon, 6 Jun 2011 12:20:33 +0200
 Subject: [PATCH 090/376] sched: Move mmdrop to RCU on RT
@@ -37,10 +37,10 @@ index 36f4695aa604..2be9cca8be08 100644
  	/* address of the bounds directory */
  	void __user *bd_addr;
 diff --git a/include/linux/sched.h b/include/linux/sched.h
-index fc1171e7aa7d..e40226cf9eec 100644
+index 8333f48507f5..2b1bdd74c5a6 100644
 --- a/include/linux/sched.h
 +++ b/include/linux/sched.h
-@@ -2625,12 +2625,24 @@ extern struct mm_struct * mm_alloc(void);
+@@ -2629,12 +2629,24 @@ extern struct mm_struct * mm_alloc(void);
  
  /* mmdrop drops the mm and the page tables */
  extern void __mmdrop(struct mm_struct *);
@@ -90,7 +90,7 @@ index 7185ea1f9ae1..43b57fd644e4 100644
   * Decrement the use count and release all resources for an mm.
   */
 diff --git a/kernel/sched/core.c b/kernel/sched/core.c
-index b57f2df267fc..0bf028acc9f2 100644
+index 27bca971f316..476e20ec4aec 100644
 --- a/kernel/sched/core.c
 +++ b/kernel/sched/core.c
 @@ -2627,8 +2627,12 @@ static struct rq *finish_task_switch(struct task_struct *prev)

@@ -1,4 +1,4 @@
-From 8c7719e69b55f5116b07afd2062f1c26ebba8d1e Mon Sep 17 00:00:00 2001
+From a41679a419c1c1d57fa4057903a1375a58534436 Mon Sep 17 00:00:00 2001
 From: Yong Zhang <yong.zhang@windriver.com>
 Date: Wed, 11 Jul 2012 22:05:21 +0000
 Subject: [PATCH 233/376] perf: Make swevent hrtimer run in irq instead of
@@ -58,7 +58,7 @@ Signed-off-by: Steven Rostedt <rostedt@goodmis.org>
  1 file changed, 1 insertion(+)
 
 diff --git a/kernel/events/core.c b/kernel/events/core.c
-index 784ab8fe8714..562c8e97687e 100644
+index 3697063dd09a..9c841e882ba7 100644
 --- a/kernel/events/core.c
 +++ b/kernel/events/core.c
 @@ -7240,6 +7240,7 @@ static void perf_swevent_init_hrtimer(struct perf_event *event)

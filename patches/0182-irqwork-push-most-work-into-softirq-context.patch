@@ -1,4 +1,4 @@
-From 293c6e4dcdf5a8a7a69b1dc66c01c2979172fa8f Mon Sep 17 00:00:00 2001
+From 03d9e05ccf383d0b58ad4c0c025e76ab601db8f3 Mon Sep 17 00:00:00 2001
 From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 Date: Tue, 23 Jun 2015 15:32:51 +0200
 Subject: [PATCH 182/376] irqwork: push most work into softirq context
@@ -183,7 +183,7 @@ index aa46c515931b..d536824cbd36 100644
  
  /*
 diff --git a/kernel/time/timer.c b/kernel/time/timer.c
-index 161fd57c1426..acfd69bfa194 100644
+index 915f8354b48e..b49727876ff2 100644
 --- a/kernel/time/timer.c
 +++ b/kernel/time/timer.c
 @@ -1484,7 +1484,7 @@ void update_process_times(int user_tick)

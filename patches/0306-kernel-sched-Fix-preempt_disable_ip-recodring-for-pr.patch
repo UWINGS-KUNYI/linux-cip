@@ -1,4 +1,4 @@
-From 71c0f6cb9cbbdbf42f0bb731d9489cbf1c2143ab Mon Sep 17 00:00:00 2001
+From a84adb799090e4a92b711a7866015f163717a845 Mon Sep 17 00:00:00 2001
 From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 Date: Thu, 11 Feb 2016 22:06:28 +0100
 Subject: [PATCH 306/376] kernel: sched: Fix preempt_disable_ip recodring for
@@ -47,7 +47,7 @@ index 60048c50404e..f2cd67624f18 100644
    extern void time_hardirqs_on(unsigned long a0, unsigned long a1);
    extern void time_hardirqs_off(unsigned long a0, unsigned long a1);
 diff --git a/include/linux/sched.h b/include/linux/sched.h
-index bd5983dafc8b..4971a4433a56 100644
+index cf95456d0e8a..03823d679535 100644
 --- a/include/linux/sched.h
 +++ b/include/linux/sched.h
 @@ -183,8 +183,6 @@ extern void update_cpu_load_nohz(void);
@@ -60,7 +60,7 @@ index bd5983dafc8b..4971a4433a56 100644
  
  struct seq_file;
 diff --git a/kernel/sched/core.c b/kernel/sched/core.c
-index fabc46387436..6358d6f66189 100644
+index 07f1d7651d19..1783eace0480 100644
 --- a/kernel/sched/core.c
 +++ b/kernel/sched/core.c
 @@ -3064,16 +3064,6 @@ u64 scheduler_tick_max_deferment(void)

@@ -1,4 +1,4 @@
-From b402205337907a9c20f34197083e27ee8ca5d303 Mon Sep 17 00:00:00 2001
+From 244d2aa2a598755ee197770fbda3241a4288523e Mon Sep 17 00:00:00 2001
 From: Frederic Weisbecker <fweisbec@gmail.com>
 Date: Thu, 19 Nov 2015 16:47:34 +0100
 Subject: [PATCH 340/376] sched/cputime: Convert vtime_seqlock to seqcount
@@ -47,7 +47,7 @@ index c52f61d08fbb..60fadde71a44 100644
  	.vtime_snap_whence = VTIME_SYS,
  #else
 diff --git a/include/linux/sched.h b/include/linux/sched.h
-index 38c55951d504..a672619da806 100644
+index c01506de91e6..302fbcccd25e 100644
 --- a/include/linux/sched.h
 +++ b/include/linux/sched.h
 @@ -1554,7 +1554,7 @@ struct task_struct {

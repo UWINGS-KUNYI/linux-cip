@@ -1,4 +1,4 @@
-From 02d7f2e7b8ff891066795b6e6cdbcafc51917a7f Mon Sep 17 00:00:00 2001
+From 9fcfd84ddc4008d6e76b45da5b4070a1ed3f35ce Mon Sep 17 00:00:00 2001
 From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 Date: Wed, 20 Mar 2013 18:06:20 +0100
 Subject: [PATCH 229/376] net: Add a mutex around devnet_rename_seq
@@ -21,7 +21,7 @@ Signed-off-by: Thomas Gleixner <tglx@linutronix.de>
  1 file changed, 20 insertions(+), 14 deletions(-)
 
 diff --git a/net/core/dev.c b/net/core/dev.c
-index c2535d026461..bde4dc73f9d4 100644
+index f1d955522b1b..cfdc05be8a2f 100644
 --- a/net/core/dev.c
 +++ b/net/core/dev.c
 @@ -186,6 +186,7 @@ static unsigned int napi_gen_id = NR_CPUS;

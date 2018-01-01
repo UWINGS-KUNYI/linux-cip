@@ -1,4 +1,4 @@
-From 7701d533a96bc15bb5fbe37c3dd17039cb2299c7 Mon Sep 17 00:00:00 2001
+From fd98e3963bf0df4187c968c742838845ae410891 Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Tue, 6 Apr 2010 16:51:31 +0200
 Subject: [PATCH 114/376] md: raid5: Make raid5_percpu handling RT aware
@@ -19,10 +19,10 @@ Tested-by: Udo van den Heuvel <udovdh@xs4all.nl>
  2 files changed, 6 insertions(+), 2 deletions(-)
 
 diff --git a/drivers/md/raid5.c b/drivers/md/raid5.c
-index 8f60520c8392..fb4e828158de 100644
+index d55bf85b76ce..9b1aedb8e5df 100644
 --- a/drivers/md/raid5.c
 +++ b/drivers/md/raid5.c
-@@ -1920,8 +1920,9 @@ static void raid_run_ops(struct stripe_head *sh, unsigned long ops_request)
+@@ -1926,8 +1926,9 @@ static void raid_run_ops(struct stripe_head *sh, unsigned long ops_request)
  	struct raid5_percpu *percpu;
  	unsigned long cpu;
  
@@ -33,7 +33,7 @@ index 8f60520c8392..fb4e828158de 100644
  	if (test_bit(STRIPE_OP_BIOFILL, &ops_request)) {
  		ops_run_biofill(sh);
  		overlap_clear++;
-@@ -1977,7 +1978,8 @@ static void raid_run_ops(struct stripe_head *sh, unsigned long ops_request)
+@@ -1983,7 +1984,8 @@ static void raid_run_ops(struct stripe_head *sh, unsigned long ops_request)
  			if (test_and_clear_bit(R5_Overlap, &dev->flags))
  				wake_up(&sh->raid_conf->wait_for_overlap);
  		}
@@ -43,7 +43,7 @@ index 8f60520c8392..fb4e828158de 100644
  }
  
  static struct stripe_head *alloc_stripe(struct kmem_cache *sc, gfp_t gfp)
-@@ -6421,6 +6423,7 @@ static int raid5_alloc_percpu(struct r5conf *conf)
+@@ -6430,6 +6432,7 @@ static int raid5_alloc_percpu(struct r5conf *conf)
  			       __func__, cpu);
  			break;
  		}

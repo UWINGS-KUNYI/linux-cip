@@ -1,4 +1,4 @@
-From 8ced71522fe1cc519ab0e41a7f414890d3519e78 Mon Sep 17 00:00:00 2001
+From e593ec8f4e9127b7e01dc71b54867c30aeb2420a Mon Sep 17 00:00:00 2001
 From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 Date: Wed, 13 Jul 2016 17:13:23 +0200
 Subject: [PATCH 352/376] timers: wakeup all timer waiters without holding the
@@ -16,7 +16,7 @@ Signed-off-by: Steven Rostedt <rostedt@goodmis.org>
  1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/kernel/time/timer.c b/kernel/time/timer.c
-index d5212147ae19..603699ff9411 100644
+index 549c34e7d227..13652dafe83a 100644
 --- a/kernel/time/timer.c
 +++ b/kernel/time/timer.c
 @@ -1313,8 +1313,8 @@ static inline void __run_timers(struct tvec_base *base)

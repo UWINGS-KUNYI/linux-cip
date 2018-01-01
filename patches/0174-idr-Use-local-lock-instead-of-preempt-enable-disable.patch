@@ -1,4 +1,4 @@
-From 512929f350fd460cea6390b60670aace6b7302d8 Mon Sep 17 00:00:00 2001
+From dc2115534483e9fe5940e201c621b5eccfe7edab Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Tue, 14 Jul 2015 14:26:34 +0200
 Subject: [PATCH 174/376] idr: Use local lock instead of preempt enable/disable

@@ -1,4 +1,4 @@
-From 3d079dbab3ad9ad54d82fc817e2fe51f1a19e78d Mon Sep 17 00:00:00 2001
+From e142e13cf4b4232924cd29b0fc3364534b52cbdb Mon Sep 17 00:00:00 2001
 From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 Date: Wed, 30 Mar 2016 13:36:29 +0200
 Subject: [PATCH 328/376] net: dev: always take qdisc's busylock in
@@ -21,10 +21,10 @@ Signed-off-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
  1 file changed, 4 insertions(+)
 
 diff --git a/net/core/dev.c b/net/core/dev.c
-index 5ac865b8b3e5..76dcdd8121c2 100644
+index 044c9bb39d7a..47db5177264e 100644
 --- a/net/core/dev.c
 +++ b/net/core/dev.c
-@@ -2922,7 +2922,11 @@ static inline int __dev_xmit_skb(struct sk_buff *skb, struct Qdisc *q,
+@@ -2925,7 +2925,11 @@ static inline int __dev_xmit_skb(struct sk_buff *skb, struct Qdisc *q,
  	 * This permits __QDISC___STATE_RUNNING owner to get the lock more
  	 * often and dequeue packets faster.
  	 */

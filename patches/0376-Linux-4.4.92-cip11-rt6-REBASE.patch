@@ -1,0 +1,20 @@
+From ca515942788f61e64e0072dfa4ee878487aead83 Mon Sep 17 00:00:00 2001
+From: Daniel Wagner <daniel.wagner@siemens.com>
+Date: Wed, 18 Oct 2017 10:36:53 +0200
+Subject: [PATCH 376/376] Linux 4.4.92-cip11-rt6 REBASE
+
+---
+ localversion-cip-rt | 1 +
+ 1 file changed, 1 insertion(+)
+ create mode 100644 localversion-cip-rt
+
+diff --git a/localversion-cip-rt b/localversion-cip-rt
+new file mode 100644
+index 000000000000..8fc605d80667
+--- /dev/null
++++ b/localversion-cip-rt
+@@ -0,0 +1 @@
++-rt6
+-- 
+2.14.3
+

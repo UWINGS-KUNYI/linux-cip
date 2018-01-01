@@ -1,4 +1,4 @@
-From e64850afc5aca96db19d8d6862372ba252ab0c09 Mon Sep 17 00:00:00 2001
+From 634798a78af2ff19a5ce4f5672a4384ca01658de Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Sun, 26 Jul 2009 02:21:32 +0200
 Subject: [PATCH 153/376] x86: Use generic rwsem_spinlocks on -rt

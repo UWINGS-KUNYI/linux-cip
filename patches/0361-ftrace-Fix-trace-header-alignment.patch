@@ -1,4 +1,4 @@
-From e4690e08258057b4805545f9645b907784ab7786 Mon Sep 17 00:00:00 2001
+From dc1603bb01c72dbb914bd07157c9e7ecb03ffcc5 Mon Sep 17 00:00:00 2001
 From: Mike Galbraith <umgwanakikbuti@gmail.com>
 Date: Sun, 16 Oct 2016 05:08:30 +0200
 Subject: [PATCH 361/376] ftrace: Fix trace header alignment
@@ -15,7 +15,7 @@ Signed-off-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
  1 file changed, 16 insertions(+), 16 deletions(-)
 
 diff --git a/kernel/trace/trace.c b/kernel/trace/trace.c
-index cea7a9edbbd8..f649b3086d05 100644
+index c0afc90fdbd0..b3521d5cf1a1 100644
 --- a/kernel/trace/trace.c
 +++ b/kernel/trace/trace.c
 @@ -2559,17 +2559,17 @@ get_total_entries(struct trace_buffer *buf,

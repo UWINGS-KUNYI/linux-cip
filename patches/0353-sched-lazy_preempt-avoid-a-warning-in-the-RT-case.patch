@@ -1,4 +1,4 @@
-From c8cd4aae9ec4abbcef2d59a4ce48564b2e971d3d Mon Sep 17 00:00:00 2001
+From d43f0842a5b2711234393988921a0c319a2bd7c6 Mon Sep 17 00:00:00 2001
 From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 Date: Thu, 14 Jul 2016 14:57:07 +0200
 Subject: [PATCH 353/376] sched: lazy_preempt: avoid a warning in the !RT case
@@ -10,7 +10,7 @@ Signed-off-by: Steven Rostedt <rostedt@goodmis.org>
  1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/kernel/sched/core.c b/kernel/sched/core.c
-index 6358d6f66189..08805cf91ae3 100644
+index 1783eace0480..ed9550c87f66 100644
 --- a/kernel/sched/core.c
 +++ b/kernel/sched/core.c
 @@ -3496,7 +3496,7 @@ static __always_inline int preemptible_lazy(void)

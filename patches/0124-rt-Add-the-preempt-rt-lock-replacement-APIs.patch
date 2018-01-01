@@ -1,4 +1,4 @@
-From 64ef20afa7f44c521989233667303c1c00e7d17a Mon Sep 17 00:00:00 2001
+From 57bfd534f31fd09f8618fea0bfff14a8de76875f Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Sun, 26 Jul 2009 19:39:56 +0200
 Subject: [PATCH 124/376] rt: Add the preempt-rt lock replacement APIs
@@ -613,7 +613,7 @@ index 000000000000..f97860b2e2a4
 +#endif
 +#endif
 diff --git a/include/linux/sched.h b/include/linux/sched.h
-index bd936a1693ac..f8dcc809a217 100644
+index 2c555e0103ef..7fd8e6f43d0a 100644
 --- a/include/linux/sched.h
 +++ b/include/linux/sched.h
 @@ -311,6 +311,11 @@ extern char ___assert_task_state[1 - 2*!!(
@@ -2206,7 +2206,7 @@ index 0374a596cffa..94970338d518 100644
 +
 +#endif
 diff --git a/kernel/sched/core.c b/kernel/sched/core.c
-index 6ec7498be740..0480bdf432e2 100644
+index e7b70c546a28..93dd3bf51889 100644
 --- a/kernel/sched/core.c
 +++ b/kernel/sched/core.c
 @@ -547,7 +547,7 @@ void wake_q_add(struct wake_q_head *head, struct task_struct *task)

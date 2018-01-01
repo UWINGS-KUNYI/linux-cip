@@ -1,4 +1,4 @@
-From 213722df9b71f7a44e819d7407f0e627706ad012 Mon Sep 17 00:00:00 2001
+From a58903e64075dcfb3f4748b2e0f0e7862aa802b1 Mon Sep 17 00:00:00 2001
 From: John Stultz <johnstul@us.ibm.com>
 Date: Fri, 3 Jul 2009 08:29:58 -0500
 Subject: [PATCH 087/376] posix-timers: Thread posix-cpu-timers on -rt
@@ -43,7 +43,7 @@ index 6b42f297c53e..d8ec0f202eee 100644
  		[PIDTYPE_PID]  = INIT_PID_LINK(PIDTYPE_PID),		\
  		[PIDTYPE_PGID] = INIT_PID_LINK(PIDTYPE_PGID),		\
 diff --git a/include/linux/sched.h b/include/linux/sched.h
-index 2a2b07db9111..763fa54f8647 100644
+index d4a38f3ff004..78594694bf0a 100644
 --- a/include/linux/sched.h
 +++ b/include/linux/sched.h
 @@ -1559,6 +1559,9 @@ struct task_struct {

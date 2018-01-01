@@ -1,4 +1,4 @@
-From 4020c469a470e8bd126562cd38156ae44850e14b Mon Sep 17 00:00:00 2001
+From b66cf6dbf1181a3f22fb6f2b76bbc0ce0ec0b0b7 Mon Sep 17 00:00:00 2001
 From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 Date: Wed, 13 Jan 2016 17:47:11 +0100
 Subject: [PATCH 259/376] fix compile for CONFIG_MISSED_TIMER_OFFSETS_HIST

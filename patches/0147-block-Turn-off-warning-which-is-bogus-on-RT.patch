@@ -1,4 +1,4 @@
-From 474c2b04ec16a93f4575131a0bc705952403c5fa Mon Sep 17 00:00:00 2001
+From ca5e41b7f478be2107ce356b181654a5713c4674 Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Tue, 14 Jun 2011 17:05:09 +0200
 Subject: [PATCH 147/376] block: Turn off warning which is bogus on RT
@@ -11,14 +11,14 @@ Signed-off-by: Thomas Gleixner <tglx@linutronix.de>
  1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/block/blk-core.c b/block/blk-core.c
-index 0260ed7c2f64..b042ecb00539 100644
+index a16647ebc53b..b042ecb00539 100644
 --- a/block/blk-core.c
 +++ b/block/blk-core.c
 @@ -233,7 +233,7 @@ EXPORT_SYMBOL(blk_start_queue_async);
   **/
  void blk_start_queue(struct request_queue *q)
  {
--	WARN_ON(!irqs_disabled());
+-	WARN_ON(!in_interrupt() && !irqs_disabled());
 +	WARN_ON_NONRT(!irqs_disabled());
  
  	queue_flag_clear(QUEUE_FLAG_STOPPED, q);
