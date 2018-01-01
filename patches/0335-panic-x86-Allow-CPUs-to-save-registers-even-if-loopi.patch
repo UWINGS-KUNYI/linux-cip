@@ -1,4 +1,4 @@
-From dbef36b23bea0237d3338ef9766c0a8ac372ed45 Mon Sep 17 00:00:00 2001
+From f023384a542b3c96f5949297b609b72a6e3fc81a Mon Sep 17 00:00:00 2001
 From: Hidehiro Kawai <hidehiro.kawai.ez@hitachi.com>
 Date: Mon, 14 Dec 2015 11:19:10 +0100
 Subject: [PATCH 335/376] panic, x86: Allow CPUs to save registers even if

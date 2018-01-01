@@ -1,4 +1,4 @@
-From 62ec751cefc9e0972da174e8692c4de1452a82bc Mon Sep 17 00:00:00 2001
+From 425e26636d650be22e5be36893c4e000a1ceae05 Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Sun, 6 Nov 2011 12:26:18 +0100
 Subject: [PATCH 206/376] x86: kvm Require const tsc for RT

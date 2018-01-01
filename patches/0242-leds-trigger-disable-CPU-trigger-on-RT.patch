@@ -1,4 +1,4 @@
-From ab4123d2f9c6883049826eae41dd287699bb95ea Mon Sep 17 00:00:00 2001
+From 20fa7eb61c3f25bab6bb0933c7063ec3560ca7b2 Mon Sep 17 00:00:00 2001
 From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 Date: Thu, 23 Jan 2014 14:45:59 +0100
 Subject: [PATCH 242/376] leds: trigger: disable CPU trigger on -RT

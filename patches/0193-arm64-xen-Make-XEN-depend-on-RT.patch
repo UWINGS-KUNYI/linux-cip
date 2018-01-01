@@ -1,4 +1,4 @@
-From ce2938ac325e48f1172c791b3bbe8e0f0dda382c Mon Sep 17 00:00:00 2001
+From e0017f96fa073a0bd2a3bc95f00becb08ca8fb7f Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Mon, 12 Oct 2015 11:18:40 +0200
 Subject: [PATCH 193/376] arm64/xen: Make XEN depend on !RT

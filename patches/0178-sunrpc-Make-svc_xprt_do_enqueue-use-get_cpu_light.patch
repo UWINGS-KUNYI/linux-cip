@@ -1,4 +1,4 @@
-From 51db709adbdd9e66aa1f4137131d0ac226909194 Mon Sep 17 00:00:00 2001
+From 5d27fa2550d6fef680aac08b857cebf359459e3e Mon Sep 17 00:00:00 2001
 From: Mike Galbraith <umgwanakikbuti@gmail.com>
 Date: Wed, 18 Feb 2015 16:05:28 +0100
 Subject: [PATCH 178/376] sunrpc: Make svc_xprt_do_enqueue() use

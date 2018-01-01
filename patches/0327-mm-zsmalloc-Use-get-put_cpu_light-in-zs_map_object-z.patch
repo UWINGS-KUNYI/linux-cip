@@ -1,4 +1,4 @@
-From 05da0ec7b6e094921b0d84985576ecc1f1387d2a Mon Sep 17 00:00:00 2001
+From 81869d20a4d58da25082c1d228627a260692f8eb Mon Sep 17 00:00:00 2001
 From: Mike Galbraith <umgwanakikbuti@gmail.com>
 Date: Tue, 22 Mar 2016 11:16:09 +0100
 Subject: [PATCH 327/376] mm/zsmalloc: Use get/put_cpu_light in

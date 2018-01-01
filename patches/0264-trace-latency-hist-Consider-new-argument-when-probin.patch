@@ -1,4 +1,4 @@
-From 717f2a81ad632df144d7f36ef66485aed9599cb4 Mon Sep 17 00:00:00 2001
+From 130ebb57ab605579b0fd3b32be0a3fe4197fa892 Mon Sep 17 00:00:00 2001
 From: Carsten Emde <C.Emde@osadl.org>
 Date: Tue, 5 Jan 2016 10:21:59 +0100
 Subject: [PATCH 264/376] trace/latency-hist: Consider new argument when

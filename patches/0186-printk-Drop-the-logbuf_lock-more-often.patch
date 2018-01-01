@@ -1,4 +1,4 @@
-From e9406aaf583f0fc0fc87dead45ec0067df6e70ea Mon Sep 17 00:00:00 2001
+From e04b33412c74a5b46e42e6e44ef8be4e7840fa64 Mon Sep 17 00:00:00 2001
 From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 Date: Thu, 21 Mar 2013 19:01:05 +0100
 Subject: [PATCH 186/376] printk: Drop the logbuf_lock more often

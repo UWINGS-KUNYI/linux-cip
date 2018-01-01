@@ -1,4 +1,4 @@
-From b211fb4dabdb51a75e6a1ee409c15a3502466bcc Mon Sep 17 00:00:00 2001
+From 3095d3d9697ac3c3c1fd4e890e9999bbe53f874f Mon Sep 17 00:00:00 2001
 From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 Date: Fri, 8 Nov 2013 17:34:54 +0100
 Subject: [PATCH 044/376] usb: Use _nort in giveback function

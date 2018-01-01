@@ -1,4 +1,4 @@
-From fc69e284e69b9776876c461928c6e3f069486ff7 Mon Sep 17 00:00:00 2001
+From 776049999e20406d91e2e62ce9e48a8fb9310fb0 Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Tue, 8 Jan 2013 21:36:51 +0100
 Subject: [PATCH 137/376] tty/serial/pl011: Make the locking work on RT

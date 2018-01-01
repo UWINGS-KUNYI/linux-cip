@@ -1,4 +1,4 @@
-From 532507bcca0056ebe89c676423047615d72746f2 Mon Sep 17 00:00:00 2001
+From 4ea1de84be517299c7a4c551c20624a666b6dcf9 Mon Sep 17 00:00:00 2001
 From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 Date: Wed, 20 Jan 2016 15:39:05 +0100
 Subject: [PATCH 277/376] net: provide a way to delegate processing a softirq

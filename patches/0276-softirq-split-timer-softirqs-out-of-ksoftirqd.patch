@@ -1,4 +1,4 @@
-From 5227e648224152da0aabf5cba035107e2a98388a Mon Sep 17 00:00:00 2001
+From 6d4701c0f001f87ed555266d01f30356204862a4 Mon Sep 17 00:00:00 2001
 From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 Date: Wed, 20 Jan 2016 16:34:17 +0100
 Subject: [PATCH 276/376] softirq: split timer softirqs out of ksoftirqd

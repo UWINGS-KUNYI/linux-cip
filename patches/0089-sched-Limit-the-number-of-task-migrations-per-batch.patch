@@ -1,4 +1,4 @@
-From b81a86c990cb78438d72cd3011f6ecd3c5d4bc33 Mon Sep 17 00:00:00 2001
+From a426e108edc55e4b0e2cbd91656445de939e879f Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Mon, 6 Jun 2011 12:12:51 +0200
 Subject: [PATCH 089/376] sched: Limit the number of task migrations per batch

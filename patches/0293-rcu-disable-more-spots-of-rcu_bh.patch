@@ -1,4 +1,4 @@
-From 1f041130bfd8d99dff60dba7cb3ab5d1fc8d5a0d Mon Sep 17 00:00:00 2001
+From b84b999187f99caa17be6d07e5df3aedd8dc2e98 Mon Sep 17 00:00:00 2001
 From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 Date: Wed, 10 Feb 2016 18:30:56 +0100
 Subject: [PATCH 293/376] rcu: disable more spots of rcu_bh

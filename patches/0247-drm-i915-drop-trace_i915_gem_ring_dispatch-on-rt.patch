@@ -1,4 +1,4 @@
-From f70b868bfe69516e87fa9b0fe375fa0ffcef5bd9 Mon Sep 17 00:00:00 2001
+From f0b074195598a50e3c67623a205988117b1a4dca Mon Sep 17 00:00:00 2001
 From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 Date: Thu, 25 Apr 2013 18:12:52 +0200
 Subject: [PATCH 247/376] drm/i915: drop trace_i915_gem_ring_dispatch on rt

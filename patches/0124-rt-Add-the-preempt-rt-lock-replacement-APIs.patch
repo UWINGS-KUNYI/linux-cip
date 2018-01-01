@@ -1,4 +1,4 @@
-From 57bfd534f31fd09f8618fea0bfff14a8de76875f Mon Sep 17 00:00:00 2001
+From 5d1a04786257f73786d78a0052c08d178d66d9cd Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Sun, 26 Jul 2009 19:39:56 +0200
 Subject: [PATCH 124/376] rt: Add the preempt-rt lock replacement APIs

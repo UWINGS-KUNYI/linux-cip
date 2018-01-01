@@ -1,4 +1,4 @@
-From 1136c81ecfc95f555af9a7d65429f4e56861ae4f Mon Sep 17 00:00:00 2001
+From 48d10ae7bd4461bee556cf9b15039ad12918a429 Mon Sep 17 00:00:00 2001
 From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 Date: Wed, 13 Jul 2016 17:13:23 +0200
 Subject: [PATCH 351/376] timers: wakeup all timer waiters

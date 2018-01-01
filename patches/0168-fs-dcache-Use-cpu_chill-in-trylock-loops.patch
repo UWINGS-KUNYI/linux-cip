@@ -1,4 +1,4 @@
-From 8bc1d42438158ed7355e7caa80f6f30973a182f3 Mon Sep 17 00:00:00 2001
+From f2322ca0fed36a4485b6bc022b959a7a949d167f Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Wed, 7 Mar 2012 21:00:34 +0100
 Subject: [PATCH 168/376] fs: dcache: Use cpu_chill() in trylock loops

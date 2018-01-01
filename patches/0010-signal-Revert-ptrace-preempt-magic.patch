@@ -1,4 +1,4 @@
-From 5bc4e397ec56d3b4db2609c9b3beb2583af5f670 Mon Sep 17 00:00:00 2001
+From 57c75f74d7b42f2657e092974ca5082e9413fa37 Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Wed, 21 Sep 2011 19:57:12 +0200
 Subject: [PATCH 010/376] signal: Revert ptrace preempt magic

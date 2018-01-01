@@ -1,4 +1,4 @@
-From d43f0842a5b2711234393988921a0c319a2bd7c6 Mon Sep 17 00:00:00 2001
+From 4559bd2d14315ab89c08c0b7e49381d2ed05e7c1 Mon Sep 17 00:00:00 2001
 From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 Date: Thu, 14 Jul 2016 14:57:07 +0200
 Subject: [PATCH 353/376] sched: lazy_preempt: avoid a warning in the !RT case

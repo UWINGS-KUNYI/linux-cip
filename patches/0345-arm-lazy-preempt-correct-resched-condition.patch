@@ -1,4 +1,4 @@
-From 55aeba205ad335c761f786d3efd77bb9dad83a14 Mon Sep 17 00:00:00 2001
+From ab7eded91af1caadb4071a065c8270ba3c168b03 Mon Sep 17 00:00:00 2001
 From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 Date: Tue, 24 May 2016 12:56:38 +0200
 Subject: [PATCH 345/376] arm: lazy preempt: correct resched condition

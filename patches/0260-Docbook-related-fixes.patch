@@ -1,4 +1,4 @@
-From 2302ab62640250884f4395760f4623938911c9f9 Mon Sep 17 00:00:00 2001
+From 7701885dc99c564ef549a02c618144130a519622 Mon Sep 17 00:00:00 2001
 From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 Date: Wed, 13 Jan 2016 17:49:11 +0100
 Subject: [PATCH 260/376] Docbook related fixes

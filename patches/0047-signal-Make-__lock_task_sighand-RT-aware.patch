@@ -1,4 +1,4 @@
-From 47612d9e908ed6aaf29e88633166640a0efd5e8c Mon Sep 17 00:00:00 2001
+From 58ed61c39220714c23e3ffa6570befd2f481c2e9 Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Fri, 22 Jul 2011 08:07:08 +0200
 Subject: [PATCH 047/376] signal: Make __lock_task_sighand() RT aware

@@ -1,4 +1,4 @@
-From 74c26222424ca9b6953c66505e4e083a66ab519c Mon Sep 17 00:00:00 2001
+From 052bbd2a2be8d224c3dc6239babbe61d235ba177 Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Tue, 21 Jul 2009 23:06:05 +0200
 Subject: [PATCH 043/376] core: Do not disable interrupts on RT in

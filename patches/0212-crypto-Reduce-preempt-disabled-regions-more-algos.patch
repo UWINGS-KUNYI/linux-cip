@@ -1,4 +1,4 @@
-From bf3e5b3925faabcccd45b0c65d1d320cf165081d Mon Sep 17 00:00:00 2001
+From 11b1b423a68dc5a6e13ce71638de638d93dac456 Mon Sep 17 00:00:00 2001
 From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 Date: Fri, 21 Feb 2014 17:24:04 +0100
 Subject: [PATCH 212/376] crypto: Reduce preempt disabled regions, more algos

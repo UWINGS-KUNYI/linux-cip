@@ -1,4 +1,4 @@
-From 6ee5d073c0182fc9772db62eee1a645f9d2b67ed Mon Sep 17 00:00:00 2001
+From 0142ae11f4f819d9056535ab4c40237c4cdf74d2 Mon Sep 17 00:00:00 2001
 From: Mike Galbraith <umgwanakikbuti@gmail.com>
 Date: Fri, 2 May 2014 13:13:34 +0200
 Subject: [PATCH 135/376] stomp-machine: use lg_global_trylock_relax() to dead

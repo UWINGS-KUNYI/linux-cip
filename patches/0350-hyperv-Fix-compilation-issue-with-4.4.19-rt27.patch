@@ -1,4 +1,4 @@
-From 842c9d9c7f00ef4aa8ae00421adcdcfa92ce9a7e Mon Sep 17 00:00:00 2001
+From 95fac406c25163275a6a6b2c3dedc9de09372384 Mon Sep 17 00:00:00 2001
 From: Juerg Haefliger <juerg.haefliger@hpe.com>
 Date: Thu, 1 Sep 2016 10:57:14 +0200
 Subject: [PATCH 350/376] hyperv: Fix compilation issue with 4.4.19-rt27

@@ -1,4 +1,4 @@
-From 7ff3b0c935bdd1e2325bfd711336a74ff3bdc300 Mon Sep 17 00:00:00 2001
+From 572b5c9b156aa205327fc0621f1219fb8591f698 Mon Sep 17 00:00:00 2001
 From: Carsten Emde <C.Emde@osadl.org>
 Date: Tue, 19 Jul 2011 13:53:12 +0100
 Subject: [PATCH 024/376] hwlatdetect.patch

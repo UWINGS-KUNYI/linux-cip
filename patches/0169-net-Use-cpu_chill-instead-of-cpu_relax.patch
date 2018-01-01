@@ -1,4 +1,4 @@
-From da072c51fd976cb5a9bf213d31cb9ea61d20b6e5 Mon Sep 17 00:00:00 2001
+From 46e45a9728d5b46e6a7c6095b314db6da977b2fb Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Wed, 7 Mar 2012 21:10:04 +0100
 Subject: [PATCH 169/376] net: Use cpu_chill() instead of cpu_relax()

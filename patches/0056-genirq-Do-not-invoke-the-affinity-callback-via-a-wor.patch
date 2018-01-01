@@ -1,4 +1,4 @@
-From 6294986f360a37b9bb01ccc454c8560eb286cca4 Mon Sep 17 00:00:00 2001
+From cff5950729cbe5ecece0434b43af86bd6e213f08 Mon Sep 17 00:00:00 2001
 From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 Date: Wed, 21 Aug 2013 17:48:46 +0200
 Subject: [PATCH 056/376] genirq: Do not invoke the affinity callback via a

@@ -1,4 +1,4 @@
-From 05cbe2090a1a264d1068c3c2642e12b3fa4960d5 Mon Sep 17 00:00:00 2001
+From d2747e87db290883965c52cd5bd6f72010ca0e01 Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Sun, 17 Jul 2011 21:56:42 +0200
 Subject: [PATCH 104/376] trace: Add migrate-disabled counter to tracing output

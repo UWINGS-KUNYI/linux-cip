@@ -1,4 +1,4 @@
-From faf46e929eb303a86f67b5f3185bc37722965c96 Mon Sep 17 00:00:00 2001
+From 7d94f49ce033def3282ea376a7711c86c037f3c1 Mon Sep 17 00:00:00 2001
 From: Mike Galbraith <umgwanakikbuti@gmail.com>
 Date: Thu, 31 Mar 2016 04:08:28 +0200
 Subject: [PATCH 330/376] drivers/block/zram: Replace bit spinlocks with

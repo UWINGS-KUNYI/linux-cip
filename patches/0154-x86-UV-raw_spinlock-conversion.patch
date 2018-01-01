@@ -1,4 +1,4 @@
-From 68de4a591ee873e4d8e55eef037106be9934c146 Mon Sep 17 00:00:00 2001
+From 37081fbc00a89e02129cdf237b9a53a986234464 Mon Sep 17 00:00:00 2001
 From: Mike Galbraith <umgwanakikbuti@gmail.com>
 Date: Sun, 2 Nov 2014 08:31:37 +0100
 Subject: [PATCH 154/376] x86: UV: raw_spinlock conversion

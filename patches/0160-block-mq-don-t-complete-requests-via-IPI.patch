@@ -1,4 +1,4 @@
-From c45dac9ca0bb0ffa92e6e845c767a32142ef4f8b Mon Sep 17 00:00:00 2001
+From 3c7fb4c1fff1cd7d1223a4df2024f35f38ccc0c6 Mon Sep 17 00:00:00 2001
 From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 Date: Thu, 29 Jan 2015 15:10:08 +0100
 Subject: [PATCH 160/376] block/mq: don't complete requests via IPI

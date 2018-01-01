@@ -1,4 +1,4 @@
-From 7a686a0fa6e49b104990e17fe13b71a265724227 Mon Sep 17 00:00:00 2001
+From 489a0c69ab757116a70abbaa7520a1ef1839dea0 Mon Sep 17 00:00:00 2001
 From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 Date: Tue, 14 Jul 2015 14:26:34 +0200
 Subject: [PATCH 159/376] block/mq: do not invoke preempt_disable()

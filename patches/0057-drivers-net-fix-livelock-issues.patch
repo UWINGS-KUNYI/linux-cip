@@ -1,4 +1,4 @@
-From b01035f40da89549c0ffc097c5469e15cf2e5491 Mon Sep 17 00:00:00 2001
+From 6eb2c00c57d4721be76952775ee6fce2834c2319 Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Sat, 20 Jun 2009 11:36:54 +0200
 Subject: [PATCH 057/376] drivers/net: fix livelock issues

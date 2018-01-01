@@ -1,4 +1,4 @@
-From 36d61682eb9b22feafb98ddc7e6e75b20642cd7a Mon Sep 17 00:00:00 2001
+From 4f7631ae6b8274918e05df62fdb1996ae69a87a1 Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Wed, 13 Jan 2016 11:25:38 +0100
 Subject: [PATCH 286/376] rtmutex: Make wait_lock irq safe

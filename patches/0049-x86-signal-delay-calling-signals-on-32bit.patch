@@ -1,4 +1,4 @@
-From d06ea6548b34a8940dd4bbb327a01f59fceb5640 Mon Sep 17 00:00:00 2001
+From 7b8051674eb7f57f06b3d2c2b9a9fca9af3656dc Mon Sep 17 00:00:00 2001
 From: Yang Shi <yang.shi@linaro.org>
 Date: Thu, 10 Dec 2015 10:58:51 -0800
 Subject: [PATCH 049/376] x86/signal: delay calling signals on 32bit

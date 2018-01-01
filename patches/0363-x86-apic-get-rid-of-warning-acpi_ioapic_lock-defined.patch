@@ -1,4 +1,4 @@
-From 200896e3cf66b303403c8e7689d265a76d98ea57 Mon Sep 17 00:00:00 2001
+From 4cd5a1e13894aa11a4bdba326551eb558d84fe34 Mon Sep 17 00:00:00 2001
 From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 Date: Fri, 21 Oct 2016 10:29:11 +0200
 Subject: [PATCH 363/376] x86/apic: get rid of "warning: 'acpi_ioapic_lock'

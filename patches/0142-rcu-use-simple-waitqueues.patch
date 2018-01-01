@@ -1,4 +1,4 @@
-From d452568156ec55998960bb7b4c16ff578a917d80 Mon Sep 17 00:00:00 2001
+From 4ffd8912c077ee7f9e9a836609a0ac5cbdf65988 Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Wed, 31 Jul 2013 19:00:35 +0200
 Subject: [PATCH 142/376] rcu: use simple waitqueues

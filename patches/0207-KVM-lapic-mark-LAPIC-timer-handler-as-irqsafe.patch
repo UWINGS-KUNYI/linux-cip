@@ -1,4 +1,4 @@
-From 41a6b1b322d70d9d94eddbe4cc737334e86fb4e9 Mon Sep 17 00:00:00 2001
+From 8ff93d5d8a5311cc70e3cbae63d2c4dddd28e2af Mon Sep 17 00:00:00 2001
 From: Marcelo Tosatti <mtosatti@redhat.com>
 Date: Wed, 8 Apr 2015 20:33:25 -0300
 Subject: [PATCH 207/376] KVM: lapic: mark LAPIC timer handler as irqsafe

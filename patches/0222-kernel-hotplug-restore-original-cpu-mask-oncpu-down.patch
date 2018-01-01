@@ -1,4 +1,4 @@
-From 238c96b5087e6a3e2e565d5ea766d360196841f2 Mon Sep 17 00:00:00 2001
+From eb389c57322245d1aad09e3abc7195f61aaf48a3 Mon Sep 17 00:00:00 2001
 From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 Date: Fri, 14 Jun 2013 17:16:35 +0200
 Subject: [PATCH 222/376] kernel/hotplug: restore original cpu mask oncpu/down

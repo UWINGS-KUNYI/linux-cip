@@ -1,4 +1,4 @@
-From ce0cba4d964042306d5cf3a03efb5f44bab0234c Mon Sep 17 00:00:00 2001
+From 844563720875acf6669c95048f73f7e501709272 Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Tue, 14 Jul 2015 14:26:34 +0200
 Subject: [PATCH 187/376] powerpc: Use generic rwsem on RT

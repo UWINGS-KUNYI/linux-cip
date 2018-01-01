@@ -1,4 +1,4 @@
-From e6f760fc5f14c9616b57ce67d5e36d25e29c1a08 Mon Sep 17 00:00:00 2001
+From 52b5b0c1fefbe98bd24b4a8599c08762aeafb023 Mon Sep 17 00:00:00 2001
 From: Marcelo Tosatti <mtosatti@redhat.com>
 Date: Wed, 8 Apr 2015 20:33:24 -0300
 Subject: [PATCH 208/376] KVM: use simple waitqueue for vcpu->wq

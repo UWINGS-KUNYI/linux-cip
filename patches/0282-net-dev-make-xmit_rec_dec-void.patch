@@ -1,4 +1,4 @@
-From 6d86060bc98bb9d12bfe045691841c88dc1d6361 Mon Sep 17 00:00:00 2001
+From 77a835d12705f1d6079348f5c5414aa5302d0553 Mon Sep 17 00:00:00 2001
 From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 Date: Thu, 4 Feb 2016 18:59:19 +0100
 Subject: [PATCH 282/376] net: dev: make xmit_rec_dec() void

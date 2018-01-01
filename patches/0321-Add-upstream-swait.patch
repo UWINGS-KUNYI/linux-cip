@@ -1,4 +1,4 @@
-From aabdf7805752515f4e78853e49c21e58701cddfa Mon Sep 17 00:00:00 2001
+From 2ba57a9c7c38f83b679dde0247d40d4c9ce29b5f Mon Sep 17 00:00:00 2001
 From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 Date: Wed, 9 Mar 2016 11:24:03 +0100
 Subject: [PATCH 321/376] Add upstream swait
@@ -51,7 +51,7 @@ Signed-off-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
  delete mode 100644 kernel/sched/wait-simple.c
 
 diff --git a/Makefile b/Makefile
-index 1a49b758298c..dd939817de4f 100644
+index 2aa590009e0e..75d89bd20ba3 100644
 --- a/Makefile
 +++ b/Makefile
 @@ -794,6 +794,9 @@ KBUILD_CFLAGS   += $(call cc-option,-Werror=strict-prototypes)
