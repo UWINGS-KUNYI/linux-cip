@@ -1,4 +1,4 @@
-From 1f3dc268590ce2535427445242f781e9553d2ac2 Mon Sep 17 00:00:00 2001
+From 8c176e4d512e385640ccc1a313406dca86e6a202 Mon Sep 17 00:00:00 2001
 From: Yong Zhang <yong.zhang@windriver.com>
 Date: Wed, 11 Jul 2012 22:05:21 +0000
 Subject: [PATCH 233/376] perf: Make swevent hrtimer run in irq instead of

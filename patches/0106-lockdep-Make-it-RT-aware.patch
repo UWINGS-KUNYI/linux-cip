@@ -1,4 +1,4 @@
-From 540ac06ece118a0064084eedbf9f56dd52c30b3d Mon Sep 17 00:00:00 2001
+From 96bc4ab1db71e79bc4504fd749bd16370298d3ca Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Sun, 17 Jul 2011 18:51:23 +0200
 Subject: [PATCH 106/376] lockdep: Make it RT aware

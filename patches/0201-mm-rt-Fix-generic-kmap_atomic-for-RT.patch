@@ -1,4 +1,4 @@
-From ef765b05a6620bf06922b86a05d08128662d3499 Mon Sep 17 00:00:00 2001
+From 8eb0c6efd6cba010a154266ad81849c8e42cfcf9 Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Sat, 19 Sep 2015 10:15:00 +0200
 Subject: [PATCH 201/376] mm: rt: Fix generic kmap_atomic for RT

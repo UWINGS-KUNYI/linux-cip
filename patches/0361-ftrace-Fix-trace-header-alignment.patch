@@ -1,4 +1,4 @@
-From ada0b5b13228c2c0ccd7399c0fb488ddc4154854 Mon Sep 17 00:00:00 2001
+From b8baaaf7f2b5b4aec1facd9248c07c9b44dcdfcb Mon Sep 17 00:00:00 2001
 From: Mike Galbraith <umgwanakikbuti@gmail.com>
 Date: Sun, 16 Oct 2016 05:08:30 +0200
 Subject: [PATCH 361/376] ftrace: Fix trace header alignment

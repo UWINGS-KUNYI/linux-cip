@@ -1,4 +1,4 @@
-From 504f311b2e0a2ab99f2af9f5a1ae6e89a7340f26 Mon Sep 17 00:00:00 2001
+From 5f300ced47d0d72e33eac83118547fd48ed911fc Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Sun, 28 Oct 2012 13:26:09 +0000
 Subject: [PATCH 234/376] rcu: Disable RCU_FAST_NO_HZ on RT

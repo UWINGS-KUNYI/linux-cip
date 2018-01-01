@@ -1,4 +1,4 @@
-From 1023ef22fdeb994325ed96e83b293f299f31ca80 Mon Sep 17 00:00:00 2001
+From 239fb0b994c902ede9dfc1aba49e995bb3bfed64 Mon Sep 17 00:00:00 2001
 From: Mike Galbraith <efault@gmx.de>
 Date: Sun, 8 Jan 2017 09:32:25 +0100
 Subject: [PATCH 368/376] cpuset: Convert callback_lock to raw_spinlock_t

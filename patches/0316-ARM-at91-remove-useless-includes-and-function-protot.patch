@@ -1,4 +1,4 @@
-From 295326911c4053407994aac00f1e858981ba2136 Mon Sep 17 00:00:00 2001
+From 2a83a4ced0eeea9eb0387417efca604fc2c80b81 Mon Sep 17 00:00:00 2001
 From: Alexandre Belloni <alexandre.belloni@free-electrons.com>
 Date: Wed, 30 Sep 2015 02:01:20 +0200
 Subject: [PATCH 316/376] ARM: at91: remove useless includes and function

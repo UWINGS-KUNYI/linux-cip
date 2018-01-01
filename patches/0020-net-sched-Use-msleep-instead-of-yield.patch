@@ -1,4 +1,4 @@
-From 98b7b989f1b6fc347e6998be11791a1f13790254 Mon Sep 17 00:00:00 2001
+From a5113b67d1d0f8a96416df08565d1fff658d4ebd Mon Sep 17 00:00:00 2001
 From: Marc Kleine-Budde <mkl@pengutronix.de>
 Date: Wed, 5 Mar 2014 00:49:47 +0100
 Subject: [PATCH 020/376] net: sched: Use msleep() instead of yield()

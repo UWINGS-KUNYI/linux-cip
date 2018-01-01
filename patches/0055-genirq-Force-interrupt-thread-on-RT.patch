@@ -1,4 +1,4 @@
-From c4d1bb40198862dc9b5944a4985b45c3ade407e4 Mon Sep 17 00:00:00 2001
+From d585ae715d786cdf3fa28ed43f9d516f358c80c5 Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Sun, 3 Apr 2011 11:57:29 +0200
 Subject: [PATCH 055/376] genirq: Force interrupt thread on RT

@@ -1,4 +1,4 @@
-From a2858cdf6b62cfd3e5fd86fd6b82418444f4b4d7 Mon Sep 17 00:00:00 2001
+From 51a224b7312e43d2b347c0eb572faa759756383d Mon Sep 17 00:00:00 2001
 From: Ingo Molnar <mingo@elte.hu>
 Date: Fri, 22 Jul 2011 17:58:40 +0200
 Subject: [PATCH 029/376] printk: Add a printk kill switch

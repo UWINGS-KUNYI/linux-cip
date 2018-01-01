@@ -1,4 +1,4 @@
-From ed05854a44b35e48df296e4b3add55d805d0518f Mon Sep 17 00:00:00 2001
+From cdf293ab21980c365cdd30da7e6f8e56beb590b3 Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Sun, 17 Jul 2011 19:35:29 +0200
 Subject: [PATCH 105/376] hotplug: Use migrate disable on unplug

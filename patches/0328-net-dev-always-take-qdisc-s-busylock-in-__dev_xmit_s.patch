@@ -1,4 +1,4 @@
-From f8120faef2578a34cbe9630cd49bf78063d9429e Mon Sep 17 00:00:00 2001
+From d3f5c9378a45aa18fffe250c498d6712a89bfba6 Mon Sep 17 00:00:00 2001
 From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 Date: Wed, 30 Mar 2016 13:36:29 +0200
 Subject: [PATCH 328/376] net: dev: always take qdisc's busylock in

@@ -1,4 +1,4 @@
-From c19f5f84f227fa9e536b4080a4e7e98219e984dc Mon Sep 17 00:00:00 2001
+From 8ac375ebf6715e1f1c01d3720c09d0b6b565ebdb Mon Sep 17 00:00:00 2001
 From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 Date: Fri, 13 Feb 2015 11:01:26 +0100
 Subject: [PATCH 165/376] block: blk-mq: Use swait

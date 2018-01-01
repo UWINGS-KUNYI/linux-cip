@@ -1,4 +1,4 @@
-From ebb50d095deb44f18f556c6da3aaa59101e56583 Mon Sep 17 00:00:00 2001
+From 8787ac7d39d74673a0b55671427522682010d421 Mon Sep 17 00:00:00 2001
 From: Peter Zijlstra <peterz@infradead.org>
 Date: Mon, 16 May 2016 15:01:11 +0200
 Subject: [PATCH 342/376] sched,preempt: Fix preempt_count manipulations

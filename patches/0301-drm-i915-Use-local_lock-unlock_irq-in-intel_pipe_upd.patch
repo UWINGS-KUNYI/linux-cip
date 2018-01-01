@@ -1,4 +1,4 @@
-From 719d83af6572f633f03d78141166157d4ea32295 Mon Sep 17 00:00:00 2001
+From c1f34388ef828f4232216c426d8af676a0690129 Mon Sep 17 00:00:00 2001
 From: Mike Galbraith <umgwanakikbuti@gmail.com>
 Date: Sat, 27 Feb 2016 09:01:42 +0100
 Subject: [PATCH 301/376] drm,i915: Use local_lock/unlock_irq() in

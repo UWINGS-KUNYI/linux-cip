@@ -1,4 +1,4 @@
-From fde4ce3274263c9ea691bcebc304c9e19efa005f Mon Sep 17 00:00:00 2001
+From c8e592b91f2148f080fea455a336466d1c217073 Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Mon, 18 Jul 2011 17:03:52 +0200
 Subject: [PATCH 096/376] sched: Disable CONFIG_RT_GROUP_SCHED on RT

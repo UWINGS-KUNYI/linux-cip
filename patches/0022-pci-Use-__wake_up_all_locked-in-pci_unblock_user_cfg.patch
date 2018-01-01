@@ -1,4 +1,4 @@
-From eaf3084452d2af80ca08bbaf0cbdaee25db43874 Mon Sep 17 00:00:00 2001
+From 2312f4b7476fe46a433b37d33948f4970e8d1c3a Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Thu, 1 Dec 2011 00:07:16 +0100
 Subject: [PATCH 022/376] pci: Use __wake_up_all_locked in

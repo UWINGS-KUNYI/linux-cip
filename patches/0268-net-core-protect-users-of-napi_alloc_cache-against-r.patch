@@ -1,4 +1,4 @@
-From 2b759a67c0f71e4b90d528fc5d34415c2a6dd89f Mon Sep 17 00:00:00 2001
+From fb73382e6b7d98d42785e4e7a00f9af7fe9d6b25 Mon Sep 17 00:00:00 2001
 From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 Date: Fri, 15 Jan 2016 16:33:34 +0100
 Subject: [PATCH 268/376] net/core: protect users of napi_alloc_cache against

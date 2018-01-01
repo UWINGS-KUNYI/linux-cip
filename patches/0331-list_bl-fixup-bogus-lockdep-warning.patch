@@ -1,4 +1,4 @@
-From d7ebc90b1f11a26742636d4fbafbe2ec8fbbeb4e Mon Sep 17 00:00:00 2001
+From 6117f42272f90530d750edb0023521d709729295 Mon Sep 17 00:00:00 2001
 From: Josh Cartwright <joshc@ni.com>
 Date: Thu, 31 Mar 2016 00:04:25 -0500
 Subject: [PATCH 331/376] list_bl: fixup bogus lockdep warning

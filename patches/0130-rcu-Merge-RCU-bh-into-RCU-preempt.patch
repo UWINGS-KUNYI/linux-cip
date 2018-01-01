@@ -1,4 +1,4 @@
-From 945f64057e7d8ad1b4c6e080f55c1933547b0ec5 Mon Sep 17 00:00:00 2001
+From 8c76594d7a05bec881c77fe054a712a3250a6e1e Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Wed, 5 Oct 2011 11:59:38 -0700
 Subject: [PATCH 130/376] rcu: Merge RCU-bh into RCU-preempt

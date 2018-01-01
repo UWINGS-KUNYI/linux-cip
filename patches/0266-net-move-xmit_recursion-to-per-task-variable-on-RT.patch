@@ -1,4 +1,4 @@
-From 4a1e0c6d087398672a0e2508fd2c0c0c3880dd0a Mon Sep 17 00:00:00 2001
+From d2542dd6f88c67b177b5c14803ccf32a59bb2144 Mon Sep 17 00:00:00 2001
 From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 Date: Wed, 13 Jan 2016 15:55:02 +0100
 Subject: [PATCH 266/376] net: move xmit_recursion to per-task variable on -RT

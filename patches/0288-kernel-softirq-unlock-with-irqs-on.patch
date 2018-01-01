@@ -1,4 +1,4 @@
-From c2502129fe5027953dbca58671d67cb09a7d103a Mon Sep 17 00:00:00 2001
+From ff36d9661ec0ff2000f92ea2574cdcae1cfa9a37 Mon Sep 17 00:00:00 2001
 From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 Date: Tue, 9 Feb 2016 18:17:18 +0100
 Subject: [PATCH 288/376] kernel: softirq: unlock with irqs on

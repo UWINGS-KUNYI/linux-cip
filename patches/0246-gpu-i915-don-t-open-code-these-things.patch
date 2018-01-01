@@ -1,4 +1,4 @@
-From 2111ca93d8e4b0f6454f931b792d2397422d97bb Mon Sep 17 00:00:00 2001
+From a5d9914ec242c1f5c3a93a62816072ba45d91344 Mon Sep 17 00:00:00 2001
 From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 Date: Tue, 14 Jul 2015 14:26:34 +0200
 Subject: [PATCH 246/376] gpu/i915: don't open code these things

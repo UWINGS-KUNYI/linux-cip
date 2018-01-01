@@ -1,4 +1,4 @@
-From cff111630b0182da22bd559f3e42c33b2da04cb7 Mon Sep 17 00:00:00 2001
+From 1a71488fb96f6507ee1a1971e6d3bf6eee9728ea Mon Sep 17 00:00:00 2001
 From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 Date: Fri, 22 Jan 2016 21:42:32 +0100
 Subject: [PATCH 279/376] RCU: make RCU_EXPERT y on RT

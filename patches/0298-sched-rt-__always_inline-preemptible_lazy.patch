@@ -1,4 +1,4 @@
-From 77c495631a3dc92dc6e653c5055f6a465786ed26 Mon Sep 17 00:00:00 2001
+From 213cb6d7c030773211b85ce08845139739c967b2 Mon Sep 17 00:00:00 2001
 From: Mike Galbraith <umgwanakikbuti@gmail.com>
 Date: Sun, 21 Feb 2016 16:11:30 +0100
 Subject: [PATCH 298/376] sched,rt: __always_inline preemptible_lazy()

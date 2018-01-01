@@ -1,4 +1,4 @@
-From f5df32d07aa63d9d4fcc58aec0ecf22e08f4e7a4 Mon Sep 17 00:00:00 2001
+From 91679a24177aa7aefca97aeeac11e7a972b8e653 Mon Sep 17 00:00:00 2001
 From: Alexandre Belloni <alexandre.belloni@free-electrons.com>
 Date: Wed, 30 Sep 2015 01:58:40 +0200
 Subject: [PATCH 315/376] ARM: at91: pm: move idle functions to pm.c

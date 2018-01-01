@@ -1,4 +1,4 @@
-From 7fb8b6000ec2d34280aef63929205b3e957249d0 Mon Sep 17 00:00:00 2001
+From 302130d36c85a225416769596025bb3119ecc443 Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Wed, 8 Jul 2015 17:14:48 +0200
 Subject: [PATCH 177/376] jump-label: disable if stop_machine() is used

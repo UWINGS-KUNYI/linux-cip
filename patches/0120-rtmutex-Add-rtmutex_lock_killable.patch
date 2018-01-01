@@ -1,4 +1,4 @@
-From 46dd92944121dbd594ba0eb231527109884c5715 Mon Sep 17 00:00:00 2001
+From a6b7b113e721ac9b6e108fb60f28b0cb1a598b4f Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Thu, 9 Jun 2011 11:43:52 +0200
 Subject: [PATCH 120/376] rtmutex: Add rtmutex_lock_killable()

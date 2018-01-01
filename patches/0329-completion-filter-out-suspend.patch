@@ -1,4 +1,4 @@
-From 9c0d42b84054740c04fdd0986e3f5d1b2456f762 Mon Sep 17 00:00:00 2001
+From d23dc9d1808b8cb24e216c2c0cca9142162344fa Mon Sep 17 00:00:00 2001
 From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 Date: Fri, 1 Apr 2016 11:47:54 +0200
 Subject: [PATCH 329/376] completion: filter out suspend

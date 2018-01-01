@@ -1,4 +1,4 @@
-From 88866181eff215bc6e853ee2c7df6d3e3960a2e6 Mon Sep 17 00:00:00 2001
+From 846f0d7f3271965dcfdb43c10db61dd0db5a9292 Mon Sep 17 00:00:00 2001
 From: Anders Roxell <anders.roxell@linaro.org>
 Date: Thu, 14 May 2015 17:52:17 +0200
 Subject: [PATCH 241/376] arch/arm64: Add lazy preempt support

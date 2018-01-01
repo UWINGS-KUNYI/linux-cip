@@ -1,4 +1,4 @@
-From 30ab802266a59532b4dbeb3cc7e74498b7419b45 Mon Sep 17 00:00:00 2001
+From 7f7b3a23d683c69124d769411f783a739dc33c09 Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Thu, 16 Dec 2010 14:25:18 +0100
 Subject: [PATCH 152/376] x86: stackprotector: Avoid random pool on rt

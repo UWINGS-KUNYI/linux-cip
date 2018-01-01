@@ -1,4 +1,4 @@
-From 65e487d32031ad1c627bda8cf0c9111f91429c41 Mon Sep 17 00:00:00 2001
+From 453fc851d3f5754043c62cc18427e1cd3fd14d3e Mon Sep 17 00:00:00 2001
 From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 Date: Fri, 30 Oct 2015 11:59:07 +0100
 Subject: [PATCH 075/376] ipc/msg: Implement lockless pipelined wakeups

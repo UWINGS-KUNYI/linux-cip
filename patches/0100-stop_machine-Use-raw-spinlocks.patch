@@ -1,4 +1,4 @@
-From dd7b3f1d7bd82d855bb5e10f2fdcb1b3b1b32b38 Mon Sep 17 00:00:00 2001
+From fa7472ef50e181efcd0dad10c89d7fea2329b4aa Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Wed, 29 Jun 2011 11:01:51 +0200
 Subject: [PATCH 100/376] stop_machine: Use raw spinlocks

@@ -1,4 +1,4 @@
-From c31c3fbbd913e5ed9a34488eb486bddbe76a3739 Mon Sep 17 00:00:00 2001
+From 9994bb3c80eb264b58a9cd687933eeadf252f7e7 Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Thu, 21 Jul 2011 15:23:39 +0200
 Subject: [PATCH 080/376] timers: Avoid the switch timers base set to NULL

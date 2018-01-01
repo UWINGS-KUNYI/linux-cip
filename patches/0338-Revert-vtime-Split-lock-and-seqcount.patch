@@ -1,4 +1,4 @@
-From fac5e20e8456c5978bb019e6ea7aea14fe3392e0 Mon Sep 17 00:00:00 2001
+From 34a0d516bb0c7577704803418b97bec7e375acdd Mon Sep 17 00:00:00 2001
 From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 Date: Thu, 14 Apr 2016 14:42:55 +0200
 Subject: [PATCH 338/376] Revert "vtime: Split lock and seqcount"

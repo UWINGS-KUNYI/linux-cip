@@ -1,4 +1,4 @@
-From 725c28d3a1c35aa8c42e9e69776bf63086a1d3cc Mon Sep 17 00:00:00 2001
+From e366d977981730bf138662182e9be395376597cb Mon Sep 17 00:00:00 2001
 From: Mike Galbraith <umgwanakikbuti@gmail.com>
 Date: Sat, 23 Jan 2016 08:11:53 +0100
 Subject: [PATCH 280/376] sched: fix ->nr_cpus_allowed = 1 transcription error

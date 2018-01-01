@@ -1,4 +1,4 @@
-From eaa77fb0dc5dda88314ec6033824a26dc5ed8cd8 Mon Sep 17 00:00:00 2001
+From 6e4d2d0d5f449140ac07fd01129d8ef2d559b2cf Mon Sep 17 00:00:00 2001
 From: Mike Galbraith <umgwanakikbuti@gmail.com>
 Date: Sat, 27 Feb 2016 08:34:43 +0100
 Subject: [PATCH 299/376] locking/lglocks: Use preempt_enable/disable_nort() in

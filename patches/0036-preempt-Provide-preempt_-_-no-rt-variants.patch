@@ -1,4 +1,4 @@
-From 51b641e6cd3332587d645a5bf223e9a11a989f9c Mon Sep 17 00:00:00 2001
+From 916d9e70ed834188233bb5bedb73301e5dd6c169 Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Fri, 24 Jul 2009 12:38:56 +0200
 Subject: [PATCH 036/376] preempt: Provide preempt_*_(no)rt variants

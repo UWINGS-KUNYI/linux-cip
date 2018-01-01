@@ -1,4 +1,4 @@
-From da90a6a4532ad831208dc2798ae7d318674716b3 Mon Sep 17 00:00:00 2001
+From 88c4d64980c82317d9ecefb1d4a39470df137147 Mon Sep 17 00:00:00 2001
 From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 Date: Wed, 13 Jan 2016 14:09:05 +0100
 Subject: [PATCH 262/376] ptrace: don't open IRQs in ptrace_freeze_traced() too

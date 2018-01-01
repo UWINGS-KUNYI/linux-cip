@@ -1,4 +1,4 @@
-From 10ae5ff3add32beed26b64ec933b78ecf6d7bc86 Mon Sep 17 00:00:00 2001
+From 565b448d206ce7f8fe4ab0ba8bb3f721780c69e7 Mon Sep 17 00:00:00 2001
 From: Grygorii Strashko <grygorii.strashko@ti.com>
 Date: Fri, 11 Sep 2015 21:21:23 +0300
 Subject: [PATCH 001/376] ARM: smp: Move clear_tasks_mm_cpumask() call to

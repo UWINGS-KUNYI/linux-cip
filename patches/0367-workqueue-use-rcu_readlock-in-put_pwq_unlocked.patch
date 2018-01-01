@@ -1,4 +1,4 @@
-From e6d56ddd36c2815d0fee4996cb499b8f3cd4eec1 Mon Sep 17 00:00:00 2001
+From ad465b9f856ff0ac1278c84429b759caf089c049 Mon Sep 17 00:00:00 2001
 From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 Date: Mon, 12 Dec 2016 16:14:18 +0100
 Subject: [PATCH 367/376] workqueue: use rcu_readlock() in put_pwq_unlocked()

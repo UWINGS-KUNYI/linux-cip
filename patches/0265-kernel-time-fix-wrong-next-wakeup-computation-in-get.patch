@@ -1,4 +1,4 @@
-From 15406d4487ac8c656dafeefb951f6e5d27b2a2a3 Mon Sep 17 00:00:00 2001
+From b4ca17717916a7d457e56980700cf5d1b7d2370d Mon Sep 17 00:00:00 2001
 From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 Date: Fri, 15 Jan 2016 18:02:39 +0100
 Subject: [PATCH 265/376] kernel/time: fix wrong next wakeup computation in

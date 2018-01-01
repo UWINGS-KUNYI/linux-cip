@@ -1,4 +1,4 @@
-From 5b52b5af310b9604fdda3f6db28e11098b554d28 Mon Sep 17 00:00:00 2001
+From 297ca8f65787ee5b6ad95a5e10cd7c0a5d2f9e1a Mon Sep 17 00:00:00 2001
 From: Mike Galbraith <bitbucket@online.de>
 Date: Fri, 30 Aug 2013 07:57:25 +0200
 Subject: [PATCH 028/376] hwlat-detector: Don't ignore threshold module

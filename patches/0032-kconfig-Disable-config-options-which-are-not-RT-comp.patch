@@ -1,4 +1,4 @@
-From 55c8f4888e44ebb661ba3428f9d1142f80d57773 Mon Sep 17 00:00:00 2001
+From a91ea4c5256b9f7b5535185540570fbd651db59d Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Sun, 24 Jul 2011 12:11:43 +0200
 Subject: [PATCH 032/376] kconfig: Disable config options which are not RT

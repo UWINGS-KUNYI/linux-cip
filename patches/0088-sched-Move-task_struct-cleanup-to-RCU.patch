@@ -1,4 +1,4 @@
-From 396ceb0dc1f10934cf2ef916afa1db6f74f1888a Mon Sep 17 00:00:00 2001
+From 1aebcafcd1cd9ce78210c9856b504879270f2e69 Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Tue, 31 May 2011 16:59:16 +0200
 Subject: [PATCH 088/376] sched: Move task_struct cleanup to RCU

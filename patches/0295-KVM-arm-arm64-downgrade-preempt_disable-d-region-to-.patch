@@ -1,4 +1,4 @@
-From c567175ff280f7bb3dfeb0f556faaeb9beb42278 Mon Sep 17 00:00:00 2001
+From 350f872d0a069c1941f699cd575d2f65b8345dde Mon Sep 17 00:00:00 2001
 From: Josh Cartwright <joshc@ni.com>
 Date: Thu, 11 Feb 2016 11:54:01 -0600
 Subject: [PATCH 295/376] KVM: arm/arm64: downgrade preempt_disable()d region

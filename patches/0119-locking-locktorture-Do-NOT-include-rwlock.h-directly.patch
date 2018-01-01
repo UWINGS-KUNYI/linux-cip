@@ -1,4 +1,4 @@
-From aab31b16828e6e4250804691c80a02a7ffa53c56 Mon Sep 17 00:00:00 2001
+From dec519d5eca89322403f9f8bd4d7e9a98c666167 Mon Sep 17 00:00:00 2001
 From: "Wolfgang M. Reimer" <linuxball@gmail.com>
 Date: Tue, 21 Jul 2015 16:20:07 +0200
 Subject: [PATCH 119/376] locking: locktorture: Do NOT include rwlock.h

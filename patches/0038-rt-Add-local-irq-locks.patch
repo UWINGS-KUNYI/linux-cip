@@ -1,4 +1,4 @@
-From 01b09a9cb4b4389de668bb16fa87698f5be56ba0 Mon Sep 17 00:00:00 2001
+From 167da661baf23dc020499908a88573387a7a7201 Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Mon, 20 Jun 2011 09:03:47 +0200
 Subject: [PATCH 038/376] rt: Add local irq locks

@@ -1,4 +1,4 @@
-From db307ada7255487db24b15cf4a235b0b18d0679a Mon Sep 17 00:00:00 2001
+From 2801d15efb63b8fff6ba4b46370f16f07450541a Mon Sep 17 00:00:00 2001
 From: Anders Roxell <anders.roxell@linaro.org>
 Date: Fri, 15 Jan 2016 01:09:43 +0100
 Subject: [PATCH 273/376] drivers/media: vsp1_video: fix compile error

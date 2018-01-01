@@ -1,4 +1,4 @@
-From 11d66132fb946173a746eac8ba2e4034e2f594bd Mon Sep 17 00:00:00 2001
+From 3a79ed6e2efa1cae34c3685dedc2eef49e9ff108 Mon Sep 17 00:00:00 2001
 From: Grygorii Strashko <grygorii.strashko@ti.com>
 Date: Fri, 15 Jan 2016 16:20:47 +0200
 Subject: [PATCH 270/376] ARM: highmem: take into account FIX_KMAP_BEGIN in

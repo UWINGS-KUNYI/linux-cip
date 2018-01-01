@@ -1,4 +1,4 @@
-From de71904533c951244c4adaf760d349ebf43a906e Mon Sep 17 00:00:00 2001
+From 38da5fad4838307245f1152fcc8ac7cb8993ca40 Mon Sep 17 00:00:00 2001
 From: Peter Zijlstra <peterz@infradead.org>
 Date: Fri, 5 Oct 2012 09:03:24 +0100
 Subject: [PATCH 230/376] crypto: Convert crypto notifier chain to SRCU

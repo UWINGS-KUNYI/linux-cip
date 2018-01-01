@@ -1,4 +1,4 @@
-From 07e3da8e35d13e5c7967b911b18ff1a2522fd252 Mon Sep 17 00:00:00 2001
+From 3f15c679303d96894d25feb98ad70db5df7480ea Mon Sep 17 00:00:00 2001
 From: Yang Shi <yang.shi@windriver.com>
 Date: Tue, 23 Feb 2016 13:23:23 -0800
 Subject: [PATCH 302/376] trace: Use rcuidle version for preemptoff_hist trace

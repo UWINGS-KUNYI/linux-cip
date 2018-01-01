@@ -1,4 +1,4 @@
-From 6767b3ebaf30a3630e471f6ef1775b275b0af714 Mon Sep 17 00:00:00 2001
+From 6456239348397f72efced9d67087a4ce8851eeb0 Mon Sep 17 00:00:00 2001
 From: Josh Cartwright <joshc@ni.com>
 Date: Tue, 27 Oct 2015 07:31:53 -0500
 Subject: [PATCH 179/376] net: Make synchronize_rcu_expedited() conditional on

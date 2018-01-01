@@ -1,4 +1,4 @@
-From ed89676ea005ddf2e05ccf587050775487d4457e Mon Sep 17 00:00:00 2001
+From 01d74abf87072774bba169c134777d78722aec18 Mon Sep 17 00:00:00 2001
 From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 Date: Sun, 16 Aug 2015 14:27:50 +0200
 Subject: [PATCH 161/376] dump stack: don't disable preemption during trace

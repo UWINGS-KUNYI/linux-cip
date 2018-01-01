@@ -1,4 +1,4 @@
-From 767bee90e9ad63651b70a9f9d476535b63c64f08 Mon Sep 17 00:00:00 2001
+From 76a10c22e77a20102a06998dd6d863c60379a4e5 Mon Sep 17 00:00:00 2001
 From: Clark Williams <williams@redhat.com>
 Date: Sat, 30 Jul 2011 21:55:53 -0500
 Subject: [PATCH 197/376] sysfs: Add /sys/kernel/realtime entry

@@ -1,4 +1,4 @@
-From 4d41dfd2738e2d0e55da030ac3e383632cf1b530 Mon Sep 17 00:00:00 2001
+From d8aa9a6ec6a1e6e23045a4bbe721f39b00b72e91 Mon Sep 17 00:00:00 2001
 From: Ingo Molnar <mingo@elte.hu>
 Date: Fri, 3 Jul 2009 08:29:57 -0500
 Subject: [PATCH 054/376] genirq: Disable irqpoll on -rt

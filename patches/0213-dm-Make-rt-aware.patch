@@ -1,4 +1,4 @@
-From 688fe9d453d8a64b4747e999c7503d6aeb4161e1 Mon Sep 17 00:00:00 2001
+From 6f7a24cf97de8c7e27bb2b772e4f2319a037f409 Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Mon, 14 Nov 2011 23:06:09 +0100
 Subject: [PATCH 213/376] dm: Make rt aware

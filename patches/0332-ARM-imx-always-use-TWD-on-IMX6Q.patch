@@ -1,4 +1,4 @@
-From 301742620fe9f611d0516fa92cfad5102e8eac52 Mon Sep 17 00:00:00 2001
+From 2bba58412ffef3af37e455317215566c8da7c4d9 Mon Sep 17 00:00:00 2001
 From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 Date: Wed, 6 Apr 2016 17:30:28 +0200
 Subject: [PATCH 332/376] ARM: imx: always use TWD on IMX6Q

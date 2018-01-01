@@ -1,4 +1,4 @@
-From 7c701aa3c40c47ffccc1bd492f077b456ae013c9 Mon Sep 17 00:00:00 2001
+From 9340e1c29867245cd0dbb7c779d3d2dd3c4a1789 Mon Sep 17 00:00:00 2001
 From: Steven Rostedt <rostedt@goodmis.org>
 Date: Wed, 13 Feb 2013 09:26:05 -0500
 Subject: [PATCH 214/376] acpi/rt: Convert acpi_gbl_hardware lock back to a

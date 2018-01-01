@@ -1,4 +1,4 @@
-From 09bc70d3d228cdcae5a853d89ddc69546805b542 Mon Sep 17 00:00:00 2001
+From 32fbc2a1b51673a31617273fddcf1de39c997a7f Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Mon, 12 Dec 2011 12:29:04 +0100
 Subject: [PATCH 140/376] wait-simple: Simple waitqueue implementation

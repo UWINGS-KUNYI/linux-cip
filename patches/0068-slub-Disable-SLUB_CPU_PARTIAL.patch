@@ -1,4 +1,4 @@
-From 45167dd03e0bb9c972d163c0b4ede4c2deb6923d Mon Sep 17 00:00:00 2001
+From cf899047324956c3b183650537b77c14838d46b5 Mon Sep 17 00:00:00 2001
 From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 Date: Wed, 15 Apr 2015 19:00:47 +0200
 Subject: [PATCH 068/376] slub: Disable SLUB_CPU_PARTIAL

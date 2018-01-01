@@ -1,4 +1,4 @@
-From 118805a922639c7720de40255b2313a4511d806c Mon Sep 17 00:00:00 2001
+From ed0c1986a6beef1833c3a12cdcde3528ea6d4018 Mon Sep 17 00:00:00 2001
 From: Steven Rostedt <rostedt@goodmis.org>
 Date: Fri, 3 Jul 2009 08:30:00 -0500
 Subject: [PATCH 058/376] drivers/net: vortex fix locking issues

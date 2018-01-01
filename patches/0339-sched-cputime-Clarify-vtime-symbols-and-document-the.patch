@@ -1,4 +1,4 @@
-From 16fdbbd493717cef48bddc8b9bfa4650cca824f5 Mon Sep 17 00:00:00 2001
+From 78c23722c5acc0917b1816e53f3564fd41f8a030 Mon Sep 17 00:00:00 2001
 From: Frederic Weisbecker <fweisbec@gmail.com>
 Date: Thu, 19 Nov 2015 16:47:30 +0100
 Subject: [PATCH 339/376] sched/cputime: Clarify vtime symbols and document

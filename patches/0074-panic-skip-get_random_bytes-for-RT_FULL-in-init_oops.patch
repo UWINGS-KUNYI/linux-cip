@@ -1,4 +1,4 @@
-From 63e08cefa2a42b21348032b91479bb0693d3fd16 Mon Sep 17 00:00:00 2001
+From cffe0a5ddecca813762d3f26931279e352563089 Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Tue, 14 Jul 2015 14:26:34 +0200
 Subject: [PATCH 074/376] panic: skip get_random_bytes for RT_FULL in

@@ -1,4 +1,4 @@
-From 5068f90b40cae60f785683690c775bb69dda96e2 Mon Sep 17 00:00:00 2001
+From cc53134b07767bc5a46580545e59f2f5feb7a55a Mon Sep 17 00:00:00 2001
 From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 Date: Wed, 20 Mar 2013 18:06:20 +0100
 Subject: [PATCH 229/376] net: Add a mutex around devnet_rename_seq

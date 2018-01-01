@@ -1,4 +1,4 @@
-From 6cf91ae94acf137dc85861ca0b0ad939f8712b43 Mon Sep 17 00:00:00 2001
+From 646ad33902b90b8394c3eaaa31d598f377944f8e Mon Sep 17 00:00:00 2001
 From: Jason Wessel <jason.wessel@windriver.com>
 Date: Thu, 28 Jul 2011 12:42:23 -0500
 Subject: [PATCH 196/376] kgdb/serial: Short term workaround
