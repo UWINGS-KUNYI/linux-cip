@@ -1,4 +1,4 @@
-From 3878d930f4f7b8831f9a1f39728c6d25134de0eb Mon Sep 17 00:00:00 2001
+From 8f5391ff68c165b3235bff45f198e485ce26b816 Mon Sep 17 00:00:00 2001
 From: Hidehiro Kawai <hidehiro.kawai.ez@hitachi.com>
 Date: Mon, 14 Dec 2015 11:19:09 +0100
 Subject: [PATCH 334/376] panic, x86: Fix re-entrance problem due to panic on

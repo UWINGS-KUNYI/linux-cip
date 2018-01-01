@@ -1,4 +1,4 @@
-From d74e5a93112db29fe4692b5ae4ceef98a636f687 Mon Sep 17 00:00:00 2001
+From 049b84284d54b7bd3d46ba4d57ec3fa3a6396f53 Mon Sep 17 00:00:00 2001
 From: Tiejun Chen <tiejun.chen@windriver.com>
 Date: Thu, 7 Nov 2013 10:06:07 +0800
 Subject: [PATCH 223/376] cpu_down: move migrate_enable() back

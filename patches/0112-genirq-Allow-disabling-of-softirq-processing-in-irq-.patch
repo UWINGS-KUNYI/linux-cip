@@ -1,4 +1,4 @@
-From 8b834513e9c08294e1f65b84e77878b2b5519fc2 Mon Sep 17 00:00:00 2001
+From cc6ac3cb81879d6d5cf6215e742796afabf679f9 Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Tue, 31 Jan 2012 13:01:27 +0100
 Subject: [PATCH 112/376] genirq: Allow disabling of softirq processing in irq

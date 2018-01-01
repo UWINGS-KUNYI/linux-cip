@@ -1,4 +1,4 @@
-From e759444a0614d65be881e23a2868528a4a53c144 Mon Sep 17 00:00:00 2001
+From 4797a35257351f72ea2b3f3dc052101e47af6dba Mon Sep 17 00:00:00 2001
 From: Alexandre Belloni <alexandre.belloni@free-electrons.com>
 Date: Wed, 30 Sep 2015 01:31:34 +0200
 Subject: [PATCH 314/376] ARM: at91: pm: find and remap the pmc

@@ -1,4 +1,4 @@
-From a4d35d7ac989c7b8f6d8d392dd95d2cf5f116673 Mon Sep 17 00:00:00 2001
+From 4846ad46d55dc9eadd0db62f681c0392df39f804 Mon Sep 17 00:00:00 2001
 From: Mike Galbraith <umgwanakikbuti@gmail.com>
 Date: Sun, 5 Jun 2016 08:16:10 +0200
 Subject: [PATCH 349/376] work-simple: Rename work-simple.[ch] to swork.[ch]

@@ -1,4 +1,4 @@
-From c5d0293e4e69ae19706df828ae03b9849acf2b32 Mon Sep 17 00:00:00 2001
+From b6959055f4f3a866c108b49abf52efcccabe5c06 Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Thu, 14 Feb 2013 22:36:59 +0100
 Subject: [PATCH 007/376] timekeeping: Split jiffies seqlock

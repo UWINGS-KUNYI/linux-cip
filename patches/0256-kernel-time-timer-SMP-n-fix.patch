@@ -1,4 +1,4 @@
-From a6d10d0bd74a26093acb7e2614c5dc36f24520b4 Mon Sep 17 00:00:00 2001
+From 8e461b7a96a91ffcc6656f1354f090f9f16d6a8d Mon Sep 17 00:00:00 2001
 From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 Date: Wed, 13 Jan 2016 17:42:54 +0100
 Subject: [PATCH 256/376] kernel/time/timer: SMP=n fix

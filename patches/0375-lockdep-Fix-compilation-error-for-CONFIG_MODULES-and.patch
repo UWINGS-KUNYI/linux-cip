@@ -1,4 +1,4 @@
-From 39d0bdadbfba0ecf011652b3c7cd770aebfd4583 Mon Sep 17 00:00:00 2001
+From 45f1eb9843ccbda42ef97fafe79883b7afd557ed Mon Sep 17 00:00:00 2001
 From: Dan Murphy <dmurphy@ti.com>
 Date: Fri, 24 Feb 2017 08:41:49 -0600
 Subject: [PATCH 375/376] lockdep: Fix compilation error for !CONFIG_MODULES

@@ -1,4 +1,4 @@
-From 7daef48336f6e3a388a29095d3aefc70b13f05d1 Mon Sep 17 00:00:00 2001
+From 585ce19b96c8a6ca94ffb47c3e9c05e51c253255 Mon Sep 17 00:00:00 2001
 From: Daniel Wagner <daniel.wagner@bmw-carit.de>
 Date: Fri, 11 Jul 2014 15:26:11 +0200
 Subject: [PATCH 141/376] work-simple: Simple work queue implemenation

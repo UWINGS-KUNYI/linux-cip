@@ -1,4 +1,4 @@
-From 59077e3cb20e521423bb82b80589d6dc4c24614f Mon Sep 17 00:00:00 2001
+From b66ea5f2111d7deab10ab45546c1003733c89096 Mon Sep 17 00:00:00 2001
 From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 Date: Tue, 8 Mar 2016 12:57:28 +0100
 Subject: [PATCH 307/376] trace: hist: make it compile again

@@ -1,4 +1,4 @@
-From c433fb4a23c1148541ee9f4a5249cef79eb02fd3 Mon Sep 17 00:00:00 2001
+From 71c0f6cb9cbbdbf42f0bb731d9489cbf1c2143ab Mon Sep 17 00:00:00 2001
 From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 Date: Thu, 11 Feb 2016 22:06:28 +0100
 Subject: [PATCH 306/376] kernel: sched: Fix preempt_disable_ip recodring for

@@ -1,4 +1,4 @@
-From 722c7b4b83e8646ad70bb1f76c25ae56ced45b39 Mon Sep 17 00:00:00 2001
+From 09ed64278788c0a600db305c5052b93c9af40eb1 Mon Sep 17 00:00:00 2001
 From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 Date: Wed, 23 Dec 2015 20:57:41 +0100
 Subject: [PATCH 082/376] hrtimer: enfore 64byte alignment

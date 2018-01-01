@@ -1,4 +1,4 @@
-From 4b23f72491ee3196615aa9f426ac2aa2e58f7edd Mon Sep 17 00:00:00 2001
+From 7efecab86063f32899c0ef04e679220254640333 Mon Sep 17 00:00:00 2001
 From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 Date: Wed, 13 Jan 2016 17:41:53 +0100
 Subject: [PATCH 255/376] move update_migrate_disable() definition

@@ -1,7 +1,7 @@
-From c4272f3c153293ae5205c676da6131a7bba06af4 Mon Sep 17 00:00:00 2001
+From 42e8f07877bb569bfcd53939836a92e7642f9895 Mon Sep 17 00:00:00 2001
 From: Daniel Wagner <daniel.wagner@siemens.com>
 Date: Wed, 18 Oct 2017 10:36:53 +0200
-Subject: [PATCH 376/376] Linux 4.4.83-cip9-rt4 REBASE
+Subject: [PATCH 376/376] Linux 4.4.83-cip10-rt5 REBASE
 
 ---
  localversion-cip-rt | 1 +
@@ -10,11 +10,11 @@ Subject: [PATCH 376/376] Linux 4.4.83-cip9-rt4 REBASE
 
 diff --git a/localversion-cip-rt b/localversion-cip-rt
 new file mode 100644
-index 000000000000..ad3da1bcab7e
+index 000000000000..0efe7ba1930e
 --- /dev/null
 +++ b/localversion-cip-rt
 @@ -0,0 +1 @@
-+-rt4
++-rt5
 -- 
 2.14.3
 

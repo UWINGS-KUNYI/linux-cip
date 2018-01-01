@@ -1,4 +1,4 @@
-From 094a69f790125a95e81efcf33b7cc95313719a1b Mon Sep 17 00:00:00 2001
+From 693275543c466e6d459a1b55422db539612f7962 Mon Sep 17 00:00:00 2001
 From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 Date: Wed, 13 Jan 2016 17:44:47 +0100
 Subject: [PATCH 258/376] Revert "mm/rmap: retry lock check in anon_vma_free()"

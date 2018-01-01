@@ -1,4 +1,4 @@
-From 186ca0ac8953d19cb26db4b381f9fa45ca4c69a8 Mon Sep 17 00:00:00 2001
+From 2bf9b988038de285a721672e36d9248a63664284 Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Thu, 28 Jul 2011 13:32:57 +0200
 Subject: [PATCH 136/376] tty/serial/omap: Make the locking RT aware

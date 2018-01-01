@@ -1,4 +1,4 @@
-From d876c9d02b63c3bfa22f7d4bd80a14249c6aa03a Mon Sep 17 00:00:00 2001
+From 06dd906f39f82797c72f1aa61ac403f44e5aadc3 Mon Sep 17 00:00:00 2001
 From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 Date: Wed, 20 Jan 2016 15:13:30 +0100
 Subject: [PATCH 275/376] preempt-lazy: Add the lazy-preemption check to

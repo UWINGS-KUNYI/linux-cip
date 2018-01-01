@@ -1,4 +1,4 @@
-From d8b43bbab921ab78f847f63cdd51a12bec9a158c Mon Sep 17 00:00:00 2001
+From 3a11fae34804159059ad670b8a7388a02c8bfdca Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Wed, 9 Jan 2013 12:11:12 +0100
 Subject: [PATCH 244/376] mmci: Remove bogus local_irq_save()

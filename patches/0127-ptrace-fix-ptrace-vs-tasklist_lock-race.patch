@@ -1,4 +1,4 @@
-From 3ca89e76968d35a9f96038dea7f3a237b80d524e Mon Sep 17 00:00:00 2001
+From 05ef38779419afc3b8279f6a9a108b8b41c18766 Mon Sep 17 00:00:00 2001
 From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 Date: Thu, 29 Aug 2013 18:21:04 +0200
 Subject: [PATCH 127/376] ptrace: fix ptrace vs tasklist_lock race

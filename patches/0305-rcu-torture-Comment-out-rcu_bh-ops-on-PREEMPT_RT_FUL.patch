@@ -1,4 +1,4 @@
-From 076ae60c37faad4f99d63bbf36ae0290f4e7a04c Mon Sep 17 00:00:00 2001
+From 4ff1e00fa311f33c749161896289242bca25b46c Mon Sep 17 00:00:00 2001
 From: Clark Williams <williams@redhat.com>
 Date: Fri, 26 Feb 2016 13:19:20 -0600
 Subject: [PATCH 305/376] rcu/torture: Comment out rcu_bh ops on

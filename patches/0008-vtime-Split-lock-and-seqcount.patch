@@ -1,4 +1,4 @@
-From 07314d81dd52366e9b7199bb50acf0b203f56f07 Mon Sep 17 00:00:00 2001
+From 714288203653638de9cb20e1e7e700b6fc91a38b Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Tue, 23 Jul 2013 15:45:51 +0200
 Subject: [PATCH 008/376] vtime: Split lock and seqcount

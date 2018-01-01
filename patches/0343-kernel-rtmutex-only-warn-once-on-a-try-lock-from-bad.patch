@@ -1,4 +1,4 @@
-From c1e86454868a82ed619a972d71d147c59cfb3e58 Mon Sep 17 00:00:00 2001
+From c4e275183978fd817f2ef5dbcd54662662d627a5 Mon Sep 17 00:00:00 2001
 From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 Date: Thu, 19 May 2016 17:12:34 +0200
 Subject: [PATCH 343/376] kernel/rtmutex: only warn once on a try lock from bad

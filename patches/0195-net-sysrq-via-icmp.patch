@@ -1,4 +1,4 @@
-From 459950423965c9c4758f7d3db15c94dbef8d2c8c Mon Sep 17 00:00:00 2001
+From dd2104eed79ecfeda809668bb6b26bf886978234 Mon Sep 17 00:00:00 2001
 From: Carsten Emde <C.Emde@osadl.org>
 Date: Tue, 19 Jul 2011 13:51:17 +0100
 Subject: [PATCH 195/376] net: sysrq via icmp

@@ -1,4 +1,4 @@
-From 36eb5934cbcb3e7239bf21539cbf9252e697bdb3 Mon Sep 17 00:00:00 2001
+From 680aa2d4175b3645e9fe0a721483159e00a255bb Mon Sep 17 00:00:00 2001
 From: Boris Brezillon <boris.brezillon@free-electrons.com>
 Date: Fri, 5 Sep 2014 09:54:13 +0200
 Subject: [PATCH 308/376] clk: at91: make use of syscon to share PMC registers

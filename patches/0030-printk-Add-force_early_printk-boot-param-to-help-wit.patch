@@ -1,4 +1,4 @@
-From 9d2ea09843dad66e4b9b13614086fdd8603e1776 Mon Sep 17 00:00:00 2001
+From 7f3c23a5bdedf1635ae0237835c4610f7510ceac Mon Sep 17 00:00:00 2001
 From: Peter Zijlstra <peterz@infradead.org>
 Date: Fri, 2 Sep 2011 14:41:29 +0200
 Subject: [PATCH 030/376] printk: Add "force_early_printk" boot param to help

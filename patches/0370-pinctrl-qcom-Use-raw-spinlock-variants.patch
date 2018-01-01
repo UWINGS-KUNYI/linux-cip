@@ -1,4 +1,4 @@
-From f75b10df5cfd8a75d343d93c3d4bd6f936430fbf Mon Sep 17 00:00:00 2001
+From 61b7d83820afe5a04716bd0948eb8eebc7e321cd Mon Sep 17 00:00:00 2001
 From: Julia Cartwright <julia@ni.com>
 Date: Fri, 20 Jan 2017 10:13:47 -0600
 Subject: [PATCH 370/376] pinctrl: qcom: Use raw spinlock variants

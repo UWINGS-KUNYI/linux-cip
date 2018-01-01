@@ -1,4 +1,4 @@
-From 5dca36359eaf88b0e84e20c535ee343f1b22bd0d Mon Sep 17 00:00:00 2001
+From 86ee8b180adeca909d8b2a72352b88357b5ba13e Mon Sep 17 00:00:00 2001
 From: Alexandre Belloni <alexandre.belloni@free-electrons.com>
 Date: Thu, 17 Sep 2015 15:26:46 +0200
 Subject: [PATCH 312/376] clk: at91: pmc: move pmc structures to C file

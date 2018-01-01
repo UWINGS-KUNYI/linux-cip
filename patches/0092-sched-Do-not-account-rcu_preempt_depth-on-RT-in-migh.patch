@@ -1,4 +1,4 @@
-From bdb065c0e647e1be21ccd8775cd8dd892d6a58cb Mon Sep 17 00:00:00 2001
+From dd37fa2e0068f10de52a76074654b6ef99e2ed63 Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Tue, 7 Jun 2011 09:19:06 +0200
 Subject: [PATCH 092/376] sched: Do not account rcu_preempt_depth on RT in

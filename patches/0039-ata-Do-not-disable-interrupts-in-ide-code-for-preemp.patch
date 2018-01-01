@@ -1,4 +1,4 @@
-From 809989bde3bac20b9bc193bce3f25b4b73e1ffb2 Mon Sep 17 00:00:00 2001
+From 038208e8fdbf558b364c9eb8e11e18b58094d0ed Mon Sep 17 00:00:00 2001
 From: Steven Rostedt <srostedt@redhat.com>
 Date: Fri, 3 Jul 2009 08:44:29 -0500
 Subject: [PATCH 039/376] ata: Do not disable interrupts in ide code for

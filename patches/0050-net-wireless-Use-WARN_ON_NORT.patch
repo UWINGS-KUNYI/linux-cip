@@ -1,4 +1,4 @@
-From 27006b6eff413e17fc8719b47c4256fea061d976 Mon Sep 17 00:00:00 2001
+From 562af83d9e24f890ede2a0bfd103e31f2a456314 Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Thu, 21 Jul 2011 21:05:33 +0200
 Subject: [PATCH 050/376] net/wireless: Use WARN_ON_NORT()

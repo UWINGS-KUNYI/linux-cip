@@ -1,4 +1,4 @@
-From ce89c6b81ca50a0a666731b34a0655de238c460f Mon Sep 17 00:00:00 2001
+From 582cb3f0cc39c07bb88768b806974520a7bf4257 Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Mon, 18 Jul 2011 17:10:12 +0200
 Subject: [PATCH 199/376] mips: Disable highmem on RT

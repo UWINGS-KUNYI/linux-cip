@@ -1,4 +1,4 @@
-From ee0c8c74dd466515ff0d6b138cbb4bfcbfbeab78 Mon Sep 17 00:00:00 2001
+From 2e6e0ee4fbce4355fbe62fbb4e68b41052d46092 Mon Sep 17 00:00:00 2001
 From: Luiz Capitulino <lcapitulino@redhat.com>
 Date: Fri, 27 May 2016 15:03:28 +0200
 Subject: [PATCH 347/376] mm: perform lru_add_drain_all() remotely

@@ -1,4 +1,4 @@
-From c362051550c939edca8269bc82cff45745e453b0 Mon Sep 17 00:00:00 2001
+From 8ce8b1218ee2da44780a4a472a720cd0f15a6c39 Mon Sep 17 00:00:00 2001
 From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 Date: Thu, 4 Feb 2016 18:56:10 +0100
 Subject: [PATCH 281/376] printk: fix a build on powerpc

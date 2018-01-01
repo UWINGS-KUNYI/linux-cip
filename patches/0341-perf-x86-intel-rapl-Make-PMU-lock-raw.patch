@@ -1,4 +1,4 @@
-From 1cb289c7c4f4fbaf9b6aed0f3c5304715e53c910 Mon Sep 17 00:00:00 2001
+From 30a883604578808bfa26a79e135c4ba267d6ab0b Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Mon, 22 Feb 2016 22:19:25 +0000
 Subject: [PATCH 341/376] perf/x86/intel/rapl: Make PMU lock raw

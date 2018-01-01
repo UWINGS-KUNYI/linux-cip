@@ -1,4 +1,4 @@
-From ce0b6cf607c794bd0a5592f3740661d2e7bd4da5 Mon Sep 17 00:00:00 2001
+From 2f790be86ff6b8cac113a8adbe382dab39f84d3e Mon Sep 17 00:00:00 2001
 From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 Date: Wed, 14 Sep 2016 19:18:47 +0200
 Subject: [PATCH 358/376] x86/preempt-lazy: fixup should_resched()

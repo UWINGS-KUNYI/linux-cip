@@ -1,4 +1,4 @@
-From fc0426acefeb20cd3aa6f7d4f26b07e0ca5c2eae Mon Sep 17 00:00:00 2001
+From 9cb3a0e676aaee4c4cf665a59adcc9a9a7943da0 Mon Sep 17 00:00:00 2001
 From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 Date: Wed, 28 Jan 2015 17:14:16 +0100
 Subject: [PATCH 071/376] mm/memcontrol: Replace local_irq_disable with local

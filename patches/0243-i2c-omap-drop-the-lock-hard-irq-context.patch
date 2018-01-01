@@ -1,4 +1,4 @@
-From 9627cedd38579455e5e4cfe250f6942a3c1cacec Mon Sep 17 00:00:00 2001
+From e34786cd91c7c90bd0c83f864990dd856d3d5aab Mon Sep 17 00:00:00 2001
 From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 Date: Thu, 21 Mar 2013 11:35:49 +0100
 Subject: [PATCH 243/376] i2c/omap: drop the lock hard irq context

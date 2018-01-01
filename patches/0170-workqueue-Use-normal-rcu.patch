@@ -1,4 +1,4 @@
-From 328625eea1f60fa3f476ab202b3e2b851480f900 Mon Sep 17 00:00:00 2001
+From eb15e01ac56006bbbc764ba5138b81228f7c4cf9 Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Wed, 24 Jul 2013 15:26:54 +0200
 Subject: [PATCH 170/376] workqueue: Use normal rcu

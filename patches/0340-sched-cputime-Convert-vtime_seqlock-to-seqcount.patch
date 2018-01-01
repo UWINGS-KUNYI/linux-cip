@@ -1,4 +1,4 @@
-From 4ab704f26973cc23b6f0c199ead1fb2173035b29 Mon Sep 17 00:00:00 2001
+From b402205337907a9c20f34197083e27ee8ca5d303 Mon Sep 17 00:00:00 2001
 From: Frederic Weisbecker <fweisbec@gmail.com>
 Date: Thu, 19 Nov 2015 16:47:34 +0100
 Subject: [PATCH 340/376] sched/cputime: Convert vtime_seqlock to seqcount

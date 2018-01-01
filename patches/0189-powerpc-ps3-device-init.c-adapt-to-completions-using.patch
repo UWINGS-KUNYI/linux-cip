@@ -1,4 +1,4 @@
-From 76164d92a3c0e25ad435b131a159a19bc5e4439e Mon Sep 17 00:00:00 2001
+From 70ee2e4d7b5a887032c1f57094784c3939f8cc17 Mon Sep 17 00:00:00 2001
 From: Paul Gortmaker <paul.gortmaker@windriver.com>
 Date: Sun, 31 May 2015 14:44:42 -0400
 Subject: [PATCH 189/376] powerpc: ps3/device-init.c - adapt to completions

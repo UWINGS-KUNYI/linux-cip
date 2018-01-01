@@ -1,4 +1,4 @@
-From c15fd595de704f0e86d71bbec6c5a37f3e3996e5 Mon Sep 17 00:00:00 2001
+From f9b4b685f7188382e4a3cd9b33b4eacb5fa3df32 Mon Sep 17 00:00:00 2001
 From: Steven Rostedt <rostedt@goodmis.org>
 Date: Tue, 6 Dec 2016 17:50:30 -0500
 Subject: [PATCH 366/376] net: Have __napi_schedule_irqoff() disable interrupts

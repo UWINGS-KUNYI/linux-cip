@@ -1,4 +1,4 @@
-From 6d12b52731dbe09eb2f90836c3c9fec38c7ea66c Mon Sep 17 00:00:00 2001
+From f89859961f32ad28b09ecb754e5a36b96bc01006 Mon Sep 17 00:00:00 2001
 From: Ingo Molnar <mingo@elte.hu>
 Date: Fri, 3 Jul 2009 08:30:13 -0500
 Subject: [PATCH 062/376] mm/vmstat: Protect per cpu variables with preempt

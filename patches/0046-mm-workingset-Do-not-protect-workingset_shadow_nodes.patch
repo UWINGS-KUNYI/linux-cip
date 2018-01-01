@@ -1,4 +1,4 @@
-From ba668ea9a96d8845bb72f52e0f1149b0ef0f4e99 Mon Sep 17 00:00:00 2001
+From bd359d118873370ca4ab366785f492dde915cdb7 Mon Sep 17 00:00:00 2001
 From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 Date: Thu, 29 Jan 2015 17:19:44 +0100
 Subject: [PATCH 046/376] mm/workingset: Do not protect workingset_shadow_nodes

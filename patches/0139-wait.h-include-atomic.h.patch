@@ -1,4 +1,4 @@
-From 4639f334fa32223c1c72f434f56803e5b68a53fe Mon Sep 17 00:00:00 2001
+From 201a44896478c2f8da2eeb1aaa8c040285340672 Mon Sep 17 00:00:00 2001
 From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 Date: Mon, 28 Oct 2013 12:19:57 +0100
 Subject: [PATCH 139/376] wait.h: include atomic.h
