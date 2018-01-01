@@ -1,4 +1,4 @@
-From f72d0530b16d07859bd02f68ccd44a64dfb5e64a Mon Sep 17 00:00:00 2001
+From 0eefcaf05ec8e8ced26979b383a68da7b61db00f Mon Sep 17 00:00:00 2001
 From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 Date: Wed, 9 Mar 2016 11:24:03 +0100
 Subject: [PATCH 321/376] Add upstream swait

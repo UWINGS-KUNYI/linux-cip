@@ -1,4 +1,4 @@
-From 19f1de0f18d3af914628fac6b5d1cf6673551f07 Mon Sep 17 00:00:00 2001
+From 4aa8eb0af9faeff0df0ba9774bcd6760cfc320d3 Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Sun, 13 Nov 2011 17:17:09 +0100
 Subject: [PATCH 109/376] softirq: Check preemption after reenabling interrupts

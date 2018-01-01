@@ -1,4 +1,4 @@
-From 2786291cfd59c20c8136dd22540eedd3041ed9b0 Mon Sep 17 00:00:00 2001
+From 95b60ca26517d1abd2507346f07e149c861a2b47 Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Sun, 17 Jul 2011 21:42:26 +0200
 Subject: [PATCH 171/376] workqueue: Use local irq lock instead of irq disable

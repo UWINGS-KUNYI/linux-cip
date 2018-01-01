@@ -1,4 +1,4 @@
-From 96231c27d97081fc3ba4e76cc12c54eb63871ea1 Mon Sep 17 00:00:00 2001
+From 1a483db0431d6a580e5f2761315b893a796ef13b Mon Sep 17 00:00:00 2001
 From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 Date: Wed, 9 Mar 2016 11:39:19 +0100
 Subject: [PATCH 322/376] arm: at91: do not disable/enable clocks in a row

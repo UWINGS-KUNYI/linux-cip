@@ -1,4 +1,4 @@
-From 94321fcdf24a340caa0bee9d94774029735c62f3 Mon Sep 17 00:00:00 2001
+From 5bd6fefc34c3c68c6f2d3f04e5403a8df8b8c667 Mon Sep 17 00:00:00 2001
 From: Steven Rostedt <rostedt@goodmis.org>
 Date: Mon, 19 Aug 2013 17:33:25 -0400
 Subject: [PATCH 025/376] hwlat-detector: Update hwlat_detector to add outer

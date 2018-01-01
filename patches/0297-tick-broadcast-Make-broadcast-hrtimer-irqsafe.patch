@@ -1,4 +1,4 @@
-From 191a1e3fd386a7a58988733306f7f78731c99af3 Mon Sep 17 00:00:00 2001
+From fc1c978d7775f000af7dbb97c8d1e5cd4cb36e2c Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Sat, 27 Feb 2016 10:47:10 +0100
 Subject: [PATCH 297/376] tick/broadcast: Make broadcast hrtimer irqsafe

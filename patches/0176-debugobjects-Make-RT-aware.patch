@@ -1,4 +1,4 @@
-From 67c8f918207210fad6a533baf6ebd0a0c61a13e0 Mon Sep 17 00:00:00 2001
+From 8dd637bc50e79d437a223c137730b909c3c41283 Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Sun, 17 Jul 2011 21:41:35 +0200
 Subject: [PATCH 176/376] debugobjects: Make RT aware

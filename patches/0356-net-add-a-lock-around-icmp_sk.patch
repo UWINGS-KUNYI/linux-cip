@@ -1,4 +1,4 @@
-From d97a050f38d62e355febcff82a1732ab249b0cdf Mon Sep 17 00:00:00 2001
+From 2c4658ae831debaaa9ad145fa1f515198eed1251 Mon Sep 17 00:00:00 2001
 From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 Date: Wed, 31 Aug 2016 17:54:09 +0200
 Subject: [PATCH 356/376] net: add a lock around icmp_sk()

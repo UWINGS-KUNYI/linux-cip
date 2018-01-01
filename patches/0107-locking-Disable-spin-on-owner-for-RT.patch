@@ -1,4 +1,4 @@
-From cbbb9e8c7f59f4fddc45b086c23b155fc41bd238 Mon Sep 17 00:00:00 2001
+From 218272c146a3972d1231a67d312723ffa4f80e7a Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Sun, 17 Jul 2011 21:51:45 +0200
 Subject: [PATCH 107/376] locking: Disable spin on owner for RT

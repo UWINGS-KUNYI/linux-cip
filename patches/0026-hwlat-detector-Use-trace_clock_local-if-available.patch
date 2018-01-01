@@ -1,4 +1,4 @@
-From 3c70327387f64f47ab9bdab4028d505fc885408f Mon Sep 17 00:00:00 2001
+From 13d7aa082259dfe5604d3511dc20f599a4547d65 Mon Sep 17 00:00:00 2001
 From: Steven Rostedt <rostedt@goodmis.org>
 Date: Mon, 19 Aug 2013 17:33:26 -0400
 Subject: [PATCH 026/376] hwlat-detector: Use trace_clock_local if available

@@ -1,4 +1,4 @@
-From fc950c3b6bb3199efbf8ea618103a82f80681c72 Mon Sep 17 00:00:00 2001
+From 6c53edf3d60d41e0708f7ab5820e20dee8fbf38a Mon Sep 17 00:00:00 2001
 From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 Date: Fri, 5 Feb 2016 18:26:11 +0100
 Subject: [PATCH 290/376] rtmutex: push down migrate_disable() into

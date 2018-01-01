@@ -1,4 +1,4 @@
-From 828742d0407ca350936c71eef1647aa72168aed0 Mon Sep 17 00:00:00 2001
+From 779c958e817a15ef973210600638c62d5da622d5 Mon Sep 17 00:00:00 2001
 From: Benedikt Spranger <b.spranger@linutronix.de>
 Date: Sat, 6 Mar 2010 17:47:10 +0100
 Subject: [PATCH 015/376] ARM: AT91: PIT: Remove irq handler when clock event

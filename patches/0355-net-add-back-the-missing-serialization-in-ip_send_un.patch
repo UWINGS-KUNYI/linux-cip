@@ -1,4 +1,4 @@
-From da48cc2930611737a42b6bfa0e25402c921ced4f Mon Sep 17 00:00:00 2001
+From ea718e38eb45eceb4382cadd987e96f4ae63c3d9 Mon Sep 17 00:00:00 2001
 From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 Date: Wed, 31 Aug 2016 17:21:56 +0200
 Subject: [PATCH 355/376] net: add back the missing serialization in

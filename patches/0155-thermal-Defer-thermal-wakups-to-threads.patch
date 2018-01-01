@@ -1,4 +1,4 @@
-From ed9626314d66d1fa5b0bfdfb522cfb5a03f221b7 Mon Sep 17 00:00:00 2001
+From 186243c398a55ef92fdf0c2d12684732c068f167 Mon Sep 17 00:00:00 2001
 From: Daniel Wagner <wagi@monom.org>
 Date: Tue, 17 Feb 2015 09:37:44 +0100
 Subject: [PATCH 155/376] thermal: Defer thermal wakups to threads

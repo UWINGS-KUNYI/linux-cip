@@ -1,4 +1,4 @@
-From 9aeafd43eede2d21d830ad681dd0bf1b56cff8b7 Mon Sep 17 00:00:00 2001
+From fcd54b3834b44a3a5fc51fbb1621e0b7a7175610 Mon Sep 17 00:00:00 2001
 From: Juri Lelli <juri.lelli@gmail.com>
 Date: Tue, 13 May 2014 15:30:20 +0200
 Subject: [PATCH 084/376] sched/deadline: dl_task_timer has to be irqsafe

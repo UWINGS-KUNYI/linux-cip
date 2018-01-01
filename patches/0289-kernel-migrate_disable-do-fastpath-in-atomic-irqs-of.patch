@@ -1,4 +1,4 @@
-From 1a3af3a5990fecc8fefe5b06a6bd0e91d30c15d5 Mon Sep 17 00:00:00 2001
+From 3cd788b4096427f6d6ec3279323e08db54a82c29 Mon Sep 17 00:00:00 2001
 From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 Date: Tue, 9 Feb 2016 18:18:01 +0100
 Subject: [PATCH 289/376] kernel: migrate_disable() do fastpath in atomic &

@@ -1,4 +1,4 @@
-From 46732270e34ad119e98dd959d5dd1826634f16ab Mon Sep 17 00:00:00 2001
+From 52537c23c96cfd9aa59c19e61ae46e2d28ab808c Mon Sep 17 00:00:00 2001
 From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 Date: Fri, 10 Feb 2017 18:21:04 +0100
 Subject: [PATCH 372/376] rt: Drop mutex_disable() on !DEBUG configs and the

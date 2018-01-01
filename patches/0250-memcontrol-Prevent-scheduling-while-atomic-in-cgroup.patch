@@ -1,4 +1,4 @@
-From 501b9b1daba57259b68150d0c5a4255f2299192f Mon Sep 17 00:00:00 2001
+From f7b8b8ca2a4e5c96302338fa640c077e5a3ca0a1 Mon Sep 17 00:00:00 2001
 From: Mike Galbraith <umgwanakikbuti@gmail.com>
 Date: Sat, 21 Jun 2014 10:09:48 +0200
 Subject: [PATCH 250/376] memcontrol: Prevent scheduling while atomic in cgroup

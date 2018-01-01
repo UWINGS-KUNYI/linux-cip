@@ -1,4 +1,4 @@
-From 2b6d199a5702c21afeec9c12008a10e013f303b1 Mon Sep 17 00:00:00 2001
+From d2b3a5b4f829bdc8f38027a3913110a16ef0466e Mon Sep 17 00:00:00 2001
 From: Alexandre Belloni <alexandre.belloni@free-electrons.com>
 Date: Wed, 27 Jan 2016 14:59:47 +0100
 Subject: [PATCH 311/376] clk: at91: pmc: merge at91_pmc_init in

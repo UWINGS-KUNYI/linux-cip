@@ -1,4 +1,4 @@
-From 677de4c64e4ef177239e31cc32b090a936c6f168 Mon Sep 17 00:00:00 2001
+From 61b547865f100981e4d82dbc2a121813d03a0223 Mon Sep 17 00:00:00 2001
 From: Bogdan Purcareata <bogdan.purcareata@freescale.com>
 Date: Fri, 24 Apr 2015 15:53:13 +0000
 Subject: [PATCH 188/376] powerpc/kvm: Disable in-kernel MPIC emulation for

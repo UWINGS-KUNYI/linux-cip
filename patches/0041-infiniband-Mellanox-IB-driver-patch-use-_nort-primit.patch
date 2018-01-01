@@ -1,4 +1,4 @@
-From 4942cf34ebf3526d76701daca1a887dc138e5bde Mon Sep 17 00:00:00 2001
+From 5257e79b8552b77b3d50ca1e264fa28bf1c53234 Mon Sep 17 00:00:00 2001
 From: Sven-Thorsten Dietrich <sdietrich@novell.com>
 Date: Fri, 3 Jul 2009 08:30:35 -0500
 Subject: [PATCH 041/376] infiniband: Mellanox IB driver patch use _nort()

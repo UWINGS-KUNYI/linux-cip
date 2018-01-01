@@ -1,4 +1,4 @@
-From 074c87fbabea4e69e0f52fe64164b9150a4e91cf Mon Sep 17 00:00:00 2001
+From 69dd04b5c6580303fcf3d4a438f79ef52c543540 Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Wed, 29 Jun 2011 20:06:39 +0200
 Subject: [PATCH 122/376] rtmutex: Avoid include hell

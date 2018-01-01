@@ -1,4 +1,4 @@
-From 8a37e59d05b06ff7479fe38a9a3020075755ffe3 Mon Sep 17 00:00:00 2001
+From 6dfc95cc73d15b55c6fdc0d0837a0a8e07a4e31c Mon Sep 17 00:00:00 2001
 From: Boris Brezillon <boris.brezillon@free-electrons.com>
 Date: Sun, 7 Sep 2014 08:14:29 +0200
 Subject: [PATCH 309/376] clk: at91: make use of syscon/regmap internally

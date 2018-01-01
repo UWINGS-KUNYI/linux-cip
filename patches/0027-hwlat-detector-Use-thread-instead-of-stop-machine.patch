@@ -1,4 +1,4 @@
-From 8f205eb5034dfb29566b0228f663ed619d30b2d4 Mon Sep 17 00:00:00 2001
+From 383c5a37add48a5dd48b8a2e57d2d1c88e8600dd Mon Sep 17 00:00:00 2001
 From: Steven Rostedt <rostedt@goodmis.org>
 Date: Mon, 19 Aug 2013 17:33:27 -0400
 Subject: [PATCH 027/376] hwlat-detector: Use thread instead of stop machine

@@ -1,4 +1,4 @@
-From a0b0f65e2c54b2b85ef154971fdd4a5f3937486b Mon Sep 17 00:00:00 2001
+From 3635e882bc9157aef9ef0e5eec93cea9b595a82f Mon Sep 17 00:00:00 2001
 From: Hidehiro Kawai <hidehiro.kawai.ez@hitachi.com>
 Date: Mon, 14 Dec 2015 11:19:10 +0100
 Subject: [PATCH 335/376] panic, x86: Allow CPUs to save registers even if
@@ -138,10 +138,10 @@ index fca87938d739..424aec4a4c71 100644
  	pr_emerg("Dazed and confused, but trying to continue\n");
  }
 diff --git a/arch/x86/kernel/reboot.c b/arch/x86/kernel/reboot.c
-index f660d63f40fe..8384207adde2 100644
+index 01d9e1edda07..bf92c345200a 100644
 --- a/arch/x86/kernel/reboot.c
 +++ b/arch/x86/kernel/reboot.c
-@@ -726,6 +726,7 @@ static int crashing_cpu;
+@@ -735,6 +735,7 @@ static int crashing_cpu;
  static nmi_shootdown_cb shootdown_callback;
  
  static atomic_t waiting_for_crash_ipi;
@@ -149,7 +149,7 @@ index f660d63f40fe..8384207adde2 100644
  
  static int crash_nmi_callback(unsigned int val, struct pt_regs *regs)
  {
-@@ -788,6 +789,9 @@ void nmi_shootdown_cpus(nmi_shootdown_cb callback)
+@@ -797,6 +798,9 @@ void nmi_shootdown_cpus(nmi_shootdown_cb callback)
  
  	smp_send_nmi_allbutself();
  
@@ -159,7 +159,7 @@ index f660d63f40fe..8384207adde2 100644
  	msecs = 1000; /* Wait at most a second for the other cpus to stop */
  	while ((atomic_read(&waiting_for_crash_ipi) > 0) && msecs) {
  		mdelay(1);
-@@ -796,6 +800,22 @@ void nmi_shootdown_cpus(nmi_shootdown_cb callback)
+@@ -805,6 +809,22 @@ void nmi_shootdown_cpus(nmi_shootdown_cb callback)
  
  	/* Leave the nmi callback set */
  }

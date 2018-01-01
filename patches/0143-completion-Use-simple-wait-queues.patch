@@ -1,4 +1,4 @@
-From e68865ab546cab2ff293e7f36b91f053a5ab7ef1 Mon Sep 17 00:00:00 2001
+From d8800b794d8668e72d76197b4d9090a486ffe0cd Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Fri, 11 Jan 2013 11:23:51 +0100
 Subject: [PATCH 143/376] completion: Use simple wait queues

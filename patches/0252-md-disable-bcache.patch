@@ -1,4 +1,4 @@
-From e9aad533de2bb543ab59eaac42e32b123ba0defb Mon Sep 17 00:00:00 2001
+From a941d5da05a591d1462fdc8154a5d3b088b3077a Mon Sep 17 00:00:00 2001
 From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 Date: Thu, 29 Aug 2013 11:48:57 +0200
 Subject: [PATCH 252/376] md: disable bcache

@@ -1,4 +1,4 @@
-From 9b4ca8b8aa734ec3aaea33622a8decd26b89269a Mon Sep 17 00:00:00 2001
+From 0ebebc2c4ed81f2b44015ade755952024b1a74ae Mon Sep 17 00:00:00 2001
 From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 Date: Wed, 13 Jan 2016 17:43:57 +0100
 Subject: [PATCH 257/376] Revert "ARM: OMAP2: Drop the concept of certain power

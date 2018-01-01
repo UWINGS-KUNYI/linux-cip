@@ -1,4 +1,4 @@
-From decfd91da4c730f8e68098233c2d315c358cf8bf Mon Sep 17 00:00:00 2001
+From 83c1b0e7ce189c0d6a52dfdd321ad7e90c51f2ba Mon Sep 17 00:00:00 2001
 From: Grygorii Strashko <Grygorii.Strashko@linaro.org>
 Date: Tue, 21 Jul 2015 19:43:56 +0300
 Subject: [PATCH 118/376] wait.h: include atomic.h

@@ -1,4 +1,4 @@
-From 3475c95b8120d5826b69a3525c40067e43104511 Mon Sep 17 00:00:00 2001
+From 955c7e007d60c60793c96849b929c08db2ce0b54 Mon Sep 17 00:00:00 2001
 From: Steven Rostedt <rostedt@goodmis.org>
 Date: Fri, 27 Feb 2015 15:20:37 +0100
 Subject: [PATCH 151/376] x86/mce: use swait queue for mce wakeups

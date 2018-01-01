@@ -1,4 +1,4 @@
-From 7a9c3e502c43a92febb5e94311e96a058abcd4e9 Mon Sep 17 00:00:00 2001
+From d98e8f1cde7cd421332b7bfcc3e5237818911b4d Mon Sep 17 00:00:00 2001
 From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 Date: Sun, 19 Feb 2017 16:24:04 +0100
 Subject: [PATCH 374/376] rt: Drop the removal of _GPL from

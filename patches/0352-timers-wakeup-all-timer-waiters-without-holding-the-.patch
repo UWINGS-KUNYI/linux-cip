@@ -1,4 +1,4 @@
-From 749618809f2d4421b58d549ce8a347cf7fabc855 Mon Sep 17 00:00:00 2001
+From e4010e4f8522d61b64dc2c08ead4694838c530f9 Mon Sep 17 00:00:00 2001
 From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 Date: Wed, 13 Jul 2016 17:13:23 +0200
 Subject: [PATCH 352/376] timers: wakeup all timer waiters without holding the

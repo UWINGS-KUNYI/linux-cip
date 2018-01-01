@@ -1,4 +1,4 @@
-From af63e90717628346d3a37a11fe87b81cc32957ef Mon Sep 17 00:00:00 2001
+From b6bf2886772f6bfb4e81d7dd2f02761e317e0be0 Mon Sep 17 00:00:00 2001
 From: Ingo Molnar <mingo@elte.hu>
 Date: Fri, 3 Jul 2009 08:29:30 -0500
 Subject: [PATCH 014/376] drivers: random: Reduce preempt disabled region

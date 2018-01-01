@@ -1,4 +1,4 @@
-From 45872291a333c3cdd5f297ff74e41ef96db12c1c Mon Sep 17 00:00:00 2001
+From 159d751198a46569692118923e8a8e39770b065c Mon Sep 17 00:00:00 2001
 From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 Date: Tue, 29 Mar 2016 16:28:15 +0200
 Subject: [PATCH 324/376] Revert "trace/writeback: Block cgroup path tracing on

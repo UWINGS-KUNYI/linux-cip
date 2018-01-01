@@ -1,4 +1,4 @@
-From 721b4d1832861e2813c58a8692e679519bd270f6 Mon Sep 17 00:00:00 2001
+From ffced8dc8d46db656558e5d55363129e50fcd42d Mon Sep 17 00:00:00 2001
 From: Mike Galbraith <umgwanakikbuti@gmail.com>
 Date: Sat, 27 Feb 2016 08:09:11 +0100
 Subject: [PATCH 300/376] drm,radeon,i915: Use preempt_disable/enable_rt()

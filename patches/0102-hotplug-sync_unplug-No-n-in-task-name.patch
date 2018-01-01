@@ -1,4 +1,4 @@
-From 0ba00edc18b9af643d9de9ba1c5c857f3299816d Mon Sep 17 00:00:00 2001
+From 2d43c2cb8aa914d58f103e93ba9023fa3c25fb04 Mon Sep 17 00:00:00 2001
 From: Yong Zhang <yong.zhang0@gmail.com>
 Date: Sun, 16 Oct 2011 18:56:43 +0800
 Subject: [PATCH 102/376] hotplug: sync_unplug: No "\n" in task name

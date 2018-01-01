@@ -1,4 +1,4 @@
-From 861c1e798355fdde8f6916704a194f872b70fd7c Mon Sep 17 00:00:00 2001
+From d15d53f8a9bc9c21645796b0d0854a5efc00ff21 Mon Sep 17 00:00:00 2001
 From: Yang Shi <yang.shi@linaro.org>
 Date: Thu, 10 Nov 2016 16:17:55 -0800
 Subject: [PATCH 364/376] arm: kprobe: replace patch_lock to raw lock

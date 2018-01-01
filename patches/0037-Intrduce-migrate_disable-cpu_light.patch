@@ -1,4 +1,4 @@
-From 7788e5307d426a3f0619fd885e82a9881367c6ad Mon Sep 17 00:00:00 2001
+From 3129365d2674eb1e3b8b904a65dd80b7b68aabe7 Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Fri, 17 Jun 2011 15:42:38 +0200
 Subject: [PATCH 037/376] Intrduce migrate_disable() + cpu_light()

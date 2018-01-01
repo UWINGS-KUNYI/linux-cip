@@ -1,4 +1,4 @@
-From 66e0d31f6eb95d66e462346492ce78d3e592ca9a Mon Sep 17 00:00:00 2001
+From 1c1d3ccff419ea23bc3563b33f5392a7b8fd0011 Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Fri, 3 Jul 2009 08:44:34 -0500
 Subject: [PATCH 045/376] mm/scatterlist: Do not disable irqs on RT

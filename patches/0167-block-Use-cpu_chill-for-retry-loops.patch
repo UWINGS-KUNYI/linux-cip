@@ -1,4 +1,4 @@
-From 700374772ad90f94bbfc7d4a259410303d474226 Mon Sep 17 00:00:00 2001
+From 420978bcddaf5e9d6f389cc78e57c4674e3dfe26 Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Thu, 20 Dec 2012 18:28:26 +0100
 Subject: [PATCH 167/376] block: Use cpu_chill() for retry loops
