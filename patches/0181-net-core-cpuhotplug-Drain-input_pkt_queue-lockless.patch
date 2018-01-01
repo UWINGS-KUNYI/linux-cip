@@ -1,4 +1,4 @@
-From defbe6c8534fa8f45fa4cfe6b94e83704460f63c Mon Sep 17 00:00:00 2001
+From 6edfdc5c7679c00518f812471accbff96bea32ae Mon Sep 17 00:00:00 2001
 From: Grygorii Strashko <grygorii.strashko@ti.com>
 Date: Fri, 9 Oct 2015 09:25:49 -0500
 Subject: [PATCH 181/376] net/core/cpuhotplug: Drain input_pkt_queue lockless

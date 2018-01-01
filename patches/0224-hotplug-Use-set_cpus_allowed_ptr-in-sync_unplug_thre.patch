@@ -1,4 +1,4 @@
-From ae85cdbbf2a375643a84636e9ac9e0565cb886c5 Mon Sep 17 00:00:00 2001
+From 75181782a9243a0bb1dfbd026c9d3ce9e1c76387 Mon Sep 17 00:00:00 2001
 From: Mike Galbraith <umgwanakikbuti@gmail.com>
 Date: Tue, 24 Mar 2015 08:14:49 +0100
 Subject: [PATCH 224/376] hotplug: Use set_cpus_allowed_ptr() in

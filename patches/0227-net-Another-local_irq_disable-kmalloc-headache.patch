@@ -1,4 +1,4 @@
-From 18f87c560699996e0380c437833c14b86504bf0e Mon Sep 17 00:00:00 2001
+From 378162ee90fcb42bbb2cea681767b9eff96795f2 Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Wed, 26 Sep 2012 16:21:08 +0200
 Subject: [PATCH 227/376] net: Another local_irq_disable/kmalloc headache

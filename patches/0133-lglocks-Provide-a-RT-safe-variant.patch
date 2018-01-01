@@ -1,4 +1,4 @@
-From c7e10bd0d7ee61bdd3e726a62574014e25ba9cc0 Mon Sep 17 00:00:00 2001
+From 7c4de3e5bd5213f5415c598539488b2827d205aa Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Wed, 15 Jun 2011 11:02:21 +0200
 Subject: [PATCH 133/376] lglocks: Provide a RT safe variant

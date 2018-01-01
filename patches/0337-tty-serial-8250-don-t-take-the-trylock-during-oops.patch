@@ -1,4 +1,4 @@
-From b408f61731338f1627c5bee0441c390c52c33bce Mon Sep 17 00:00:00 2001
+From 4726bf8f2dac9e0a5b92ded2d1fa60445a8c1434 Mon Sep 17 00:00:00 2001
 From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 Date: Mon, 11 Apr 2016 16:55:02 +0200
 Subject: [PATCH 337/376] tty: serial: 8250: don't take the trylock during oops

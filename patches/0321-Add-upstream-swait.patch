@@ -1,4 +1,4 @@
-From 2ba57a9c7c38f83b679dde0247d40d4c9ce29b5f Mon Sep 17 00:00:00 2001
+From 4a211f530c69b327a8f79a997bf98de0f62dbbcc Mon Sep 17 00:00:00 2001
 From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 Date: Wed, 9 Mar 2016 11:24:03 +0100
 Subject: [PATCH 321/376] Add upstream swait
@@ -51,7 +51,7 @@ Signed-off-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
  delete mode 100644 kernel/sched/wait-simple.c
 
 diff --git a/Makefile b/Makefile
-index 2aa590009e0e..75d89bd20ba3 100644
+index 70c9f1be05b5..b8bd7abec84a 100644
 --- a/Makefile
 +++ b/Makefile
 @@ -794,6 +794,9 @@ KBUILD_CFLAGS   += $(call cc-option,-Werror=strict-prototypes)
@@ -822,10 +822,10 @@ index f86bca2c41d5..000000000000
 -
 -#endif
 diff --git a/kernel/rcu/tree.c b/kernel/rcu/tree.c
-index 64098d35de19..d862a203fce0 100644
+index 8a808550ecca..f60894c6b35c 100644
 --- a/kernel/rcu/tree.c
 +++ b/kernel/rcu/tree.c
-@@ -1621,7 +1621,6 @@ static int rcu_future_gp_cleanup(struct rcu_state *rsp, struct rcu_node *rnp)
+@@ -1633,7 +1633,6 @@ static int rcu_future_gp_cleanup(struct rcu_state *rsp, struct rcu_node *rnp)
  	int needmore;
  	struct rcu_data *rdp = this_cpu_ptr(rsp->rda);
  
@@ -833,7 +833,7 @@ index 64098d35de19..d862a203fce0 100644
  	rnp->need_future_gp[c & 0x1] = 0;
  	needmore = rnp->need_future_gp[(c + 1) & 0x1];
  	trace_rcu_future_gp(rnp, rdp, c,
-@@ -1642,7 +1641,7 @@ static void rcu_gp_kthread_wake(struct rcu_state *rsp)
+@@ -1654,7 +1653,7 @@ static void rcu_gp_kthread_wake(struct rcu_state *rsp)
  	    !READ_ONCE(rsp->gp_flags) ||
  	    !rsp->gp_kthread)
  		return;
@@ -842,7 +842,7 @@ index 64098d35de19..d862a203fce0 100644
  }
  
  /*
-@@ -2022,6 +2021,7 @@ static void rcu_gp_cleanup(struct rcu_state *rsp)
+@@ -2034,6 +2033,7 @@ static void rcu_gp_cleanup(struct rcu_state *rsp)
  	int nocb = 0;
  	struct rcu_data *rdp;
  	struct rcu_node *rnp = rcu_get_root(rsp);
@@ -850,7 +850,7 @@ index 64098d35de19..d862a203fce0 100644
  
  	WRITE_ONCE(rsp->gp_activity, jiffies);
  	raw_spin_lock_irq(&rnp->lock);
-@@ -2060,7 +2060,9 @@ static void rcu_gp_cleanup(struct rcu_state *rsp)
+@@ -2072,7 +2072,9 @@ static void rcu_gp_cleanup(struct rcu_state *rsp)
  			needgp = __note_gp_changes(rsp, rnp, rdp) || needgp;
  		/* smp_mb() provided by prior unlock-lock pair. */
  		nocb += rcu_future_gp_cleanup(rsp, rnp);
@@ -860,7 +860,7 @@ index 64098d35de19..d862a203fce0 100644
  		cond_resched_rcu_qs();
  		WRITE_ONCE(rsp->gp_activity, jiffies);
  		rcu_gp_slow(rsp, gp_cleanup_delay);
-@@ -2261,7 +2263,7 @@ static void rcu_report_qs_rsp(struct rcu_state *rsp, unsigned long flags)
+@@ -2273,7 +2275,7 @@ static void rcu_report_qs_rsp(struct rcu_state *rsp, unsigned long flags)
  	WARN_ON_ONCE(!rcu_gp_in_progress(rsp));
  	WRITE_ONCE(rsp->gp_flags, READ_ONCE(rsp->gp_flags) | RCU_GP_FLAG_FQS);
  	raw_spin_unlock_irqrestore(&rcu_get_root(rsp)->lock, flags);
@@ -869,7 +869,7 @@ index 64098d35de19..d862a203fce0 100644
  }
  
  /*
-@@ -2922,7 +2924,7 @@ static void force_quiescent_state(struct rcu_state *rsp)
+@@ -2934,7 +2936,7 @@ static void force_quiescent_state(struct rcu_state *rsp)
  	}
  	WRITE_ONCE(rsp->gp_flags, READ_ONCE(rsp->gp_flags) | RCU_GP_FLAG_FQS);
  	raw_spin_unlock_irqrestore(&rnp_old->lock, flags);
@@ -878,7 +878,7 @@ index 64098d35de19..d862a203fce0 100644
  }
  
  /*
-@@ -3645,7 +3647,7 @@ static void __rcu_report_exp_rnp(struct rcu_state *rsp, struct rcu_node *rnp,
+@@ -3657,7 +3659,7 @@ static void __rcu_report_exp_rnp(struct rcu_state *rsp, struct rcu_node *rnp,
  			raw_spin_unlock_irqrestore(&rnp->lock, flags);
  			if (wake) {
  				smp_mb(); /* EGP done before wake_up(). */
@@ -887,7 +887,7 @@ index 64098d35de19..d862a203fce0 100644
  			}
  			break;
  		}
-@@ -3902,7 +3904,7 @@ static void synchronize_sched_expedited_wait(struct rcu_state *rsp)
+@@ -3914,7 +3916,7 @@ static void synchronize_sched_expedited_wait(struct rcu_state *rsp)
  	jiffies_start = jiffies;
  
  	for (;;) {
@@ -896,7 +896,7 @@ index 64098d35de19..d862a203fce0 100644
  				rsp->expedited_wq,
  				sync_rcu_preempt_exp_done(rnp_root),
  				jiffies_stall);
-@@ -4578,8 +4580,8 @@ static void __init rcu_init_one(struct rcu_state *rsp,
+@@ -4590,8 +4592,8 @@ static void __init rcu_init_one(struct rcu_state *rsp,
  		}
  	}
  

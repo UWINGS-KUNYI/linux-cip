@@ -1,4 +1,4 @@
-From c596b97fc976aa6e60294df8017956293e00a0f4 Mon Sep 17 00:00:00 2001
+From 43ced330b0d33423fd2751173b86c1779b5f277f Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Thu, 4 Oct 2012 14:20:47 +0100
 Subject: [PATCH 111/376] softirq: Split softirq locks
@@ -136,7 +136,7 @@ index 44f401a09a14..7033381d81ee 100644
   * Autoprobing for irqs:
   *
 diff --git a/include/linux/preempt.h b/include/linux/preempt.h
-index 2b761d0c89d6..5f733773f54e 100644
+index 2eed4b5fd08e..0c7346289422 100644
 --- a/include/linux/preempt.h
 +++ b/include/linux/preempt.h
 @@ -50,7 +50,11 @@
@@ -169,14 +169,14 @@ index 2b761d0c89d6..5f733773f54e 100644
  
  /*
   * Are we doing bottom half or hardware interrupt processing?
-@@ -72,7 +82,6 @@
+@@ -79,7 +89,6 @@
  #define in_irq()		(hardirq_count())
  #define in_softirq()		(softirq_count())
  #define in_interrupt()		(irq_count())
 -#define in_serving_softirq()	(softirq_count() & SOFTIRQ_OFFSET)
- 
- /*
-  * Are we in NMI context?
+ #define in_nmi()		(preempt_count() & NMI_MASK)
+ #define in_task()		(!(preempt_count() & \
+ 				   (NMI_MASK | HARDIRQ_MASK | SOFTIRQ_OFFSET)))
 diff --git a/include/linux/sched.h b/include/linux/sched.h
 index b2f46065b66c..2c555e0103ef 100644
 --- a/include/linux/sched.h

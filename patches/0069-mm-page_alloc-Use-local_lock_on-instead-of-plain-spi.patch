@@ -1,4 +1,4 @@
-From f144e436f2a1ff60347c4a6f8e28179e798122dc Mon Sep 17 00:00:00 2001
+From bf8b2708791a47075df095f8787d3369e39de555 Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Thu, 27 Sep 2012 11:11:46 +0200
 Subject: [PATCH 069/376] mm: page_alloc: Use local_lock_on() instead of plain

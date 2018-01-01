@@ -1,4 +1,4 @@
-From b84b999187f99caa17be6d07e5df3aedd8dc2e98 Mon Sep 17 00:00:00 2001
+From 298cbb6abe52d147910353d501b770e4c66e214e Mon Sep 17 00:00:00 2001
 From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 Date: Wed, 10 Feb 2016 18:30:56 +0100
 Subject: [PATCH 293/376] rcu: disable more spots of rcu_bh
@@ -13,7 +13,7 @@ Signed-off-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
  2 files changed, 8 insertions(+)
 
 diff --git a/kernel/rcu/tree.c b/kernel/rcu/tree.c
-index 5359091fecaa..64098d35de19 100644
+index 1a38a6a73883..8a808550ecca 100644
 --- a/kernel/rcu/tree.c
 +++ b/kernel/rcu/tree.c
 @@ -454,11 +454,13 @@ EXPORT_SYMBOL_GPL(rcu_batches_started_sched);
@@ -42,7 +42,7 @@ index 5359091fecaa..64098d35de19 100644
  	case RCU_SCHED_FLAVOR:
  		rsp = &rcu_sched_state;
  		break;
-@@ -4695,7 +4699,9 @@ void __init rcu_init(void)
+@@ -4707,7 +4711,9 @@ void __init rcu_init(void)
  
  	rcu_bootup_announce();
  	rcu_init_geometry();

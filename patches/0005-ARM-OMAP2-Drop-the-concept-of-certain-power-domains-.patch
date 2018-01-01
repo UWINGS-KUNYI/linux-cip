@@ -1,4 +1,4 @@
-From e072181a5e8d6d917364051f932257234d4208ea Mon Sep 17 00:00:00 2001
+From 48fb8eb21974e5b59ae6191d6c693477caf0035f Mon Sep 17 00:00:00 2001
 From: Russ Dill <Russ.Dill@ti.com>
 Date: Wed, 5 Aug 2015 15:30:44 +0530
 Subject: [PATCH 005/376] ARM: OMAP2: Drop the concept of certain power domains

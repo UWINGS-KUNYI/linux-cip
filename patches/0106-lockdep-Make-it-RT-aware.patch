@@ -1,4 +1,4 @@
-From 973f0283fdd15d8e1e094ea2426d9e0a0b1659d0 Mon Sep 17 00:00:00 2001
+From 540ac06ece118a0064084eedbf9f56dd52c30b3d Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Sun, 17 Jul 2011 18:51:23 +0200
 Subject: [PATCH 106/376] lockdep: Make it RT aware
@@ -42,10 +42,10 @@ index f8f27cc5546f..9b77034f7c5e 100644
  
  #if defined(CONFIG_IRQSOFF_TRACER) || \
 diff --git a/kernel/locking/lockdep.c b/kernel/locking/lockdep.c
-index 60ace56618f6..e98ee958a353 100644
+index 0e2c4911ba61..616d75dfb34d 100644
 --- a/kernel/locking/lockdep.c
 +++ b/kernel/locking/lockdep.c
-@@ -3525,6 +3525,7 @@ static void check_flags(unsigned long flags)
+@@ -3532,6 +3532,7 @@ static void check_flags(unsigned long flags)
  		}
  	}
  
@@ -53,7 +53,7 @@ index 60ace56618f6..e98ee958a353 100644
  	/*
  	 * We dont accurately track softirq state in e.g.
  	 * hardirq contexts (such as on 4KSTACKS), so only
-@@ -3539,6 +3540,7 @@ static void check_flags(unsigned long flags)
+@@ -3546,6 +3547,7 @@ static void check_flags(unsigned long flags)
  			DEBUG_LOCKS_WARN_ON(!current->softirqs_enabled);
  		}
  	}

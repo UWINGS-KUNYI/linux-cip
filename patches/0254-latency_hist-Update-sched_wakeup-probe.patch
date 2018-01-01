@@ -1,4 +1,4 @@
-From 7434349fbc98ab5483293815744603114b797843 Mon Sep 17 00:00:00 2001
+From 18319543c3cfba62a5cbee73b24e9db3e6c96fb9 Mon Sep 17 00:00:00 2001
 From: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
 Date: Sun, 25 Oct 2015 18:06:05 -0400
 Subject: [PATCH 254/376] latency_hist: Update sched_wakeup probe

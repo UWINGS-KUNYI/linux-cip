@@ -1,4 +1,4 @@
-From 98a4c7fdc51002bca9eecc677851b9ce4e8b3362 Mon Sep 17 00:00:00 2001
+From 2458d30d979748fb40fb94b6bf8950f839fc4efb Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Fri, 27 Jun 2014 16:24:52 +0200
 Subject: [PATCH 253/376] workqueue: Prevent deadlock/stall on RT
@@ -68,10 +68,10 @@ index a9682f18dcb1..a01f4e7cad63 100644
  	 * If we are going to sleep and we have plugged IO queued,
  	 * make sure to submit it to avoid deadlocks.
 diff --git a/kernel/workqueue.c b/kernel/workqueue.c
-index 2eedf6616181..c0b13264d47c 100644
+index 3f15fc9135ab..5e85c4d4a5ec 100644
 --- a/kernel/workqueue.c
 +++ b/kernel/workqueue.c
-@@ -123,6 +123,11 @@ enum {
+@@ -124,6 +124,11 @@ enum {
   *    cpu or grabbing pool->lock is enough for read access.  If
   *    POOL_DISASSOCIATED is set, it's identical to L.
   *
@@ -83,7 +83,7 @@ index 2eedf6616181..c0b13264d47c 100644
   * A: pool->attach_mutex protected.
   *
   * PL: wq_pool_mutex protected.
-@@ -411,6 +416,31 @@ static void workqueue_sysfs_unregister(struct workqueue_struct *wq);
+@@ -412,6 +417,31 @@ static void workqueue_sysfs_unregister(struct workqueue_struct *wq);
  		if (({ assert_rcu_or_wq_mutex(wq); false; })) { }	\
  		else
  
@@ -115,7 +115,7 @@ index 2eedf6616181..c0b13264d47c 100644
  #ifdef CONFIG_DEBUG_OBJECTS_WORK
  
  static struct debug_obj_descr work_debug_descr;
-@@ -843,10 +873,16 @@ static struct worker *first_idle_worker(struct worker_pool *pool)
+@@ -844,10 +874,16 @@ static struct worker *first_idle_worker(struct worker_pool *pool)
   */
  static void wake_up_worker(struct worker_pool *pool)
  {
@@ -133,7 +133,7 @@ index 2eedf6616181..c0b13264d47c 100644
  }
  
  /**
-@@ -874,7 +910,7 @@ void wq_worker_running(struct task_struct *task)
+@@ -875,7 +911,7 @@ void wq_worker_running(struct task_struct *task)
   */
  void wq_worker_sleeping(struct task_struct *task)
  {
@@ -142,7 +142,7 @@ index 2eedf6616181..c0b13264d47c 100644
  	struct worker_pool *pool;
  
  	/*
-@@ -891,25 +927,18 @@ void wq_worker_sleeping(struct task_struct *task)
+@@ -892,25 +928,18 @@ void wq_worker_sleeping(struct task_struct *task)
  		return;
  
  	worker->sleeping = 1;
@@ -172,7 +172,7 @@ index 2eedf6616181..c0b13264d47c 100644
  }
  
  /**
-@@ -1600,7 +1629,9 @@ static void worker_enter_idle(struct worker *worker)
+@@ -1601,7 +1630,9 @@ static void worker_enter_idle(struct worker *worker)
  	worker->last_active = jiffies;
  
  	/* idle_list is LIFO */
@@ -182,7 +182,7 @@ index 2eedf6616181..c0b13264d47c 100644
  
  	if (too_many_workers(pool) && !timer_pending(&pool->idle_timer))
  		mod_timer(&pool->idle_timer, jiffies + IDLE_WORKER_TIMEOUT);
-@@ -1633,7 +1664,9 @@ static void worker_leave_idle(struct worker *worker)
+@@ -1634,7 +1665,9 @@ static void worker_leave_idle(struct worker *worker)
  		return;
  	worker_clr_flags(worker, WORKER_IDLE);
  	pool->nr_idle--;
@@ -192,7 +192,7 @@ index 2eedf6616181..c0b13264d47c 100644
  }
  
  static struct worker *alloc_worker(int node)
-@@ -1799,7 +1832,9 @@ static void destroy_worker(struct worker *worker)
+@@ -1800,7 +1833,9 @@ static void destroy_worker(struct worker *worker)
  	pool->nr_workers--;
  	pool->nr_idle--;
  

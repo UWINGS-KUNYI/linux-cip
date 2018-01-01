@@ -1,4 +1,4 @@
-From 5d8545fc50be0712a5b78e199d932dc41cec7c13 Mon Sep 17 00:00:00 2001
+From 9d9a4e698cbfec1254cce752034585a08e8e2719 Mon Sep 17 00:00:00 2001
 From: Steven Rostedt <rostedt@goodmis.org>
 Date: Thu, 5 Dec 2013 09:16:52 -0500
 Subject: [PATCH 220/376] cpu hotplug: Document why PREEMPT_RT uses a spinlock

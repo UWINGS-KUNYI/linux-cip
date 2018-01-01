@@ -1,4 +1,4 @@
-From 2e4df5d3d7efffb320131179d7d034355ec9258f Mon Sep 17 00:00:00 2001
+From 3c535fd4ad27f3845b36aa1a8d1542e9619ffbd9 Mon Sep 17 00:00:00 2001
 From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 Date: Fri, 22 Jan 2016 21:33:39 +0100
 Subject: [PATCH 278/376] arm+arm64: lazy-preempt: add TIF_NEED_RESCHED_LAZY to

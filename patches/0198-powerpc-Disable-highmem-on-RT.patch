@@ -1,4 +1,4 @@
-From 54e684d99302266e869bc5d470d5de1a1535028f Mon Sep 17 00:00:00 2001
+From c02f92cd79544ce857463636fc7a9418754f8f6c Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Mon, 18 Jul 2011 17:08:34 +0200
 Subject: [PATCH 198/376] powerpc: Disable highmem on RT

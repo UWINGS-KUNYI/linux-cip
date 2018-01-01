@@ -1,4 +1,4 @@
-From df599488c2403a97ac8ad977a9b2100fe9427c12 Mon Sep 17 00:00:00 2001
+From 8ab73ac5458b4ecf5a65f78011d6fcadb68d8922 Mon Sep 17 00:00:00 2001
 From: Alexandre Belloni <alexandre.belloni@free-electrons.com>
 Date: Wed, 30 Sep 2015 13:02:01 +0200
 Subject: [PATCH 318/376] clk: at91: pmc: drop at91_pmc_base

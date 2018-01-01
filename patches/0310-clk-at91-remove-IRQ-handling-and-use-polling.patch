@@ -1,4 +1,4 @@
-From f2a6d46fea2f083e7c72874be5eb84dab3566010 Mon Sep 17 00:00:00 2001
+From f62332f65a26e12e34887723b7db3cd24cbcfe1c Mon Sep 17 00:00:00 2001
 From: Alexandre Belloni <alexandre.belloni@free-electrons.com>
 Date: Wed, 16 Sep 2015 23:47:39 +0200
 Subject: [PATCH 310/376] clk: at91: remove IRQ handling and use polling

@@ -1,4 +1,4 @@
-From 697b2bcb30fc6ed2ba995b820a415504498746e0 Mon Sep 17 00:00:00 2001
+From 2c1b3c7bc5b24643f91c5009e4cffeaea65b86ad Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Wed, 7 Mar 2012 20:51:03 +0100
 Subject: [PATCH 162/376] rt: Introduce cpu_chill()

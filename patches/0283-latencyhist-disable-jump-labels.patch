@@ -1,4 +1,4 @@
-From 1280dcd3161f883fbbb2a9d1d8f8f518054e5b88 Mon Sep 17 00:00:00 2001
+From 09fc0526643b0c99f33c420587776d2963fec0e1 Mon Sep 17 00:00:00 2001
 From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 Date: Thu, 4 Feb 2016 14:08:06 +0100
 Subject: [PATCH 283/376] latencyhist: disable jump-labels

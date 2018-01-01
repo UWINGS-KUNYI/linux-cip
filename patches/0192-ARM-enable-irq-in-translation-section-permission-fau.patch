@@ -1,4 +1,4 @@
-From 4cd6d050e702f72461ee517a14d5753ce042c08d Mon Sep 17 00:00:00 2001
+From 7d402050557c3bceef1eb33983d01bbd226d9f86 Mon Sep 17 00:00:00 2001
 From: "Yadi.hu" <yadi.hu@windriver.com>
 Date: Wed, 10 Dec 2014 10:32:09 +0800
 Subject: [PATCH 192/376] ARM: enable irq in translation/section permission

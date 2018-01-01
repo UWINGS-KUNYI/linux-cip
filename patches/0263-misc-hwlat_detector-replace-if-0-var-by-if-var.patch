@@ -1,4 +1,4 @@
-From e01bf3bc6b3fbfd24b0c154f2d902469b14b4eb5 Mon Sep 17 00:00:00 2001
+From 98b58f0c927bba95ebd0de244ac0d6d3b45fdddf Mon Sep 17 00:00:00 2001
 From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 Date: Wed, 13 Jan 2016 17:56:45 +0100
 Subject: [PATCH 263/376] misc: hwlat_detector: replace "if (0 != var)" by "if

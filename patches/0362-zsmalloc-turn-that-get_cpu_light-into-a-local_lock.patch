@@ -1,4 +1,4 @@
-From 4f0ef845f1da91931c02e5b60d648f7c50224ac9 Mon Sep 17 00:00:00 2001
+From c69fe74a2612e9cd741655de34022d298c1fbef2 Mon Sep 17 00:00:00 2001
 From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 Date: Thu, 20 Oct 2016 12:49:10 +0200
 Subject: [PATCH 362/376] zsmalloc: turn that get_cpu_light() into a

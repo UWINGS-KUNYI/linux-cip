@@ -1,4 +1,4 @@
-From b85073012ef60f9bf3a06e119cf6a56fb76cfac8 Mon Sep 17 00:00:00 2001
+From 2311d59d6f7f8fabdbb260061a0be5f80788e3e7 Mon Sep 17 00:00:00 2001
 From: "Paul E. McKenney" <paulmck@linux.vnet.ibm.com>
 Date: Mon, 4 Nov 2013 13:21:10 -0800
 Subject: [PATCH 235/376] rcu: Eliminate softirq processing from rcutree
@@ -23,7 +23,7 @@ Signed-off-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
  3 files changed, 123 insertions(+), 147 deletions(-)
 
 diff --git a/kernel/rcu/tree.c b/kernel/rcu/tree.c
-index a0b2db46d900..5359091fecaa 100644
+index 99b669ec7212..1a38a6a73883 100644
 --- a/kernel/rcu/tree.c
 +++ b/kernel/rcu/tree.c
 @@ -56,6 +56,11 @@
@@ -38,7 +38,7 @@ index a0b2db46d900..5359091fecaa 100644
  
  #include "tree.h"
  #include "rcu.h"
-@@ -2956,18 +2961,17 @@ __rcu_process_callbacks(struct rcu_state *rsp)
+@@ -2968,18 +2973,17 @@ __rcu_process_callbacks(struct rcu_state *rsp)
  /*
   * Do RCU core processing for the current CPU.
   */
@@ -59,7 +59,7 @@ index a0b2db46d900..5359091fecaa 100644
  /*
   * Schedule RCU callback invocation.  If the specified type of RCU
   * does not support RCU priority boosting, just do a direct call,
-@@ -2979,18 +2983,105 @@ static void invoke_rcu_callbacks(struct rcu_state *rsp, struct rcu_data *rdp)
+@@ -2991,18 +2995,105 @@ static void invoke_rcu_callbacks(struct rcu_state *rsp, struct rcu_data *rdp)
  {
  	if (unlikely(!READ_ONCE(rcu_scheduler_fully_active)))
  		return;
@@ -172,7 +172,7 @@ index a0b2db46d900..5359091fecaa 100644
  
  /*
   * Handle any core-RCU processing required by a call_rcu() invocation.
-@@ -4609,7 +4700,6 @@ void __init rcu_init(void)
+@@ -4621,7 +4712,6 @@ void __init rcu_init(void)
  	if (dump_tree)
  		rcu_dump_rcu_node_tree(&rcu_sched_state);
  	__rcu_init_preempt();

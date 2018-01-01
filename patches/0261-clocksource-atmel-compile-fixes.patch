@@ -1,4 +1,4 @@
-From abe32f3dee14fd41c00bc811799e5bf55329c152 Mon Sep 17 00:00:00 2001
+From 1d164f09bc98590d8b047f223746304ee0d0cc92 Mon Sep 17 00:00:00 2001
 From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 Date: Wed, 13 Jan 2016 17:54:36 +0100
 Subject: [PATCH 261/376] clocksource: atmel: compile fixes

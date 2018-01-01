@@ -1,4 +1,4 @@
-From 3c18f059460be60dd09d365c619331a9ae9959a1 Mon Sep 17 00:00:00 2001
+From 64c806cca6edcada28811bacecdfcbc9ba729139 Mon Sep 17 00:00:00 2001
 From: Alexandre Belloni <alexandre.belloni@free-electrons.com>
 Date: Thu, 17 Mar 2016 21:09:43 +0100
 Subject: [PATCH 323/376] clockevents/drivers/timer-atmel-pit: fix double

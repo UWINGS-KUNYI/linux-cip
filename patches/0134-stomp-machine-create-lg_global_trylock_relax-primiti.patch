@@ -1,4 +1,4 @@
-From 028a52cd22291ec02bd38c9cffde4430f283e006 Mon Sep 17 00:00:00 2001
+From 772a69b700f76c54c22445349f53bdd68f87387a Mon Sep 17 00:00:00 2001
 From: Mike Galbraith <umgwanakikbuti@gmail.com>
 Date: Fri, 2 May 2014 13:13:22 +0200
 Subject: [PATCH 134/376] stomp-machine: create lg_global_trylock_relax()

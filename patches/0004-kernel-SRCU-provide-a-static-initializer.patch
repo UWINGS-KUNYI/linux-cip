@@ -1,4 +1,4 @@
-From d52144a59905f7f234914ed8d8cff07f6176975a Mon Sep 17 00:00:00 2001
+From d5a365bd782768b8b5a260d679c454da403a8008 Mon Sep 17 00:00:00 2001
 From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 Date: Tue, 19 Mar 2013 14:44:30 +0100
 Subject: [PATCH 004/376] kernel/SRCU: provide a static initializer

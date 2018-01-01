@@ -1,4 +1,4 @@
-From 1cb951e4fdb8a2f72d0ecb8543be3c707bd547d8 Mon Sep 17 00:00:00 2001
+From 218b599c686a4175e966978de248f088b6c16a60 Mon Sep 17 00:00:00 2001
 From: Josh Cartwright <joshc@ni.com>
 Date: Thu, 11 Feb 2016 11:54:00 -0600
 Subject: [PATCH 294/376] genirq: update irq_set_irqchip_state documentation

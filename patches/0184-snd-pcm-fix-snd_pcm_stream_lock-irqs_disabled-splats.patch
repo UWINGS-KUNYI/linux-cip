@@ -1,4 +1,4 @@
-From 30d1ed1dd3c9457565a967a158b5b70d6432abe2 Mon Sep 17 00:00:00 2001
+From 00c0cd985a6dc0d0b91d43035cbe0155dc57b9fc Mon Sep 17 00:00:00 2001
 From: Mike Galbraith <umgwanakikbuti@gmail.com>
 Date: Wed, 18 Feb 2015 15:09:23 +0100
 Subject: [PATCH 184/376] snd/pcm: fix snd_pcm_stream_lock*() irqs_disabled()

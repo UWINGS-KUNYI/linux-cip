@@ -1,4 +1,4 @@
-From 3095d3d9697ac3c3c1fd4e890e9999bbe53f874f Mon Sep 17 00:00:00 2001
+From 3f351d7d593a85a6706b345a4db4276441d8dd46 Mon Sep 17 00:00:00 2001
 From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 Date: Fri, 8 Nov 2013 17:34:54 +0100
 Subject: [PATCH 044/376] usb: Use _nort in giveback function
@@ -43,7 +43,7 @@ Signed-off-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/drivers/usb/core/hcd.c b/drivers/usb/core/hcd.c
-index 5c0952995280..1cae31520941 100644
+index 87a83d925eea..995a37bde992 100644
 --- a/drivers/usb/core/hcd.c
 +++ b/drivers/usb/core/hcd.c
 @@ -1738,9 +1738,9 @@ static void __usb_hcd_giveback_urb(struct urb *urb)

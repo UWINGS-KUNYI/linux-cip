@@ -1,4 +1,4 @@
-From 637b8816a75225f09a0a3872e1e170255f23c9d3 Mon Sep 17 00:00:00 2001
+From 62e5f6a8143fd19cc5fbf3a887841543523579fe Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Wed, 9 Jan 2013 10:33:09 +0100
 Subject: [PATCH 064/376] mm: bounce: Use local_irq_save_nort

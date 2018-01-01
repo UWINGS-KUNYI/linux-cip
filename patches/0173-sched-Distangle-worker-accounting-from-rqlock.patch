@@ -1,4 +1,4 @@
-From 55e37ad65a78de4e732d072bf10bf4a0b40c2cb7 Mon Sep 17 00:00:00 2001
+From 481fabf756890b775dd29b8cd249600835062046 Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Wed, 22 Jun 2011 19:47:03 +0200
 Subject: [PATCH 173/376] sched: Distangle worker accounting from rqlock
@@ -156,10 +156,10 @@ index 48502c20b110..bb4519b20340 100644
  EXPORT_SYMBOL(schedule);
  
 diff --git a/kernel/workqueue.c b/kernel/workqueue.c
-index 1096a0b997cb..2eedf6616181 100644
+index f408b931ae3c..3f15fc9135ab 100644
 --- a/kernel/workqueue.c
 +++ b/kernel/workqueue.c
-@@ -850,44 +850,31 @@ static void wake_up_worker(struct worker_pool *pool)
+@@ -851,44 +851,31 @@ static void wake_up_worker(struct worker_pool *pool)
  }
  
  /**
@@ -216,7 +216,7 @@ index 1096a0b997cb..2eedf6616181 100644
  	struct worker_pool *pool;
  
  	/*
-@@ -896,14 +883,15 @@ struct task_struct *wq_worker_sleeping(struct task_struct *task, int cpu)
+@@ -897,14 +884,15 @@ struct task_struct *wq_worker_sleeping(struct task_struct *task, int cpu)
  	 * checking NOT_RUNNING.
  	 */
  	if (worker->flags & WORKER_NOT_RUNNING)
@@ -236,7 +236,7 @@ index 1096a0b997cb..2eedf6616181 100644
  	/*
  	 * The counterpart of the following dec_and_test, implied mb,
  	 * worklist not empty test sequence is in insert_work().
-@@ -916,9 +904,12 @@ struct task_struct *wq_worker_sleeping(struct task_struct *task, int cpu)
+@@ -917,9 +905,12 @@ struct task_struct *wq_worker_sleeping(struct task_struct *task, int cpu)
  	 * lock is safe.
  	 */
  	if (atomic_dec_and_test(&pool->nr_running) &&
@@ -253,10 +253,10 @@ index 1096a0b997cb..2eedf6616181 100644
  
  /**
 diff --git a/kernel/workqueue_internal.h b/kernel/workqueue_internal.h
-index 45215870ac6c..f000c4d6917e 100644
+index 3fa9c146fccb..42d1e3974554 100644
 --- a/kernel/workqueue_internal.h
 +++ b/kernel/workqueue_internal.h
-@@ -43,6 +43,7 @@ struct worker {
+@@ -44,6 +44,7 @@ struct worker {
  	unsigned long		last_active;	/* L: last active timestamp */
  	unsigned int		flags;		/* X: flags */
  	int			id;		/* I: worker id */
@@ -264,7 +264,7 @@ index 45215870ac6c..f000c4d6917e 100644
  
  	/*
  	 * Opaque string set with work_set_desc().  Printed out with task
-@@ -68,7 +69,7 @@ static inline struct worker *current_wq_worker(void)
+@@ -69,7 +70,7 @@ static inline struct worker *current_wq_worker(void)
   * Scheduler hooks for concurrency managed workqueue.  Only to be used from
   * sched/core.c and workqueue.c.
   */

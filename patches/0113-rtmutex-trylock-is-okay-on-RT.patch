@@ -1,4 +1,4 @@
-From 3cd545a6dd633617d913d3b9e8df5a8e161dda3e Mon Sep 17 00:00:00 2001
+From 8fbaabfb2b562f98cc967b0d5db2aae08056c62b Mon Sep 17 00:00:00 2001
 From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 Date: Wed, 2 Dec 2015 11:34:07 +0100
 Subject: [PATCH 113/376] rtmutex: trylock is okay on -RT

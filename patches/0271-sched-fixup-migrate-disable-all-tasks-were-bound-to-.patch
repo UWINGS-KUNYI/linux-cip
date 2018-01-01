@@ -1,4 +1,4 @@
-From 968863ec8bcb1de3f4baba2c770a60f24cf02f84 Mon Sep 17 00:00:00 2001
+From bc17855a1ccd7910d9d2c13795e28833b337debc Mon Sep 17 00:00:00 2001
 From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 Date: Thu, 21 Jan 2016 15:58:56 +0100
 Subject: [PATCH 271/376] sched: fixup migrate disable (all tasks were bound to

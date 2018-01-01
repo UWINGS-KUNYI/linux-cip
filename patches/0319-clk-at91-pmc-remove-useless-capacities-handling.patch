@@ -1,4 +1,4 @@
-From 18a03ffbe3c6692714cf4c081331a7e98980274e Mon Sep 17 00:00:00 2001
+From 37a295c5f3e9e639601ec3805c6d64bca430c77d Mon Sep 17 00:00:00 2001
 From: Alexandre Belloni <alexandre.belloni@free-electrons.com>
 Date: Wed, 27 Jan 2016 15:05:55 +0100
 Subject: [PATCH 319/376] clk: at91: pmc: remove useless capacities handling

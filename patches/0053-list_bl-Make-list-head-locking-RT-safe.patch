@@ -1,4 +1,4 @@
-From 046d290bd3a7403b8f1ac9ac60d69fc899881bfa Mon Sep 17 00:00:00 2001
+From cb6de8b0bc86f99d043e78021e1a81f271641cab Mon Sep 17 00:00:00 2001
 From: Paul Gortmaker <paul.gortmaker@windriver.com>
 Date: Fri, 21 Jun 2013 15:07:25 -0400
 Subject: [PATCH 053/376] list_bl: Make list head locking RT safe

@@ -1,4 +1,4 @@
-From 6165e6438ae1bb82693725488e782bf02b2c45d4 Mon Sep 17 00:00:00 2001
+From e6d56ddd36c2815d0fee4996cb499b8f3cd4eec1 Mon Sep 17 00:00:00 2001
 From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 Date: Mon, 12 Dec 2016 16:14:18 +0100
 Subject: [PATCH 367/376] workqueue: use rcu_readlock() in put_pwq_unlocked()
@@ -36,10 +36,10 @@ Signed-off-by: Steven Rostedt (VMware) <rostedt@goodmis.org>
  1 file changed, 2 insertions(+)
 
 diff --git a/kernel/workqueue.c b/kernel/workqueue.c
-index c0b13264d47c..cbc0b09e6143 100644
+index 5e85c4d4a5ec..6a0c38b8890f 100644
 --- a/kernel/workqueue.c
 +++ b/kernel/workqueue.c
-@@ -1135,9 +1135,11 @@ static void put_pwq_unlocked(struct pool_workqueue *pwq)
+@@ -1136,9 +1136,11 @@ static void put_pwq_unlocked(struct pool_workqueue *pwq)
  		 * As both pwqs and pools are RCU protected, the
  		 * following lock operations are safe.
  		 */

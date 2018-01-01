@@ -1,4 +1,4 @@
-From d2747e87db290883965c52cd5bd6f72010ca0e01 Mon Sep 17 00:00:00 2001
+From 9a66a1e7dbc5cc92d9f12c794f3b68207eba332a Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Sun, 17 Jul 2011 21:56:42 +0200
 Subject: [PATCH 104/376] trace: Add migrate-disabled counter to tracing output
@@ -12,7 +12,7 @@ Signed-off-by: Thomas Gleixner <tglx@linutronix.de>
  4 files changed, 15 insertions(+), 3 deletions(-)
 
 diff --git a/include/linux/trace_events.h b/include/linux/trace_events.h
-index 925730bc9fc1..28ece38f2f95 100644
+index 311176f290b2..1182d4dba7b5 100644
 --- a/include/linux/trace_events.h
 +++ b/include/linux/trace_events.h
 @@ -66,6 +66,8 @@ struct trace_entry {

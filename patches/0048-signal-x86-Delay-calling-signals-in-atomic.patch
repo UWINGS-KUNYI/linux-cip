@@ -1,4 +1,4 @@
-From cee21b2b89b3c39fc82265227de063719e346408 Mon Sep 17 00:00:00 2001
+From 4b7aebdabf53b7e35f53474a0eccfce851f39faf Mon Sep 17 00:00:00 2001
 From: Oleg Nesterov <oleg@redhat.com>
 Date: Tue, 14 Jul 2015 14:26:34 +0200
 Subject: [PATCH 048/376] signal/x86: Delay calling signals in atomic

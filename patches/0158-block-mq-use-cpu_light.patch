@@ -1,4 +1,4 @@
-From 7e88ee6da51da9764914959f772283b177b8bd9a Mon Sep 17 00:00:00 2001
+From bfa66579ad95280ae7830fa283e7f5838c52b596 Mon Sep 17 00:00:00 2001
 From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 Date: Wed, 9 Apr 2014 10:37:23 +0200
 Subject: [PATCH 158/376] block: mq: use cpu_light()

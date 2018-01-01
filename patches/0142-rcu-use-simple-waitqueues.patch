@@ -1,4 +1,4 @@
-From 4ffd8912c077ee7f9e9a836609a0ac5cbdf65988 Mon Sep 17 00:00:00 2001
+From 48c761ba1abfa9903e1089fab1f2633464e4bf73 Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Wed, 31 Jul 2013 19:00:35 +0200
 Subject: [PATCH 142/376] rcu: use simple waitqueues
@@ -23,10 +23,10 @@ Signed-off-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
  3 files changed, 22 insertions(+), 21 deletions(-)
 
 diff --git a/kernel/rcu/tree.c b/kernel/rcu/tree.c
-index 136eb9533148..a0b2db46d900 100644
+index 2627d4b38290..99b669ec7212 100644
 --- a/kernel/rcu/tree.c
 +++ b/kernel/rcu/tree.c
-@@ -1633,7 +1633,7 @@ static void rcu_gp_kthread_wake(struct rcu_state *rsp)
+@@ -1645,7 +1645,7 @@ static void rcu_gp_kthread_wake(struct rcu_state *rsp)
  	    !READ_ONCE(rsp->gp_flags) ||
  	    !rsp->gp_kthread)
  		return;
@@ -35,7 +35,7 @@ index 136eb9533148..a0b2db46d900 100644
  }
  
  /*
-@@ -2098,7 +2098,7 @@ static int __noreturn rcu_gp_kthread(void *arg)
+@@ -2110,7 +2110,7 @@ static int __noreturn rcu_gp_kthread(void *arg)
  					       READ_ONCE(rsp->gpnum),
  					       TPS("reqwait"));
  			rsp->gp_state = RCU_GP_WAIT_GPS;
@@ -44,7 +44,7 @@ index 136eb9533148..a0b2db46d900 100644
  						 READ_ONCE(rsp->gp_flags) &
  						 RCU_GP_FLAG_INIT);
  			rsp->gp_state = RCU_GP_DONE_GPS;
-@@ -2128,7 +2128,7 @@ static int __noreturn rcu_gp_kthread(void *arg)
+@@ -2140,7 +2140,7 @@ static int __noreturn rcu_gp_kthread(void *arg)
  					       READ_ONCE(rsp->gpnum),
  					       TPS("fqswait"));
  			rsp->gp_state = RCU_GP_WAIT_FQS;
@@ -53,7 +53,7 @@ index 136eb9533148..a0b2db46d900 100644
  					rcu_gp_fqs_check_wake(rsp, &gf), j);
  			rsp->gp_state = RCU_GP_DOING_FQS;
  			/* Locking provides needed memory barriers. */
-@@ -3550,7 +3550,7 @@ static void __rcu_report_exp_rnp(struct rcu_state *rsp, struct rcu_node *rnp,
+@@ -3562,7 +3562,7 @@ static void __rcu_report_exp_rnp(struct rcu_state *rsp, struct rcu_node *rnp,
  			raw_spin_unlock_irqrestore(&rnp->lock, flags);
  			if (wake) {
  				smp_mb(); /* EGP done before wake_up(). */
@@ -62,7 +62,7 @@ index 136eb9533148..a0b2db46d900 100644
  			}
  			break;
  		}
-@@ -3807,7 +3807,7 @@ static void synchronize_sched_expedited_wait(struct rcu_state *rsp)
+@@ -3819,7 +3819,7 @@ static void synchronize_sched_expedited_wait(struct rcu_state *rsp)
  	jiffies_start = jiffies;
  
  	for (;;) {
@@ -71,7 +71,7 @@ index 136eb9533148..a0b2db46d900 100644
  				rsp->expedited_wq,
  				sync_rcu_preempt_exp_done(rnp_root),
  				jiffies_stall);
-@@ -3815,7 +3815,7 @@ static void synchronize_sched_expedited_wait(struct rcu_state *rsp)
+@@ -3827,7 +3827,7 @@ static void synchronize_sched_expedited_wait(struct rcu_state *rsp)
  			return;
  		if (ret < 0) {
  			/* Hit a signal, disable CPU stall warnings. */
@@ -80,7 +80,7 @@ index 136eb9533148..a0b2db46d900 100644
  				   sync_rcu_preempt_exp_done(rnp_root));
  			return;
  		}
-@@ -4483,8 +4483,8 @@ static void __init rcu_init_one(struct rcu_state *rsp,
+@@ -4495,8 +4495,8 @@ static void __init rcu_init_one(struct rcu_state *rsp,
  		}
  	}
  

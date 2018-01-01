@@ -1,4 +1,4 @@
-From 40fc38b02cbdc01e1959bdc45040ff27258b5b6f Mon Sep 17 00:00:00 2001
+From be9578190907333e83c17bf1c4737ba588d895b3 Mon Sep 17 00:00:00 2001
 From: Alexandre Belloni <alexandre.belloni@free-electrons.com>
 Date: Wed, 27 Jan 2016 15:17:37 +0100
 Subject: [PATCH 320/376] clk: at91: remove useless includes

@@ -1,4 +1,4 @@
-From dd717c3f7284de911ff396af3c35b247afa346c7 Mon Sep 17 00:00:00 2001
+From 945f64057e7d8ad1b4c6e080f55c1933547b0ec5 Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Wed, 5 Oct 2011 11:59:38 -0700
 Subject: [PATCH 130/376] rcu: Merge RCU-bh into RCU-preempt
@@ -166,7 +166,7 @@ index 60d15a080d7c..436c9e62bfc6 100644
  
  #endif /* __LINUX_RCUTREE_H */
 diff --git a/kernel/rcu/tree.c b/kernel/rcu/tree.c
-index f07343b54fe5..d52db2c442e3 100644
+index 8a62cbfe1f2f..d4535ae0ce9c 100644
 --- a/kernel/rcu/tree.c
 +++ b/kernel/rcu/tree.c
 @@ -266,6 +266,7 @@ void rcu_sched_qs(void)
@@ -207,7 +207,7 @@ index f07343b54fe5..d52db2c442e3 100644
  /*
   * Force a quiescent state for RCU-sched.
   */
-@@ -3114,6 +3124,7 @@ void call_rcu_sched(struct rcu_head *head, rcu_callback_t func)
+@@ -3126,6 +3136,7 @@ void call_rcu_sched(struct rcu_head *head, rcu_callback_t func)
  }
  EXPORT_SYMBOL_GPL(call_rcu_sched);
  
@@ -215,7 +215,7 @@ index f07343b54fe5..d52db2c442e3 100644
  /*
   * Queue an RCU callback for invocation after a quicker grace period.
   */
-@@ -3122,6 +3133,7 @@ void call_rcu_bh(struct rcu_head *head, rcu_callback_t func)
+@@ -3134,6 +3145,7 @@ void call_rcu_bh(struct rcu_head *head, rcu_callback_t func)
  	__call_rcu(head, func, &rcu_bh_state, -1, 0);
  }
  EXPORT_SYMBOL_GPL(call_rcu_bh);
@@ -223,7 +223,7 @@ index f07343b54fe5..d52db2c442e3 100644
  
  /*
   * Queue an RCU callback for lazy invocation after a grace period.
-@@ -3213,6 +3225,7 @@ void synchronize_sched(void)
+@@ -3225,6 +3237,7 @@ void synchronize_sched(void)
  }
  EXPORT_SYMBOL_GPL(synchronize_sched);
  
@@ -231,7 +231,7 @@ index f07343b54fe5..d52db2c442e3 100644
  /**
   * synchronize_rcu_bh - wait until an rcu_bh grace period has elapsed.
   *
-@@ -3239,6 +3252,7 @@ void synchronize_rcu_bh(void)
+@@ -3251,6 +3264,7 @@ void synchronize_rcu_bh(void)
  		wait_rcu_gp(call_rcu_bh);
  }
  EXPORT_SYMBOL_GPL(synchronize_rcu_bh);
@@ -239,7 +239,7 @@ index f07343b54fe5..d52db2c442e3 100644
  
  /**
   * get_state_synchronize_rcu - Snapshot current RCU state
-@@ -4101,6 +4115,7 @@ static void _rcu_barrier(struct rcu_state *rsp)
+@@ -4113,6 +4127,7 @@ static void _rcu_barrier(struct rcu_state *rsp)
  	mutex_unlock(&rsp->barrier_mutex);
  }
  
@@ -247,7 +247,7 @@ index f07343b54fe5..d52db2c442e3 100644
  /**
   * rcu_barrier_bh - Wait until all in-flight call_rcu_bh() callbacks complete.
   */
-@@ -4109,6 +4124,7 @@ void rcu_barrier_bh(void)
+@@ -4121,6 +4136,7 @@ void rcu_barrier_bh(void)
  	_rcu_barrier(&rcu_bh_state);
  }
  EXPORT_SYMBOL_GPL(rcu_barrier_bh);

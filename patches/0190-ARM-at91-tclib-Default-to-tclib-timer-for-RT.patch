@@ -1,4 +1,4 @@
-From c8a0cf437eb61d41cb959ae47b2f1452033539c3 Mon Sep 17 00:00:00 2001
+From 6891f9237a74b7c7a6cdb8ee603e4c9578a92b8d Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Sat, 1 May 2010 18:29:35 +0200
 Subject: [PATCH 190/376] ARM: at91: tclib: Default to tclib timer for RT

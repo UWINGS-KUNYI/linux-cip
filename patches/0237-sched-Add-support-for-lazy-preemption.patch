@@ -1,4 +1,4 @@
-From 7046e01fef5684f1290603e4704b57e7ce7f282f Mon Sep 17 00:00:00 2001
+From 2b8f629fe644045d42559401c630df72bd6ca720 Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Fri, 26 Oct 2012 18:50:54 +0100
 Subject: [PATCH 237/376] sched: Add support for lazy preemption
@@ -108,10 +108,10 @@ index 01bcde84d3e4..5dbd2d0f91e0 100644
  
  #ifdef CONFIG_PREEMPT
 diff --git a/include/linux/preempt.h b/include/linux/preempt.h
-index 5f733773f54e..1cfb1cb72354 100644
+index 0c7346289422..f97c54265904 100644
 --- a/include/linux/preempt.h
 +++ b/include/linux/preempt.h
-@@ -153,6 +153,20 @@ extern void preempt_count_sub(int val);
+@@ -158,6 +158,20 @@ extern void preempt_count_sub(int val);
  #define preempt_count_inc() preempt_count_add(1)
  #define preempt_count_dec() preempt_count_sub(1)
  
@@ -132,7 +132,7 @@ index 5f733773f54e..1cfb1cb72354 100644
  #ifdef CONFIG_PREEMPT_COUNT
  
  #define preempt_disable() \
-@@ -161,6 +175,12 @@ do { \
+@@ -166,6 +180,12 @@ do { \
  	barrier(); \
  } while (0)
  
@@ -145,7 +145,7 @@ index 5f733773f54e..1cfb1cb72354 100644
  #define sched_preempt_enable_no_resched() \
  do { \
  	barrier(); \
-@@ -198,6 +218,13 @@ do { \
+@@ -203,6 +223,13 @@ do { \
  		__preempt_schedule(); \
  } while (0)
  
@@ -159,7 +159,7 @@ index 5f733773f54e..1cfb1cb72354 100644
  #else /* !CONFIG_PREEMPT */
  #define preempt_enable() \
  do { \
-@@ -264,7 +291,7 @@ do { \
+@@ -269,7 +296,7 @@ do { \
  } while (0)
  #define preempt_fold_need_resched() \
  do { \
@@ -240,7 +240,7 @@ index ff307b548ed3..be9f9dc6a4e1 100644
  #if defined TIF_RESTORE_SIGMASK && !defined HAVE_SET_RESTORE_SIGMASK
  /*
 diff --git a/include/linux/trace_events.h b/include/linux/trace_events.h
-index 28ece38f2f95..a591f414da6f 100644
+index 1182d4dba7b5..62d4bff5f477 100644
 --- a/include/linux/trace_events.h
 +++ b/include/linux/trace_events.h
 @@ -68,6 +68,7 @@ struct trace_entry {

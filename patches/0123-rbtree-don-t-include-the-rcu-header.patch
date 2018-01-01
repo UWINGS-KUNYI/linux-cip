@@ -1,4 +1,4 @@
-From 8ebc8be5b552545270218743ed7e15ce6a037339 Mon Sep 17 00:00:00 2001
+From fc5a0f711981a1ebc86d546fb9cfb75365e09d64 Mon Sep 17 00:00:00 2001
 From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 Date: Wed, 23 Dec 2015 23:36:43 +0100
 Subject: [PATCH 123/376] rbtree: don't include the rcu header

@@ -1,4 +1,4 @@
-From a8a150029ef104d5eea1721cdf61bdb202ce22e5 Mon Sep 17 00:00:00 2001
+From de3be8a86260f94152a2c0384b4b83be5d0b48cc Mon Sep 17 00:00:00 2001
 From: "Paul E. McKenney" <paulmck@linux.vnet.ibm.com>
 Date: Wed, 5 Oct 2011 11:45:18 -0700
 Subject: [PATCH 131/376] rcu: Make ksoftirqd do RCU quiescent states
@@ -45,7 +45,7 @@ index ddacc7e62911..c2f5f955163d 100644
  struct notifier_block;
  int rcu_cpu_notify(struct notifier_block *self,
 diff --git a/kernel/rcu/tree.c b/kernel/rcu/tree.c
-index d52db2c442e3..eadbeb631f55 100644
+index d4535ae0ce9c..e57fc8fbc71a 100644
 --- a/kernel/rcu/tree.c
 +++ b/kernel/rcu/tree.c
 @@ -266,7 +266,14 @@ void rcu_sched_qs(void)

@@ -1,4 +1,4 @@
-From cf0379b7d76d967e899b364f9df7aa28cd41fb0c Mon Sep 17 00:00:00 2001
+From 4d10987d0a9f76b86667562df5977cede907c894 Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Wed, 29 Jun 2011 14:58:57 +0200
 Subject: [PATCH 033/376] kconfig: Add PREEMPT_RT_FULL

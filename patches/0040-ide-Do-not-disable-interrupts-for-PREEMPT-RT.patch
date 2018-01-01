@@ -1,4 +1,4 @@
-From 4b9d1fee74a45d818ec78b4ce65734933a637500 Mon Sep 17 00:00:00 2001
+From fe39a9bcf4d07c0dd739fde964d3dcc2a6208719 Mon Sep 17 00:00:00 2001
 From: Ingo Molnar <mingo@elte.hu>
 Date: Fri, 3 Jul 2009 08:30:16 -0500
 Subject: [PATCH 040/376] ide: Do not disable interrupts for PREEMPT-RT

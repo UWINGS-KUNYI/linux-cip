@@ -1,4 +1,4 @@
-From 4f0d026146522f20b7533b1f3bc10298039aa875 Mon Sep 17 00:00:00 2001
+From 2c8a0807237015caec8faaeb098fc6810e47676f Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Tue, 28 Jun 2011 10:59:58 +0200
 Subject: [PATCH 019/376] net-flip-lock-dep-thingy.patch
@@ -95,10 +95,10 @@ Signed-off-by: Thomas Gleixner <tglx@linutronix.de>
  1 file changed, 1 insertion(+), 2 deletions(-)
 
 diff --git a/net/core/sock.c b/net/core/sock.c
-index bd2fad27891e..897e9c93ae49 100644
+index cd12cb6fe366..982a06dab369 100644
 --- a/net/core/sock.c
 +++ b/net/core/sock.c
-@@ -2447,12 +2447,11 @@ void lock_sock_nested(struct sock *sk, int subclass)
+@@ -2449,12 +2449,11 @@ void lock_sock_nested(struct sock *sk, int subclass)
  	if (sk->sk_lock.owned)
  		__lock_sock(sk);
  	sk->sk_lock.owned = 1;

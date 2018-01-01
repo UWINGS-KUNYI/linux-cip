@@ -1,4 +1,4 @@
-From c8a34cdeaaf1404a4c349e38f248add5c7d28e28 Mon Sep 17 00:00:00 2001
+From 720db1c4faae9d1e73c21d562e46c74b74a3b9ee Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Fri, 17 Jun 2011 15:42:38 +0200
 Subject: [PATCH 037/376] Intrduce migrate_disable() + cpu_light()
@@ -55,10 +55,10 @@ index 3ea9aae2387d..455187c31ba4 100644
  /* Stop CPUs going up and down. */
  
 diff --git a/include/linux/preempt.h b/include/linux/preempt.h
-index a15f948667e9..57c7731bfe04 100644
+index 26e0eaa16492..64f1488df183 100644
 --- a/include/linux/preempt.h
 +++ b/include/linux/preempt.h
-@@ -257,11 +257,20 @@ do { \
+@@ -262,11 +262,20 @@ do { \
  # define preempt_enable_rt()		preempt_enable()
  # define preempt_disable_nort()		barrier()
  # define preempt_enable_nort()		barrier()

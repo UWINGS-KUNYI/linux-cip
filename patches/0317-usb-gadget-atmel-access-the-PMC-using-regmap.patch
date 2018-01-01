@@ -1,4 +1,4 @@
-From 92523e2a5b5d4d2385442912505899ebfbfe2a66 Mon Sep 17 00:00:00 2001
+From 5c3e8270b8688044f9ec0937d8238db0dc28697d Mon Sep 17 00:00:00 2001
 From: Alexandre Belloni <alexandre.belloni@free-electrons.com>
 Date: Wed, 30 Sep 2015 12:57:10 +0200
 Subject: [PATCH 317/376] usb: gadget: atmel: access the PMC using regmap
