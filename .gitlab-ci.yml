@@ -1,0 +1,41 @@
+variables:
+  GIT_STRATEGY: clone
+  GIT_DEPTH: 2
+  DOCKER_DRIVER: overlay2
+
+# Building
+kselftest_x86_64:
+  stage: build
+  image: niwamatsu/linux-cip-ci-kselftest-x86_64:latest
+  variables:
+    BUILD_ARCH: x86_64
+  script:
+    - /opt/build_kselftest.sh
+  artifacts:
+    when: always
+    paths:
+      - output
+
+kselftest_armhf:
+  stage: build
+  image: niwamatsu/linux-cip-ci-kselftest-armhf:latest
+  variables:
+    BUILD_ARCH: arm
+  script:
+    - /opt/build_kselftest.sh
+  artifacts:
+    when: always
+    paths:
+      - output
+
+kselftest_arm64:
+  stage: build
+  image: niwamatsu/linux-cip-ci-kselftest-arm64:latest
+  variables:
+    BUILD_ARCH: arm64
+  script:
+    - /opt/build_kselftest.sh
+  artifacts:
+    when: always
+    paths:
+      - output
