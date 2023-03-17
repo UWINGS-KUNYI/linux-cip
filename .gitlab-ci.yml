@@ -1,0 +1,7 @@
+include:
+  - https://gitlab.com/cip-project/cip-testing/linux-cip-pipelines/-/raw/master/linux-cip-pipeline.yml
+  - https://gitlab.com/cip-project/cip-testing/linux-cip-pipelines/-/raw/master/trees/linux-6.3.y.yml
+
+variables:
+  DOCKER_IMAGE_TAG: 8af6e6ecdae7d81e95e836cfa6107f876e5a9bda
+  CIP_KERNEL_CONFIGS_BRANCH: patersonc/add-6.3-stable
