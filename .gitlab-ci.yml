@@ -1,3 +1,6 @@
 include:
   - https://gitlab.com/cip-project/cip-testing/linux-cip-pipelines/raw/master/linux-cip-pipeline.yml
   - https://gitlab.com/cip-project/cip-testing/linux-cip-pipelines/raw/iwamatsu/add-6.10-support/trees/linux-6.10.y.yml
+
+variables:
+  DOCKER_IMAGE_TAG: patersonc-add-python3
