@@ -1,3 +1,45 @@
 include:
-  - https://gitlab.com/cip-project/cip-testing/linux-cip-pipelines/raw/master/linux-cip-pipeline.yml
-  - https://gitlab.com/cip-project/cip-testing/linux-cip-pipelines/raw/master/trees/linux-4.4.y-cip.yml
+  - https://gitlab.com/cip-project/cip-testing/linux-cip-pipelines/raw/patersonc/merged-x86/linux-cip-pipeline.yml
+
+build:x86_cip_merged_defconfig:
+  extends: .build
+  variables:
+    BUILD_ARCH: x86
+    CONFIG: cip_merged_defconfig
+    CONFIG_LOC: cip-kernel-config
+
+test:x86_cip_merged_defconfig_qemu:
+  extends: .test
+  needs: ["build:x86_cip_merged_defconfig"]
+  variables:
+    BUILD_ARCH: x86
+    CONFIG: cip_merged_defconfig
+    DEVICES: qemu
+    TESTS: boot
+
+test:x86_cip_merged_defconfig_ipc227e:
+  extends: .test
+  needs: ["build:x86_cip_merged_defconfig"]
+  variables:
+    BUILD_ARCH: x86
+    CONFIG: cip_merged_defconfig
+    DEVICES: x86-simatic-ipc227e
+    TESTS: boot
+
+test:x86_cip_merged_defconfig_openblocks:
+  extends: .test
+  needs: ["build:x86_cip_merged_defconfig"]
+  variables:
+    BUILD_ARCH: x86
+    CONFIG: cip_merged_defconfig
+    DEVICES: x86-openblocks-iot-vx2
+    TESTS: boot
+
+test:x86_cip_merged_defconfig_qemu_ltp:
+  extends: .test
+  needs: ["build:x86_cip_merged_defconfig"]
+  variables:
+    BUILD_ARCH: x86
+    CONFIG: cip_merged_defconfig
+    DEVICES: qemu
+    TESTS: ltp
