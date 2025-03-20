@@ -1,3 +1,2 @@
 include:
-  - https://gitlab.com/cip-project/cip-testing/linux-cip-pipelines/raw/master/linux-cip-pipeline.yml
-  - https://gitlab.com/cip-project/cip-testing/linux-cip-pipelines/raw/master/trees/linux-5.10.y-cip.yml
+  - https://gitlab.com/cip-project/cip-testing/linux-cip-pipelines/raw/patersonc/auto-tree-select/linux-cip-pipeline.yml
