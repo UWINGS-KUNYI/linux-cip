@@ -1,0 +1,6 @@
+include:
+  - https://gitlab.com/cip-project/cip-testing/linux-cip-pipelines/raw/patersonc/add-6.16/linux-cip-pipeline.yml
+  - https://gitlab.com/cip-project/cip-testing/linux-cip-pipelines/raw/patersonc/add-6.16/trees/linux-6.15.y.yml
+
+variables:
+  CIP_KERNEL_CONFIGS_BRANCH: patersonc/add-6.16
